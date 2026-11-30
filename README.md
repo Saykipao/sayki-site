@@ -9,7 +9,9 @@ Les modifications passent par Claude.
 
 ## Pages clients protégées
 
-`public/clients/<client>/<AAMMJJ>/index.html` : pages réservées à un client, protégées par mot de passe.
+`public/clients/<client>/<dossier>/index.html` : pages réservées à un client, protégées par mot de passe.
 Le dépôt étant public, on n'y dépose jamais la page en clair : elle est chiffrée avec
-`node outils/proteger-page.mjs <page.html> public/clients/<client>/<AAMMJJ>/index.html "<mot de passe>"`.
+`node outils/proteger-page.mjs <page.html ou dossier/> public/clients/<client>/<dossier>/index.html "<mot de passe>"`.
+Une page en un seul fichier est chiffrée telle quelle ; pour un site en dossier, les css et js sont intégrés
+et chaque image, vidéo ou fichier à télécharger est chiffré à part dans `f/`.
 Le mot de passe n'est écrit nulle part dans le dépôt.
