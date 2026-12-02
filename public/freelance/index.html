@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9efe4">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#e9efe4}</style>
+<meta name="theme-color" content="#131917">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#131917}</style>
 </head>
 <body>
 <title>Ludovic — Lead AI, directeur artistique, designer multidisciplinaire</title>
@@ -173,26 +173,24 @@ button.on{border-color:var(--accent);color:var(--accent)}
 /* ===== téléphone : tout sous le pouce ===== */
 
 /* ===== intro : loader + accroche + bouton qui lance le son ===== */
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(circle,rgba(19,25,23,.13) 30%,transparent 34%) 0 0/6px 6px,#e9efe4;color:var(--k);overflow:hidden}
-#intro::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,43,214,.10) 0 6deg,transparent 6deg 18deg);pointer-events:none;animation:inSpin 40s linear infinite}
-@keyframes inSpin{to{transform:rotate(360deg)}}
-#intro .in-box{position:relative;max-width:640px;width:100%;text-align:center;box-sizing:border-box}
-#intro .in-tag{display:inline-block;background:#0aef8d;border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k);padding:6px 11px 5px;font:400 13px/1 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg)}
-#intro h1{margin:22px 0 14px;font:400 clamp(34px,5.6vw,64px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+/* ===== intro : comme le contact — la scène éteinte en noir et blanc derrière, une carte BD au centre ===== */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:transparent;color:var(--k)}
+#intro .in-card{position:relative;width:min(460px,calc(100vw - 48px));background:linear-gradient(#fff 0 72%,transparent 72%),var(--dots),#fff;border:3px solid var(--k);box-shadow:8px 8px 0 #fff;padding:28px 28px 24px;transform:rotate(-1.5deg);animation:ctIn .45s steps(4)}
+#intro .in-tag{display:inline-block;background:#fff;border:2px solid var(--k);padding:5px 9px 4px;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg)}
+#intro h1{margin:14px 0 10px;font:400 clamp(26px,2.8vw,36px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
 #intro h1 span{display:block}
-#intro h1 .hl{color:#fff;-webkit-text-stroke:2px var(--k);text-shadow:2px 2px 0 #9540ff,4px 4px 0 #9540ff,6px 6px 0 var(--k),7px 7px 0 var(--k);margin-top:6px}
-#intro p{margin:0 auto 26px;max-width:460px;font:500 16px/1.55 Inter,sans-serif;color:#2a2926}
-#intro .in-bar{position:relative;width:min(320px,80%);height:16px;margin:0 auto 18px;border:2.5px solid var(--k);background:#fff;box-shadow:3px 3px 0 var(--k);transform:skewX(-10deg)}
-#intro .in-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:radial-gradient(circle,rgba(19,25,23,.35) 30%,transparent 35%) 0 0/5px 5px,#9540ff;transition:width .25s steps(4)}
-#intro .in-bar span{position:absolute;right:-52px;top:-1px;font:400 14px/16px Anton,Impact,sans-serif;transform:skewX(10deg)}
-#intro.ok .in-bar{display:none}
-#inGo{cursor:pointer;border:3px solid var(--k);background:var(--k);color:#fff;box-shadow:5px 5px 0 #9540ff;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:15px 26px 13px;transform:skewX(-7deg);opacity:.35;transition:opacity .2s}
-#intro.ok #inGo{opacity:1;animation:goPulse 1s steps(3) infinite alternate}
-@keyframes goPulse{to{transform:skewX(-7deg) scale(1.06) rotate(-1.5deg);box-shadow:7px 7px 0 #9540ff}}
+#intro h1 span+span{margin-top:6px;background:var(--k);color:#fff;display:inline-block;padding:3px 8px 1px;transform:skewX(-7deg)}
+#intro p{margin:0 0 18px;font:500 14px/1.55 Inter,sans-serif;color:#2a2926}
+#intro .in-bar{position:relative;height:6px;margin:0 0 14px;border:2px solid var(--k);background:#fff}
+#intro .in-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--k);transition:width .3s}
+#intro .in-bar span{display:none}
+#inGo{display:block;width:100%;text-align:center;cursor:pointer;border:2.5px solid var(--k);background:var(--k);color:#fff;box-shadow:3px 3px 0 #fff;font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:14px 14px 12px;transform:skewX(-7deg);opacity:.45}
+#intro.ok #inGo{opacity:1}
+#intro.ok #inGo:hover{transform:skewX(-7deg) translateY(-2px)}
 #inGo:disabled{cursor:wait}
-#intro small{display:block;margin-top:16px;font:800 11px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#5d5a55}
-#intro.out{animation:inOut .55s steps(5) forwards;pointer-events:none}
-@keyframes inOut{0%{clip-path:circle(150% at 50% 55%)}100%{clip-path:circle(0% at 50% 55%)}}
+#intro small{display:block;margin-top:12px;text-align:center;font:800 11px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#55524c}
+#intro.out{animation:inOut .35s steps(3) forwards;pointer-events:none}
+@keyframes inOut{to{opacity:0;transform:scale(.96)}}
 /* ===== consigne : bien visible, au-dessus des compétences ===== */
 #how{position:fixed;left:0;right:0;top:44%;z-index:9;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;pointer-events:none;visibility:hidden}
 #how b{font-size:clamp(18px,1.6vw,24px)!important;padding:12px 20px 10px!important;box-shadow:5px 5px 0 var(--k)!important;max-width:min(860px,92vw)}
@@ -307,9 +305,6 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
   #show ul{gap:8px;margin:0 0 20px}
   #show .sh-nav{gap:8px}
   /* intro et contact sur téléphone */
-  #intro h1{font-size:clamp(28px,8.6vw,38px);margin:18px 0 12px}
-  #intro p{font-size:13.5px;margin-bottom:22px}
-  #inGo{font-size:18px;padding:13px 20px 11px}
   #ctBtn{left:auto;right:84px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 16px);font-size:11.5px;padding:6px 9px 5px;border-width:2px;box-shadow:2px 2px 0 #9540ff}
   #contact{padding:22px 20px 18px}#contact h3{font-size:27px}#contact p{font-size:13px}
   #contact a,#contact button{font-size:14px;padding:11px 12px 10px}
@@ -324,13 +319,13 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
 <canvas id="grain" aria-hidden="true"></canvas>
 <div id="load" hidden></div>
 <div id="intro" role="dialog" aria-label="Introduction">
-  <div class="in-box">
-    <div class="in-tag">Ludovic · Portfolio à secouer</div>
-    <h1><span>Les idées ne tombent pas du ciel.</span><span class="hl">Elles tombent du DA.</span></h1>
-    <p>Il suffit de le secouer un peu. Attrapez-moi, secouez-moi, lancez-moi&nbsp;: chaque coup fait tomber une idée, et débloque une de mes compétences. J'ai signé la décharge.</p>
+  <div class="in-card">
+    <span class="in-tag">Ludovic · Portfolio à secouer</span>
+    <h1 id="inH"><span>Les idées ne tombent pas du ciel.</span><span>Elles tombent du DA.</span></h1>
+    <p>Il suffit de le secouer un peu. Chaque coup fait tomber une idée, et débloque une de mes compétences. J'ai signé la décharge.</p>
     <div class="in-bar"><i id="inBar"></i><span id="pct">0 %</span></div>
     <button type="button" id="inGo" disabled>Échauffement du DA…</button>
-    <small>♪ avec le son, c'est mieux</small>
+    <small>♪ Avec le son, c'est mieux</small>
   </div>
 </div>
 <div id="how" aria-live="polite"><b id="howMain"></b><span id="howSub"></span></div>
@@ -1720,6 +1715,8 @@ const HOOKS = [
 let hookI = Math.floor(Math.random()*HOOKS.length), hookT = 0;
 try { const ls = localStorage.getItem('ragdoll-hook'); if (ls !== null && +ls === hookI) hookI = (hookI + 1) % HOOKS.length; localStorage.setItem('ragdoll-hook', hookI); } catch(e) {}
 // l'accroche est sculptée dans le même plan et le même style que « Ludovic · Lead AI… », juste en dessous
+// l'intro s'ouvre sur l'une des accroches (tirée au hasard) ; dans le jeu, on enchaîne sur la suivante
+{ const h = $('inH'); if (h) { h.textContent = ''; for (const t of HOOKS[hookI]) { const sp = document.createElement('span'); sp.textContent = t; h.append(sp); } hookI = (hookI + 1) % HOOKS.length; } }
 function hookWrap(txt, size, maxW){
   const g = FONT_ROLE.data.glyphs, k = size/1000, words = txt.split(' '), lines = []; let cur = '';
   const w = t => [...t].reduce((a, c) => a + ((g[c] || g[' ']).ha)*k, 0);
@@ -1745,11 +1742,13 @@ function hookTick(dt){
   hookT += dt; if (hookT > 11) { hookT = 0; hookI = (hookI + 1) % HOOKS.length; setHook(); }
   const hg = r.userData.hook; if (hg && hg.userData.pop < 1) { hg.userData.pop = Math.min(1, hg.userData.pop + dt*3); const t = hg.userData.pop; hg.scale.setScalar(t < 0.34 ? 0.6 : t < 0.67 ? 1.06 : 1); }
 }
+// l'intro s'ouvre sur la scène éteinte (même traitement que le contact)
+document.body.classList.add('dark'); bgTint.set(0x15151a);
 function loadErr(t){ const l = $('load'); l.hidden = false; l.textContent = t; const i = $('intro'); if (i) i.remove(); }
 function introReady(){
   const i = $('intro'); if (!i) return;
   $('inBar').style.width = '100%'; i.classList.add('ok');
-  const b = $('inGo'); b.disabled = false; b.textContent = 'Secouer le DA'; b.focus({preventScroll:true});
+  const b = $('inGo'); b.disabled = false; b.textContent = 'Donner le premier brief →'; b.focus({preventScroll:true});
 }
 function introGo(){
   const i = $('intro'); if (!i || introDone) return;
@@ -1759,7 +1758,7 @@ function introGo(){
   if (!MUS.buf) musicLoad();
   musicStart();
   setTimeout(tutoStart, 900); try { woosh(0.7, 1); } catch(e) {}
-  i.classList.add('out'); setTimeout(() => i.remove(), 600);
+  i.classList.add('out'); setTimeout(() => i.remove(), 400); document.body.classList.remove('dark'); bgTint.set(0xffffff);
   setTimeout(() => { if (bubbleT <= 0) say(null, pick(['Allez-y, je ne sens rien.', 'Doucement, je viens de me coiffer.', 'Le premier qui me lance paie le café.'])); }, 900);
 }
 $('inGo').addEventListener('click', e => { e.stopPropagation(); introGo(); });
