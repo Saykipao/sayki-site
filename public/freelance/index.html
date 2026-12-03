@@ -998,9 +998,10 @@ function buildName(word){
       group.position.set(0, yTop - vh*0.125 - rs*0.73, z);
       group.userData.ri = {rs, lh: rs*1.3, maxW: visF*0.6, k: 0.8};
     } else {
-      const lines = ['LUDOVIC  ·  LEAD AI', 'DIRECTEUR ARTISTIQUE', 'DESIGNER', 'MULTIDISCIPLINAIRE'];
+      // téléphone : trois lignes, « Designer multidisciplinaire » tient sur une seule (le bloc est plus petit et laisse la place au personnage)
+      const lines = ['LUDOVIC  ·  LEAD AI', 'DIRECTEUR ARTISTIQUE', 'DESIGNER MULTIDISCIPLINAIRE'];
       const z = NAME_Z - D/2 - 1.1, vis = 2*(4.6 - z)*Math.tan(fov*Math.PI/360)*aspect;
-      // taille : la ligne la plus longue occupe ~92 % de la largeur
+      // taille : la ligne la plus longue occupe ~62 % de la largeur visible à cette profondeur
       const widest = Math.max(...lines.map(t => { const g = new TextGeometry(t, {font:FONT_ROLE, size:1, height:0.01, depth:0.01, curveSegments:2, bevelEnabled:false}); g.computeBoundingBox(); const w = g.boundingBox.max.x - g.boundingBox.min.x; g.dispose(); return w; }));
       const rs = vis*0.62/widest, lh = rs*1.3;
       lines.forEach((t, k) => {
