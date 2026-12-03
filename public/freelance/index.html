@@ -366,7 +366,7 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
   <button type="button" class="x" id="ctX" aria-label="Fermer">×</button>
   <span class="tag" id="ctTag">Fin de la récré</span>
   <h3 id="ctH">Un vrai projet&nbsp;? On en parle.</h3>
-  <p id="ctP">Un film, une marque, un personnage, un workflow IA… ou juste une idée à secouer ensemble.</p>
+  <p id="ctP">Nous, les créas, on a encore envie de bosser. Et malgré l'IA, une bonne idée bien réalisée demande toujours du métier. Travaillez avec un pro, pas avec un prompt.</p>
   <div class="ct-links" id="ctLinks"></div>
 </div>
 <div id="err" hidden>Ce navigateur n'arrive pas à afficher la 3D (WebGL).</div>
@@ -1049,20 +1049,20 @@ function discover(id){
 /* ================= gamification : la piñata à idées =================
    On secoue le DA, des idées tombent (les points). Chaque figure révèle une compétence. */
 const SKILLS = [
-  {id:'expli',  ab:'Expli',  n:'Films d\'animation explicatifs', t:'Je rends simple ce qui est compliqué. Même la tête en bas.', h:'Lance-moi bien haut, pour voir…', c:'#0aef8d'},
-  {id:'salto',  ab:'3D',     n:'Animation 3D & motion', t:'Je fais faire des pirouettes à mes personnages. Et à moi, visiblement.', h:'Je sais faire des saltos. Il suffit de me lancer en tournant.', c:'#9540ff'},
-  {id:'jongle', ab:'Sans tournage', n:'Films sans tournage', t:'Pas de plateau, pas de caméra : mes films ne touchent jamais terre.', h:'Tape-moi en plein vol. Trois fois, sans que je touche le sol.', c:'#ff2bd6'},
-  {id:'da',     ab:'DA',     n:'Direction artistique', t:'Le goût, c\'est de la délicatesse. Merci de m\'avoir reposé.', h:'Soulève-moi… et repose-moi tout doucement sur mes pieds.', c:'#f2ff3a'},
-  {id:'chara',  ab:'Persos', n:'Character design & avatars', t:'Je crée des personnages. Celui-ci, c\'est moi.', h:'Attrape-moi par la main ou le pied et fais-moi prendre la pose.', c:'#0aef8d'},
-  {id:'brand',  ab:'Marque', n:'Identité & stratégie de marque', t:'Je me jette corps et âme dans votre marque.', h:'Et si tu me jetais dans mon propre nom ?', c:'#9540ff'},
-  {id:'leadai', ab:'Lead AI', n:'Lead AI', t:'Je prends de la hauteur sur l\'IA, et j\'y emmène vos équipes.', h:'Pose-moi tout en haut de mon nom. J\'aime prendre de la hauteur.', c:'#ff2bd6'},
-  {id:'multi',  ab:'Multi',  n:'Designer multidisciplinaire', t:'2D, 3D, film, web, jeu : ça tombe de partout, je rattrape tout.', h:'Enchaîne cinq baffes sans t\'arrêter.', c:'#f2ff3a'},
-  {id:'story',  ab:'Story',  n:'Storytelling', t:'Toujours prévoir le retournement de situation.', h:'Le tapis sous mes pieds… tu vois où je veux en venir ?', c:'#0aef8d'},
-  {id:'game',   ab:'Jeu',    n:'Gamification', t:'Des jeux pour Proximus, Tomorrowland, les Diables Rouges. Et celui-ci.', h:'Fonce sur moi avec la souris sans me toucher. Je suis rapide.', c:'#9540ff'},
-  {id:'pub',    ab:'Pub',    n:'Publicité narrative', t:'Des spots de 90 secondes qui font de l\'effet. Comme ça.', h:'Une vraie grosse baffe. Vas-y franchement.', c:'#ff2bd6'},
-  {id:'styles', ab:'Styles', n:'Styles graphiques', t:'Un DA, dix univers. Tu en as vu cinq.', h:'Chaque grosse baffe change mon nom d\'univers. Fais-en défiler cinq.', c:'#f2ff3a'},
-  {id:'forma',  ab:'Forma',  n:'Formation IA', t:'Plutôt que de bouder, je forme vos équipes à l\'IA.', h:'Énerve-moi un peu. Je finis toujours par expliquer.', c:'#0aef8d'},
-  {id:'music',  ab:'♪',      n:'Composition musicale', t:'Quand on me laisse tranquille, je compose. Personne ne le savait.', h:'Compétence secrète…', c:'#9540ff', secret:true}
+  {id:'expli',  ab:'Expli',  n:'Films d\'animation explicatifs', t:'Je rends simple ce qui est compliqué. Même la tête en bas.', h:'Lance-moi bien haut, pour voir…', s:'Vu d\'en haut, tout devient simple. C\'est tout l\'art du film explicatif.', c:'#0aef8d'},
+  {id:'salto',  ab:'3D',     n:'Animation 3D & motion', t:'Je fais faire des pirouettes à mes personnages. Et à moi, visiblement.', h:'Je sais faire des saltos : lance-moi en tournant.', s:'Retourner un brief dans tous les sens, c\'est compris dans le prix.', c:'#9540ff'},
+  {id:'jongle', ab:'Sans tournage', n:'Films sans tournage', t:'Pas de plateau, pas de caméra : mes films ne touchent jamais terre.', h:'Tape-moi en plein vol. Trois fois, sans que je touche le sol.', s:'Un film sans jamais poser le pied sur un plateau : j\'ai l\'habitude.', c:'#ff2bd6'},
+  {id:'da',     ab:'DA',     n:'Direction artistique', t:'Le goût, c\'est de la délicatesse. Merci de m\'avoir reposé.', h:'Soulève-moi… et repose-moi tout doucement sur mes pieds.', s:'Le bon goût, ça se manipule avec soin. Moi aussi.', c:'#f2ff3a'},
+  {id:'chara',  ab:'Persos', n:'Character design & avatars', t:'Je crée des personnages. Celui-ci, c\'est moi.', h:'Attrape-moi par la main ou le pied et fais-moi prendre la pose.', s:'Faire prendre la pose, c\'est la base d\'un personnage. Même avec moi.', c:'#0aef8d'},
+  {id:'brand',  ab:'Marque', n:'Identité & stratégie de marque', t:'Je me jette corps et âme dans votre marque.', h:'Jette-moi dans les grosses lettres.', s:'Se cogner à une marque jusqu\'à la comprendre : c\'est ma méthode.', c:'#9540ff'},
+  {id:'leadai', ab:'Lead AI', n:'Lead AI', t:'Je prends de la hauteur sur l\'IA, et j\'y emmène vos équipes.', h:'Pose-moi tout en haut des grosses lettres. J\'aime prendre de la hauteur.', s:'L\'IA, ça se regarde de haut. Sinon, c\'est elle qui décide.', c:'#ff2bd6'},
+  {id:'multi',  ab:'Multi',  n:'Designer multidisciplinaire', t:'2D, 3D, film, web, jeu : ça tombe de partout, je rattrape tout.', h:'Enchaîne cinq baffes sans t\'arrêter.', s:'Cinq demandes à la fois ? Un mardi normal.', c:'#f2ff3a'},
+  {id:'story',  ab:'Story',  n:'Storytelling', t:'Toujours prévoir le retournement de situation.', h:'Le tapis sous mes pieds… tu vois où je veux en venir ?', s:'Une bonne histoire, c\'est un sol qui se dérobe au bon moment.', c:'#0aef8d'},
+  {id:'game',   ab:'Jeu',    n:'Gamification', t:'Des jeux pour Proximus, Tomorrowland, les Diables Rouges. Et celui-ci.', h:'Fonce sur moi sans me toucher. Je suis rapide.', s:'Des années à créer des jeux : j\'ai appris à esquiver.', c:'#9540ff'},
+  {id:'pub',    ab:'Pub',    n:'Publicité narrative', t:'Des spots de 90 secondes qui font de l\'effet. Comme ça.', h:'Une vraie grosse baffe. Vas-y franchement.', s:'Une pub, ça doit claquer. Montre-moi comment.', c:'#ff2bd6'},
+  {id:'styles', ab:'Styles', n:'Styles graphiques', t:'Un DA, dix univers. Tu en as vu cinq.', h:'Chaque grosse baffe change le décor de style. Fais-en défiler cinq.', s:'Changer de style sans changer de DA : pratique, non ?', c:'#f2ff3a'},
+  {id:'forma',  ab:'Forma',  n:'Formation IA', t:'Plutôt que de bouder, je forme vos équipes à l\'IA.', h:'Énerve-moi un peu. Je finis toujours par expliquer.', s:'Former des équipes à l\'IA demande de la patience. J\'en ai. Un peu.', c:'#0aef8d'},
+  {id:'music',  ab:'♪',      n:'Composition musicale', t:'Quand on me laisse tranquille, je compose. Personne ne le savait.', h:'Compétence secrète…', s:'Il y a toujours une piste cachée.', c:'#9540ff', secret:true}
 ];
 /* ================= vitrine : Ludovic se transforme en la compétence ================= */
 // textes provisoires (à réécrire par Ludovic) ; pose, cadrage, univers du nom et accessoires par compétence
@@ -1184,7 +1184,7 @@ function exitShow(){
   setTimeout(() => {
     if (showSk || TUTO.step === 1 || TUTO.step === 2) return;
     const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
-    if (left.length) showHow(pick(left).h, 'Indice · prochaine compétence', 6.5, true);
+    if (left.length) { const k = pick(left); showHow(k.h, k.s || 'Indice · prochaine compétence', 7, true); }
     else showHow('Tout est débloqué. Bravo.', 'Un vrai projet ? Le bouton Contact est là pour ça', 6, true);
     hintT = 22; lastUnlock = performance.now();
   }, 1400);
@@ -1433,7 +1433,7 @@ function renderSkills(newId){
     b.style.setProperty('--c', k.c); b.style.setProperty('--ct', k.c === '#004751' ? '#fff' : 'var(--k)'); b.textContent = on ? k.n : '?'; b.dataset.id = k.id;
     if (showSk && showSk.id === k.id) b.classList.add('cur');
     b.setAttribute('aria-label', on ? k.n : 'Compétence à débloquer');
-    b.addEventListener('click', e => { e.stopPropagation(); if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Indice : parfois, il faut juste le laisser tranquille.' : k.h); });
+    b.addEventListener('click', e => { e.stopPropagation(); if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Parfois, il faut juste me laisser tranquille.' : k.h, k.s); });
     $('skrow').appendChild(b);
   });
   $('skn').textContent = nSkills() + ' / ' + SKILLS.length;
@@ -1444,13 +1444,13 @@ let tipT = 0, howT = 0;
 /* mini tuto : 1) le secouer  2) le lancer  3) « compris » — puis le bandeau s'en va ; déjà fait = on ne le remontre pas */
 const TUTO = {step:0, hit:false, thr:false};
 const TUTO_TXT = () => innerWidth > 700 ? {
-  1: ['Passez vite la souris sur moi', 'Étape 1 / 2 · pour me secouer les idées'],
-  2: ['Maintenant cliquez, maintenez… et lancez-moi', 'Étape 2 / 2 · j\'ai l\'habitude'],
-  3: ['Parfait, vous avez compris', 'Chaque figure débloque une compétence : à vous de les trouver']
+  1: ['Envie de découvrir mes talents ? Passe vite la souris sur moi.', 'Étape 1 / 2 · un bon créa, ça se secoue'],
+  2: ['Maintenant clique, maintiens… et lance-moi.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
+  3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 } : {
-  1: ['Glissez vite le doigt sur moi', 'Étape 1 / 2 · pour me secouer les idées'],
-  2: ['Maintenant touchez-moi, tirez… et lâchez', 'Étape 2 / 2 · j\'ai l\'habitude'],
-  3: ['Parfait, vous avez compris', 'Chaque figure débloque une compétence']
+  1: ['Envie de découvrir mes talents ? Glisse vite le doigt sur moi.', 'Étape 1 / 2 · un bon créa, ça se secoue'],
+  2: ['Maintenant touche-moi, tire… et lâche.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
+  3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 };
 function tutoShow(){ const t = TUTO_TXT()[TUTO.step]; showHow(t[0], t[1], TUTO.step === 3 ? 4.5 : 1e9); $('how').classList.add('tuto'); }
 function tutoStart(){
@@ -1470,7 +1470,7 @@ function showHow(main, sub, dur, hint){
   h.classList.toggle('hint', !!hint); h.classList.remove('off', 'on', 'tuto'); void h.offsetWidth; h.classList.add('on'); howT = dur;
 }
 // indice d'une compétence verrouillée : au centre, comme le tuto
-function showTip(t){ showHow(t, 'Indice', 5, true); }
+function showTip(t, sub){ showHow(t, sub || 'Indice', 6, true); }
 let cardT = 0;
 function showCard(k, isNew){
   const c = $('card');
@@ -1510,7 +1510,7 @@ function hudTick(dt){
   if (hintT <= 0 && introDone) {
     const idle = performance.now() - lastInput > 9000, stuck = performance.now() - lastUnlock > 22000;
     const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
-    if (left.length && (idle || stuck) && !showSk && howT <= 0 && (TUTO.step === 0 || TUTO.step === 3)) { showHow(pick(left).h, 'Indice · prochaine compétence', 6.5, true); hintT = 20 + Math.random()*8; }
+    if (left.length && (idle || stuck) && !showSk && howT <= 0 && (TUTO.step === 0 || TUTO.step === 3)) { { const k = pick(left); showHow(k.h, k.s || 'Indice · prochaine compétence', 7, true); } hintT = 20 + Math.random()*8; }
     else hintT = 3;
   }
 }
@@ -1641,7 +1641,7 @@ function wallClick(m){
   const k = m.userData.k;
   if (SK[k.id]) { enterShow(k.id); return; }
   m.userData.flip = 0.35; m.userData.swap = false;
-  showTip(k.secret ? 'Compétence secrète. Indice : parfois, il faut juste le laisser tranquille.' : k.h);
+  showTip(k.secret ? 'Compétence secrète. Parfois, il faut juste me laisser tranquille.' : k.h, k.s);
   sfx.poke();
 }
 // (mur 3D abandonné : les boutons restent dans l'interface, hors de la scène)
@@ -2593,7 +2593,7 @@ function fallLogic(){
   }
   // il y reste (c'est drôle), il râle de temps en temps ; on le décroche à la main
   perchT = perched && speedOf(0) < 0.8 ? perchT + DT : 0;
-  if (perchT > 1.2) { unlockSkill('leadai'); perchT = -4.5 - Math.random()*3; if (bubbleT <= 0) say(null, pick(['Quelqu\'un peut m\'aider à descendre ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.', 'C\'est mon nom, je fais ce que je veux.', 'J\'ai le vertige…', 'On m\'oublie pas, hein ?'])); }
+  if (perchT > 1.2) { unlockSkill('leadai'); perchT = -4.5 - Math.random()*3; if (bubbleT <= 0) say(null, pick(['Quelqu\'un peut m\'aider à descendre ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.', 'C\'est mon métier, je fais ce que je veux.', 'J\'ai le vertige…', 'On m\'oublie pas, hein ?'])); }
   if (perched) return;
   if (!perched && S.auto && ((fallT > 1 && restT > 0.9) || fallT > 6)) tryGetUp();
 }
@@ -3784,6 +3784,9 @@ function loop(now){
     if (showSk) { const el = $('show'); panRY += (((innerWidth < 701 ? -16 : -9) + mouse.x*8) - panRY)*0.08; panRX += ((4 - mouse.y*7) - panRX)*0.08; el.style.setProperty('--ry', panRY.toFixed(2) + 'deg'); el.style.setProperty('--rx', panRX.toFixed(2) + 'deg'); }
     updateProps(fdt);
   } else uiTick(fdt);
+  // grand écran : le bandeau (tuto, indices) se cale juste sous le tapis et le suit
+  if (innerWidth > 700) { const [, ry] = toScreen(rug.position.x, 0, rug.position.z + RUG_D/2); $('how').style.top = Math.round(clamp(ry + 14, innerHeight*0.45, innerHeight - 165)) + 'px'; }
+  else $('how').style.top = '';
   updatePuffs(fdt); updateJuice(fdt); updatePows(fdt); updateNameFX(fdt); hudTick(fdt); hookTick(fdt); bgTick(fdt);
   shakeCam *= Math.pow(0.002, fdt);
   camera.position.copy(camPos); camera.lookAt(camTarget);
