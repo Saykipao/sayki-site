@@ -466,6 +466,35 @@ body.dark #lbInv{display:none}
   #how.hint b{display:block;max-width:none;background:#fff;border:2.5px solid var(--k);border-bottom:0;box-shadow:none!important;transform:none;padding:12px 14px 6px!important;font:700 15px/1.35 Inter,sans-serif!important;text-transform:none;letter-spacing:0}
   #how.hint b::before{content:"Indice";display:table;margin:0 0 9px;background:#c2b8ee;border:2px solid var(--k);padding:4px 8px 3px;font:400 10.5px/1 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
   #how.hint span{display:block;background:#fff;border:2.5px solid var(--k);border-top:0;padding:0 14px 12px;font:500 12.5px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#55524c}
+  /* ===== interface minimale : une barre en haut, les compétences en bas, et rien ne passe sur le personnage ===== */
+  /* barre du haut : score compact à gauche, trois boutons de même taille à droite */
+  #hud{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;transform:skewX(-7deg);display:flex;align-items:center;gap:6px}
+  #hud .sc{padding:0 9px;height:32px;align-items:center;gap:5px;border-width:2px;box-shadow:2px 2px 0 var(--k);background:#fff}
+  #hud .sc b{font-size:20px;line-height:1;padding-top:2px}
+  #hud .sc span{font-size:9px}
+  #hud .rank,#hud .belt{display:none}
+  #hud .cnt{margin:0;height:32px;display:flex;align-items:center;padding:0 8px;font-size:10px;border-width:2px}
+  #sndBtn,#lbBtn,#ctBtn{top:calc(env(safe-area-inset-top,0px) + 12px);height:32px;display:flex;align-items:center;justify-content:center;padding:0 9px;font-size:11.5px;border-width:2px}
+  /* de gauche à droite : son, classement, contact (tout à droite) */
+  #ctBtn{right:12px;width:68px;padding:0}
+  #lbBtn{right:90px;width:34px;padding:0}
+  #sndBtn{right:132px;width:34px;padding:0;box-shadow:2px 2px 0 var(--k)}
+  #sndBtn svg{display:block}
+  /* les messages (tuto, indice, invitation au classement) sont de petites notifications centrées sous la barre, à la place du titre : jamais sur le personnage */
+  #how,#how.hint{top:calc(env(safe-area-inset-top,0px) + 60px);bottom:auto;padding:0 24px;align-items:center;text-align:center;gap:5px;filter:none}
+  #how b,#how span,#lbInv b{white-space:pre-line;text-wrap:balance}
+  #how b{font-size:13px!important;line-height:1.18;padding:7px 13px 6px!important;box-shadow:3px 3px 0 var(--k)!important;max-width:300px}
+  #how span{font-size:8.5px;line-height:1.3;padding:3px 8px;max-width:280px}
+  #how.hint{gap:0;filter:drop-shadow(3px 3px 0 var(--k))}
+  #how.hint b,#how.hint span{box-sizing:border-box;width:min(286px,100%);max-width:none;text-align:center;border-width:2px}
+  #how.hint b{padding:10px 14px 4px!important;font:700 13.5px/1.3 Inter,sans-serif!important}
+  #how.hint b::before{margin:0 auto 7px;font-size:9.5px;padding:3px 7px 2px;border-width:1.5px}
+  #how.hint span{padding:0 14px 10px;font-size:11.5px;line-height:1.4}
+  #lbInv{top:calc(env(safe-area-inset-top,0px) + 60px);bottom:auto;left:0;right:0;margin:0 auto;box-sizing:border-box;width:min(286px,calc(100vw - 48px));padding:9px 12px 11px;text-align:center;border-width:2px;box-shadow:3px 3px 0 #0aef8d}
+  #lbInv .tag{font-size:9.5px;padding:3px 7px 2px;border-width:1.5px}
+  #lbInv b{font-size:13.5px;line-height:1.15;margin:6px 0 8px}
+  #lbInv button{font-size:12px;padding:7px 9px 6px;border-width:2px;box-shadow:2px 2px 0 #9540ff}
+  #lbInv button.x{width:30px;font-size:16px;box-shadow:2px 2px 0 var(--k)}
 }
 </style>
 
@@ -1592,7 +1621,7 @@ function renderSkills(newId){
     $('skrow').appendChild(b);
   });
   $('skn').textContent = nSkills() + ' / ' + SKILLS.length;
-  const hc = $('hudcnt'); if (hc) hc.textContent = 'Compétences ' + nSkills() + ' / ' + SKILLS.length;
+  const hc = $('hudcnt'); if (hc) hc.textContent = (innerWidth <= 700 ? '' : 'Compétences ') + nSkills() + ' / ' + SKILLS.length;
   if (typeof refreshSkillWall === 'function') refreshSkillWall(newId);
 }
 let tipT = 0, howT = 0;
@@ -1603,8 +1632,8 @@ const TUTO_TXT = () => innerWidth > 700 ? {
   2: ['Maintenant clique, maintiens… et lance-moi.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
   3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 } : {
-  1: ['Envie de découvrir mes talents ? Glisse vite le doigt sur moi.', 'Étape 1 / 2 · un bon créa, ça se secoue'],
-  2: ['Maintenant touche-moi, tire… et lâche.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
+  1: ['Envie de découvrir mes talents ?\nGlisse vite le doigt sur moi.', 'Étape 1 / 2 · un bon créa, ça se secoue'],
+  2: ['Maintenant touche-moi,\ntire… et lâche.', 'Étape 2 / 2 · je m\'adapte à toutes les situations,\nmême les plus compliquées'],
   3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 };
 function tutoShow(){
@@ -1817,6 +1846,8 @@ function wallClick(m){
 }
 // (mur 3D abandonné : les boutons restent dans l'interface, hors de la scène)
 renderSkills(); updateRank(true); $('score').textContent = score.toLocaleString('fr-FR');
+// téléphone : le bouton son se réduit à la note (les trois boutons du haut ont la même taille)
+if (innerWidth <= 700) { $('sndBtn').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'; $('sndBtn').setAttribute('aria-label', 'Son'); }
 $('sndBtn').addEventListener('click', e => {
   e.stopPropagation(); S.snd = !S.snd; $('sndBtn').setAttribute('aria-pressed', S.snd);
   ac(); if (S.snd) { if (MUS.started) MUS.out.gain.setTargetAtTime(showSk ? MUS_VOL_SHOW : MUS_VOL, AC.currentTime, 0.1); else musicStart(); } else if (MUS.out) MUS.out.gain.setTargetAtTime(0, AC.currentTime, 0.08);
@@ -1992,6 +2023,8 @@ function setHook(){
 function hookTick(dt){
   const r = nameLayout && nameLayout.role; if (!r || !r.userData.ri || !introDone) return;
   if (!r.userData.hook) setHook();
+  // téléphone : quand un message s'affiche sous la barre du haut, le titre s'efface pour lui laisser la place
+  if (innerWidth <= 700) r.visible = !($('how').classList.contains('on') || !$('lbInv').hidden);
   hookT += dt; if (hookT > 11) { hookT = 0; hookI = (hookI + 1) % HOOKS.length; setHook(); }
   const hg = r.userData.hook; if (hg && hg.userData.pop < 1) { hg.userData.pop = Math.min(1, hg.userData.pop + dt*3); const t = hg.userData.pop; hg.scale.setScalar(t < 0.34 ? 0.6 : t < 0.67 ? 1.06 : 1); }
 }
