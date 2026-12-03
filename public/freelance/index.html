@@ -488,6 +488,14 @@ body.dark #lbInv{display:none}
   #lbInv button{font-size:12px;padding:7px 9px 6px;border-width:2px;box-shadow:2px 2px 0 #9540ff}
   #lbInv button.x{width:30px;font-size:16px;box-shadow:2px 2px 0 var(--k)}
 }
+/* téléphone : carte d'invitation compacte, elle tient entre la barre du haut et le crâne */
+@media (max-width:700px){
+body #lbInv{padding:6px 10px 8px;transform:none}
+body #lbInv .tag{font-size:9px;padding:3px 6px 2px}
+body #lbInv b{font-size:12.5px;line-height:1.12;margin:4px 0 6px}
+body #lbInv button{font-size:11.5px;padding:6px 8px 5px;border-width:2px;white-space:nowrap}
+body #lbInv button.x{width:32px;font-size:16px}
+}
 </style>
 
 <canvas id="c" aria-label="Studio 3D avec un personnage à attraper"></canvas>
@@ -781,7 +789,7 @@ const FONT_ROLE = new Font({"glyphs":{"0":{"ha":646,"x_min":55,"x_max":590,"o":"
 const LETTERS = [];
 const NAME_Z = -1.85, ROLE_Z = 1.55;
 // téléphone : caméra plus serrée (immersion), visée plus basse et image décalée vers le haut (le tapis passe au-dessus du carrousel)
-const FOV_MOB = 40.7, TGT_MOB = 1.32, VOFF_MOB = 0.02;
+const FOV_MOB = 40.7, TGT_MOB = 1.32, VOFF_MOB = 0.15;
 // grand écran : un peu plus large et visée plus basse, la scène remonte au-dessus de la consigne et des compétences
 const FOV_DESK = 40, TGT_DESK = 0.74;
 // ton sur ton avec le fond : la lumière de studio sculpte les lettres, le personnage reste la vedette
@@ -1021,17 +1029,17 @@ function buildName(word){
     } else {
       // téléphone : trois lignes, « Designer multidisciplinaire » tient sur une seule (le bloc est plus petit et laisse la place au personnage)
       const lines = ['LUDOVIC  ·  LEAD AI', 'DIRECTEUR ARTISTIQUE', 'DESIGNER MULTIDISCIPLINAIRE'];
-      const z = NAME_Z - D/2 - 1.1, vis = 2*(4.6 - z)*Math.tan(fov*Math.PI/360)*aspect;
+      const z = 2.0, vis = 2*(4.6 - z)*Math.tan(fov*Math.PI/360)*aspect;   // test : les fonctions sont posées au sol, devant le tapis (donc sous lui à l'écran)
       // taille : la ligne la plus longue occupe ~62 % de la largeur visible à cette profondeur
       const widest = Math.max(...lines.map(t => { const g = new TextGeometry(t, {font:FONT_ROLE, size:1, height:0.01, depth:0.01, curveSegments:2, bevelEnabled:false}); g.computeBoundingBox(); const w = g.boundingBox.max.x - g.boundingBox.min.x; g.dispose(); return w; }));
-      const rs = vis*0.62/widest, lh = rs*1.3;
+      const rs = vis*0.72/widest, lh = rs*1.3;
       lines.forEach((t, k) => {
         const g = new TextGeometry(t, {font:FONT_ROLE, size:rs, height:rs*0.25, depth:rs*0.25, curveSegments:6, bevelEnabled:false});
         g.computeBoundingBox(); g.translate(-(g.boundingBox.min.x + g.boundingBox.max.x)/2, 0, 0);
         const m = new THREE.Mesh(g, roleMat); m.position.y = (lines.length - 1 - k)*lh; m.castShadow = true; group.add(m);
       });
       // décor loin derrière lui, juste au-dessus de sa tête : lisible en entier
-      group.position.set(0, 0.55 + (1.0 - 0.55)/(4.6 - NAME_Z)*(4.6 - z) + 2.3 + rs*0.4, z);
+      group.position.set(0, 0.006, z);
       group.userData.ri = {rs, lh, maxW: vis*0.84, k: 0.72};
     }
     scene.add(group);
@@ -2014,8 +2022,6 @@ function setHook(){
 }
 function hookTick(dt){
   const r = nameLayout && nameLayout.role; if (!r || !r.userData.ri || !introDone) return;
-  // téléphone : quand un message s'affiche sous la barre du haut, le titre s'efface pour lui laisser la place
-  if (innerWidth <= 700) r.visible = !($('how').classList.contains('on') || !$('lbInv').hidden);
   // téléphone : pas d'accroche sous les fonctions (écran plus épuré)
   if (nameLayout.mob) return;
   if (!r.userData.hook) setHook();
