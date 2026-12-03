@@ -1,0 +1,14 @@
+{
+  // Classement du concours « Secouer le DA » (sayki.studio/freelance).
+  // Service séparé du site : il ne stocke que les temps et les inscriptions.
+  "name": "sayki-jeu",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "CLASSEMENT", "class_name": "Classement" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Classement"] }],
+  "observability": { "enabled": true }
+}
