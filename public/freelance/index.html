@@ -462,10 +462,6 @@ body.dark #lbInv{display:none}
   #how{top:54%;gap:6px}
   #how b{font-size:16px!important;padding:9px 13px 8px!important;box-shadow:3px 3px 0 var(--k)!important;border-width:2px}
   #how span{font-size:9.5px;padding:3px 7px}
-  #how.hint{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 102px);padding:0 14px;gap:0;align-items:stretch;text-align:left;filter:drop-shadow(4px 4px 0 var(--k))}
-  #how.hint b{display:block;max-width:none;background:#fff;border:2.5px solid var(--k);border-bottom:0;box-shadow:none!important;transform:none;padding:12px 14px 6px!important;font:700 15px/1.35 Inter,sans-serif!important;text-transform:none;letter-spacing:0}
-  #how.hint b::before{content:"Indice";display:table;margin:0 0 9px;background:#c2b8ee;border:2px solid var(--k);padding:4px 8px 3px;font:400 10.5px/1 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
-  #how.hint span{display:block;background:#fff;border:2.5px solid var(--k);border-top:0;padding:0 14px 12px;font:500 12.5px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#55524c}
   /* ===== interface minimale : une barre en haut, les compétences en bas, et rien ne passe sur le personnage ===== */
   /* barre du haut : score compact à gauche, trois boutons de même taille à droite */
   #hud{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;transform:skewX(-7deg);display:flex;align-items:center;gap:6px}
@@ -480,16 +476,12 @@ body.dark #lbInv{display:none}
   #lbBtn{right:90px;width:34px;padding:0}
   #sndBtn{right:132px;width:34px;padding:0;box-shadow:2px 2px 0 var(--k)}
   #sndBtn svg{display:block}
-  /* les messages (tuto, indice, invitation au classement) sont de petites notifications centrées sous la barre, à la place du titre : jamais sur le personnage */
+  /* les messages (tuto, indice, invitation au classement) sont de petits bandeaux centrés entre la barre du haut et la tête, à la place du titre : jamais sur le personnage.
+     L'indice garde le bandeau d'origine (violet), comme le tuto (vert). */
   #how,#how.hint{top:calc(env(safe-area-inset-top,0px) + 60px);bottom:auto;padding:0 24px;align-items:center;text-align:center;gap:5px;filter:none}
   #how b,#how span,#lbInv b{white-space:pre-line;text-wrap:balance}
   #how b{font-size:13px!important;line-height:1.18;padding:7px 13px 6px!important;box-shadow:3px 3px 0 var(--k)!important;max-width:300px}
-  #how span{font-size:8.5px;line-height:1.3;padding:3px 8px;max-width:280px}
-  #how.hint{gap:0;filter:drop-shadow(3px 3px 0 var(--k))}
-  #how.hint b,#how.hint span{box-sizing:border-box;width:min(286px,100%);max-width:none;text-align:center;border-width:2px}
-  #how.hint b{padding:10px 14px 4px!important;font:700 13.5px/1.3 Inter,sans-serif!important}
-  #how.hint b::before{margin:0 auto 7px;font-size:9.5px;padding:3px 7px 2px;border-width:1.5px}
-  #how.hint span{padding:0 14px 10px;font-size:11.5px;line-height:1.4}
+  #how span{font-size:8.5px;line-height:1.35;padding:4px 9px 3px;max-width:270px}
   #lbInv{top:calc(env(safe-area-inset-top,0px) + 60px);bottom:auto;left:0;right:0;margin:0 auto;box-sizing:border-box;width:min(286px,calc(100vw - 48px));padding:9px 12px 11px;text-align:center;border-width:2px;box-shadow:3px 3px 0 #0aef8d}
   #lbInv .tag{font-size:9.5px;padding:3px 7px 2px;border-width:1.5px}
   #lbInv b{font-size:13.5px;line-height:1.15;margin:6px 0 8px}
@@ -4537,6 +4529,7 @@ const namePlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -NAME_Z);
 const mouse = {x:0, y:0, t:performance.now(), px:null, py:null};
 function setNdc(e){ const r = canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height)*2+1); mouse.x = ndc.x; mouse.y = ndc.y; }
 function pickBody(){ ray.setFromCamera(ndc, camera); return ray.intersectObjects(proxies, false)[0]; }
+let notifKey = '';
 function toScreen(x, y, z){ sv.set(x, y, z).project(camera); return [(sv.x+1)/2*innerWidth, (1-sv.y)/2*innerHeight]; }
 const nearestIdx = h => PART_IDX[h.object.userData.i];
 
@@ -5193,7 +5186,21 @@ function loop(now){
   } else uiTick(fdt);
   // grand écran : le bandeau (tuto, indices) se cale juste sous le tapis et le suit
   if (innerWidth > 700) { const [, ry] = toScreen(rug.position.x, 0, rug.position.z + RUG_D/2); $('how').style.top = Math.round(clamp(ry + 14, innerHeight*0.45, innerHeight - 165)) + 'px'; }
-  else $('how').style.top = '';
+  else {
+    // téléphone : chaque notification est centrée en hauteur entre le bas des boutons du haut et le sommet du crâne (personnage au repos)
+    // (calculé une fois par message, pour qu'elle ne bouge pas avec la caméra)
+    const h = $('how'), inv = $('lbInv'), hOn = h.classList.contains('on'), iOn = !inv.hidden;
+    if ((hOn || iOn) && REST.length) {
+      const key = (hOn ? $('howMain').textContent + h.className : '') + '|' + (iOn ? $('lbInvTx').textContent : '') + '|' + innerWidth + 'x' + innerHeight;
+      if (key !== notifKey) {
+        notifKey = key;
+        const barre = $('ctBtn').getBoundingClientRect().bottom, crane = toScreen(0, REST[0][1] + 0.14, REST[0][2])[1];
+        const mid = (barre + Math.max(crane, barre + 110))/2;
+        if (hOn) h.style.top = Math.round(Math.max(barre + 6, mid - h.offsetHeight/2)) + 'px';
+        if (iOn) inv.style.top = Math.round(Math.max(barre + 6, mid - inv.offsetHeight/2)) + 'px';
+      }
+    } else notifKey = '';
+  }
   updatePuffs(fdt); updateJuice(fdt); updatePows(fdt); updateNameFX(fdt); hudTick(fdt); hookTick(fdt); bgTick(fdt); judoTick(fdt);
   shakeCam *= Math.pow(0.002, fdt);
   camera.position.copy(camPos); camera.lookAt(camTarget);
