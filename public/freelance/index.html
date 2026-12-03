@@ -488,8 +488,11 @@ body.dark #lbInv{display:none}
   #lbInv button{font-size:12px;padding:7px 9px 6px;border-width:2px;box-shadow:2px 2px 0 #9540ff}
   #lbInv button.x{width:30px;font-size:16px;box-shadow:2px 2px 0 var(--k)}
 }
-/* test : plus aucun tip sur téléphone */
-@media (max-width:700px){#how{display:none!important}}
+/* téléphone : ni bandeau ni carte, tout passe par sa bulle ; le trophée palpite quand il y a une place à prendre */
+@media (max-width:700px){#how,#lbInv{display:none!important}
+#bubble{max-width:214px;font-size:11.5px;line-height:1.22;text-wrap:balance}
+#lbBtn.pulse{animation:lbPulse .8s ease-in-out infinite;z-index:8}}
+@keyframes lbPulse{0%,100%{transform:skewX(-7deg) scale(1);box-shadow:2px 2px 0 #0aef8d}50%{transform:skewX(-7deg) scale(1.28);box-shadow:2px 2px 0 #0aef8d,0 0 0 6px rgba(10,239,141,.45)}}
 /* téléphone : carte d'invitation compacte, elle tient entre la barre du haut et le crâne */
 @media (max-width:700px){
 body #lbInv{padding:6px 10px 8px;transform:none}
@@ -817,7 +820,7 @@ function buildStageWalls(){
 function stageBounds(){
   const mob = innerWidth/innerHeight < 0.8, fov = mob ? FOV_MOB : FOV_DESK, tx = Math.tan(fov*Math.PI/360)*innerWidth/innerHeight;
   // butées de la caméra (cx, cy) ; les murs sont les bords de l'image quand la caméra est en butée
-  const cx = mob ? 0.8 : 1.4, cy = mob ? 0.9 : 2.8, tgt = mob ? TGT_MOB : TGT_DESK;
+  const cx = mob ? 0.8 : 1.4, cy = mob ? 2.6 : 2.8, tgt = mob ? TGT_MOB : TGT_DESK;
   const pitch = Math.atan((tgt - 0.55)/4.6), ty = Math.tan(pitch + Math.atan(Math.tan(fov*Math.PI/360)*(1 - 2*(mob ? VOFF_MOB : 0)))), top0 = 0.55 + 4.6*ty;
   return {mob, cx, cy, tx, ty, top0, front: mob ? 1.5 : 2.1, ceil: top0 + cy, hx: z => cx + (4.6 - z)*tx};
 }
@@ -1635,12 +1638,11 @@ const TUTO_TXT = () => innerWidth > 700 ? {
   2: ['Maintenant clique, maintiens… et lance-moi.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
   3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 } : {
-  1: ['Envie de découvrir mes talents ?\nGlisse vite le doigt sur moi.', 'Étape 1 / 2 · un bon créa, ça se secoue'],
-  2: ['Maintenant touche-moi,\ntire… et lâche.', 'Étape 2 / 2 · je m\'adapte à toutes les situations,\nmême les plus compliquées'],
+  1: ['Envie de découvrir mes talents ? Glisse vite le doigt sur moi.', ''],
+  2: ['Maintenant touche-moi, tire… et lâche.', ''],
   3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 };
 function tutoShow(){
-  if (TUTO.step === 3 && innerWidth <= 700) { const h = $('how'); h.classList.remove('on', 'tuto'); h.classList.add('off'); howT = 0; return; }
   const t = TUTO_TXT()[TUTO.step]; showHow(t[0], t[1], TUTO.step === 3 ? 4.5 : 1e9); $('how').classList.add('tuto'); }
 function tutoStart(){
   TUTO.step = 1; tutoShow();
@@ -1654,7 +1656,24 @@ function tutoEvent(kind){
   if (next === 3) { try { sessionStorage.setItem('ragdoll-tuto-v1', '1'); } catch(e) {} lastInput = performance.now(); hintT = 25; }
   setTimeout(tutoShow, next === 3 ? 500 : 250);
 }
+// téléphone : toute l'information passe par sa bulle (plus de bandeau ni de carte)
+let tipBub = false, mobTipAt = 0;
+const MOB = () => innerWidth <= 700;
+function sayTip(t, dur){
+  const b = $('bubble'); b.textContent = t.replace(/\n/g, ' '); b.classList.add('on');
+  bubbleT = dur || (2.8 + t.length*0.06); tipBub = true; mobTipAt = performance.now() + 12000;
+}
+// il se tait dès qu'on joue ; après 7 s sans rien faire, il souffle la suite (tuto d'abord, puis une compétence pas encore trouvée)
+function mobTipTick(){
+  const now = performance.now();
+  if (!MOB() || !introDone || showSk || bubbleT > 0 || now < mobTipAt || now - lastInput < 7000 || document.body.classList.contains('dark') || (typeof LB !== 'undefined' && LB.open)) return;
+  if (TUTO.step === 1 || TUTO.step === 2) return sayTip(TUTO_TXT()[TUTO.step][0]);
+  const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
+  if (left.length) { let k = pick(left); if (left.length > 1 && k.id === mobTipTick.last) k = left[(left.indexOf(k) + 1) % left.length]; mobTipTick.last = k.id; sayTip(k.h); }
+  else mobTipAt = Infinity;
+}
 function showHow(main, sub, dur, hint){
+  if (MOB()) { sayTip(main); return; }
   const h = $('how'); $('howMain').textContent = main; $('howSub').textContent = sub;
   h.classList.toggle('hint', !!hint); h.classList.remove('off', 'on', 'tuto'); void h.offsetWidth; h.classList.add('on'); howT = dur;
 }
@@ -1701,6 +1720,7 @@ function hudTick(dt){
   // indices : quand rien ne se débloque depuis un moment, il souffle une idée
   // la consigne ne vient que par moments : au début, puis un indice quand on ne fait plus rien ou que rien ne se débloque
   if (howT > 0) { howT -= dt; if (howT <= 0) { if (TUTO.step === 1 || TUTO.step === 2) tutoShow(); else { const h = $('how'); h.classList.remove('on'); h.classList.add('off'); } } }
+  mobTipTick();
   hintT -= dt;
   if (hintT <= 0 && introDone) {
     const idle = performance.now() - lastInput > 9000, stuck = performance.now() - lastUnlock > 22000;
@@ -2183,6 +2203,12 @@ async function lbRefreshCache(){ try { const d = await lbFetch('points'); LB.cac
 function lbRankOf(pts){ const rows = (LB.cache || []).filter(r => !((r.pid && r.pid === LB.pid) || (r.id && r.id === LB.id))); return 1 + rows.filter(r => (r.points || 0) > pts).length; }
 let lbInvT = 0;
 function lbNotice(tag, tx, invite){
+  if (MOB()) {   // téléphone : il l'annonce lui-même, et le trophée palpite
+    sayTip(invite ? tx.replace(/\s*Le n°1[^]*$/, '') + ' Touche le trophée !' : tx, 6);
+    const b = $('lbBtn'); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+    clearTimeout(lbInvT); lbInvT = setTimeout(() => b.classList.remove('pulse'), invite ? 15000 : 4500);
+    try { sfx.tada(); } catch(e) {} return;
+  }
   const c = $('lbInv'); $('lbInvTag').textContent = tag; $('lbInvTx').textContent = tx;
   c.classList.toggle('info', !invite); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
   clearTimeout(lbInvT); lbInvT = setTimeout(() => { c.hidden = true; }, invite ? 9000 : 4200);
@@ -2218,6 +2244,7 @@ addEventListener('pagehide', () => { if (LB.id && LB_API && navigator.sendBeacon
 setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
 setTimeout(lbRefreshCache, 3000);
 function lbOpen(){
+  $('lbBtn').classList.remove('pulse');
   const p = $('lb'); if (!p.hidden) return;
   if (showSk) exitShow();
   LB.open = true; p.hidden = false; $('lbBack').hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
@@ -2424,7 +2451,7 @@ function say(key, txt){
   // pas de bulle avant l'entrée ni pendant les 10 premières secondes (le visiteur lit le tuto)
   if (!introDone || performance.now() - introAt < 10000) return;
   const t = txt || pick(LINES[key]);
-  $('bubble').textContent = t; $('bubble').classList.add('on');
+  $('bubble').textContent = t; $('bubble').classList.add('on'); tipBub = false;
   bubbleT = 1.4 + t.length*0.045;
 }
 
@@ -2992,7 +3019,7 @@ let shakeAcc = 0, heldSay = 0, maxH = 0, hardFall = false, limpT = 0, rollTries 
 let pokes = [], rugVel = 0, idleT = -3, walkTo = null, sulk = null, blendT = 1, blendDur = 0.45, lastFdt = 1/60, sadT = 0, lookW = 0;
 let shakeCam = 0, evadeCD = 0, hitsTaken = 0, afterRise = null, lastVy = {};
 const grabTarget = V(), lastTarget = V(), grabPt = V();
-let dragSpeed = 0;
+let dragSpeed = 0; const grabVel = V();   // vitesse du doigt (lissée) : sur téléphone, c'est elle qui donne l'élan du lancer
 
 function fadeTo(name, d=0.3){
   const a = A[name]; if (!a || a === curAct) return;
@@ -4797,11 +4824,18 @@ function release(){
   if (state !== 'held') return;
   detachGrab();
   let fast = 0;
+  // téléphone : le geste est court et le corps traîne derrière le doigt ; l'élan vient donc du doigt lui-même, amplifié : un simple coup de pouce l'envoie en l'air
+  const mobT = innerWidth/innerHeight < 0.8, gs = grabVel.length();
+  if (mobT && gs > 1.2) {
+    const k = Math.min(16, gs*1.9)/gs, tx = grabVel.x*k, ty = grabVel.y*k + (grabVel.y > 0 ? 1.5 : 0), tz = grabVel.z*k;
+    for (let i = 0; i < NP; i++) { const o = i*3; jv.Set(blv[o]*0.25 + tx, blv[o+1]*0.25 + ty, blv[o+2]*0.25 + tz); bi.SetLinearVelocity(BODIES[i].id, jv); }
+    fast = Math.max(fast, gs*1.9);
+  } else
   for (let i = 0; i < NP; i++) { const l = speedOf(i), o = i*3; fast = Math.max(fast, l); if (l > 9) { const k = 9/l; jv.Set(blv[o]*k, blv[o+1]*k, blv[o+2]*k); bi.SetLinearVelocity(BODIES[i].id, jv); } }
   if (fast > 3) sfx.whoosh();
   const up = bodyUp(BY.chest, t3), fy = Math.min(bc[BY.footL.i*3+1], bc[BY.footR.i*3+1]), pv = speedOf(0);
   // lâché calmement, droit et pas trop haut : il tente d'atterrir sur ses pieds
-  dropSoft = pv < 2.2 && up.y > 0.7 && fy < 0.9;
+  dropSoft = pv < 2.2 && up.y > 0.7 && fy < 0.9 && !(mobT && gs > 1.2);
   state = 'fall'; fallT = 0; restT = 0; limpT = 0; rollTries = 0; maxH = bp[1]; lastVy = {}; fallLet = false; acroWant = null; fallLuck = Math.random() < 0.9; fallThrown = true;
   tutoEvent('throw');
   setDamping('fall'); musKey = '';
@@ -5100,7 +5134,7 @@ function frameLogic(fdt){
 // cadence : 60 i/s max (même sur écran 120 Hz), 30 i/s quand on ne touche à rien ; qualité adaptative si la machine peine
 let lastRender = 0, frameAvg = 16, lastInput = performance.now(), qualT = 0;
 addEventListener('pointermove', () => { lastInput = performance.now(); }, {passive:true});
-addEventListener('pointerdown', () => { lastInput = performance.now(); }, {passive:true});
+addEventListener('pointerdown', () => { lastInput = performance.now(); if (tipBub && bubbleT > 0) { bubbleT = 0; tipBub = false; $('bubble').classList.remove('on'); } }, {passive:true});
 /* une image : animation (cible) → physique → rendu des os */
 function tick(fdt){
   time += fdt;
@@ -5133,8 +5167,9 @@ function loop(now){
   const fdt = Math.min(0.05, (now-last)/1000); last = now;
   if (ready) {
     tick(fdt);
-    if (dragging) { dragSpeed += (grabTarget.distanceTo(lastTarget)/Math.max(fdt, 1e-3) - dragSpeed)*0.2; lastTarget.copy(grabTarget); }
-    else dragSpeed *= 0.9;
+    if (dragging) { const iv = 1/Math.max(fdt, 1e-3); grabVel.x += ((grabTarget.x - lastTarget.x)*iv - grabVel.x)*0.35; grabVel.y += ((grabTarget.y - lastTarget.y)*iv - grabVel.y)*0.35; grabVel.z += ((grabTarget.z - lastTarget.z)*iv - grabVel.z)*0.35;
+      dragSpeed += (grabTarget.distanceTo(lastTarget)*iv - dragSpeed)*0.2; lastTarget.copy(grabTarget); }
+    else { dragSpeed *= 0.9; grabVel.multiplyScalar(0.8); }
     updateProxies();
     if (bubbleT > 0) {
       const [bx, by] = toScreen(P[0], P[1] + 0.32, P[2]);
