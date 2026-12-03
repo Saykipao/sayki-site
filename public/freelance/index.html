@@ -213,6 +213,34 @@ body.showing #how{display:none}
 #ctBtn{position:fixed;left:calc(max(3vw,14px) + 92px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:7;cursor:pointer;border:2.5px solid var(--k);box-shadow:3px 3px 0 #9540ff;background:var(--k);color:#fff;font:400 15px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:8px 13px 7px;transform:skewX(-7deg)}
 #contact{position:fixed;left:50%;top:50%;z-index:12;width:min(420px,calc(100vw - 48px));transform:translate(-50%,-50%) rotate(-1.5deg);background:linear-gradient(#fff 0 72%,transparent 72%),var(--dots),#fff;border:3px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:26px 26px 22px;color:var(--k)}
 #contact[hidden]{display:none}
+/* téléphone tenu à l'horizontale : on demande de revenir en portrait (le verrouillage n'existe pas sur iPhone) */
+#rotate{display:none;position:fixed;inset:0;z-index:40;background:#131917;color:#f3f6ef;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font:500 13px/1.4 Inter,sans-serif}
+#rotate b{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#rotate .ph{width:46px;height:78px;border:3px solid #f3f6ef;border-radius:9px;animation:rotPh 1.8s ease-in-out infinite}
+@keyframes rotPh{0%,25%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rotate{display:flex}}
+/* ===== fin de partie : contact en mode fête, boule à facettes ===== */
+#disco{position:fixed;inset:0;z-index:11;pointer-events:none;opacity:0;transition:opacity .8s;overflow:hidden}
+body.disco #disco{opacity:1}
+#disco .string{position:absolute;left:50%;top:0;width:2px;height:3vh;background:#888;transform:translateX(-50%)}
+#disco .ball{position:absolute;left:50%;top:3vh;width:min(130px,24vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 12px),
+  radial-gradient(circle at 35% 30%,#fff 0 6%,#e8e8f0 12%,#9a9aae 45%,#2a2a3a 75%);background-size:12px 12px,12px 12px,100% 100%;
+  box-shadow:0 0 60px rgba(255,255,255,.55),0 0 140px rgba(149,64,255,.45);animation:ballSpin 1.2s linear infinite}
+@keyframes ballSpin{to{background-position:12px 0,0 0,0 0}}
+#disco .spots{position:absolute;left:50%;top:calc(3vh + min(65px,12vw));width:250vmax;height:250vmax;margin:-125vmax 0 0 -125vmax;animation:spotSpin 9s linear infinite;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 0 3px,transparent 4px) 0 0/90px 70px,radial-gradient(circle,rgba(10,239,141,.85) 0 4px,transparent 5px) 30px 40px/130px 110px,radial-gradient(circle,rgba(255,43,214,.85) 0 4px,transparent 5px) 70px 15px/150px 120px,radial-gradient(circle,rgba(149,64,255,.9) 0 5px,transparent 6px) 10px 80px/170px 140px}
+#disco .s2{animation-duration:14s;animation-direction:reverse;opacity:.7;background-size:110px 90px,160px 120px,120px 150px,190px 160px}
+@keyframes spotSpin{to{transform:rotate(360deg)}}
+#disco .beams{position:absolute;inset:-20%;background:conic-gradient(from 0deg at 50% 0%,transparent 0 40deg,rgba(255,43,214,.3) 44deg,transparent 50deg 80deg,rgba(10,239,141,.26) 84deg,transparent 90deg 120deg,rgba(149,64,255,.32) 124deg,transparent 130deg);animation:beam 3s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes beam{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+body.disco::after{background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(10,4,25,.35),rgba(10,4,25,.8))}
+body.dark.disco #c{filter:saturate(1.7) brightness(.8) contrast(1.15)}
+body.dark.disco #hud,body.dark.disco #skills,body.dark.disco #sndBtn,body.dark.disco #ctBtn{filter:brightness(.6)}
+body.dark.disco #contact{filter:none;top:56%;box-shadow:8px 8px 0 #ff2bd6,-6px -6px 0 #0aef8d;animation:ctIn .4s steps(4),discoBob .9s ease-in-out .4s infinite alternate}
+@keyframes discoBob{from{transform:translate(-50%,-50%) rotate(-2deg)}to{transform:translate(-50%,-51.5%) rotate(1deg)}}
+body.disco #contact .tag{background:#ff2bd6;color:#fff}
+body.disco #contact a.ct-big{box-shadow:3px 3px 0 #0aef8d}
 /* contact : l'écran s'éteint autour de la carte */
 body::after{content:"";position:fixed;inset:0;z-index:11;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.95));opacity:0;transition:opacity .9s}
 body.dark::after{opacity:1;pointer-events:auto}
@@ -294,6 +322,8 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
   #show button{font-size:12.5px;padding:8px 12px 7px;min-height:34px;box-shadow:3px 3px 0 var(--k);border-width:2px}
   #skills .sk-row{gap:8px;padding-left:20px;padding-right:20px}
   #skills button{width:54px;height:48px;font-size:11px;border-width:2px;box-shadow:2px 2px 0 var(--k)}
+  /* noms en entier : le bouton s'élargit, deux lignes max */
+  #skills button.on{width:auto;min-width:54px;max-width:132px;padding:4px 9px;white-space:normal;line-height:1.05;font-size:10.5px;letter-spacing:.02em;text-align:center}
   #hud{transform:skewX(-7deg) scale(.66)}
   #sndBtn{font-size:11.5px;padding:6px 9px 5px;border-width:2px;box-shadow:2px 2px 0 var(--k);right:16px;top:calc(env(safe-area-inset-top,0px) + 16px)}
   #bubble{font-size:11px;padding:7px 11px 8px;max-width:190px}
@@ -309,7 +339,7 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
   #contact{padding:22px 20px 18px}#contact h3{font-size:27px}#contact p{font-size:13px}
   #contact a,#contact button{font-size:14px;padding:11px 12px 10px}
   #hook{width:calc(100vw - 56px);font-size:12.5px;line-height:1.4}#hook b{font-size:14px;margin-top:3px}
-  #how{top:40%;gap:6px}
+  #how{top:54%;gap:6px}
   #how b{font-size:16px!important;padding:9px 13px 8px!important;box-shadow:3px 3px 0 var(--k)!important;border-width:2px}
   #how span{font-size:9.5px;padding:3px 7px}
 }
@@ -330,11 +360,13 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
 </div>
 <div id="how" aria-live="polite"><b id="howMain"></b><span id="howSub"></span></div>
 <button type="button" id="ctBtn">Contact</button>
+<div id="rotate" aria-live="polite"><div class="ph"></div><b>Tournez votre téléphone</b><span>Le DA se secoue en portrait</span></div>
+<div id="disco" aria-hidden="true"><div class="string"></div><div class="ball"></div><div class="spots"></div><div class="spots s2"></div><div class="beams"></div></div>
 <div id="contact" hidden role="dialog" aria-label="Contact">
   <button type="button" class="x" id="ctX" aria-label="Fermer">×</button>
-  <span class="tag">Fin de la récré</span>
-  <h3>Un vrai projet&nbsp;? On en parle.</h3>
-  <p>Un film, une marque, un personnage, un workflow IA… ou juste une idée à secouer ensemble.</p>
+  <span class="tag" id="ctTag">Fin de la récré</span>
+  <h3 id="ctH">Un vrai projet&nbsp;? On en parle.</h3>
+  <p id="ctP">Un film, une marque, un personnage, un workflow IA… ou juste une idée à secouer ensemble.</p>
   <div class="ct-links" id="ctLinks"></div>
 </div>
 <div id="err" hidden>Ce navigateur n'arrive pas à afficher la 3D (WebGL).</div>
@@ -576,12 +608,28 @@ const FONT_ROLE = new Font({"glyphs":{"0":{"ha":646,"x_min":55,"x_max":590,"o":"
 const LETTERS = [];
 const NAME_Z = -1.85, ROLE_Z = 1.55;
 // téléphone : caméra plus serrée (immersion), visée plus basse et image décalée vers le haut (le tapis passe au-dessus du carrousel)
-const FOV_MOB = 48, TGT_MOB = 1.32, VOFF_MOB = 0.035;
+const FOV_MOB = 48, TGT_MOB = 1.32, VOFF_MOB = 0.02;
 // grand écran : un peu plus large et visée plus basse, la scène remonte au-dessus de la consigne et des compétences
 const FOV_DESK = 40, TGT_DESK = 0.74;
 // ton sur ton avec le fond : la lumière de studio sculpte les lettres, le personnage reste la vedette
 const roleMat = new THREE.MeshStandardMaterial({color:0xece6dc, roughness:0.5, metalness:0, envMapIntensity:0.5});
-let nameLayout = null, STAGE = null; const camFollow = {x: 0};
+let nameLayout = null, STAGE = null, stageIds = [], stageKey = ''; const camFollow = {x: 0};
+// cage calée sur le cadre de l'écran : reconstruite quand la taille de la fenêtre change (sinon il reste une marge, un « mur invisible »)
+function buildStageWalls(){
+  if (!bi || !Jolt) return;
+  for (const id of stageIds) { bi.RemoveBody(id); bi.DestroyBody(id); } stageIds = [];
+  STAGE = stageBounds(); stageKey = innerWidth + 'x' + innerHeight;
+  const backZ = NAME_Z - (nameLayout ? nameLayout.D/2 : 0.2) - 0.36;
+  const add = (shape, x, y, z, q) => { const st = new Jolt.BodyCreationSettings(shape, new Jolt.RVec3(x, y, z), q || new Jolt.Quat(0, 0, 0, 1), Jolt.EMotionType_Static, 4); st.mFriction = 0.6; st.mRestitution = 0.15; const b = bi.CreateBody(st); const id = new Jolt.BodyID(b.GetID().GetIndexAndSequenceNumber()); bi.AddBody(id, Jolt.EActivation_DontActivate); stageIds.push(id); };
+  add(new Jolt.BoxShape(new Jolt.Vec3(30, 3, 1.5)), 0, 3, STAGE.front + 1.5);
+  add(new Jolt.BoxShape(new Jolt.Vec3(30, 1.5, 30)), 0, STAGE.ceil + 1.5, 0);
+  for (const sg of [-1, 1]) {
+    const z0 = backZ, z1 = STAGE.front, x0 = sg*STAGE.hx(z0), x1 = sg*STAGE.hx(z1);
+    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), th = Math.atan2(dx, dz);
+    const nx = sg*Math.cos(th), nz = -sg*Math.sin(th);
+    add(new Jolt.BoxShape(new Jolt.Vec3(1.5, 4, len/2 + 0.6)), (x0 + x1)/2 + nx*1.5, 4, (z0 + z1)/2 + nz*1.5, new Jolt.Quat(0, Math.sin(th/2), 0, Math.cos(th/2)));
+  }
+}
 // limites de la scène d'après le cadre de la caméra : demi-largeur visible à la profondeur z (avec la marge du suivi caméra)
 function stageBounds(){
   const mob = innerWidth/innerHeight < 0.8, fov = mob ? FOV_MOB : FOV_DESK, tx = Math.tan(fov*Math.PI/360)*innerWidth/innerHeight;
@@ -592,7 +640,7 @@ function stageBounds(){
 }
 function clampStage(v){
   if (!STAGE) return v;
-  v.z = Math.min(v.z, STAGE.front - 0.3); const m = Math.max(0.2, STAGE.hx(v.z) - 0.5);
+  v.z = Math.min(v.z, STAGE.front - 0.3); const m = Math.max(0.2, STAGE.hx(v.z) - 0.15);
   v.x = clamp(v.x, -m, m); v.y = Math.min(v.y, STAGE.ceil - 0.9); return v;
 }
 /* palette Spider-Verse : [couleur, ombre, couleur du défaut de calage] — magenta, cyan, jaune acide, rouge, violet, vert acide */
@@ -732,9 +780,10 @@ const inkMat = new THREE.MeshBasicMaterial({color:0x131917, side:THREE.BackSide}
 const NAME_WORDS = ['DESIGN', 'FILM', 'IA', '3D', 'MARQUE', 'VISUEL', 'JEUX', 'MOTION', 'DA', 'SCRIPT', 'CINÉ', 'PROMPT', 'LOGO'];
 // sur téléphone on ouvre sur un mot court qui tient en entier ; les longs débordent ensuite, c'est voulu
 let nameWord = innerWidth/innerHeight < 0.8 ? 'FILM' : NAME_WORDS[0], wordBag = [];
+const GLYPH_CACHE = new Map();
 function clearName(){
   for (const L of LETTERS) {
-    scene.remove(L.m); L.m.geometry.dispose(); L.m.material.dispose(); L.ghost.material.dispose();
+    scene.remove(L.m); L.m.material.dispose(); L.ghost.material.dispose();
     if (L.id && bi) { bi.RemoveBody(L.id); bi.DestroyBody(L.id); }
   }
   LETTERS.length = 0;
@@ -756,9 +805,14 @@ function buildName(word){
   const wTot = rowW(H), k0 = size/1000;
   let x = -wTot/2;
   [...word].forEach((c, j) => {
-    const g = new TextGeometry(c, {font:FONT_NAME, size, height:D, depth:D, curveSegments:10, bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:2});
-    g.computeBoundingBox(); const bb = g.boundingBox, cx = (bb.min.x + bb.max.x)/2, cy = (bb.min.y + bb.max.y)/2, cz = (bb.min.z + bb.max.z)/2;
-    g.translate(-cx, -cy, -cz);
+    // géométrie de la lettre en cache : un mot qui change ne recalcule plus rien (sinon petit à-coup toutes les 5 s)
+    const gk = c + '|' + size.toFixed(4) + '|' + D; let gc = GLYPH_CACHE.get(gk);
+    if (!gc) {
+      const g0 = new TextGeometry(c, {font:FONT_NAME, size, height:D, depth:D, curveSegments:10, bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:2});
+      g0.computeBoundingBox(); const b0 = g0.boundingBox.clone(), c0 = [(b0.min.x + b0.max.x)/2, (b0.min.y + b0.max.y)/2, (b0.min.z + b0.max.z)/2];
+      g0.translate(-c0[0], -c0[1], -c0[2]); gc = {g: g0, bb: b0, c: c0, hull: null}; GLYPH_CACHE.set(gk, gc);
+    }
+    const g = gc.g, bb = gc.bb, cx = gc.c[0];
     const pi = (j + wordShift) % NAME_PAL.length, pal = NAME_PAL[pi], mat = comicLetterMat(pal);
     const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true;
     // défaut de calage : une copie de couleur complémentaire, décalée derrière la lettre, qui tremble
@@ -771,7 +825,7 @@ function buildName(word){
     const n = word.length, u = n > 1 ? (j - (n - 1)/2)/((n - 1)/2) : 0;
     const zf = u*u*H*(mob ? 0.16 : 0.22), ry = -u*(mob ? 0.48 : 0.2)*Math.min(1, (n - 1)/3);
     m.position.set(x + cx, half[1] + 0.004, NAME_Z + zf); m.rotation.y = ry; scene.add(m);
-    LETTERS.push({m, p0: m.position.clone(), q0: m.quaternion.clone(), half, id: null, mass: 35 + H*20, u: mat.userData.u, ghost, pal: pi, gl: 0, pop: 0});
+    LETTERS.push({m, gc, p0: m.position.clone(), q0: m.quaternion.clone(), half, id: null, mass: 35 + H*20, u: mat.userData.u, ghost, pal: pi, gl: 0, pop: 0});
     x += FONT_NAME.data.glyphs[c].ha*k0 + track*H;
   });
   const top = H;
@@ -803,7 +857,7 @@ function buildName(word){
         const m = new THREE.Mesh(g, roleMat); m.position.y = (lines.length - 1 - k)*lh; m.castShadow = true; group.add(m);
       });
       // décor loin derrière lui, juste au-dessus de sa tête : lisible en entier
-      group.position.set(0, 0.55 + (1.0 - 0.55)/(4.6 - NAME_Z)*(4.6 - z) + 2.45 + rs*0.4, z);
+      group.position.set(0, 0.55 + (1.0 - 0.55)/(4.6 - NAME_Z)*(4.6 - z) + 2.3 + rs*0.4, z);
       group.userData.ri = {rs, lh, maxW: vis*0.84, k: 0.72};
     }
     scene.add(group);
@@ -826,16 +880,22 @@ addRim(roleMat);
 // corps physiques des lettres (créés avec le monde Jolt)
 function buildLetterBodies(){
   for (const L of LETTERS) {
-    const pos = L.m.geometry.attributes.position, hs = new Jolt.ConvexHullShapeSettings(), v = new Jolt.Vec3(0, 0, 0);
-    const step = Math.max(1, Math.floor(pos.count/400));
-    for (let i = 0; i < pos.count; i += step) { v.Set(pos.getX(i), pos.getY(i), pos.getZ(i)); hs.mPoints.push_back(v); }
-    const res = hs.Create(); if (res.HasError()) { console.warn('hull', res.GetError().c_str()); continue; }
-    const s = new Jolt.BodyCreationSettings(res.Get(), new Jolt.RVec3(L.p0.x, L.p0.y, L.p0.z), new Jolt.Quat(L.q0.x, L.q0.y, L.q0.z, L.q0.w), Jolt.EMotionType_Dynamic, 3);
+    // enveloppe convexe en cache (une par lettre), gardée en vie par AddRef ; les objets de réglage sont libérés (sinon fuite mémoire à chaque mot)
+    let shape = L.gc && L.gc.hull;
+    if (!shape) {
+      const pos = L.m.geometry.attributes.position, hs = new Jolt.ConvexHullShapeSettings(), v = new Jolt.Vec3(0, 0, 0);
+      const step = Math.max(1, Math.floor(pos.count/400));
+      for (let i = 0; i < pos.count; i += step) { v.Set(pos.getX(i), pos.getY(i), pos.getZ(i)); hs.mPoints.push_back(v); }
+      const res = hs.Create(); if (res.HasError()) { console.warn('hull', res.GetError().c_str()); Jolt.destroy(v); continue; }
+      shape = res.Get(); shape.AddRef(); if (L.gc) L.gc.hull = shape;
+      Jolt.destroy(v); Jolt.destroy(hs);
+    }
+    const s = new Jolt.BodyCreationSettings(shape, new Jolt.RVec3(L.p0.x, L.p0.y, L.p0.z), new Jolt.Quat(L.q0.x, L.q0.y, L.q0.z, L.q0.w), Jolt.EMotionType_Dynamic, 3);
     s.mOverrideMassProperties = Jolt.EOverrideMassProperties_CalculateInertia; s.mMassPropertiesOverride.mMass = L.mass;
     // sans gravité et 4 mm au-dessus du sol : aucun frottement ne la bloque, seul le ressort la tient
     s.mFriction = 1.6; s.mRestitution = 0.0; s.mLinearDamping = 0.2; s.mAngularDamping = 0.3; s.mGravityFactor = 0;
     const b = bi.CreateBody(s); L.id = new Jolt.BodyID(b.GetID().GetIndexAndSequenceNumber());
-    bi.AddBody(L.id, Jolt.EActivation_DontActivate);
+    bi.AddBody(L.id, Jolt.EActivation_DontActivate); Jolt.destroy(s);
   }
 }
 // ressort qui ramène chaque lettre à sa place : elle vacille comme une gelée puis se repose
@@ -967,7 +1027,8 @@ if (innerWidth < 700) { $('panel').open = false; $('disc').open = false; }
 /* ================= découvertes ================= */
 const DISC = [['grab','Le soulever'],['poke','La pichenette'],['angry','Le faire bouder'],['rug','Le coup du tapis'],['ride','Le tapis volant'],['throw','Le vol plané'],['land','Le gros crash'],['bored','L\'ennui'],['swipe','La baffe au vol'],['combo','Le combo ×5'],['smack','La grosse baffe'],['feet','Le reposer debout'],['dodge','L\'esquive'],['pose','Le faire poser'],['split','Le grand écart raté'],['roll','La roulade'],['letters','Le crash dans le nom']];
 let got = {};
-try { got = JSON.parse(localStorage.getItem('ragdoll-disc-v4') || '{}') || {}; } catch(e) {}
+// chaque visite repart de zéro (points, compétences, découvertes, tuto)
+try { ['ragdoll-disc-v4', 'ragdoll-skills-v1', 'ragdoll-score-v1', 'ragdoll-tuto-v1', 'ragdoll-finale-v1'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
 const stats = {rec:0, falls:0};
 function renderDisc(){
   $('list').innerHTML = DISC.map(([id, n]) => `<li class="${got[id] ? 'got' : ''}">${n}</li>`).join('');
@@ -1119,6 +1180,14 @@ function exitShow(){
   document.querySelectorAll('#skrow button.cur').forEach(b => b.classList.remove('cur')); transformAt = -1; pendingProps = null;
   rimU.value.copy(rimSave); setProps([]);
   say(null, pick(['Bon. On reprend ?', 'Où en étions-nous ?', 'Vas-y, tape. Je suis prêt.']));
+  // de retour dans le jeu : on relance avec l'indice de la prochaine compétence (une fois la caméra revenue)
+  setTimeout(() => {
+    if (showSk || TUTO.step === 1 || TUTO.step === 2) return;
+    const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
+    if (left.length) showHow(pick(left).h, 'Indice · prochaine compétence', 6.5, true);
+    else showHow('Tout est débloqué. Bravo.', 'Un vrai projet ? Le bouton Contact est là pour ça', 6, true);
+    hintT = 22; lastUnlock = performance.now();
+  }, 1400);
 }
 function stepShow(d){ const o = showOrder(); if (!showSk || !o.length) return; const i = o.indexOf(showSk.id); enterShow(o[(i + d + o.length) % o.length]); }
 $('sh-back').addEventListener('click', exitShow);
@@ -1165,12 +1234,23 @@ function applyShow(fdt){
 
 /* précompile les shaders de tous les accessoires au chargement : sinon la 1re apparition d'une fiche fige l'image */
 function prewarmProps(){
+  // tout compiler au chargement, dans la même cible de rendu que le jeu (sinon chaque 1re fois — coup, accessoire, éclat — fige l'image)
+  const prev = renderer.getRenderTarget();
   try {
     const g = new THREE.Group(), kinds = ['glasses','beret','cap','phones','brush','gem','mega','palette','ring','orbit','explain','cubes','clapOrbit','bookOrbit','padOrbit','brandOrbit','artOrbit','notes'];
-    for (const k of kinds) { try { g.add(buildProp(k, 0x9540ff)); } catch(e) {} }
-    g.position.set(0, -50, 0); scene.add(g); renderer.compile(scene, camera);
+    for (const k of kinds) { try { g.add(buildProp(k, 0xff2bd6)); } catch(e) {} }
+    g.position.set(0, -50, 0); scene.add(g);
+    const hidden = []; scene.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+    renderer.setRenderTarget(rt); renderer.compile(scene, camera);
+    hidden.forEach(o => o.visible = false);
     scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   } catch(e) {}
+  try {
+    const {cv} = drawPow('PAF', 'l2'); const tx = new THREE.CanvasTexture(cv);
+    const mm = new THREE.Mesh(powGeo, new THREE.ShaderMaterial({uniforms:{map:{value:tx}, t:{value:0}, seed:{value:0}, life:{value:POW_LIFE}}, vertexShader:powVS, fragmentShader:powFS, transparent:true, depthTest:false, depthWrite:false, toneMapped:false}));
+    powScene.add(mm); renderer.setRenderTarget(powRT); renderer.compile(powScene, powCam); powScene.remove(mm); window.__powWarm = mm; // on garde le matériau : le libérer libérerait aussi le programme compilé
+  } catch(e) {}
+  renderer.setRenderTarget(prev);
 }
 /* accessoires : formes simples cernées d'encre, qui suivent la tête ou la main */
 const PROPS = [];
@@ -1342,7 +1422,7 @@ const HEAD_OFF = new THREE.Vector3();   // décalage tête → yeux, mesuré au 
 
 const RANKS = [[0, 'Client pressé'], [400, 'Client exigeant'], [1500, 'Client relou'], [4000, 'Client toxique'], [9000, 'Client de l\'enfer']];
 let SK = {}, score = 0, rankI = -1, lastUnlock = performance.now(), hintT = 14, stylesSeen = new Set([2]);
-try { SK = JSON.parse(localStorage.getItem('ragdoll-skills-v1') || '{}') || {}; score = +localStorage.getItem('ragdoll-score-v1') || 0; } catch(e) {}
+SK = {}; score = 0;
 function saveGame(){ try { localStorage.setItem('ragdoll-skills-v1', JSON.stringify(SK)); localStorage.setItem('ragdoll-score-v1', score); } catch(e) {} }
 const nSkills = () => SKILLS.filter(k => SK[k.id]).length;
 function renderSkills(newId){
@@ -1350,7 +1430,7 @@ function renderSkills(newId){
   SKILLS.forEach(k => {
     const b = document.createElement('button'); b.type = 'button';
     const on = !!SK[k.id]; b.className = on ? 'on' + (k.id === newId ? ' new' : '') : '';
-    b.style.setProperty('--c', k.c); b.style.setProperty('--ct', k.c === '#004751' ? '#fff' : 'var(--k)'); b.textContent = on ? (innerWidth > 700 ? k.n : k.ab) : '?'; b.dataset.id = k.id;
+    b.style.setProperty('--c', k.c); b.style.setProperty('--ct', k.c === '#004751' ? '#fff' : 'var(--k)'); b.textContent = on ? k.n : '?'; b.dataset.id = k.id;
     if (showSk && showSk.id === k.id) b.classList.add('cur');
     b.setAttribute('aria-label', on ? k.n : 'Compétence à débloquer');
     b.addEventListener('click', e => { e.stopPropagation(); if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Indice : parfois, il faut juste le laisser tranquille.' : k.h); });
@@ -1374,8 +1454,6 @@ const TUTO_TXT = () => innerWidth > 700 ? {
 };
 function tutoShow(){ const t = TUTO_TXT()[TUTO.step]; showHow(t[0], t[1], TUTO.step === 3 ? 4.5 : 1e9); $('how').classList.add('tuto'); }
 function tutoStart(){
-  let done = false; try { done = localStorage.getItem('ragdoll-tuto-v1') === '1'; } catch(e) {}
-  if (done) return;
   TUTO.step = 1; tutoShow();
 }
 function tutoEvent(kind){
@@ -1411,7 +1489,7 @@ function unlockSkill(id){
   { const row = $('skrow'), btn = row.querySelector('[data-id="' + id + '"]');
     if (btn && row.scrollWidth > row.clientWidth) row.scrollTo({left: btn.offsetLeft - row.clientWidth/2 + btn.offsetWidth/2, behavior: 'smooth'}); }
   lastUnlock = performance.now(); hintT = 16;
-  if (nSkills() === SKILLS.length) setTimeout(() => { say(null, 'Bon… on bosse ensemble pour de vrai ?'); updateRank(true); }, 4500);
+  if (nSkills() === SKILLS.length) { updateRank(true); setTimeout(() => window.openFinale && window.openFinale(), 2600); }
 }
 function updateRank(force){
   let i = 0; RANKS.forEach(([v], k) => { if (score >= v) i = k; });
@@ -1726,7 +1804,10 @@ function hookWrap(txt, size, maxW){
 function setHook(){
   const r = nameLayout && nameLayout.role; if (!r || !r.userData.ri) return;
   const ri = r.userData.ri, size = ri.rs*ri.k, lh = size*1.32;
-  if (r.userData.hook) { r.remove(r.userData.hook); r.userData.hook.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  // chaque accroche n'est sculptée qu'une fois, puis gardée (changer de phrase ne coûte plus rien)
+  const cache = r.userData.hookCache || (r.userData.hookCache = {});
+  if (r.userData.hook) r.userData.hook.visible = false;
+  if (cache[hookI]) { const hc = cache[hookI]; hc.visible = true; hc.userData.pop = 0; r.userData.hook = hc; return; }
   const hg = new THREE.Group(), txt = (HOOKS[hookI][0] + ' ' + HOOKS[hookI][1]).toUpperCase().replace(/’/g, "'");
   const lines = hookWrap(txt, size, ri.maxW);
   lines.forEach((t, i) => {
@@ -1734,7 +1815,7 @@ function setHook(){
     g.computeBoundingBox(); g.translate(-(g.boundingBox.min.x + g.boundingBox.max.x)/2, 0, 0);
     const m = new THREE.Mesh(g, roleMat); m.castShadow = true; m.position.y = -ri.lh*0.55 - (i + 1)*lh; hg.add(m);
   });
-  hg.userData.pop = 0; r.add(hg); r.userData.hook = hg;
+  hg.userData.pop = 0; r.add(hg); r.userData.hook = hg; cache[hookI] = hg;
 }
 function hookTick(dt){
   const r = nameLayout && nameLayout.role; if (!r || !r.userData.ri || !introDone) return;
@@ -1752,7 +1833,8 @@ function introReady(){
 }
 function introGo(){
   const i = $('intro'); if (!i || introDone) return;
-  introDone = true; lastInput = performance.now(); lastUnlock = performance.now(); hintT = 16; ac(); tiltInit();
+  try { screen.orientation && screen.orientation.lock && screen.orientation.lock('portrait').catch(() => {}); } catch(e) {}
+  introDone = true; introAt = performance.now(); lastInput = performance.now(); lastUnlock = performance.now(); hintT = 16; ac(); tiltInit();
   // iOS/Safari : un son muet joué dans le geste même déverrouille la sortie audio
   try { const sb = AC.createBuffer(1, 1, 22050), so = AC.createBufferSource(); so.buffer = sb; so.connect(AC.destination); so.start(0); } catch(e) {}
   if (!MUS.buf) musicLoad();
@@ -1770,8 +1852,18 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
   if (CONTACT.email) L.insertAdjacentHTML('beforeend', `<a class="main ct-big" href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Un projet à secouer')}"><small>Écrire</small>${CONTACT.email}</a>`);
   if (CONTACT.phone) L.insertAdjacentHTML('beforeend', `<a class="main ct-big" href="tel:${CONTACT.phone.replace(/[^+0-9]/g, '')}"><small>Appeler</small>${CONTACT.phone}</a>`);
   L.insertAdjacentHTML('beforeend', `<a class="ct-site" href="${CONTACT.site}" target="_blank" rel="noopener">ou passez voir sayki.studio ↗</a><button type="button" id="ctBack">Retour au jeu</button>`);
-  const open = () => { if (!$('contact').hidden) return; const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); document.body.classList.add('dark'); bgTint.set(0x15151a); musSlow(true); };
-  const close = () => { if ($('contact').hidden) return; $('contact').hidden = true; document.body.classList.remove('dark'); const k = showSk && SKILLS.find(x => x.id === showSk.id); bgTint.set(k ? k.c : 0xffffff); musSlow(false); };
+  const TX = {tag: $('ctTag').textContent, h: $('ctH').innerHTML, p: $('ctP').textContent};
+  const setTx = (t, h, p) => { $('ctTag').textContent = t; $('ctH').innerHTML = h; $('ctP').textContent = p; };
+  const open = () => { if (!$('contact').hidden) return; setTx(TX.tag, TX.h, TX.p); const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); document.body.classList.add('dark'); bgTint.set(0x15151a); musSlow(true); };
+  const close = () => { if ($('contact').hidden) return; $('contact').hidden = true; const wasDisco = document.body.classList.contains('disco'); document.body.classList.remove('dark', 'disco'); const k = showSk && SKILLS.find(x => x.id === showSk.id); bgTint.set(k ? k.c : 0xffffff); if (!wasDisco) musSlow(false); };
+  // fin de l'histoire : tout est débloqué → la boule à facettes descend, on fait la fête, et les coordonnées s'affichent
+  window.openFinale = () => {
+    if (showSk) exitShow();
+    setTx('14 / 14 · Fin de partie', 'Vous avez tout débloqué.<br>Maintenant, on travaille ensemble&nbsp;?', 'Vous connaissez toutes mes compétences, je connais votre force de frappe. Il ne manque plus que votre brief.');
+    const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+    document.body.classList.add('dark', 'disco'); bgTint.set(0x2a1060); try { sfx.tada(); woosh(0.6, 1); } catch(e) {}
+    try { localStorage.setItem('ragdoll-finale-v1', '1'); } catch(e) {}
+  };
   $('ctBtn').addEventListener('click', e => { e.stopPropagation(); open(); });
   $('ctX').addEventListener('click', close);
   document.body.addEventListener('click', e => { if (e.target === document.body && document.body.classList.contains('dark')) close(); }); $('ctBack').addEventListener('click', close);
@@ -1807,8 +1899,10 @@ const LINES = {
   bored: ['On joue ou pas ?', 'Toujours personne…', 'Allô ? Il y a quelqu\'un ?']
 };
 const pick = a => a[Math.floor(Math.random()*a.length)];
-let bubbleT = 0;
+let bubbleT = 0, introAt = 0;
 function say(key, txt){
+  // pas de bulle avant l'entrée ni pendant les 10 premières secondes (le visiteur lit le tuto)
+  if (!introDone || performance.now() - introAt < 10000) return;
   const t = txt || pick(LINES[key]);
   $('bubble').textContent = t; $('bubble').classList.add('on');
   bubbleT = 1.4 + t.length*0.045;
@@ -2166,15 +2260,8 @@ function buildPhysics(){
   // le mur du fond colle au dos des lettres : il ne peut pas se coincer derrière
   const backZ = NAME_Z - nameLayout.D/2 - 0.06 - 0.3;
   // cage invisible calée sur le cadre : murs latéraux en biais qui suivent les bords de l'image (il peut s'y cogner, jamais sortir du champ)
-  STAGE = stageBounds();
-  box(30, 3, 0.3, 0, 3, backZ); box(30, 3, 1.5, 0, 3, STAGE.front + 1.5); box(30, 1.5, 30, 0, STAGE.ceil + 1.5, 0);
-  for (const sg of [-1, 1]) {
-    const z0 = backZ, z1 = STAGE.front, x0 = sg*STAGE.hx(z0), x1 = sg*STAGE.hx(z1);
-    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), th = Math.atan2(dx, dz);
-    const nx = sg*Math.cos(th), nz = -sg*Math.sin(th); // normale vers l'extérieur
-    const s = new Jolt.BodyCreationSettings(new Jolt.BoxShape(new Jolt.Vec3(1.5, 4, len/2 + 0.6)), new Jolt.RVec3((x0 + x1)/2 + nx*1.5, 4, (z0 + z1)/2 + nz*1.5), new Jolt.Quat(0, Math.sin(th/2), 0, Math.cos(th/2)), Jolt.EMotionType_Static, 4);
-    s.mFriction = 0.6; s.mRestitution = 0.15; bi.CreateAndAddBody(s, Jolt.EActivation_DontActivate);
-  }
+  box(30, 3, 0.3, 0, 3, backZ);
+  buildStageWalls();
   // squelette au repos : acteur à l'origine, pose idle
   actor.position.set(0, 0, 0); actor.rotation.set(0, 0, 0); actor.updateMatrixWorld(true);
   const bones = {};
@@ -2935,7 +3022,7 @@ const powFS = `uniform sampler2D map; uniform float t, seed, life; varying vec2 
     vec3 col = mix(vec3(0.62), c.rgb, clamp(c.a/max(c.a + ga*(1.0 - c.a), 0.001), 0.0, 1.0));
     gl_FragColor = vec4(col, a);
   }`;
-function powSize(cls){ const k = Math.min(1, Math.max(0.6, innerWidth/1280)); return (cls === 'l3' ? 84 : cls === 'l2' ? 58 : cls === 'combo' ? 30 : 40)*(cls === 'combo' ? 1 : k); }
+function powSize(cls){ const k = Math.min(1, Math.max(0.6, innerWidth/1280)); return (cls === 'l3' ? 62 : cls === 'l2' ? 46 : cls === 'combo' ? 30 : 34)*(cls === 'combo' ? 1 : k); }
 function drawPow(txt, cls){
   const R = Math.min(devicePixelRatio || 1, 1.5), fs = powSize(cls)*R, fam = cls === 'combo' ? '"Permanent Marker", cursive' : 'Anton, Impact, sans-serif';
   const tx = cls === 'combo' ? txt : txt.toUpperCase();
@@ -3006,7 +3093,8 @@ function pow(txt, sx, sy, cls){
   const {cv, W, H, R} = drawPow(txt, cls);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.NoColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
   const mat = new THREE.ShaderMaterial({uniforms:{map:{value:tex}, t:{value:0}, seed:{value:Math.random()}, life:{value:POW_LIFE}}, vertexShader:powVS, fragmentShader:powFS, transparent:true, depthTest:false, depthWrite:false, toneMapped:false});
-  const m = new THREE.Mesh(powGeo, mat), w = W/R, h = H/R;
+  // les jobs sont des phrases : on les tient dans l'écran
+  const fit = Math.min(1, innerWidth*0.88/(W/R)), m = new THREE.Mesh(powGeo, mat), w = W/R*fit, h = H/R*fit;
   m.scale.set(w, h, 1); m.rotation.z = (Math.random() - 0.5)*0.22;
   const hw = Math.min(innerWidth/2 - 8, w*0.42), hh = Math.min(innerHeight/2 - 8, h*0.38);
   m.position.set(clamp(sx, hw, innerWidth - hw), innerHeight - clamp(sy, hh, innerHeight - hh), POWS.length*0.01);
@@ -3051,9 +3139,10 @@ function juice(point, dir, lvl){
   const rg = rings[ringI++ % rings.length]; rg.s.position.copy(point); rg.s.visible = true; rg.t = 0; rg.max = 0.3 + 0.25*lvl;
   const [sx, sy] = toScreen(point.x, point.y, point.z);
   const hp = hitPoints(lvl);
-  pow(pick(ONO[lvl]) + ' ! +' + hp.pts + hp.tag, sx + (Math.random() - 0.5)*50, sy - 30, 'l' + lvl);
+  // chaque coup est une demande de job : de la pichenette (petite retouche) à la grosse baffe (refonte pour hier)
+  pow(pickJob(lvl) + ' +' + hp.pts + hp.tag, sx + (Math.random() - 0.5)*50, sy - 30, 'l' + lvl);
   const now = performance.now(); combo = now - comboT < 900 ? combo + 1 : 1; comboT = now;
-  if (combo >= 3) { nameFX.wave = 0; const [hx, hy] = toScreen(P[0], P[1] + 0.55, P[2]); pow('Combo ×' + combo + ' !', hx, hy, 'combo'); if (combo >= 5) discover('combo'); }
+  if (combo >= 3) { nameFX.wave = 0; const [hx, hy] = toScreen(P[0], P[1] + 0.55, P[2]); pow(COMBO[Math.min(combo, COMBO.length - 1)] || 'Combo ×' + combo + ' !', hx, hy, 'combo'); if (combo >= 5) discover('combo'); }
 }
 function updateJuice(fdt){
   flash *= Math.pow(0.0003, fdt); for (const m of bodyMats) m.emissiveIntensity = flash;
@@ -3537,6 +3626,7 @@ setLook(lookI);
 setBackdrop(true);
 let lastComp = 0;
 addEventListener('resize', resize); resize();
+addEventListener('resize', () => { clearTimeout(window.__stT); window.__stT = setTimeout(() => { if (ready && stageKey !== innerWidth + 'x' + innerHeight) buildStageWalls(); }, 250); });
 // légère contre-plongée, caméra basse et plus proche
 const CAM_Y = 0.55, CAM_Z = 4.6, TGT_Y = TGT_DESK, TGT_Y_MOB = TGT_MOB;
 const camPos = V().set(0, CAM_Y, CAM_Z);
@@ -3625,7 +3715,7 @@ function tick(fdt){
 function loop(now){
   requestAnimationFrame(loop);
   const calm = ready && !rag && rw <= 0 && !ev && !dragging && hitStop <= 0 && now - lastInput > 4000 && bubbleT <= 0;
-  if (now - lastRender < (calm ? 32 : 15.5)) return;
+  if (now - lastRender < 15.5) return;
   frameAvg += (Math.min(100, now - lastRender) - frameAvg)*0.05; lastRender = now;
   qualT += 1;
   if (qualT > 90) { qualT = 0; const q = frameAvg > 24 && !calm ? Math.max(0.6, quality - 0.15) : frameAvg < 17.5 ? Math.min(1, quality + 0.1) : quality; if (q !== quality) { quality = q; resize(); } }
@@ -3699,7 +3789,7 @@ function loop(now){
   camera.position.copy(camPos); camera.lookAt(camTarget);
   // téléphone en vitrine : l'image est décalée vers le haut pour que le personnage occupe l'espace libre au-dessus du panneau
   { const want = innerWidth/innerHeight < 0.8 ? (showSk ? 0.21 : VOFF_MOB) : 0; vOff += (want - vOff)*0.06;
-    if (vOff > 0.002) camera.setViewOffset(innerWidth, innerHeight, 0, vOff*innerHeight, innerWidth, innerHeight); else if (camera.view && camera.view.enabled) camera.clearViewOffset(); }
+    if (Math.abs(vOff) > 0.002) camera.setViewOffset(innerWidth, innerHeight, 0, vOff*innerHeight, innerWidth, innerHeight); else if (camera.view && camera.view.enabled) camera.clearViewOffset(); }
   camRoll += ((showSk ? SHOT[SHOW[showSk.id].cam].roll : 0) - camRoll)*0.06; if (Math.abs(camRoll) > 1e-4) camera.rotateZ(camRoll);
   if (shakeCam > 0.001) { camera.position.x += (Math.random()-0.5)*shakeCam; camera.position.y += (Math.random()-0.5)*shakeCam; }
   camera.position.add(camPunch);
@@ -3718,7 +3808,7 @@ function loop(now){
 
 }
 requestAnimationFrame(loop);
-window.__rag = {P, get state(){ return state; }, get act(){ return curAct && curAct.getClip().name; }, get ready(){ return ready; }, got, toScreen, rug, REST:() => REST, BY, ev:(t,d)=>startEvade(t,d), mus:()=>({started:MUS.started, pos:MUS.cur&&+musPos().toFixed(2), beat:+musBeat().toFixed(2), st:AC&&AC.state, buf:!!MUS.buf, hype:MUS.hype}), wall:()=>WALL.map(m=>toScreen(m.position.x,m.position.y,m.position.z)), ff:(sec)=>{ for (let i = 0; i < sec*120; i++) tick(DT); updateProxies(); }, get pinW(){ return pinW; }, LETTERS, get lettersAwake(){ return lettersAwake; }, get groove(){ return grooveW; }, tilt:(v)=>{ TILT.on = true; TILT.raw = v; return TILT; }, get dbgWord(){ return [nameWord, wordT, introDone, !!LETTERS[0].id, bc[1], bc[2]]; }, word:()=>{ nextNameWord(); return nameWord; }, get stage(){ return STAGE && {hx0: STAGE.hx(0), front: STAGE.front, gt: grabTarget.toArray()}; }, get hitAny(){ return hitAny; }, get react(){ return react && react.type; }, get rw(){ return rw; }, bc, bp, bq, proxies, hit:(part, dx, dz, sp)=>{ const p = bodyC(part, V()); hitAt(p, V().set(dx, 0, dz).normalize(), sp, part, sp < 5.5 ? 1 : sp < 9 ? 2 : 3); }, grab:(part, x, y, z)=>{ pend = {idx: PART_IDX[part], part, point: bodyC(part, V()), x:0, y:0, t:0}; beginGrab(); if (x !== undefined) grabTarget.set(x, y, z); }, move:(x, y, z)=>clampStage(grabTarget.set(x, y, z)), drop:()=>release()};
+window.__rag = {P, get progs(){ return renderer.info.programs.length; }, get progNames(){ return renderer.info.programs.map(p => p.name + ":" + p.cacheKey.slice(0, 400)); }, get geoms(){ return renderer.info.memory.geometries + "g " + renderer.info.memory.textures + "t"; }, get state(){ return state; }, get act(){ return curAct && curAct.getClip().name; }, get ready(){ return ready; }, got, toScreen, rug, REST:() => REST, BY, ev:(t,d)=>startEvade(t,d), mus:()=>({started:MUS.started, pos:MUS.cur&&+musPos().toFixed(2), beat:+musBeat().toFixed(2), st:AC&&AC.state, buf:!!MUS.buf, hype:MUS.hype}), wall:()=>WALL.map(m=>toScreen(m.position.x,m.position.y,m.position.z)), ff:(sec)=>{ for (let i = 0; i < sec*120; i++) tick(DT); updateProxies(); }, get pinW(){ return pinW; }, LETTERS, get lettersAwake(){ return lettersAwake; }, get groove(){ return grooveW; }, finale:()=>window.openFinale(), tilt:(v)=>{ TILT.on = true; TILT.raw = v; return TILT; }, get dbgWord(){ return [nameWord, wordT, introDone, !!LETTERS[0].id, bc[1], bc[2]]; }, word:()=>{ nextNameWord(); return nameWord; }, get stage(){ return STAGE && {hx0: STAGE.hx(0), front: STAGE.front, gt: grabTarget.toArray()}; }, get hitAny(){ return hitAny; }, get react(){ return react && react.type; }, get rw(){ return rw; }, bc, bp, bq, proxies, hit:(part, dx, dz, sp)=>{ const p = bodyC(part, V()); hitAt(p, V().set(dx, 0, dz).normalize(), sp, part, sp < 5.5 ? 1 : sp < 9 ? 2 : 3); }, grab:(part, x, y, z)=>{ pend = {idx: PART_IDX[part], part, point: bodyC(part, V()), x:0, y:0, t:0}; beginGrab(); if (x !== undefined) grabTarget.set(x, y, z); }, move:(x, y, z)=>clampStage(grabTarget.set(x, y, z)), drop:()=>release()};
 }
 </script>
 
