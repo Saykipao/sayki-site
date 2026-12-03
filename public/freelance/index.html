@@ -307,6 +307,25 @@ body.dark #lgLink{display:none}
 @keyframes lbIn{from{transform:translate(-50%,-44%) rotate(-5deg) scale(.92);opacity:0}}
 #lb .tag{display:inline-block;background:#0aef8d;border:2px solid var(--k);padding:5px 9px 4px;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg)}
 #lb h3{margin:12px 0 4px;font:400 36px/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+#lb h3{margin-top:0}
+.lb-how{margin:10px 0 14px;padding:11px 13px 10px;border:2.5px solid var(--k);background:#ffd23a;box-shadow:4px 4px 0 var(--k)}
+.lb-win{margin:0 0 8px;display:flex;align-items:center;gap:9px}
+.lb-win span{flex:none;background:var(--k);color:#fff;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px 4px;transform:rotate(-4deg)}
+.lb-win b{font:400 19px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.lb-how ol{margin:0 0 7px;padding:0;list-style:none;counter-reset:lb;display:grid;gap:5px}
+.lb-how li{counter-increment:lb;display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font:600 13px/1.35 Inter,sans-serif;color:#131917}
+.lb-how li::before{content:counter(lb);display:grid;place-items:center;width:22px;height:22px;background:var(--k);color:#fff;font:400 13px/1 Anton,Impact,sans-serif}
+.lb-how li b{font-weight:800}
+.lb-how small{display:block;font:600 11px/1.35 Inter,sans-serif;color:#3c3a35}
+.lb-how a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 14px;border:2.5px solid var(--k)}
+.lb-tabs button{cursor:pointer;border:0;background:#fff;color:var(--k);font:400 16px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:11px 8px 9px}
+.lb-tabs button+button{border-left:2.5px solid var(--k)}
+.lb-tabs button[aria-selected="true"]{background:var(--k);color:#fff}
+.lb-tabs button:focus-visible,#lbP1:focus-visible,#lbP2:focus-visible{outline:3px solid #9540ff;outline-offset:2px}
+#lbP1[hidden],#lbP2[hidden]{display:none}
+.lb-line{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:700 13px/1.3 Inter,sans-serif;color:#131917}
+.lb-line button{cursor:pointer;border:2px solid var(--k);background:#0aef8d;color:var(--k);box-shadow:2px 2px 0 var(--k);font:400 13px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:7px 10px 6px}
 #lb .lb-sub{margin:0 0 16px;font:600 14px/1.4 "Shantell Sans",Inter,sans-serif;color:#55524c}
 #lb .x{position:absolute;right:10px;top:10px;width:34px;height:34px;padding:0;cursor:pointer;border:2.5px solid var(--k);background:#fff;color:var(--k);font:700 22px/26px Inter,Arial,sans-serif;box-shadow:2px 2px 0 var(--k)}
 .lb-prize{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:2.5px solid var(--k);background:#ffd23a;box-shadow:4px 4px 0 var(--k);transform:rotate(-.8deg)}
@@ -376,6 +395,7 @@ body.dark #lbInv{display:none}
   #lbInv{left:16px;right:16px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);transform:rotate(-1deg)}
   #lbInv b{font-size:16px}
   #lb h3{font-size:28px}
+  .lb-win b{font-size:16px}.lb-how li{font-size:12px}.lb-how{padding:10px 11px 9px}.lb-tabs button{font-size:14.5px}
   .lb-me b{font-size:42px}.lb-me em{font-size:14px}
   .lb-tile b{font-size:21px}.lb-tile span{font-size:9px}
   .lb-row{grid-template-columns:30px 1fr auto;padding:7px 9px 6px 7px}
@@ -527,23 +547,37 @@ body #lbInv button.x{width:32px;font-size:16px}
 <div id="lbInv" hidden role="status"><span class="tag" id="lbInvTag">Top 10</span><b id="lbInvTx"></b><div class="row"><button type="button" id="lbInvGo">Gagnez 1 journée freelance gratuite</button><button type="button" class="x" id="lbInvX" aria-label="Plus tard">×</button></div></div>
 <div id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbH">
   <button type="button" class="x" id="lbX" aria-label="Fermer">×</button>
-  <span class="tag">Classement pour le fun</span>
-  <h3 id="lbH">Le mur des clients</h3>
-  <p class="lb-sub">Pour le fun. Personne ne gagne… sauf&nbsp;:</p>
-  <div class="lb-prize"><span>À gagner</span><div><b id="lbPrize"></b><small id="lbPrizeSub"></small></div></div>
-  <div class="lb-me"><span>Ton score</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
-  <form id="lbForm" autocomplete="on" novalidate>
-    <input id="lbName" name="given-name" autocomplete="given-name" maxlength="20" placeholder="Prénom" aria-label="Prénom">
-    <input id="lbAgency" name="organization" autocomplete="organization" maxlength="32" placeholder="Agence" aria-label="Agence">
-    <input id="lbEmail" class="full" type="email" name="email" autocomplete="email" maxlength="80" placeholder="E-mail (facultatif, pour te prévenir)" aria-label="E-mail (facultatif)">
-    <button type="submit" id="lbSign">Gagnez 1 journée freelance gratuite</button>
-    <small id="lbFormNote"></small>
-    <small class="lb-priv">Concours réservé aux 18 ans et plus. L'e-mail n'est jamais affiché : il sert uniquement à prévenir le gagnant. <a href="#" data-lg="reglement">Règlement</a> · <a href="#" data-lg="vie">Confidentialité</a></small>
-  </form>
-  <h4 class="lb-top">Le top 10</h4>
-  <div class="lb-list" id="lbList"></div>
-  <p class="lb-foot" id="lbFoot"></p>
-  <p class="lb-local" id="lbLocal" hidden>Aperçu : le classement n'est pas encore en ligne. Seules les parties signées sur cet appareil s'affichent.</p>
+  <h3 id="lbH">Classement</h3>
+  <div class="lb-how">
+    <p class="lb-win"><span>À gagner</span><b>1 journée de freelance gratuite pour ton agence</b></p>
+    <ol>
+      <li><span><b>Joue.</b> Chaque baffe, chaque figure et chaque compétence débloquée rapporte des points.</span></li>
+      <li><span><b>Inscris-toi</b> avec ton prénom, ton agence et ton e-mail.</span></li>
+      <li><span><b>Sois premier le 31 décembre.</b> Le meilleur score gagne.</span></li>
+    </ol>
+    <small>Du 1er au 31 décembre 2026 · réservé aux agences · journée de DA, d'IA ou de film, à prester en janvier 2027 · <a href="#" data-lg="reglement">règlement</a></small>
+  </div>
+  <div class="lb-tabs" role="tablist" aria-label="Classement et inscription">
+    <button type="button" role="tab" id="lbTab1" aria-controls="lbP1" aria-selected="true">Classement</button>
+    <button type="button" role="tab" id="lbTab2" aria-controls="lbP2" aria-selected="false" tabindex="-1">S'inscrire</button>
+  </div>
+  <div id="lbP1" role="tabpanel" aria-labelledby="lbTab1" tabindex="0">
+    <p class="lb-line" id="lbLine"></p>
+    <div class="lb-list" id="lbList"></div>
+    <p class="lb-foot" id="lbFoot"></p>
+    <p class="lb-local" id="lbLocal" hidden>Aperçu : le classement n'est pas encore en ligne. Seules les parties inscrites sur cet appareil s'affichent.</p>
+  </div>
+  <div id="lbP2" role="tabpanel" aria-labelledby="lbTab2" tabindex="0" hidden>
+    <div class="lb-me"><span>Ton score</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
+    <form id="lbForm" autocomplete="on" novalidate>
+      <input id="lbName" name="given-name" autocomplete="given-name" maxlength="20" placeholder="Prénom" aria-label="Prénom">
+      <input id="lbAgency" name="organization" autocomplete="organization" maxlength="32" placeholder="Agence" aria-label="Agence">
+      <input id="lbEmail" class="full" type="email" name="email" autocomplete="email" maxlength="80" placeholder="E-mail (pour te prévenir si tu gagnes)" aria-label="E-mail, pour te prévenir si tu gagnes">
+      <button type="submit" id="lbSign">Je m'inscris</button>
+      <small id="lbFormNote" aria-live="polite"></small>
+      <small class="lb-priv">Sans e-mail, ton score s'affiche mais tu ne peux pas gagner. L'e-mail n'est jamais affiché : il sert uniquement à prévenir le gagnant. Concours réservé aux 18 ans et plus. <a href="#" data-lg="reglement">Règlement</a> · <a href="#" data-lg="vie">Confidentialité</a></small>
+    </form>
+  </div>
 </div>
 <div id="rotate" aria-live="polite"><div class="ph"></div><b>Tournez votre téléphone</b><span>Le DA se secoue en portrait</span></div>
 <div id="disco" aria-hidden="true"><div class="string"></div><div class="ball"></div><div class="spots"></div><div class="spots s2"></div><div class="beams"></div></div>
@@ -2163,12 +2197,17 @@ async function lbSend(entry){
 }
 function lbEl(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function lbRenderMine(){
-  $('lbPrize').textContent = LB_PRIZE; $('lbPrizeSub').innerHTML = LB_PRIZE_SUB.replace('voir le règlement', '<a href="#" data-lg="reglement">voir le règlement</a>');
   const st = lbStats();
   $('lbMeScore').textContent = st.points.toLocaleString('fr-BE'); $('lbMeRank').textContent = $('rank').textContent;
   $('lbMeMini').textContent = `${st.skills} / 14 compétences · ${st.hits} baffe${st.hits > 1 ? 's' : ''} · ${st.saltos} salto${st.saltos > 1 ? 's' : ''}` + (st.transfos ? ` · ${st.transfos} pétage${st.transfos > 1 ? 's' : ''} de plomb` : '');
-  $('lbSign').textContent = LB.id ? 'Mettre à jour mon score' : 'Gagnez 1 journée freelance gratuite';
-  $('lbFormNote').textContent = LB.id ? (LB.email ? 'C\'est enregistré, tu es en course. Continue à jouer : ton score se met à jour tout seul.' : 'C\'est enregistré. Ajoute ton e-mail pour être en course.') : '';
+  $('lbSign').textContent = LB.id ? 'Mettre à jour mon score' : 'Je m\'inscris';
+  // onglet Classement : où j'en suis, en une ligne
+  { const line = $('lbLine'), pts = st.points.toLocaleString('fr-BE'), rk = LB.cache ? lbRankOf(st.points) : 0, pos = rk ? (rk === 1 ? '1er' : rk + 'e') : '';
+    line.textContent = '';
+    if (LB.id && LB.email) line.append(lbEl('span', '', `Tu es inscrit : ${pts} points${pos ? ', ' + pos : ''}. Ton score se met à jour tout seul.`));
+    else { line.append(lbEl('span', '', LB.id ? `Ton score : ${pts} points. Il manque ton e-mail pour pouvoir gagner.` : `Ton score : ${pts} points${pos ? ' (tu serais ' + pos + ')' : ''}. Pas encore inscrit.`));
+      const b = lbEl('button', '', LB.id ? 'Ajouter mon e-mail' : 'S\'inscrire'); b.type = 'button'; b.addEventListener('click', () => lbTab(2, true)); line.append(b); } }
+  $('lbFormNote').textContent = LB.id ? (LB.email ? 'Tu es inscrit. Continue à jouer : ton score se met à jour tout seul.' : 'Ton score est affiché. Ajoute ton e-mail pour pouvoir gagner.') : '';
 }
 async function lbRenderList(){
   const list = $('lbList'), foot = $('lbFoot');
@@ -2177,7 +2216,7 @@ async function lbRenderList(){
   try { data = await lbFetch(LB.sort); } catch(e) { list.classList.remove('loading'); list.textContent = ''; list.append(lbEl('p', 'lb-empty', 'Le classement fait la sieste. Réessaie dans un instant.')); return; }
   list.classList.remove('loading'); list.textContent = '';
   const K = LB_KEYS.find(x => x.k === LB.sort);
-  if (!data.rows.length) list.append(lbEl('p', 'lb-empty', 'Personne n\'a encore signé. La place est chaude.'));
+  if (!data.rows.length) list.append(lbEl('p', 'lb-empty', 'Personne n\'est encore inscrit. La première place est libre.'));
   data.rows.forEach((r, i) => {
     const mine = (r.pid && r.pid === LB.pid) || (r.id && r.id === LB.id);
     const row = lbEl('div', 'lb-row' + (mine ? ' me' : '')); row.style.setProperty('--d', (i*45) + 'ms');
@@ -2194,7 +2233,7 @@ async function lbRenderList(){
     list.append(row);
   });
   const T = data.totals || {};
-  foot.textContent = T.players ? `Ensemble : ${T.players.toLocaleString('fr-BE')} ${T.players > 1 ? 'clients' : 'client'}, ${(T.hits || 0).toLocaleString('fr-BE')} baffes, ${(T.saltos || 0).toLocaleString('fr-BE')} saltos, ${(T.transfos || 0).toLocaleString('fr-BE')} pétages de plomb. Le DA tient bon.` : '';
+  foot.textContent = T.players ? `Ensemble : ${T.players.toLocaleString('fr-BE')} ${T.players > 1 ? 'inscrits' : 'inscrit'}, ${(T.hits || 0).toLocaleString('fr-BE')} baffes, ${(T.saltos || 0).toLocaleString('fr-BE')} saltos, ${(T.transfos || 0).toLocaleString('fr-BE')} pétages de plomb. Le DA tient bon.` : '';
   $('lbLocal').hidden = !data.local;
 }
 // --- pendant le jeu : invitation à signer quand le score le mérite ; une fois signé, la trace se met à jour toute seule ---
@@ -2222,7 +2261,7 @@ function lbTick(){
     if (LB.invites >= 3 || now - LB.lastInv < 60000 || !LB.cache) return;
     const rows = LB.cache, tenth = rows.length >= 10 ? (rows[9].points || 0) : 0, rank = lbRankOf(st.points);
     let msg = null;
-    if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es le client n°1 du mur. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du mur des clients. Le n°1 de décembre gagne :`];
+    if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es 1er du classement. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du classement. Le n°1 de décembre gagne :`];
     else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `${st.points.toLocaleString('fr-BE')} points. Le n°1 de décembre gagne :`]; } }
     if (msg) { LB.invites++; LB.lastInv = now; lbNotice(msg[0], msg[1], true); }
     return;
@@ -2233,7 +2272,7 @@ function lbTick(){
     LB.sent = key; LB.lastSync = now; LB.busy = true;
     lbSend({id: LB.id, name: LB.name, agency: LB.agency, email: LB.email || undefined, ...st}).then(async () => {
       await lbRefreshCache(); const rank = lbRankOf(st.points);
-      if (LB.rank && rank < LB.rank && rank <= 10) lbNotice('Ça grimpe', rank === 1 ? 'Tu passes 1er du mur des clients !' : `Tu passes ${rank}e du mur des clients !`, false);
+      if (LB.rank && rank < LB.rank && rank <= 10) lbNotice('Ça grimpe', rank === 1 ? 'Tu passes 1er du classement !' : `Tu passes ${rank}e du classement !`, false);
       LB.rank = rank;
     }).catch(() => {}).finally(() => { LB.busy = false; });
   }
@@ -2243,18 +2282,25 @@ setInterval(lbTick, 1000);
 addEventListener('pagehide', () => { if (LB.id && LB_API && navigator.sendBeacon) try { navigator.sendBeacon(LB_API + '/scores', JSON.stringify({id: LB.id, name: LB.name, agency: LB.agency, email: LB.email || undefined, ...lbStats()})); } catch(e) {} });
 setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
 setTimeout(lbRefreshCache, 3000);
-function lbOpen(){
+// deux onglets : Classement, S'inscrire (flèches gauche/droite au clavier)
+function lbTab(n, focus){
+  for (const i of [1, 2]) { const t = $('lbTab' + i), on = i === n; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $('lbP' + i).hidden = !on; }
+  if (focus) { if (n === 2 && !LB.id) $('lbName').focus({preventScroll: true}); else $('lbTab' + n).focus({preventScroll: true}); }
+  if (n === 2) $('lbP2').scrollIntoView({block: 'nearest'});
+}
+function lbOpen(tab){
   $('lbBtn').classList.remove('pulse');
   const p = $('lb'); if (!p.hidden) return;
   if (showSk) exitShow();
   LB.open = true; p.hidden = false; $('lbBack').hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
   $('lbName').value = LB.name; $('lbAgency').value = LB.agency; $('lbEmail').value = LB.email || '';
-  lbRenderMine(); lbRenderList(); try { woosh(0.5, 1); } catch(e) {}
+  lbTab(tab === 2 ? 2 : 1); lbRenderMine(); lbRenderList(); try { woosh(0.5, 1); } catch(e) {}
 }
 function lbClose(){ if ($('lb').hidden) return; LB.open = false; $('lb').hidden = true; $('lbBack').hidden = true; }
 {
   $('lbBtn').addEventListener('click', e => { e.stopPropagation(); lbOpen(); });
-  $('lbInvGo').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; lbOpen(); });
+  $('lbInvGo').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; lbOpen(2); });
+  for (const i of [1, 2]) { $('lbTab' + i).addEventListener('click', () => lbTab(i)); $('lbTab' + i).addEventListener('keydown', e => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) { e.preventDefault(); lbTab(e.key === 'Home' ? 1 : e.key === 'End' ? 2 : 3 - i, true); } }); }
   $('lbInvX').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; });
   $('lbX').addEventListener('click', lbClose); $('lbBack').addEventListener('click', lbClose);
   addEventListener('keydown', e => { if (e.key === 'Escape' && LB.open) lbClose(); });
@@ -2272,13 +2318,13 @@ function lbClose(){ if ($('lb').hidden) return; LB.open = false; $('lb').hidden 
       await lbRefreshCache(); LB.rank = lbRankOf(lbStats().points);
       try { sessionStorage.setItem('ludo-lb-me', JSON.stringify({name, agency, email, id: LB.id, pid: LB.pid})); } catch(e) {}
       try { sfx.tada(); } catch(e) {}
-      lbRenderMine(); await lbRenderList();
+      lbRenderMine(); await lbRenderList(); if (email) lbTab(1, true);
     } catch(err) { $('lbFormNote').textContent = 'Raté, le serveur a pris une baffe. Réessaie.'; }
     LB.busy = false; $('lbSign').disabled = false;
   });
   // depuis la fiche contact et la fin de partie : « laisser ma trace »
   $('ctBack').insertAdjacentHTML('beforebegin', '<button type="button" id="ctLb">Gagnez 1 journée freelance gratuite</button>');
-  $('ctLb').addEventListener('click', () => { $('ctX').click(); setTimeout(lbOpen, 250); });
+  $('ctLb').addEventListener('click', () => { $('ctX').click(); setTimeout(() => lbOpen(2), 250); });
 }
 
 /* ================= infos légales : règlement du concours, confidentialité, cookies, mentions légales =================
