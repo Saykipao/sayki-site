@@ -20,7 +20,7 @@ Le mot de passe n'est écrit nulle part dans le dépôt.
 
 `jeu-api/` : petit service Cloudflare (Worker `sayki-jeu`) qui garde le classement du portfolio `public/freelance/`.
 Cloudflare le déploie à chaque envoi sur `main` (dossier racine `/jeu-api`), indépendamment du site et de la branche `staging`.
-Le portfolio l'appelle via `const LB_API` dans `public/freelance/index.html`.
+Il répond sur `https://sayki.studio/api/jeu/…` (même domaine que le site) ; le portfolio l'appelle via `const LB_API = '/api/jeu'` dans `public/freelance/index.html`.
 
 - Données : table `scores` (prénom, agence, e-mail facultatif, statistiques), stockée chez Cloudflare dans l'Union européenne.
   Publics : prénom, agence, statistiques. Jamais renvoyés : e-mail, identifiant secret de la partie, durée, adresse IP (gardée sous forme de hash).

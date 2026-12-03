@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#131917">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#131917}</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sayki Studio">
+<meta property="og:title" content="Secouez le DA. Portfolio interactif de Ludovic">
+<meta property="og:description" content="Chaque baffe est un brief. 14 compétences à débloquer. Gagnez 1 journée freelance gratuite.">
+<meta property="og:image" content="https://sayki.studio/freelance/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <title>Ludovic — Lead AI, directeur artistique, designer multidisciplinaire</title>
-<meta name="description" content="Portfolio interactif de Ludovic (Sayki Studio) : secouez le DA, débloquez ses compétences.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&family=Anton&family=Permanent+Marker&family=Shantell+Sans:wght@600;800&display=swap" rel="stylesheet">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE everyday et joueur : un jouet de plateau
    IDEA un plateau de tournage vide, une douche de lumière, un mannequin en motion capture
@@ -54,6 +61,11 @@ body.paper .top h1,body.paper .top p{color:#121216;text-shadow:0 0 14px rgba(255
 @keyframes bump{0%{transform:scale(1)}33%{transform:scale(1.25) rotate(-3deg)}66%{transform:scale(.95)}100%{transform:scale(1)}}
 @keyframes rankUp{0%{transform:rotate(-2deg) scale(1)}25%{transform:rotate(4deg) scale(1.35);background:#9540ff}50%{transform:rotate(-4deg) scale(1.1)}100%{transform:rotate(-2deg) scale(1)}}
 #skills{position:fixed;right:max(3vw,14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 18px);z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#hud .belt{display:block;width:max-content;margin:6px 0 0 4px;padding:4px 9px 3px;border:2px solid var(--k);font:400 12px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:2px 2px 0 var(--k);background:#fff}
+#hud .belt.up{animation:rankUp .6s steps(4)}
+#fakeCur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;transform-origin:3px 3px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.25))}
+#fakeCur[hidden]{display:none}
+body.nocur,body.nocur canvas{cursor:none!important}
 #hud .cnt{margin:8px 0 0 4px;font:800 12px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;color:var(--k);background:#fff;border:2px solid var(--k);padding:4px 8px;display:inline-block}
 #sndBtn{position:fixed;left:max(3vw,14px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:7;cursor:pointer;border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k);background:#fff;color:var(--k);font:400 15px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:8px 12px 7px;transform:skewX(-7deg)}
 #sndBtn[aria-pressed=false]{background:var(--dots),#e4e9df;color:#6b6862;text-decoration:line-through}
@@ -179,7 +191,7 @@ button.on{border-color:var(--accent);color:var(--accent)}
 #intro .in-tag{display:inline-block;background:#fff;border:2px solid var(--k);padding:5px 9px 4px;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg)}
 #intro h1{margin:14px 0 10px;font:400 clamp(26px,2.8vw,36px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
 #intro h1 span{display:block}
-#intro h1 span+span{margin-top:6px;background:var(--k);color:#fff;display:inline-block;padding:3px 8px 1px;transform:skewX(-7deg)}
+#intro h1 span:last-child:not(:first-child){margin-top:6px;background:var(--k);color:#fff;display:inline-block;padding:3px 8px 1px;transform:skewX(-7deg)}
 #intro p{margin:0 0 18px;font:500 14px/1.55 Inter,sans-serif;color:#2a2926}
 #intro .in-bar{position:relative;height:6px;margin:0 0 14px;border:2px solid var(--k);background:#fff}
 #intro .in-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--k);transition:width .3s}
@@ -262,6 +274,114 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
 #contact a,#contact button{display:block;text-align:center;text-decoration:none;cursor:pointer;border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k);background:#fff;color:var(--k);font:400 17px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:12px 14px 11px;transform:skewX(-7deg)}
 #contact a.main{background:var(--k);color:#fff;box-shadow:3px 3px 0 #9540ff}
 #contact .x{position:absolute;right:10px;top:10px;width:34px;height:34px;padding:0;font-size:18px;line-height:28px;box-shadow:2px 2px 0 var(--k)}
+/* ===== infos légales ===== */
+#lgBack{position:fixed;inset:0;z-index:24;background:rgba(19,25,23,.5)}
+#lgBack[hidden],#legal[hidden]{display:none}
+#legal{position:fixed;left:50%;top:50%;z-index:25;width:min(680px,calc(100vw - 32px));height:min(86svh,860px);display:flex;flex-direction:column;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--k);box-shadow:8px 8px 0 var(--k);color:var(--k)}
+#legal.in{animation:lbIn .4s cubic-bezier(.2,1.3,.4,1) both}
+#legal .x{position:absolute;right:10px;top:10px;width:34px;height:34px;padding:0;cursor:pointer;border:2.5px solid var(--k);background:#fff;color:var(--k);font:700 22px/26px Inter,Arial,sans-serif;box-shadow:2px 2px 0 var(--k);z-index:2}
+.lg-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:16px 56px 12px 18px;border-bottom:2.5px solid var(--k)}
+.lg-tabs button{cursor:pointer;border:2px solid var(--k);background:#fff;color:var(--k);font:400 13px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:7px 10px 6px;transform:skewX(-7deg)}
+.lg-tabs button.on{background:var(--k);color:#fff;box-shadow:2px 2px 0 #0aef8d}
+.lg-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 22px 26px;font:500 13.5px/1.6 Inter,sans-serif;color:#2a2926}
+.lg-body h4{margin:0 0 2px;font:400 26px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--k)}
+.lg-body h5{margin:18px 0 4px;font:700 14px/1.3 Inter,sans-serif;color:var(--k)}
+.lg-body p{margin:0 0 9px}.lg-body ul{margin:0 0 9px;padding-left:20px}.lg-body li{margin:0 0 5px}
+.lg-body .lg-date{font-size:12px;color:#8a867d}
+.lg-body mark{background:#ffd23a;padding:0 3px}
+.lg-body a,.lb-priv a,.lb-prize a,.in-legal a,.ct-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#lgLink{position:fixed;right:max(3vw,14px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:6;font:600 11px/1 Inter,sans-serif;color:#6b6862;text-decoration:none;opacity:.75}
+#lgLink:hover{opacity:1;text-decoration:underline}
+body.dark #lgLink{display:none}
+#intro small.in-legal{margin-top:8px;font:600 10.5px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#8a867d}
+#contact small.ct-legal{display:block;text-align:center;margin-top:4px;font:600 11px/1.3 Inter,sans-serif;color:#8a867d}
+#contact small.ct-legal a{display:inline;border:0;box-shadow:none;background:none;padding:0;transform:none;font:inherit;text-transform:none;letter-spacing:0}
+@media (max-width:700px){#lgLink{display:none}.lg-body{padding:16px 16px 22px;font-size:13px}.lg-tabs{padding:14px 50px 10px 12px}}
+/* ===== classement ===== */
+#lbBtn{position:fixed;right:calc(max(3vw,14px) + 186px);top:calc(env(safe-area-inset-top,0px) + 20px);z-index:7;cursor:pointer;display:flex;align-items:center;gap:6px;border:2.5px solid var(--k);box-shadow:3px 3px 0 #0aef8d;background:#fff;color:var(--k);font:400 15px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:8px 12px 7px;transform:skewX(-7deg)}
+#lbBtn svg{flex:none}
+#lbBack{position:fixed;inset:0;z-index:11;background:rgba(19,25,23,.42);backdrop-filter:blur(2px)}
+#lbBack[hidden],#lb[hidden]{display:none}
+#lb{position:fixed;left:50%;top:50%;z-index:12;width:min(560px,calc(100vw - 32px));max-height:min(88svh,820px);overflow:auto;overscroll-behavior:contain;transform:translate(-50%,-50%) rotate(-1deg);background:#fff;border:3px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:26px 26px 20px;color:var(--k);scrollbar-width:thin}
+#lb.in{animation:lbIn .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes lbIn{from{transform:translate(-50%,-44%) rotate(-5deg) scale(.92);opacity:0}}
+#lb .tag{display:inline-block;background:#0aef8d;border:2px solid var(--k);padding:5px 9px 4px;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg)}
+#lb h3{margin:12px 0 4px;font:400 36px/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+#lb .lb-sub{margin:0 0 16px;font:600 14px/1.4 "Shantell Sans",Inter,sans-serif;color:#55524c}
+#lb .x{position:absolute;right:10px;top:10px;width:34px;height:34px;padding:0;cursor:pointer;border:2.5px solid var(--k);background:#fff;color:var(--k);font:700 22px/26px Inter,Arial,sans-serif;box-shadow:2px 2px 0 var(--k)}
+.lb-prize{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:2.5px solid var(--k);background:#ffd23a;box-shadow:4px 4px 0 var(--k);transform:rotate(-.8deg)}
+.lb-prize span{flex:none;background:var(--k);color:#fff;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px 4px;transform:rotate(-4deg)}
+.lb-prize b{display:block;font:400 19px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.lb-prize small{display:block;margin-top:3px;font:700 11px/1.3 Inter,sans-serif;color:#3c3a35}
+#lbForm input.full{grid-column:1/-1}
+.lb-opt{grid-column:1/-1;display:flex;gap:9px;align-items:flex-start;cursor:pointer;font:600 12.5px/1.4 Inter,sans-serif;color:#3c3a35}
+.lb-opt input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#131917;color-scheme:light}
+#lbForm input{color-scheme:light}
+.lb-priv{font-weight:500!important;font-size:11px!important;color:#8a867d!important}
+.lb-priv a{color:inherit}
+.lb-me{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;margin:0 0 14px;padding:12px 14px 11px;border:2.5px solid var(--k);background:#0aef8d;box-shadow:4px 4px 0 var(--k);transform:skewX(-4deg)}
+.lb-me span{grid-column:1/-1;font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.lb-me b{font:400 52px/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.lb-me em{font:400 17px/1 Anton,Impact,sans-serif;font-style:normal;text-transform:uppercase}
+.lb-me small{grid-column:1/-1;margin-top:4px;font:600 12px/1.3 Inter,sans-serif;color:#1f3a2c}
+.lb-top{margin:4px 0 8px;padding-top:14px;border-top:2.5px dashed rgba(19,25,23,.35);font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.lb-mine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.lb-tile{border:2px solid var(--k);padding:9px 10px 8px;background:var(--dots),#f3f6ef;transform:skewX(-5deg)}
+.lb-tile.on{background:#0aef8d;box-shadow:3px 3px 0 var(--k)}
+.lb-tile b{display:block;font:400 26px/1 Anton,Impact,sans-serif}
+.lb-tile span{display:block;margin-top:3px;font:700 10px/1.15 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#3c3a35}
+#lbForm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+#lbForm input{min-width:0;border:2.5px solid var(--k);background:#fff;padding:11px 12px 10px;font:600 15px/1 Inter,sans-serif;color:var(--k);border-radius:0;outline:none}
+#lbForm input:focus{box-shadow:3px 3px 0 #9540ff}
+#lbForm button{grid-column:1/-1;cursor:pointer;border:2.5px solid var(--k);background:var(--k);color:#fff;box-shadow:3px 3px 0 #9540ff;font:400 17px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:12px 14px 11px;transform:skewX(-7deg)}
+#lbForm button:disabled{opacity:.6}
+#lbForm small{grid-column:1/-1;font:600 12px/1.35 Inter,sans-serif;color:#55524c;text-align:center}
+.lb-sort{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding-top:14px;border-top:2.5px dashed rgba(19,25,23,.35)}
+.lb-sort button{cursor:pointer;border:2px solid var(--k);background:#fff;color:var(--k);font:400 12.5px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:7px 9px 6px;transform:skewX(-7deg)}
+.lb-sort button.on{background:var(--k);color:#fff;box-shadow:2px 2px 0 #ff2bd6}
+.lb-list{display:grid;gap:7px;min-height:60px;transition:opacity .2s}
+.lb-list.loading{opacity:.4}
+.lb-row{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"pos who val" "pos mini mini";align-items:center;column-gap:10px;row-gap:3px;border:2px solid var(--k);padding:8px 12px 7px 8px;background:#fff;animation:lbRow .35s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d)}
+@keyframes lbRow{from{opacity:0;transform:translateX(18px)}}
+.lb-row:nth-child(1) .lb-pos{background:#ffd23a}.lb-row:nth-child(2) .lb-pos{background:#d9dfd6}.lb-row:nth-child(3) .lb-pos{background:#f0a868}
+.lb-row.me{background:#e9fff4;box-shadow:4px 4px 0 #0aef8d}
+.lb-pos{grid-area:pos;align-self:stretch;display:grid;place-items:center;border:2px solid var(--k);font:400 18px/1 Anton,Impact,sans-serif;background:#fff}
+.lb-who{grid-area:who;min-width:0}
+.lb-who b{font:400 18px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.lb-who span{display:block;font:600 12.5px/1.25 Inter,sans-serif;color:#55524c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-who em{display:inline-block;margin-top:3px;font:800 10px/1 "Shantell Sans",Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em;background:#ff2bd6;color:#fff;padding:3px 6px 2px;transform:rotate(-2deg)}
+.lb-val{grid-area:val;text-align:right}
+.lb-val b{display:block;font:400 26px/1 Anton,Impact,sans-serif}
+.lb-val span{font:700 10px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#55524c}
+.lb-mini{grid-area:mini;display:flex;flex-wrap:wrap;gap:4px 10px;font:600 11px/1.2 Inter,sans-serif;color:#6b6862}
+.lb-empty{margin:8px 0;font:600 14px/1.4 "Shantell Sans",Inter,sans-serif;color:#55524c;text-align:center}
+.lb-foot{margin:14px 0 0;font:600 12.5px/1.45 Inter,sans-serif;color:#3c3a35;text-align:center}
+.lb-local{margin:10px 0 0;font:600 11px/1.4 Inter,sans-serif;color:#8a867d;text-align:center}
+body.dark #lbBtn{filter:grayscale(1) brightness(.42) contrast(1.35)}
+#lbInv{position:fixed;right:max(3vw,14px);bottom:calc(env(safe-area-inset-bottom,0px) + 110px);z-index:9;width:260px;background:#fff;border:2.5px solid var(--k);box-shadow:5px 5px 0 #0aef8d;padding:12px 14px 12px;color:var(--k);transform:rotate(1.5deg)}
+#lbInv[hidden]{display:none}
+#lbInv.in{animation:lbInv .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes lbInv{from{opacity:0;transform:translateY(30px) rotate(8deg) scale(.8)}}
+#lbInv .tag{display:inline-block;background:#ffd23a;border:2px solid var(--k);padding:4px 7px 3px;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg)}
+#lbInv b{display:block;margin:8px 0 10px;font:400 19px/1.08 Anton,Impact,sans-serif;text-transform:uppercase}
+#lbInv .row{display:flex;gap:8px}
+#lbInv button{cursor:pointer;border:2.5px solid var(--k);background:var(--k);color:#fff;box-shadow:3px 3px 0 #9540ff;font:400 15px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 14px 8px;transform:skewX(-7deg);flex:1}
+#lbInv button.x{flex:none;width:40px;padding:0;background:#fff;color:var(--k);box-shadow:2px 2px 0 var(--k);font:700 20px/1 Inter,Arial,sans-serif}
+#lbInv.info .row{display:none}#lbInv.info b{margin-bottom:0}
+body.dark #lbInv{display:none}
+@media (max-width:700px){
+  #lbBtn{right:16px;top:calc(env(safe-area-inset-top,0px) + 54px);padding:6px 7px 5px;border-width:2px;box-shadow:2px 2px 0 #0aef8d}
+  #lbBtn span{display:none}
+  #lb{padding:22px 16px 16px;box-shadow:5px 5px 0 var(--k)}
+  #lbInv{left:16px;right:16px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);transform:rotate(-1deg)}
+  #lbInv b{font-size:16px}
+  #lb h3{font-size:28px}
+  .lb-me b{font-size:42px}.lb-me em{font-size:14px}
+  .lb-tile b{font-size:21px}.lb-tile span{font-size:9px}
+  .lb-row{grid-template-columns:30px 1fr auto;padding:7px 9px 6px 7px}
+  .lb-who b{font-size:16px}.lb-val b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){#lb.in,.lb-row{animation:none}}
 /* ===== fiche compétence, grand écran : au centre-droit, collée au personnage, grande et aérée ===== */
 @media (min-width:701px){
   #show{right:auto;left:51vw;top:0;bottom:0;margin:auto 0;height:fit-content;max-height:88vh;width:min(580px,40vw);padding:44px 48px 38px;will-change:transform;contain:layout}
@@ -356,10 +476,37 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
     <div class="in-bar"><i id="inBar"></i><span id="pct">0 %</span></div>
     <button type="button" id="inGo" disabled>Échauffement du DA…</button>
     <small>♪ Avec le son, c'est mieux</small>
+    <small class="in-legal"><a href="#" data-lg="mentions">Mentions légales</a> · <a href="#" data-lg="vie">Confidentialité</a> · <a href="#" data-lg="cookies">Cookies</a></small>
   </div>
 </div>
 <div id="how" aria-live="polite"><b id="howMain"></b><span id="howSub"></span></div>
 <button type="button" id="ctBtn">Contact</button>
+<button type="button" id="lbBtn" aria-label="Classement"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0V3zM7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10M12 12v4M8 21h8l-1-5H9l-1 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Classement</span></button>
+<div id="lbBack" hidden></div>
+<div id="lgBack" hidden></div>
+<div id="legal" hidden role="dialog" aria-modal="true" aria-label="Informations légales"><button type="button" class="x" id="lgX" aria-label="Fermer">×</button><div class="lg-tabs" id="lgTabs"><button type="button" data-lg="reglement">Règlement</button><button type="button" data-lg="vie">Confidentialité</button><button type="button" data-lg="cookies">Cookies</button><button type="button" data-lg="mentions">Mentions légales</button></div><div class="lg-body" id="lgBody"></div></div>
+<a href="#" id="lgLink" data-lg="mentions">Mentions légales · Règlement · Confidentialité</a>
+<div id="lbInv" hidden role="status"><span class="tag" id="lbInvTag">Top 10</span><b id="lbInvTx"></b><div class="row"><button type="button" id="lbInvGo">Gagnez 1 journée freelance gratuite</button><button type="button" class="x" id="lbInvX" aria-label="Plus tard">×</button></div></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbH">
+  <button type="button" class="x" id="lbX" aria-label="Fermer">×</button>
+  <span class="tag">Classement pour le fun</span>
+  <h3 id="lbH">Le mur des clients</h3>
+  <p class="lb-sub">Pour le fun. Personne ne gagne… sauf&nbsp;:</p>
+  <div class="lb-prize"><span>À gagner</span><div><b id="lbPrize"></b><small id="lbPrizeSub"></small></div></div>
+  <div class="lb-me"><span>Ton score</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
+  <form id="lbForm" autocomplete="on" novalidate>
+    <input id="lbName" name="given-name" autocomplete="given-name" maxlength="20" placeholder="Prénom" aria-label="Prénom">
+    <input id="lbAgency" name="organization" autocomplete="organization" maxlength="32" placeholder="Agence" aria-label="Agence">
+    <input id="lbEmail" class="full" type="email" name="email" autocomplete="email" maxlength="80" placeholder="E-mail (facultatif, pour te prévenir)" aria-label="E-mail (facultatif)">
+    <button type="submit" id="lbSign">Gagnez 1 journée freelance gratuite</button>
+    <small id="lbFormNote"></small>
+    <small class="lb-priv">Concours réservé aux 18 ans et plus. L'e-mail n'est jamais affiché : il sert uniquement à prévenir le gagnant. <a href="#" data-lg="reglement">Règlement</a> · <a href="#" data-lg="vie">Confidentialité</a></small>
+  </form>
+  <h4 class="lb-top">Le top 10</h4>
+  <div class="lb-list" id="lbList"></div>
+  <p class="lb-foot" id="lbFoot"></p>
+  <p class="lb-local" id="lbLocal" hidden>Aperçu : le classement n'est pas encore en ligne. Seules les parties signées sur cet appareil s'affichent.</p>
+</div>
 <div id="rotate" aria-live="polite"><div class="ph"></div><b>Tournez votre téléphone</b><span>Le DA se secoue en portrait</span></div>
 <div id="disco" aria-hidden="true"><div class="string"></div><div class="ball"></div><div class="spots"></div><div class="spots s2"></div><div class="beams"></div></div>
 <div id="contact" hidden role="dialog" aria-label="Contact">
@@ -379,7 +526,8 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
 </header>
 
 <nav class="looks" id="looks" aria-label="Rendu de l'image"><b>Rendu</b></nav>
-<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>idées</span></div><div class="rank" id="rank">Client pressé</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
+<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>points</span></div><div class="rank" id="rank">Client pressé</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
+<div id="fakeCur" hidden aria-hidden="true"><svg viewBox="0 0 24 34" width="26" height="36"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#131917" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
 <button type="button" id="sndBtn" aria-pressed="true">♪ Son</button>
 <div id="skills" aria-label="Compétences à débloquer"><div class="sk-head"><span>Compétences</span><b id="skn">0 / 14</b></div><div class="sk-row" id="skrow"></div><div class="sk-tip" id="sktip"></div></div>
 <div id="card" role="status"></div>
@@ -415,10 +563,10 @@ body.dark #contact a.ct-big{box-shadow:3px 3px 0 #fff}
   </details>
 </div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three/build/three.module.js","three/addons/":"./lib/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import initJolt from 'https://cdn.jsdelivr.net/npm/jolt-physics@1.1.2/dist/jolt-physics.wasm-compat.js';
+import initJolt from './lib/jolt-physics.wasm-compat.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -1043,7 +1191,7 @@ function discover(id){
   if (DISC_SKILL[id]) unlockSkill(DISC_SKILL[id]);
   if (got[id]) return;
   got[id] = true;
-  try { localStorage.setItem('ragdoll-disc-v4', JSON.stringify(got)); } catch(e) {}
+  try { sessionStorage.setItem('ragdoll-disc-v4', JSON.stringify(got)); } catch(e) {}
 }
 
 /* ================= gamification : la piñata à idées =================
@@ -1053,7 +1201,7 @@ const SKILLS = [
   {id:'salto',  ab:'3D',     n:'Animation 3D & motion', t:'Je fais faire des pirouettes à mes personnages. Et à moi, visiblement.', h:'Je sais faire des saltos : lance-moi en tournant.', s:'Retourner un brief dans tous les sens, c\'est compris dans le prix.', c:'#9540ff'},
   {id:'jongle', ab:'Sans tournage', n:'Films sans tournage', t:'Pas de plateau, pas de caméra : mes films ne touchent jamais terre.', h:'Tape-moi en plein vol. Trois fois, sans que je touche le sol.', s:'Un film sans jamais poser le pied sur un plateau : j\'ai l\'habitude.', c:'#ff2bd6'},
   {id:'da',     ab:'DA',     n:'Direction artistique', t:'Le goût, c\'est de la délicatesse. Merci de m\'avoir reposé.', h:'Soulève-moi… et repose-moi tout doucement sur mes pieds.', s:'Le bon goût, ça se manipule avec soin. Moi aussi.', c:'#f2ff3a'},
-  {id:'chara',  ab:'Persos', n:'Character design & avatars', t:'Je crée des personnages. Celui-ci, c\'est moi.', h:'Attrape-moi par la main ou le pied et fais-moi prendre la pose.', s:'Faire prendre la pose, c\'est la base d\'un personnage. Même avec moi.', c:'#0aef8d'},
+  {id:'chara',  ab:'Persos', n:'Character design & avatars', t:'Je crée des personnages. Celui-ci, c\'est moi.', h:'Attrape-moi par la main et fais-moi prendre la pose.', s:'Faire prendre la pose, c\'est la base d\'un personnage. Même avec moi.', c:'#0aef8d'},
   {id:'brand',  ab:'Marque', n:'Identité & stratégie de marque', t:'Je me jette corps et âme dans votre marque.', h:'Jette-moi dans les grosses lettres.', s:'Se cogner à une marque jusqu\'à la comprendre : c\'est ma méthode.', c:'#9540ff'},
   {id:'leadai', ab:'Lead AI', n:'Lead AI', t:'Je prends de la hauteur sur l\'IA, et j\'y emmène vos équipes.', h:'Pose-moi tout en haut des grosses lettres. J\'aime prendre de la hauteur.', s:'L\'IA, ça se regarde de haut. Sinon, c\'est elle qui décide.', c:'#ff2bd6'},
   {id:'multi',  ab:'Multi',  n:'Designer multidisciplinaire', t:'2D, 3D, film, web, jeu : ça tombe de partout, je rattrape tout.', h:'Enchaîne cinq baffes sans t\'arrêter.', s:'Cinq demandes à la fois ? Un mardi normal.', c:'#f2ff3a'},
@@ -1061,7 +1209,7 @@ const SKILLS = [
   {id:'game',   ab:'Jeu',    n:'Gamification', t:'Des jeux pour Proximus, Tomorrowland, les Diables Rouges. Et celui-ci.', h:'Fonce sur moi sans me toucher. Je suis rapide.', s:'Des années à créer des jeux : j\'ai appris à esquiver.', c:'#9540ff'},
   {id:'pub',    ab:'Pub',    n:'Publicité narrative', t:'Des spots de 90 secondes qui font de l\'effet. Comme ça.', h:'Une vraie grosse baffe. Vas-y franchement.', s:'Une pub, ça doit claquer. Montre-moi comment.', c:'#ff2bd6'},
   {id:'styles', ab:'Styles', n:'Styles graphiques', t:'Un DA, dix univers. Tu en as vu cinq.', h:'Chaque grosse baffe change le décor de style. Fais-en défiler cinq.', s:'Changer de style sans changer de DA : pratique, non ?', c:'#f2ff3a'},
-  {id:'forma',  ab:'Forma',  n:'Formation IA', t:'Plutôt que de bouder, je forme vos équipes à l\'IA.', h:'Énerve-moi un peu. Je finis toujours par expliquer.', s:'Former des équipes à l\'IA demande de la patience. J\'en ai. Un peu.', c:'#0aef8d'},
+  {id:'forma',  ab:'Forma',  n:'Formation IA', t:'Même à bout, je reste pédagogue. Je forme vos équipes à l\'IA.', h:'Enchaîne les baffes sans t\'arrêter… tu vas voir ce qui arrive.', s:'Former des équipes à l\'IA demande de la patience. J\'en ai. Un peu.', c:'#0aef8d'},
   {id:'music',  ab:'♪',      n:'Composition musicale', t:'Quand on me laisse tranquille, je compose. Personne ne le savait.', h:'Compétence secrète…', s:'Il y a toujours une piste cachée.', c:'#9540ff', secret:true}
 ];
 /* ================= vitrine : Ludovic se transforme en la compétence ================= */
@@ -1139,7 +1287,7 @@ function enterShow(id){
     for (const sd of ['L', 'R']) actor.worldToLocal(BN[(sd === 'L' ? 'Left' : 'Right') + 'Hand'].getWorldPosition(shHand[sd]));
     rimSave.copy(rimU.value); shw = Math.min(shw, 0.2);
   }
-  showSk = k; lastShowId = id; showT = 0;
+  showSk = k; lastShowId = id; showT = 0; try { ST.seen.add(id); } catch(e) {}
   const S = SHOW[id];
   // fond coloré : les lettres passent dans les styles les plus clairs (papier, blanc encré)
   if (preShowStyle < 0) preShowStyle = nameStyle;
@@ -1194,6 +1342,7 @@ $('sh-back').addEventListener('click', exitShow);
 $('sh-prev').addEventListener('click', () => stepShow(-1));
 $('sh-next').addEventListener('click', () => stepShow(1));
 addEventListener('keydown', e => {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (showSk) { if (e.key === 'Escape') exitShow(); else if (e.key === 'ArrowRight') stepShow(1); else if (e.key === 'ArrowLeft') stepShow(-1); }
   // test : Maj+U débloque tout
   if (false && e.key === 'U' && e.shiftKey && !e.metaKey && !e.ctrlKey) { SKILLS.forEach(k => { SK[k.id] = true; }); saveGame(); renderSkills(); updateRank(true); }
@@ -1423,7 +1572,7 @@ const HEAD_OFF = new THREE.Vector3();   // décalage tête → yeux, mesuré au 
 const RANKS = [[0, 'Client pressé'], [400, 'Client exigeant'], [1500, 'Client relou'], [4000, 'Client toxique'], [9000, 'Client de l\'enfer']];
 let SK = {}, score = 0, rankI = -1, lastUnlock = performance.now(), hintT = 14, stylesSeen = new Set([2]);
 SK = {}; score = 0;
-function saveGame(){ try { localStorage.setItem('ragdoll-skills-v1', JSON.stringify(SK)); localStorage.setItem('ragdoll-score-v1', score); } catch(e) {} }
+function saveGame(){ try { sessionStorage.setItem('ragdoll-skills-v1', JSON.stringify(SK)); sessionStorage.setItem('ragdoll-score-v1', score); } catch(e) {} }
 const nSkills = () => SKILLS.filter(k => SK[k.id]).length;
 function renderSkills(newId){
   $('skrow').innerHTML = '';
@@ -1462,7 +1611,7 @@ function tutoEvent(kind){
   const next = !TUTO.hit ? 1 : !TUTO.thr ? 2 : 3;
   if (next === TUTO.step) return;
   TUTO.step = next; try { sfx.tada(); } catch(e) {}
-  if (next === 3) { try { localStorage.setItem('ragdoll-tuto-v1', '1'); } catch(e) {} lastInput = performance.now(); hintT = 25; }
+  if (next === 3) { try { sessionStorage.setItem('ragdoll-tuto-v1', '1'); } catch(e) {} lastInput = performance.now(); hintT = 25; }
   setTimeout(tutoShow, next === 3 ? 500 : 250);
 }
 function showHow(main, sub, dur, hint){
@@ -1480,16 +1629,22 @@ function showCard(k, isNew){
   c.classList.remove('on', 'off'); void c.offsetWidth; c.classList.add('on'); cardT = isNew ? 4.2 : 3.2;
 }
 $('card').addEventListener('click', () => { cardT = 0.01; });
+const ALL_BONUS = 50000;
 function unlockSkill(id){
   if (SK[id] || !introDone) return;
   const k = SKILLS.find(s => s.id === id); if (!k) return;
-  SK[id] = true; saveGame(); renderSkills(id); sfx.tada(); addPoints(250);
+  SK[id] = true; saveGame(); renderSkills(id); sfx.tada(); addPoints(1000);
   // téléphone : pas de carte qui coupe le jeu, juste le bouton qui se débloque dans le carrousel (il vient au centre)
   // pas de carte qui coupe le jeu : le bouton se débloque sous les yeux (au téléphone, le carrousel l'amène au centre)
   { const row = $('skrow'), btn = row.querySelector('[data-id="' + id + '"]');
     if (btn && row.scrollWidth > row.clientWidth) row.scrollTo({left: btn.offsetLeft - row.clientWidth/2 + btn.offsetWidth/2, behavior: 'smooth'}); }
   lastUnlock = performance.now(); hintT = 16;
-  if (nSkills() === SKILLS.length) { updateRank(true); setTimeout(() => window.openFinale && window.openFinale(), 2600); }
+  if (nSkills() === SKILLS.length) {
+    // le gros bonus : avoir tout débloqué pèse bien plus lourd que des baffes à la chaîne
+    addPoints(ALL_BONUS); updateRank(true);
+    { const [hx, hy] = toScreen(P[6], P[7] + 0.5, P[8]); pow('Tout débloqué ! +' + ALL_BONUS.toLocaleString('fr-BE'), hx, hy, 'combo'); }
+    setTimeout(() => window.openFinale && window.openFinale(), 2600);
+  }
 }
 function updateRank(force){
   let i = 0; RANKS.forEach(([v], k) => { if (score >= v) i = k; });
@@ -1516,9 +1671,14 @@ function hudTick(dt){
 }
 /* points d'une baffe : base × combo × en plein vol × en vrille */
 const ONO = [null, ['PIF', 'TAC', 'POC'], ['PAF', 'BIM', 'CLAC', 'BAM'], ['VLAN', 'BOUM', 'KRAK', 'SBAM']];
-function hitPoints(lvl){
+function hitPoints(lvl, part){
   const now = performance.now(), c = now - comboT < 900 ? combo + 1 : 1;
-  let mult = 1 + 0.25*(c - 1), tag = '';
+  let mult = 1 + 0.25*Math.min(6, c - 1), tag = '';
+  // fatigue : la mitraille ne rapporte presque rien
+  spam = Math.max(0, spam - (now - (hitPoints.t || now))/1000*1.4); hitPoints.t = now; spam += 1;
+  if (spam > 4) mult *= Math.max(0.06, 1/(1 + (spam - 4)*0.6));
+  // toujours au même endroit : de moins en moins drôle
+  samePart = part === lastPart ? samePart + 1 : 0; lastPart = part; if (samePart >= 3) mult *= Math.max(0.2, 1 - (samePart - 2)*0.25);
   if (c >= 3) MUS.hype = 12;
   if (lvl >= 3) musDuck(600);
   if (air.on) {
@@ -1533,10 +1693,17 @@ function hitPoints(lvl){
 }
 /* vol : temps en l'air, saltos (rotation du buste), réception */
 const air = {on:false, t:0, spin:0, saltos:0, jug:0, inv:false, ax:0, ay:1, az:0};
+function awardSalto(){
+  air.saltos++; ST.saltos++; MUS.hype = 14;
+  const p = 400*air.saltos; addPoints(p);
+  const [sx, sy] = toScreen(P[6], P[7] + 0.4, P[8]); pow('Salto ×' + air.saltos + ' ! +' + p, sx, sy, 'combo');
+  unlockSkill('salto');
+}
 function airUpdate(dt){
   if (!ready) return;
   let low = 9; for (const b of BODIES) low = Math.min(low, bc[b.i*3+1] - b.r);
-  const flying = state === 'fall' && low > 0.06 && fallT > 0.05;
+  // en vol : aussi pendant sa figure de réception (le salto qu'il fait en se reprenant compte)
+  const flying = (state === 'fall' && low > 0.06 && fallT > 0.05) || (acro && acro.ph === 'air' && low > 0.04);
   if (state === 'held') { air.on = false; return; }
   if (flying) {
     // rotation de l'axe du corps (bassin → tête) : un salto = au moins 3/4 de tour en passant la tête en bas
@@ -1544,15 +1711,11 @@ function airUpdate(dt){
     if (!air.on) { air.on = true; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
     air.t += dt;
     air.spin += Math.acos(clamp(x*air.ax + y*air.ay + z*air.az, -1, 1)); air.ax = x; air.ay = y; air.az = z;
-    if (y < -0.4) air.inv = true;
-    if (air.spin > 4.7 && air.inv) {
-      air.spin = 0; air.inv = false; air.saltos++; MUS.hype = 14;
-      const p = 400*air.saltos; addPoints(p);
-      const [sx, sy] = toScreen(P[6], P[7] + 0.4, P[8]); pow('Salto ×' + air.saltos + ' ! +' + p, sx, sy, 'combo');
-      unlockSkill('salto');
-    }
+    if (y < -0.25) air.inv = true;
+    if (air.spin > 4.2 && air.inv) { air.spin = 0; air.inv = false; awardSalto(); }
   } else if (air.on) {
     air.on = false;
+    ST.flight = Math.max(ST.flight, air.t);
     if (air.t > 0.7) { const p = Math.round(air.t*80); addPoints(p); const [sx, sy] = toScreen(P[9], P[10] + 0.6, P[11]); pow('Vol de ' + air.t.toFixed(1).replace('.', ',') + ' s +' + p, sx, sy, 'combo'); }
   }
 }
@@ -1649,6 +1812,7 @@ renderSkills(); updateRank(true); $('score').textContent = score.toLocaleString(
 $('sndBtn').addEventListener('click', e => {
   e.stopPropagation(); S.snd = !S.snd; $('sndBtn').setAttribute('aria-pressed', S.snd);
   ac(); if (S.snd) { if (MUS.started) MUS.out.gain.setTargetAtTime(showSk ? MUS_VOL_SHOW : MUS_VOL, AC.currentTime, 0.1); else musicStart(); } else if (MUS.out) MUS.out.gain.setTargetAtTime(0, AC.currentTime, 0.08);
+  if (!S.snd && TRANSFO.src) transfoStop(AC.currentTime, 0.1);
 });
 
 /* ================= sons ================= */
@@ -1662,7 +1826,7 @@ const MUS = {buf:null, out:null, filt:null, cur:null, started:false, hype:0, loa
 function musicLoad(){
   if (MUS.loading) return; MUS.loading = true;
   fetch('music.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => { ac(); return new Promise((res, rej) => AC.decodeAudioData(b, res, rej)); })
-    .then(buf => { MUS.buf = buf; musicStart(); }).catch(() => {});
+    .then(buf => { MUS.buf = buf; musicStart(); try { powerLoad(); transfoLoad(); } catch(e) {} }).catch(() => {});
 }
 function musicGraph(){
   if (MUS.out || !AC) return;
@@ -1693,7 +1857,7 @@ function musicStart(){
   MUS.out.gain.setValueAtTime(0, t); MUS.out.gain.linearRampToValueAtTime(showSk ? MUS_VOL_SHOW : MUS_VOL, t + 0.25);
 }
 function musicTick(dt){
-  if (!MUS.started || !AC || SLOW.on) return;
+  if (!MUS.started || !AC || SLOW.on || MUS.paused) return;
   const c = MUS.cur;
   // fin de la boucle : la suivante est posée juste avant, avec un fondu enchaîné de 60 ms
   if (AC.currentTime > c.end - 0.3) { const seg = musPlay(MUS_LOOP_S, c.end - 0.06, 0.06); musStop(c, c.end - 0.06, 0.06); MUS.cur = seg; }
@@ -1725,7 +1889,7 @@ function musSweep(down){
 /* contact : tout s'éteint, la musique ralentit comme un disque qu'on freine ; au retour elle repart */
 const SLOW = {on:false, t0:0, p0:0, R:0.6, D:1.4};
 function musSlow(on){
-  if (!MUS.started || !AC || !MUS.cur) return;
+  if (!MUS.started || !AC || !MUS.cur || MUS.paused) return;
   const t = AC.currentTime, f = MUS.filt.frequency, g = MUS.out.gain;
   if (on && !SLOW.on) {
     SLOW.on = true; SLOW.t0 = t; SLOW.p0 = musPos();
@@ -1787,11 +1951,11 @@ const HOOKS = [
   ['Avouez, vous avez toujours eu envie de faire faire ce que vous vouliez à votre designer ?', 'C\'est le moment.'],
   ['Pour une fois, c\'est vous', 'qui décidez où va le DA.'],
   ['Vous rêviez de secouer un créatif jusqu\'à ce que l\'idée tombe ?', 'Servez-vous.'],
-  ['Ici, le brief, c\'est vous. Et le designer obéit.', 'Enfin… presque.'],
+  ['Ici, le brief, c\'est vous.', 'Et le designer obéit.', 'Enfin… presque.'],
   ['Il paraît que les bonnes idées viennent en secouant un peu.', 'On vérifie ?']
 ];
 let hookI = Math.floor(Math.random()*HOOKS.length), hookT = 0;
-try { const ls = localStorage.getItem('ragdoll-hook'); if (ls !== null && +ls === hookI) hookI = (hookI + 1) % HOOKS.length; localStorage.setItem('ragdoll-hook', hookI); } catch(e) {}
+try { localStorage.removeItem('ragdoll-hook'); } catch(e) {}
 // l'accroche est sculptée dans le même plan et le même style que « Ludovic · Lead AI… », juste en dessous
 // l'intro s'ouvre sur l'une des accroches (tirée au hasard) ; dans le jeu, on enchaîne sur la suivante
 { const h = $('inH'); if (h) { h.textContent = ''; for (const t of HOOKS[hookI]) { const sp = document.createElement('span'); sp.textContent = t; h.append(sp); } hookI = (hookI + 1) % HOOKS.length; } }
@@ -1808,8 +1972,8 @@ function setHook(){
   const cache = r.userData.hookCache || (r.userData.hookCache = {});
   if (r.userData.hook) r.userData.hook.visible = false;
   if (cache[hookI]) { const hc = cache[hookI]; hc.visible = true; hc.userData.pop = 0; r.userData.hook = hc; return; }
-  const hg = new THREE.Group(), txt = (HOOKS[hookI][0] + ' ' + HOOKS[hookI][1]).toUpperCase().replace(/’/g, "'");
-  const lines = hookWrap(txt, size, ri.maxW);
+  // chaque morceau de la phrase commence sur sa propre ligne (et se replie s'il est trop long)
+  const hg = new THREE.Group(), lines = HOOKS[hookI].flatMap(part => hookWrap(part.toUpperCase().replace(/’/g, "'"), size, ri.maxW));
   lines.forEach((t, i) => {
     const g = new TextGeometry(t, {font:FONT_ROLE, size, height:size*0.25, depth:size*0.25, curveSegments:5, bevelEnabled:false});
     g.computeBoundingBox(); g.translate(-(g.boundingBox.min.x + g.boundingBox.max.x)/2, 0, 0);
@@ -1851,7 +2015,7 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
   // en premier, en grand : e-mail et téléphone ; ensuite, discret : le site
   if (CONTACT.email) L.insertAdjacentHTML('beforeend', `<a class="main ct-big" href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Un projet à secouer')}"><small>Écrire</small>${CONTACT.email}</a>`);
   if (CONTACT.phone) L.insertAdjacentHTML('beforeend', `<a class="main ct-big" href="tel:${CONTACT.phone.replace(/[^+0-9]/g, '')}"><small>Appeler</small>${CONTACT.phone}</a>`);
-  L.insertAdjacentHTML('beforeend', `<a class="ct-site" href="${CONTACT.site}" target="_blank" rel="noopener">ou passez voir sayki.studio ↗</a><button type="button" id="ctBack">Retour au jeu</button>`);
+  L.insertAdjacentHTML('beforeend', `<a class="ct-site" href="${CONTACT.site}" target="_blank" rel="noopener">ou passez voir sayki.studio ↗</a><button type="button" id="ctBack">Retour au jeu</button><small class="ct-legal"><a href="#" data-lg="mentions">Mentions légales</a> · <a href="#" data-lg="vie">Confidentialité</a></small>`);
   const TX = {tag: $('ctTag').textContent, h: $('ctH').innerHTML, p: $('ctP').textContent};
   const setTx = (t, h, p) => { $('ctTag').textContent = t; $('ctH').innerHTML = h; $('ctP').textContent = p; };
   const open = () => { if (!$('contact').hidden) return; setTx(TX.tag, TX.h, TX.p); const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); document.body.classList.add('dark'); bgTint.set(0x15151a); musSlow(true); };
@@ -1859,22 +2023,332 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
   // fin de l'histoire : tout est débloqué → la boule à facettes descend, on fait la fête, et les coordonnées s'affichent
   window.openFinale = () => {
     if (showSk) exitShow();
-    setTx('14 / 14 · Fin de partie', 'Vous avez tout débloqué.<br>Maintenant, on travaille ensemble&nbsp;?', 'Vous connaissez toutes mes compétences, je connais votre force de frappe. Il ne manque plus que votre brief.');
+    setTx('14 / 14 · Fin de partie', 'Bravo&nbsp;!<br>Vous avez tout débloqué.', 'Vous connaissez toutes mes compétences, je connais votre force de frappe. Il ne manque plus que votre brief.');
     const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
     document.body.classList.add('dark', 'disco'); bgTint.set(0x2a1060); try { sfx.tada(); woosh(0.6, 1); } catch(e) {}
-    try { localStorage.setItem('ragdoll-finale-v1', '1'); } catch(e) {}
+    try { sessionStorage.setItem('ragdoll-finale-v1', '1'); } catch(e) {}
   };
   $('ctBtn').addEventListener('click', e => { e.stopPropagation(); open(); });
   $('ctX').addEventListener('click', close);
   document.body.addEventListener('click', e => { if (e.target === document.body && document.body.classList.contains('dark')) close(); }); $('ctBack').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('contact').hidden) close(); });
 }
+/* ================= classement pour le fun : pas de concours, juste des traces =================
+   Branchement serveur (à faire) : renseigner LB_API (ex. 'https://lb.sayki.studio'). Contrat attendu :
+     GET  LB_API + '/scores?sort=points&limit=10'  → {rows:[{pid, name, agency, points, hits, skills, saltos, flight, transfos}], totals:{players, hits, saltos, transfos}}
+     POST LB_API + '/scores'  body {id?, name, agency, email?, dur, points, hits, skills, saltos, flight, transfos}  → {id, pid}
+       (id = secret de la partie, renvoyé au premier envoi puis réutilisé pour les mises à jour ; pid = identifiant public, seul exposé par GET)
+     Voir le brief serveur pour le détail (validation, anti-triche, RGPD).
+   Anti-triche (serveur) : dur = secondes de jeu ; refuser un score invraisemblable, ex. points > 1000·skills + 50 000 (si 14/14) + 120·dur + 5 000.
+   Données privées (jamais renvoyées par GET, jamais affichées) : email (facultatif). Durées de conservation : voir la politique de confidentialité (module « infos légales »).
+   RGPD : finalité annoncée dans le formulaire = prévenir le gagnant, rien d'autre (pas d'envoi commercial) ; effacement sur demande à ludovic@sayki.studio.
+   Tant que LB_API est vide : aperçu local (seules les parties signées sur cet appareil apparaissent). */
+const LB_API = '/api/jeu';   // service Cloudflare sayki-jeu (dossier jeu-api du dépôt), servi sur le même domaine que le site
+// le lot (texte modifiable) : pas de tirage au sort (loterie interdite en Belgique) ; il récompense une performance : le n°1 du mois au score
+// (côté serveur : concours du 1er au 31 décembre 2026 = parties signées dans cette période, avec e-mail)
+const LB_PRIZE = 'Gagnez 1 journée freelance gratuite', LB_PRIZE_SUB = 'DA, IA ou film · meilleur score du 1er au 31 décembre 2026, parmi ceux qui ont laissé leur e-mail · voir le règlement';
+const LB_KEYS = [
+  {k: 'points',   l: 'Score',        s: 'points',  f: v => Math.round(v).toLocaleString('fr-BE')},
+  {k: 'hits',     l: 'Baffes',       s: 'baffes', f: v => Math.round(v).toLocaleString('fr-BE')},
+  {k: 'skills',   l: 'Compétences',  s: '/ 14',   f: v => Math.round(v)},
+  {k: 'saltos',   l: 'Saltos',       s: 'saltos', f: v => Math.round(v)},
+  {k: 'flight',   l: 'Plus long vol', s: 's',     f: v => (Math.round(v*10)/10).toLocaleString('fr-BE')},
+  {k: 'transfos', l: 'Pétages de plomb', s: '×',  f: v => Math.round(v)}
+];
+// statistiques de la visite (tout repart à zéro à chaque visite, comme le reste)
+const ST = {saltos: 0, flight: 0, transfos: 0, seen: new Set()};
+function lbStats(){
+  return {dur: introDone ? Math.round((performance.now() - introAt)/1000) : 0, points: Math.round(score), hits: jstat.hits, skills: SKILLS.filter(k => SK[k.id]).length, saltos: ST.saltos, flight: Math.round(ST.flight*10)/10, transfos: ST.transfos};
+}
+// un titre pour rire, selon ce qui ressort de la partie
+function lbTitle(r){
+  if (r.skills >= 14) return 'A tout débloqué';
+  if (r.transfos >= 2) return 'Dompteur d\'énergie';
+  if (r.transfos >= 1) return 'A réveillé la bête';
+  if (r.saltos >= 3) return 'Chorégraphe';
+  if (r.flight >= 2) return 'Contrôleur aérien';
+  if (r.hits >= 60) return 'Main lourde';
+  if (r.skills >= 8) return 'Fin connaisseur';
+  if (r.hits >= 20) return 'Client exigeant';
+  return 'Client curieux';
+}
+const LB = {sort: 'points', id: null, open: false, busy: false};
+try { localStorage.removeItem('ludo-lb-me'); } catch(e) {}
+try { const me = JSON.parse(sessionStorage.getItem('ludo-lb-me') || '{}'); LB.name = me.name || ''; LB.agency = me.agency || ''; LB.email = me.email || ''; LB.id = me.id || null; LB.pid = me.pid || null; LB.news = !!me.news; } catch(e) { LB.name = LB.agency = LB.email = ''; }
+const lbClean = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+async function lbFetch(sort){
+  if (LB_API) {
+    const r = await fetch(LB_API + '/scores?sort=' + encodeURIComponent(sort) + '&limit=10'); if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  let rows = []; try { rows = JSON.parse(localStorage.getItem('ludo-lb-local') || '[]'); } catch(e) {}
+  const totals = rows.reduce((a, r) => ({players: a.players + 1, hits: a.hits + (r.hits || 0), saltos: a.saltos + (r.saltos || 0), transfos: a.transfos + (r.transfos || 0)}), {players: 0, hits: 0, saltos: 0, transfos: 0});
+  rows.sort((a, b) => (b[sort] || 0) - (a[sort] || 0) || (b.points || 0) - (a.points || 0));
+  return {rows: rows.slice(0, 10), totals, local: true};
+}
+async function lbSend(entry){
+  if (LB_API) {
+    const r = await fetch(LB_API + '/scores', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(entry)}); if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  let rows = []; try { rows = JSON.parse(localStorage.getItem('ludo-lb-local') || '[]'); } catch(e) {}
+  const id = entry.id || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  rows = rows.filter(r => r.id !== id); rows.push({...entry, id, ts: Date.now()});
+  try { localStorage.setItem('ludo-lb-local', JSON.stringify(rows.slice(-200))); } catch(e) {}
+  return {id, pid: id};
+}
+function lbEl(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+function lbRenderMine(){
+  $('lbPrize').textContent = LB_PRIZE; $('lbPrizeSub').innerHTML = LB_PRIZE_SUB.replace('voir le règlement', '<a href="#" data-lg="reglement">voir le règlement</a>');
+  const st = lbStats();
+  $('lbMeScore').textContent = st.points.toLocaleString('fr-BE'); $('lbMeRank').textContent = $('rank').textContent;
+  $('lbMeMini').textContent = `${st.skills} / 14 compétences · ${st.hits} baffe${st.hits > 1 ? 's' : ''} · ${st.saltos} salto${st.saltos > 1 ? 's' : ''}` + (st.transfos ? ` · ${st.transfos} pétage${st.transfos > 1 ? 's' : ''} de plomb` : '');
+  $('lbSign').textContent = LB.id ? 'Mettre à jour mon score' : 'Gagnez 1 journée freelance gratuite';
+  $('lbFormNote').textContent = LB.id ? (LB.email ? 'C\'est enregistré, tu es en course. Continue à jouer : ton score se met à jour tout seul.' : 'C\'est enregistré. Ajoute ton e-mail pour être en course.') : '';
+}
+async function lbRenderList(){
+  const list = $('lbList'), foot = $('lbFoot');
+  list.classList.add('loading');
+  let data;
+  try { data = await lbFetch(LB.sort); } catch(e) { list.classList.remove('loading'); list.textContent = ''; list.append(lbEl('p', 'lb-empty', 'Le classement fait la sieste. Réessaie dans un instant.')); return; }
+  list.classList.remove('loading'); list.textContent = '';
+  const K = LB_KEYS.find(x => x.k === LB.sort);
+  if (!data.rows.length) list.append(lbEl('p', 'lb-empty', 'Personne n\'a encore signé. La place est chaude.'));
+  data.rows.forEach((r, i) => {
+    const mine = (r.pid && r.pid === LB.pid) || (r.id && r.id === LB.id);
+    const row = lbEl('div', 'lb-row' + (mine ? ' me' : '')); row.style.setProperty('--d', (i*45) + 'ms');
+    const who = lbEl('div', 'lb-who');
+    who.append(lbEl('b', '', lbClean(r.name, 20) || 'Anonyme'), lbEl('span', '', lbClean(r.agency, 32)));
+    const tag = lbEl('em', '', lbTitle(r));
+    const val = lbEl('div', 'lb-val'); val.append(lbEl('b', '', K.f(r[K.k] || 0)), lbEl('span', '', K.s));
+    const mini = lbEl('div', 'lb-mini');
+    const pl = (n, one, many) => n + ' ' + (n > 1 ? many : one);
+    mini.append(lbEl('span', '', pl(r.hits || 0, 'baffe', 'baffes')), lbEl('span', '', (r.skills || 0) + ' / 14 comp.'), lbEl('span', '', pl(r.saltos || 0, 'salto', 'saltos')));
+    if (r.transfos) mini.append(lbEl('span', '', pl(r.transfos, 'pétage de plomb', 'pétages de plomb')));
+    who.append(tag);
+    row.append(lbEl('div', 'lb-pos', String(i + 1)), who, val, mini);
+    list.append(row);
+  });
+  const T = data.totals || {};
+  foot.textContent = T.players ? `Ensemble : ${T.players.toLocaleString('fr-BE')} ${T.players > 1 ? 'clients' : 'client'}, ${(T.hits || 0).toLocaleString('fr-BE')} baffes, ${(T.saltos || 0).toLocaleString('fr-BE')} saltos, ${(T.transfos || 0).toLocaleString('fr-BE')} pétages de plomb. Le DA tient bon.` : '';
+  $('lbLocal').hidden = !data.local;
+}
+// --- pendant le jeu : invitation à signer quand le score le mérite ; une fois signé, la trace se met à jour toute seule ---
+LB.cache = null; LB.invites = 0; LB.lastInv = -1e9; LB.miles = [1500, 5000, 12000, 25000]; LB.sent = ''; LB.lastSync = 0; LB.rank = 0;
+async function lbRefreshCache(){ try { const d = await lbFetch('points'); LB.cache = d.rows || []; } catch(e) {} }
+function lbRankOf(pts){ const rows = (LB.cache || []).filter(r => !((r.pid && r.pid === LB.pid) || (r.id && r.id === LB.id))); return 1 + rows.filter(r => (r.points || 0) > pts).length; }
+let lbInvT = 0;
+function lbNotice(tag, tx, invite){
+  const c = $('lbInv'); $('lbInvTag').textContent = tag; $('lbInvTx').textContent = tx;
+  c.classList.toggle('info', !invite); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+  clearTimeout(lbInvT); lbInvT = setTimeout(() => { c.hidden = true; }, invite ? 9000 : 4200);
+  try { sfx.tada(); } catch(e) {}
+}
+function lbTick(){
+  if (!introDone || LB.open || showSk || rage || document.body.classList.contains('dark')) return;
+  const now = performance.now(), st = lbStats();
+  if (!LB.id) {
+    // pas encore signé : on le propose quand on entre dans le top 10, ou à certains paliers (3 fois max, jamais à moins d'une minute d'écart)
+    if (LB.invites >= 3 || now - LB.lastInv < 60000 || !LB.cache) return;
+    const rows = LB.cache, tenth = rows.length >= 10 ? (rows[9].points || 0) : 0, rank = lbRankOf(st.points);
+    let msg = null;
+    if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es le client n°1 du mur. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du mur des clients. Le n°1 de décembre gagne :`];
+    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `${st.points.toLocaleString('fr-BE')} points. Le n°1 de décembre gagne :`]; } }
+    if (msg) { LB.invites++; LB.lastInv = now; lbNotice(msg[0], msg[1], true); }
+    return;
+  }
+  // signé : mise à jour discrète dès que le score bouge (toutes les 12 s au plus)
+  const key = JSON.stringify(st);
+  if (key !== LB.sent && now - LB.lastSync > 12000 && !LB.busy) {
+    LB.sent = key; LB.lastSync = now; LB.busy = true;
+    lbSend({id: LB.id, name: LB.name, agency: LB.agency, email: LB.email || undefined, ...st}).then(async () => {
+      await lbRefreshCache(); const rank = lbRankOf(st.points);
+      if (LB.rank && rank < LB.rank && rank <= 10) lbNotice('Ça grimpe', rank === 1 ? 'Tu passes 1er du mur des clients !' : `Tu passes ${rank}e du mur des clients !`, false);
+      LB.rank = rank;
+    }).catch(() => {}).finally(() => { LB.busy = false; });
+  }
+}
+setInterval(lbTick, 1000);
+// en quittant la page : dernière mise à jour (serveur seulement ; corps JSON envoyé en text/plain par sendBeacon)
+addEventListener('pagehide', () => { if (LB.id && LB_API && navigator.sendBeacon) try { navigator.sendBeacon(LB_API + '/scores', JSON.stringify({id: LB.id, name: LB.name, agency: LB.agency, email: LB.email || undefined, ...lbStats()})); } catch(e) {} });
+setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
+setTimeout(lbRefreshCache, 3000);
+function lbOpen(){
+  const p = $('lb'); if (!p.hidden) return;
+  if (showSk) exitShow();
+  LB.open = true; p.hidden = false; $('lbBack').hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
+  $('lbName').value = LB.name; $('lbAgency').value = LB.agency; $('lbEmail').value = LB.email || '';
+  lbRenderMine(); lbRenderList(); try { woosh(0.5, 1); } catch(e) {}
+}
+function lbClose(){ if ($('lb').hidden) return; LB.open = false; $('lb').hidden = true; $('lbBack').hidden = true; }
+{
+  $('lbBtn').addEventListener('click', e => { e.stopPropagation(); lbOpen(); });
+  $('lbInvGo').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; lbOpen(); });
+  $('lbInvX').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; });
+  $('lbX').addEventListener('click', lbClose); $('lbBack').addEventListener('click', lbClose);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && LB.open) lbClose(); });
+  $('lbForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (LB.busy) return;
+    const name = lbClean($('lbName').value, 20), agency = lbClean($('lbAgency').value, 32);
+    if (!name) { $('lbName').focus(); $('lbFormNote').textContent = 'Il manque ton prénom.'; return; }
+    if (!agency) { $('lbAgency').focus(); $('lbFormNote').textContent = 'Et ton agence ? (« indé », ça marche aussi)'; return; }
+    const email = lbClean($('lbEmail').value, 80).toLowerCase();
+    if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { $('lbEmail').focus(); $('lbFormNote').textContent = 'Cet e-mail a l\'air bizarre. Vérifie-le (ou laisse-le vide).'; return; }
+    LB.busy = true; $('lbSign').disabled = true;
+    try {
+      const res = await lbSend({id: LB.id || undefined, name, agency, email: email || undefined, ...lbStats()});
+      LB.id = res.id || LB.id; LB.pid = res.pid || LB.pid || LB.id; LB.name = name; LB.agency = agency; LB.email = email; LB.sent = JSON.stringify(lbStats()); LB.lastSync = performance.now();
+      await lbRefreshCache(); LB.rank = lbRankOf(lbStats().points);
+      try { sessionStorage.setItem('ludo-lb-me', JSON.stringify({name, agency, email, id: LB.id, pid: LB.pid})); } catch(e) {}
+      try { sfx.tada(); } catch(e) {}
+      lbRenderMine(); await lbRenderList();
+    } catch(err) { $('lbFormNote').textContent = 'Raté, le serveur a pris une baffe. Réessaie.'; }
+    LB.busy = false; $('lbSign').disabled = false;
+  });
+  // depuis la fiche contact et la fin de partie : « laisser ma trace »
+  $('ctBack').insertAdjacentHTML('beforebegin', '<button type="button" id="ctLb">Gagnez 1 journée freelance gratuite</button>');
+  $('ctLb').addEventListener('click', () => { $('ctX').click(); setTimeout(lbOpen, 250); });
+}
+
+/* ================= infos légales : règlement du concours, confidentialité, cookies, mentions légales =================
+   À COMPLÉTER : les champs entre crochets ci-dessous (ils s'affichent surlignés en jaune tant qu'ils ne sont pas remplis). */
+const LEGAL = {
+  company: 'Sayki Studio SRL',
+  address: 'Route de Perwez 149, 5310 Aische-en-Refail, Belgique',
+  bce: 'numéro d\'entreprise (BCE) 0776.985.836',
+  vat: 'TVA BE 0776.985.836',
+  email: 'ludovic@sayki.studio',
+  phone: '+32 475 22 61 24',
+  site: 'sayki.studio',
+  court: 'arrondissement judiciaire de Namur',
+  prizeValue: '650 € HTVA',
+  period: 'du 1er décembre 2026 à 00:00 au 31 décembre 2026 à 23:59:59 (heure de Bruxelles)',
+  host: 'Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis), via son réseau européen',
+  music: 'musique créée avec Suno',
+  updated: '3 décembre 2026'
+};
+function legalHTML(){
+  const L = {}; for (const k in LEGAL) { const v = String(LEGAL[k]).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); L[k] = /^\[.*\]$/.test(LEGAL[k]) ? `<mark>${v}</mark>` : v; }
+  const ORG = `${L.company}, ${L.address}, ${L.bce}`;
+  return {
+  reglement: `
+<h4>Règlement du concours « Le mur des clients »</h4>
+<p class="lg-date">Version du ${L.updated}</p>
+<h5>1. Organisateur</h5>
+<p>Le concours est organisé par ${ORG} (ci-après « l'organisateur »). Contact : ${L.email}.</p>
+<h5>2. Nature du concours</h5>
+<p>Il s'agit d'un concours d'adresse gratuit, sans obligation d'achat. Le classement dépend des actions de chaque participant dans le jeu (gestes, lancers, figures, compétences débloquées). Ce n'est ni une loterie, ni un tirage au sort, ni un jeu de hasard au sens de la loi du 31 décembre 1851 sur les loteries et de la loi du 7 mai 1999 sur les jeux de hasard. Les rares éléments aléatoires du jeu (parades et esquives du personnage) sont accessoires et identiques pour tous les participants.</p>
+<p>La participation est entièrement gratuite. Seuls les frais habituels de connexion à Internet, propres à chaque participant, peuvent s'appliquer.</p>
+<h5>3. Qui peut participer ?</h5>
+<p>Toute personne physique âgée d'au moins 18 ans. Sont exclus : l'organisateur, ses collaborateurs et les membres de leur famille proche.</p>
+<p>Une même personne ne peut être désignée gagnante qu'une fois ; seul son meilleur score est pris en compte.</p>
+<h5>4. Comment participer ?</h5>
+<p>Jouer sur le site ${L.site}, puis ouvrir le classement (bouton « Classement » ou « Gagnez 1 journée freelance gratuite ») et indiquer un prénom, une agence (ou « indépendant ») et une adresse e-mail. L'e-mail est facultatif pour apparaître au classement, mais nécessaire pour pouvoir être désigné gagnant, puisqu'il sert à le prévenir. Le score se met ensuite à jour automatiquement pendant la partie.</p>
+<h5>5. Durée</h5>
+<p>Le concours se déroule ${L.period}. Les parties signées en dehors de cette période apparaissent au classement mais ne comptent pas pour le prix. Si l'organisateur décide d'organiser une nouvelle édition, ses dates seront annoncées sur le site et le présent règlement sera mis à jour.</p>
+<h5>6. Désignation du gagnant</h5>
+<p>Le gagnant est le participant éligible (article 3, e-mail renseigné) qui a enregistré le score le plus élevé pendant la durée du concours.</p>
+<p>En cas d'égalité, les participants sont départagés, dans l'ordre : par le plus grand nombre de compétences débloquées, puis par le plus grand nombre de saltos. Si l'égalité persiste, la journée est répartie à parts égales entre les ex æquo.</p>
+<p>L'organisateur vérifie la vraisemblance des scores (durée de jeu, cohérence des statistiques). Est exclu tout score obtenu de manière déloyale : script, robot, modification du code du site, manipulation des échanges avec le serveur, participations multiples sous des identités différentes ou toute autre fraude. Le prix revient alors au participant éligible suivant.</p>
+<h5>7. Le prix</h5>
+<p>Une (1) journée de prestation freelance (8 heures) réalisée par Ludovic, au choix du gagnant : direction artistique, accompagnement à l'intelligence artificielle (méthodes, formation) ou film (conception, pré-production). Valeur commerciale indicative : ${L.prizeValue}.</p>
+<p>La journée est réalisée à distance ou dans un lieu convenu en Belgique, à une date fixée d'un commun accord dans les 6 mois qui suivent l'annonce du gagnant. Elle peut bénéficier à l'entreprise ou à l'agence du gagnant. Le prix n'est ni échangeable, ni remboursable, ni convertible en argent. Ne sont pas compris : les frais de tiers (licences, crédits d'outils payants, achats de médias, déplacements à l'étranger).</p>
+<p>Le gagnant peut utiliser librement pour ses propres besoins les créations réalisées pendant la journée. L'organisateur peut les présenter dans son portfolio, sauf demande contraire du gagnant.</p>
+<h5>8. Annonce et contact</h5>
+<p>Le gagnant est prévenu par e-mail dans les 10 jours qui suivent la fin du concours. Sans réponse de sa part dans les 14 jours, le prix est attribué au participant éligible suivant. Avec son accord, son prénom et son agence peuvent être mentionnés sur le site comme gagnant du mois.</p>
+<h5>9. Données personnelles</h5>
+<p>Les données des participants sont traitées conformément à la <a href="#" data-lg="vie">politique de confidentialité</a>. L'e-mail sert uniquement à prévenir le gagnant : il n'est jamais affiché, jamais revendu et n'est utilisé pour aucun autre envoi.</p>
+<h5>10. Responsabilité</h5>
+<p>L'organisateur fait de son mieux pour assurer le bon fonctionnement du jeu et du classement, mais ne garantit pas l'absence d'interruptions, de bugs ou de pertes de données liées à Internet, au navigateur ou à l'appareil du participant. Sa responsabilité ne peut être engagée qu'en cas de faute grave ou intentionnelle de sa part.</p>
+<p>Pour un motif légitime (fraude, problème technique, cas de force majeure), l'organisateur peut modifier, suspendre ou arrêter le concours. Les modifications sont publiées sur le site et ne remettent pas en cause un prix déjà attribué.</p>
+<h5>11. Accès au règlement</h5>
+<p>Le présent règlement est consultable gratuitement à tout moment sur le site (lien « Règlement »). Une copie peut être obtenue gratuitement sur simple demande à ${L.email}.</p>
+<h5>12. Droit applicable et litiges</h5>
+<p>Le présent règlement est soumis au droit belge. En cas de question ou de réclamation, contactez d'abord ${L.email} : nous chercherons une solution à l'amiable. À défaut, les tribunaux de l'${L.court} sont compétents, sans préjudice des règles impératives qui protègent le consommateur.</p>`,
+
+  vie: `
+<h4>Politique de confidentialité</h4>
+<p class="lg-date">Version du ${L.updated}</p>
+<h5>Qui est responsable de vos données ?</h5>
+<p>${ORG}. Contact pour toute question sur vos données : ${L.email}.</p>
+<h5>Quelles données ?</h5>
+<ul>
+<li><b>Le jeu seul</b> : aucune donnée personnelle n'est collectée tant que vous ne vous inscrivez pas au classement. La progression de la partie reste dans votre navigateur, le temps de la visite (voir <a href="#" data-lg="cookies">cookies</a>).</li>
+<li><b>Le classement</b> : le prénom et l'agence que vous indiquez, vos statistiques de partie (score, baffes, compétences, saltos, plus long vol, « pétages de plomb », durée de jeu), un identifiant de partie aléatoire et la date.</li>
+<li><b>L'e-mail</b> (facultatif) : uniquement si vous voulez pouvoir être désigné gagnant.</li>
+<li><b>Données techniques</b> : comme tout site, l'hébergeur traite votre adresse IP et des informations de connexion pour afficher le site et le protéger contre les abus.</li>
+</ul>
+<h5>Pourquoi et sur quelle base ?</h5>
+<ul>
+<li>Afficher votre prénom, votre agence et votre score au classement : votre consentement (art. 6.1.a du RGPD), que vous donnez en vous inscrivant et que vous pouvez retirer à tout moment.</li>
+<li>Organiser le concours, vérifier les scores et prévenir le gagnant : l'exécution du <a href="#" data-lg="reglement">règlement</a> auquel vous participez (art. 6.1.b).</li>
+<li>Sécuriser le site et empêcher la triche : notre intérêt légitime (art. 6.1.f).</li>
+</ul>
+<p>Pas de prospection, pas de newsletter, pas de profilage, pas de publicité, pas de revente. Votre e-mail n'est jamais affiché.</p>
+<h5>Qui y a accès ?</h5>
+<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Cloudflare peut traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
+<h5>Combien de temps ?</h5>
+<ul>
+<li>Classement (prénom, agence, statistiques) : 12 mois après la fin du concours, puis suppression.</li>
+<li>E-mail des participants non gagnants : supprimé 30 jours après la désignation du gagnant.</li>
+<li>Données du gagnant : jusqu'à la réalisation du prix, puis 1 an comme preuve de l'attribution.</li>
+<li>Journaux techniques de l'hébergeur : quelques jours, selon ses durées standard.</li>
+</ul>
+<h5>Vos droits</h5>
+<p>Vous pouvez à tout moment demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, vous opposer au traitement, demander la portabilité ou retirer votre consentement, par simple e-mail à ${L.email}. Nous répondons dans un délai d'un mois.</p>
+<p>Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données : rue de la Presse 35, 1000 Bruxelles · contact@apd-gba.be · www.autoriteprotectiondonnees.be.</p>
+<h5>Mineurs</h5>
+<p>Le classement et le concours sont réservés aux personnes de 18 ans et plus.</p>`,
+
+  cookies: `
+<h4>Cookies et stockage</h4>
+<p class="lg-date">Version du ${L.updated}</p>
+<p>Ce site n'utilise <b>aucun cookie publicitaire</b>, <b>aucun outil de mesure d'audience</b> et <b>aucun traceur de réseau social</b>. C'est pourquoi il ne vous demande pas votre accord.</p>
+<h5>Ce qui est stocké dans votre navigateur</h5>
+<p>Pendant votre visite uniquement (stockage de session, effacé à la fermeture de l'onglet), et seulement ce qui est strictement nécessaire au jeu que vous avez lancé :</p>
+<ul>
+<li>la progression de la partie (score, compétences débloquées, étape du tutoriel) ;</li>
+<li>si vous vous inscrivez au classement : votre identifiant de partie, votre prénom, votre agence et votre e-mail, pour mettre votre score à jour pendant la partie.</li>
+</ul>
+<p>Ce stockage strictement nécessaire à un service que vous demandez est dispensé de consentement (article 129 de la loi du 13 juin 2005 relative aux communications électroniques).</p>
+<h5>Hébergement</h5>
+<p>Pour protéger le site contre les robots, l'hébergeur peut placer un cookie technique de sécurité (par exemple « __cf_bm », d'une durée de 30 minutes). Il est strictement nécessaire et ne sert pas à vous suivre.</p>
+<p>Les polices de caractères et les bibliothèques du site sont servies depuis le même serveur : aucune requête n'est envoyée à Google ou à d'autres services tiers pendant votre visite.</p>`,
+
+  mentions: `
+<h4>Mentions légales</h4>
+<p class="lg-date">Version du ${L.updated}</p>
+<p><b>Éditeur du site</b><br>${L.company}<br>${L.address}<br>${L.bce}<br>${L.vat}<br>E-mail : ${L.email}<br>Téléphone : ${L.phone}</p>
+<p><b>Responsable de la publication</b><br>Ludovic, fondateur et directeur artistique de Sayki Studio.</p>
+<p><b>Hébergement</b><br>${L.host}.</p>
+<p><b>Propriété intellectuelle</b><br>Le site, son personnage, ses textes, ses visuels, ses animations et ses sons sont protégés par le droit d'auteur. Toute reproduction ou réutilisation sans autorisation écrite est interdite. Musique : ${L.music}.</p>
+<p><b>Liens</b><br><a href="#" data-lg="reglement">Règlement du concours</a> · <a href="#" data-lg="vie">Confidentialité</a> · <a href="#" data-lg="cookies">Cookies</a></p>`
+  };
+}
+function legalOpen(tab){
+  const p = $('legal'), body = $('lgBody'), H = legalHTML();
+  tab = H[tab] ? tab : 'mentions';
+  body.innerHTML = H[tab]; body.scrollTop = 0;
+  for (const b of $('lgTabs').children) b.classList.toggle('on', b.dataset.lg === tab);
+  if (p.hidden) { p.hidden = false; $('lgBack').hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); }
+}
+function legalClose(){ $('legal').hidden = true; $('lgBack').hidden = true; }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-lg]'); if (!a) return;
+  e.preventDefault(); e.stopPropagation(); legalOpen(a.dataset.lg);
+});
+$('lgX').addEventListener('click', legalClose); $('lgBack').addEventListener('click', legalClose);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('legal').hidden) { legalClose(); e.stopImmediatePropagation(); } }, true);
+
 // le son se lance dès que possible : au chargement si le navigateur l'autorise, sinon au premier geste
 try { ac(); } catch(e) {}
 musicLoad();
 for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => { ac(); musicStart(); }, {passive:true});
 const sfx = {
   poke: () => tone('square', 620, 1250, 0.08, 0.05),
+  block: () => { noise(0.04, 0.32, 1800); tone('sine', 210, 70, 0.14, 0.14); tone('triangle', 700, 300, 0.05, 0.05); },
+  dodge: () => noise(0.22, 0.1, 2200),
+  crash: () => { noise(0.08, 0.28, 3200); tone('square', 260, 90, 0.12, 0.06); },
   slap: l => { noise(0.05 + 0.03*l, 0.14 + 0.16*l, 2600 + 400*l); tone('sine', 320, 110, 0.09, 0.04*l); if (l >= 2) tone('sine', 140, 45, 0.25, 0.1*l); },
   thud: v => { noise(0.22, Math.min(0.9, 0.25*v), 260); tone('sine', 90, 45, 0.18, Math.min(0.5, 0.12*v)); },
   whoosh: () => noise(0.35, 0.12, 1400),
@@ -1916,7 +2390,7 @@ LINES.feet = ['Merci.', 'Délicat, ça.', 'Pile sur ma marque.'];
 const smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3-2*t);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const angDiff = d => Math.atan2(Math.sin(d), Math.cos(d));
-const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion();
 const t1 = V(), t2 = V(), t3 = V(), tq = Q(), tq2 = Q(), qI = Q();
 
 /* ================= points du corps (pour la caméra, les bulles, les zones de prise) ================= */
@@ -2437,7 +2911,7 @@ function renderPose(){
 }
 /* prise : un point du corps est attaché à une main invisible */
 function attachGrab(i, point){
-  detachGrab();
+  detachGrab(); fallLet = false; acroWant = null;
   kinPos.copy(point); jr.Set(point.x, point.y, point.z);
   bi.SetPositionAndRotation(kinId, jr, jqI, Jolt.EActivation_Activate);
   // tronc ou tête : tenu fermement (il se redresse doucement, de face) ; bras et mains : simple point, le reste pend
@@ -2480,7 +2954,9 @@ function fadeTo(name, d=0.3){
   if (curAct) curAct.crossFadeTo(a, d, false);
   curAct = a;
 }
+let acroWant = null;
 function enterRag(newState){
+  if (acro) endAcro(); if (rage) endRage(); acroWant = null; fallLet = false; fallLuck = Math.random() < 0.9; fallThrown = false; fastUp = false; push = null;
   rag = true; state = newState; rw = 1; slideN = 0; perchT = 0; walkTo = null; sulk = null; idleT = -3; ev = null; poseLimb = null; landDip = 0; react = null; HD.fill(0); HDc.fill(0); hitAny = false;
   // pose cible des muscles : l'idle (tonus faible, il ne « joue » plus rien)
   for (const k of ['walk','agree','headShake','getup']) if (A[k]) A[k].stop();
@@ -2506,7 +2982,26 @@ function toAnim(then, start='idle'){
 }
 /* se relever : clip Mixamo « Getting Up » (départ à plat ventre) */
 let GU = null;
+const HAND_REST = {}, tq3 = Q(), HM = new THREE.Matrix4(), HM2 = new THREE.Matrix4();
+// oriente une main : doigts vers F, paume tournée vers N (monde), mélangé à la pose actuelle selon w
+function handOrient(pre, F, N, w){
+  const R0 = HAND_REST[pre]; if (!R0 || w < 0.001) return;
+  const f = R0.f, n = R0.n.clone().addScaledVector(R0.f, -R0.n.dot(R0.f)).normalize();
+  const Nt = N.clone().addScaledVector(F, -N.dot(F)).normalize();
+  HM.makeBasis(f, n, V().crossVectors(f, n)); HM2.makeBasis(F, Nt, V().crossVectors(F, Nt)).multiply(HM.transpose());
+  qAc.setFromRotationMatrix(HM2); BN[pre + 'Hand'].getWorldQuaternion(qB); setWorldQuat(BN[pre + 'Hand'], qB.slerp(qAc, w));
+}
 function measureGetup(){
+  actor.updateMatrixWorld(true);
+  // repère réel de chaque main (mesuré, pas supposé) : direction des doigts et normale de la paume, exprimées dans l'os de la main
+  for (const pre of ['Left', 'Right']) {
+    const H = BN[pre + 'Hand'], M1 = BN[pre + 'HandMiddle1'], M2 = BN[pre + 'HandMiddle2']; if (!M1 || !M2) continue;
+    const hq = H.getWorldQuaternion(Q()).invert();
+    const F = M2.getWorldPosition(V()).sub(H.getWorldPosition(V())).normalize();
+    const C = V(0, 0, 1).applyQuaternion(M1.getWorldQuaternion(Q()));
+    const N = V().crossVectors(C, V().subVectors(M2.getWorldPosition(V()), M1.getWorldPosition(V())).normalize()).normalize();
+    HAND_REST[pre] = {f: F.applyQuaternion(hq), n: N.applyQuaternion(hq)};
+  }
   for (const n of DRIVE) REST_BONE[n] = BN[n].getWorldPosition(V());
   REST_BONE.HeadTop_End = BN.HeadTop_End.getWorldPosition(V());
   if (!A.getup) return;
@@ -2534,7 +3029,7 @@ function startGetup(){
 }
 function getupDone(){
   actor.updateMatrixWorld(true); bonesToParticles(P); frame();
-  ox = P[9]; oz = P[11]; yaw = Math.atan2(-F.x[2], F.x[0]);
+  ox = P[9]; oz = P[11]; yaw = Math.atan2(-F.x[2], F.x[0]); homeX = ox;
   toAnim(null, 'idle');
 }
 const onRug = () => Math.abs(ox - rug.position.x) < RUG_W/2 - 0.05 && Math.abs(oz - rug.position.z) < RUG_D/2;
@@ -2578,6 +3073,22 @@ function fallLogic(){
     const hgt = maxH - PELY + 1; if (hgt > stats.rec) stats.rec = hgt;
     renderDisc(); maxH = pelY; dropSoft = false;
   }
+  // tombé dans les lettres : on le laisse en vrac (c'est drôle)
+  if (!fallLet) for (const i of [0, 1, 2, 3]) if (inLetterZone(bc[i*3], bc[i*3+1], bc[i*3+2])) fallLet = true;
+  // en vol : après un instant de « sac », il se reprend — salto et réception sur les pattes
+  if (!acro && !acroWant && acroOK() && fallT > 0.06) {
+    let low = 9; for (const b of BODIES) low = Math.min(low, bc[b.i*3+1] - b.r);
+    const pi = BY.pelvis.i, vy = blv[pi*3+1], y = bp[pi*3+1];
+    const g = 9.81*S.grav, T = (vy + Math.sqrt(Math.max(0, vy*vy + 2*g*(y - HIPY()))))/g;
+    // lâché droit et calmement : il se pose tout seul sur ses pieds (pas besoin de figure)
+    const soft = dropSoft && bodyUp(BY.chest, t3).y > 0.6;
+    // lancé plus haut que les lettres : après un court instant de « sac », il se reprend avant de toucher le sol (9 fois sur 10)
+    // il retombe sur les lettres : il s'y écrase (on le laisse en vrac)
+    const lx = bp[pi*3] + blv[pi*3]*T*0.92, lz = bp[pi*3+2] + blv[pi*3+2]*T*0.92;
+    // RÈGLE : dès que c'est toi qui l'as lancé ou lâché, il se réceptionne (9 fois sur 10) — sauf s'il va retomber sur les lettres
+    // (trébucher sur le tapis ou glisser quand le téléphone penche reste une vraie chute, c'est le gag)
+    if (fallThrown && fallLuck && !soft && low > 0.06 && T < 1.15 && !inLetterZone(lx, 0, lz) && ((fallT > 0.18 && vy < 1.5) || T < 0.45)) acroWant = {kind: 'air', T};
+  }
   // repos : tout le corps immobile
   let sp = 0; for (let i = 0; i < NP; i++) sp = Math.max(sp, speedOf(i));
   restT = sp < 0.35 ? restT + DT : 0;
@@ -2595,7 +3106,11 @@ function fallLogic(){
   perchT = perched && speedOf(0) < 0.8 ? perchT + DT : 0;
   if (perchT > 1.2) { unlockSkill('leadai'); perchT = -4.5 - Math.random()*3; if (bubbleT <= 0) say(null, pick(['Quelqu\'un peut m\'aider à descendre ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.', 'C\'est mon métier, je fais ce que je veux.', 'J\'ai le vertige…', 'On m\'oublie pas, hein ?'])); }
   if (perched) return;
-  if (!perched && S.auto && ((fallT > 1 && restT > 0.9) || fallT > 6)) tryGetUp();
+  if (!perched && S.auto) {
+    // au sol : il ne traîne pas, il se relève d'un coup de reins (kip-up) ; dans les lettres ou téléphone penché, comme avant
+    if (!fallLet && !(TILT.on && Math.abs(TILT.t) > 0.32) && !showSk) { if (((fallT > (fallThrown || fastUp ? 0.3 : 0.55) && restT > (fallThrown || fastUp ? 0.08 : 0.15)) || fallT > 2.5) && !acroWant && !acro) acroWant = {kind: 'kip'}; }
+    else if ((fallT > 1 && restT > 0.9) || fallT > 6) tryGetUp();
+  }
 }
 function landOnFeet(impact){
   const f = bodyFwd(BY.pelvis, t3);
@@ -2605,7 +3120,7 @@ function landOnFeet(impact){
   dropSoft = false;
   toAnim(null, 'idle'); blendDur = 0.3;
   landDip = clamp(0.05 + impact*0.03, 0.06, 0.2); landT = 0;
-  discover('feet'); if (impact > 2.3) { sfx.thud(impact*0.6); say('landFeet'); } else if (Math.random() < 0.5) say('feet');
+  homeX = ox; discover('feet'); if (impact > 2.3) { sfx.thud(impact*0.6); say('landFeet'); } else if (Math.random() < 0.5) say('feet');
   afterRise = null;
 }
 function tryGetUp(){
@@ -2676,6 +3191,16 @@ function ik2(upN, loN, endN, target, pole, keepEndQ){
   L.getWorldQuaternion(ikQ); ikQ2.setFromUnitVectors(t1.subVectors(ikC, ikB).normalize(), t2.subVectors(tgt, ikB).normalize()); setWorldQuat(L, ikQ.premultiply(ikQ2));
   if (endQ) setWorldQuat(E, endQ);
 }
+let push = null, fastUp = false;
+function startPush(point, dir, lvl, region){
+  const amt = {torso: [0, 0.12, 0.32, 0.62], head: [0, 0.08, 0.22, 0.45], arm: [0, 0.05, 0.14, 0.28], leg: [0, 0.05, 0.12, 0.2]}[region][lvl];
+  let dx = dir.x, dz = dir.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+  const tgt = V(clamp(ox + dx*amt, -3.2, 3.2), 0, clamp(oz + dz*amt*0.6, -0.8, 2.0)); clampStage(tgt);
+  // frappé sur le côté du corps : il pivote (coup à l'épaule = rotation)
+  BN.Hips.getWorldPosition(t1); const rx = point.x - t1.x, rz = point.z - t1.z, torque = rz*dx - rx*dz;
+  const spin = clamp(torque*3.2, -1, 1)*[0, 0.12, 0.35, 0.7][lvl];
+  push = {t: 0, d: 0.28 + 0.1*lvl, x0: ox, z0: oz, y0: yaw, dx: tgt.x - ox, dz: tgt.z - oz, dy: spin, hop: lvl === 3 ? 0.07 : 0, dip: [0, 0.02, 0.05, 0.09][lvl]};
+}
 function applyAdditive(fdt){
   // esquives : bond, accroupi, saut
   let lift = 0, drop = 0, lean = 0, tuck = 0, guard = 0;
@@ -2686,6 +3211,13 @@ function applyAdditive(fdt){
     else { const u = clamp(t/0.3, 0, 1); ox = ev.x0 + (ev.x1 - ev.x0)*smooth(u); oz = ev.z0 + (ev.z1 - ev.z0)*smooth(u); lift = 0.09*Math.sin(Math.PI*u); drop = 0.1*(1 - Math.abs(2*u - 1)); if (t > 0.45) ev = null; }
   }
   if (landDip > 0) { landT += fdt; drop = Math.max(drop, landDip*Math.sin(Math.PI*clamp(landT/0.45, 0, 1))); if (landT > 0.45) landDip = 0; }
+  if (push) {
+    push.t += fdt; const u = clamp(push.t/push.d, 0, 1), e = 1 - Math.pow(1 - u, 3);
+    ox = push.x0 + push.dx*e; oz = push.z0 + push.dz*e; yaw = push.y0 + push.dy*e;
+    lift = Math.max(lift, push.hop*Math.sin(Math.PI*clamp(push.t/0.32, 0, 1)));
+    drop = Math.max(drop, push.dip*Math.sin(Math.PI*u));
+    if (u >= 1) { homeX = ox; push = null; }
+  }
   actor.position.set(ox, lift, oz); actor.rotation.y = yaw;
   actor.updateMatrixWorld(true);
   const fwd = t3.set(Math.sin(yaw), 0, Math.cos(yaw)).clone(), side = V().set(Math.cos(yaw), 0, -Math.sin(yaw));
@@ -2723,7 +3255,7 @@ function applyAdditive(fdt){
 // il danse légèrement en permanence sur la musique quand il est debout tranquille (hors fiche compétence, qui a sa danse)
 let grooveW = 0;
 function applyGroove(fdt){
-  const want = !showSk && shw <= 0 && curAct === A.idle && !walkTo && !sulk && !ev && !poseLimb && !react && blendT >= 1 && sadT <= 0 && state === 'anim' ? 1 : 0;
+  const want = !showSk && !acro && !rage && shw <= 0 && curAct === A.idle && !walkTo && !sulk && !ev && !poseLimb && !react && blendT >= 1 && sadT <= 0 && state === 'anim' ? 1 : 0;
   grooveW += (want - grooveW)*Math.min(1, fdt*(want ? 1.5 : 6));
   if (grooveW < 0.01) return;
   const w = smooth(grooveW);
@@ -2773,7 +3305,7 @@ function tiltUpdate(fdt){
   }
   if (!rag && TILT.gSet !== 0 && ps) { jv.Set(0, -9.81*S.grav, 0); ps.SetGravity(jv); TILT.gSet = 0; }
   // trop penché trop longtemps : il perd l'équilibre et part du côté qui descend
-  const standing = !rag && state === 'anim' && !showSk && !walkTo && curAct !== A.getup;
+  const standing = !rag && state === 'anim' && !showSk && !acro && !rage && !walkTo && curAct !== A.getup;
   if (standing && Math.abs(TILT.t) > 0.5) TILT.over += fdt; else TILT.over = Math.max(0, TILT.over - fdt*2);
   if (standing && Math.abs(TILT.t) > 0.22 && !TILT.said && bubbleT <= 0) { TILT.said = true; say(null, pick(['Eh ! Tenez le téléphone droit !', 'Ça penche, là…', 'Je tiens, je tiens…'])); }
   if (standing && TILT.over > 0.35) {
@@ -2785,7 +3317,7 @@ function tiltUpdate(fdt){
 }
 // debout : il se penche vers le côté qui monte (il reste droit « dans le vrai monde »), bras écartés, puis il vacille
 function applyTilt(fdt){
-  TILT.w += ((TILT.on && !showSk && state === 'anim' && !rag ? 1 : 0) - TILT.w)*Math.min(1, fdt*5);
+  TILT.w += ((TILT.on && !showSk && !acro && !rage && state === 'anim' && !rag ? 1 : 0) - TILT.w)*Math.min(1, fdt*5);
   if (TILT.w < 0.01 || Math.abs(TILT.t) < 0.02) return;
   actor.updateMatrixWorld(true);
   const fwd = V().set(Math.sin(yaw), 0, Math.cos(yaw)), side = V().set(Math.cos(yaw), 0, -Math.sin(yaw));
@@ -2802,6 +3334,759 @@ function applyTilt(fdt){
   { const pole = fwd.clone().addScaledVector(UPV, 0.1); ik2('LeftUpLeg', 'LeftLeg', 'LeftFoot', feet.L, pole, true); ik2('RightUpLeg', 'RightLeg', 'RightFoot', feet.R, pole, true); }
   actor.updateMatrixWorld(true);
 }
+/* ===== combattant : dès le début, il est rusé et prêt à en découdre ===== */
+// il pare les coups lents et moyens ; seuls les gestes très rapides (ou les rafales) passent
+const DEF = {v: 9.0, p: 0.85, cd: 0.28};
+const jstat = {n: 0, hits: 0};
+let homeX = 0;   // là où il s'est posé : il garde sa place (pas de retour au centre)
+let blockCD = 0, block = null, guardW = 0, steal = null, knock = null, stepCD = 0, lurkT = 0, blocksInRow = 0, stealCD = 0;
+let lastPtr = {x: innerWidth/2, y: innerHeight/2, mouse: false};
+const vcur = {on: false, ox: 0, oy: 0}, realPtr = {x: innerWidth/2, y: innerHeight/2};   // curseur « déplacé » : il a été jeté ailleurs, il bouge avec ta main mais depuis là-bas
+function tryBlock(point, speed, part, dir){
+  const spamming = performance.now() < spamT;   // rafale de clics ou de coups : il pare tout
+  if (state !== 'anim' || showSk || (blockCD > 0 && !spamming) || (ev && ev.type !== 'step' && !spamming) || sulk || curAct === A.getup || curAct === A.walk) return false;
+  if (!spamming && (speed >= DEF.v || Math.random() > DEF.p)) { blocksInRow = 0; return false; }
+  blockCD = DEF.cd; blocksInRow++; jstat.n++;
+  const reg = regionOf(PART_IDX[part]), dirv = dir;
+  // il lit le coup : la tête → il se baisse ; les jambes → il saute ; le buste → il pare ou recule
+  if ((reg === 'head' || reg === 'leg') && Math.random() < 0.75 && !spamming) {
+    ev = null; startEvade(reg === 'head' ? 'duck' : 'jump', 1, true); evadeCD = 0.5;
+    hitStop = Math.max(hitStop, 0.05); knockCursor(dirv, 0.8); sfx.dodge();
+    return true;
+  }
+  BN.Hips.getWorldPosition(t1);
+  const side = t2.set(Math.cos(yaw), 0, -Math.sin(yaw)), sg = t3.subVectors(point, t1).dot(side) >= 0 ? 1 : -1;
+  const tgt = point.clone(); camera.getWorldPosition(t3); tgt.lerp(t3, 0.07);
+  BN.Spine2.getWorldPosition(t1); tgt.y = clamp(tgt.y, t1.y - 0.35, t1.y + 0.45);
+  const out = V().subVectors(tgt, t1).setY(0).normalize();
+  block = {t: 0, sg, tgt, out: tgt.clone().addScaledVector(out, 0.32).addScaledVector(UPV, 0.08)};
+  // pas de texte : le bloc se sent — arrêt sur image, claquement mat, la souris rebondit en arrière
+  sfx.block(); hitStop = Math.max(hitStop, 0.08); shakeCam = Math.max(shakeCam, 0.012);
+  { const rg = rings[ringI++ % rings.length]; rg.s.position.copy(tgt); rg.s.visible = true; rg.t = 0; rg.max = 0.3; }
+  camPunch.copy(camera.position).sub(tgt).setY(0).normalize().multiplyScalar(0.03);
+  // deux parades d'affilée : il en a assez, il attrape ta souris et la balance
+  if (lastPtr.mouse && !steal && !vcur.on && stealCD <= 0 && blocksInRow >= 2 && Math.random() < 0.45) { blocksInRow = 0; stealCursor(sg); }
+  else knockCursor(dirv, 1);
+  if (bubbleT <= 0 && Math.random() < 0.2) say(null, pick(['Trop lent.', 'Je t\'ai vu venir.', 'Essaie encore.', 'Prévisible.', 'Non.']));
+  return true;
+}
+// coup paré : la flèche rebondit en arrière d'un coup sec (la résistance se sent dans la main)
+function knockCursor(dir3, amt){
+  if (!lastPtr.mouse || steal) return;
+  let dx = dir3.x, dy = -dir3.y; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+  knock = {t0: performance.now(), dx: -dx*140*amt, dy: -dy*140*amt};
+  $('fakeCur').hidden = false; document.body.classList.add('nocur');
+}
+// il attrape la flèche et la jette : elle s'écrase contre un bord de l'écran… et y reste
+function stealCursor(sg, blast){
+  if (steal) return;
+  knock = null; vcur.on = false; stealCD = 7;
+  const fromLeft = lastPtr.x < innerWidth/2;
+  let to = [fromLeft ? innerWidth - 14 : 2, innerHeight*(0.18 + Math.random()*0.5)], edge = fromLeft ? 'R' : 'L', from = null;
+  if (blast) {
+    // soufflée par l'énergie : elle part tout droit, à l'opposé de lui, jusqu'au bord
+    const [cx, cy] = toScreen(P[9], P[10] + 0.35, P[11]);
+    let dx = lastPtr.x - cx, dy = lastPtr.y - cy; const l = Math.hypot(dx, dy);
+    if (l < 8) { const a = Math.random()*Math.PI*2; dx = Math.cos(a); dy = Math.sin(a); } else { dx /= l; dy /= l; }
+    const x0 = lastPtr.x, y0 = lastPtr.y, X0 = 2, X1 = innerWidth - 14, Y0 = 2, Y1 = innerHeight - 20;
+    const tx = dx > 0.001 ? (X1 - x0)/dx : dx < -0.001 ? (X0 - x0)/dx : 1e9, ty = dy > 0.001 ? (Y1 - y0)/dy : dy < -0.001 ? (Y0 - y0)/dy : 1e9, tt = Math.max(0, Math.min(tx, ty));
+    to = [clamp(x0 + dx*tt, X0, X1), clamp(y0 + dy*tt, Y0, Y1)]; edge = tx < ty ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'B' : 'T'); from = [x0, y0];
+  }
+  steal = {t0: performance.now(), sg, to, right: edge === 'R', edge, from, blast: !!blast, hit: false};
+  $('fakeCur').hidden = false; document.body.classList.add('nocur');
+  if (!blast) say(null, pick(['Confisquée.', 'Va la chercher.', 'Elle est où, ta souris ?', 'Hop.', 'Pas touche.']));
+}
+function placeFake(x, y, rot, sx, sy){ $('fakeCur').style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(rot || 0).toFixed(0)}deg) scale(${(sx || 1).toFixed(2)}, ${(sy || 1).toFixed(2)})`; }
+function vcurOff(){ if (!vcur.on) return; vcur.on = false; if (!knock && !steal) { $('fakeCur').hidden = true; document.body.classList.remove('nocur'); } }
+function judoTick(fdt){
+  blockCD = Math.max(0, blockCD - fdt); stealCD = Math.max(0, stealCD - fdt); stepCD = Math.max(0, stepCD - fdt);
+  if (block) { block.t += fdt; if (block.t > 0.45) block = null; }
+  // toujours en garde dès que tu es là : il te suit, il est prêt
+  rageCD = Math.max(0, rageCD - fdt);
+  if (rageQ && state === 'anim' && !acro && !rage && !showSk && !dragging) startRage();
+  const engaged = state === 'anim' && !acro && !rage && !showSk && !dragging && !sulk && curAct !== A.getup && curAct !== A.walk && ptrIn;
+  guardW += ((engaged ? (cursorNear ? 1 : 0.55) : 0) - guardW)*Math.min(1, fdt*6);
+  // pas chassés de crabe : il se replace face à ta main (sans jamais quitter sa marque de plus de 30 cm)
+  if (engaged && !ev && !walkTo && stepCD <= 0 && !hitAny) {
+    const tx = clamp(homeX + clamp((lookPt.x - homeX)*0.22, -0.3, 0.3), -3.2, 3.2);
+    if (Math.abs(tx - ox) > 0.13) { ev = {type: 'step', t: 0, x0: ox, z0: oz, x1: tx, z1: oz}; stepCD = 0.45 + Math.random()*0.3; }
+  }
+  // tu restes lentement près de lui : il te prend la souris
+  if (engaged && lastPtr.mouse && !steal && !vcur.on && stealCD <= 0 && cursorNear) {
+    const [hx, hy] = toScreen(P[6], P[7], P[8]);
+    if (Math.hypot(lastPtr.x - hx, lastPtr.y - hy) < 170 && performance.now() - lastPtrMove > 0) lurkT += fdt; else lurkT = Math.max(0, lurkT - fdt*2);
+    if (lurkT > 1.5) { lurkT = 0; const hip = toScreen(P[9], P[10], P[11]); stealCursor(lastPtr.x > hip[0] ? -1 : 1); }
+  } else lurkT = 0;
+  // rebond de la souris après un coup paré
+  if (knock && !steal) {
+    const t = (performance.now() - knock.t0)/1000, k = t < 0.05 ? t/0.05 : Math.exp(-(t - 0.05)*9);
+    placeFake(lastPtr.x + knock.dx*k, lastPtr.y + knock.dy*k, (knock.dx > 0 ? 1 : -1)*k*30);
+    if (t > 0.45) { knock = null; if (!vcur.on) { $('fakeCur').hidden = true; document.body.classList.remove('nocur'); } }
+  }
+  if (steal) {
+    const t = (performance.now() - steal.t0)/1000;
+    const hand = BN[steal.sg > 0 ? 'LeftHand' : 'RightHand'].getWorldPosition(t1), [hx, hy] = toScreen(hand.x, hand.y, hand.z);
+    const h0 = steal.blast ? 0 : 0.16, cs = h0 + (steal.blast ? 0.17 : 0.2);
+    if (t < h0) placeFake(hx, hy, -25 + Math.sin(t*60)*12);                                     // arrachée, dans sa main
+    else if (t < cs) {                                                                           // jetée (ou soufflée), très vite
+      const u = (t - h0)/(cs - h0), e = steal.blast ? 1 - Math.pow(1 - u, 3) : u*u, fx = steal.from ? steal.from[0] : hx, fy = steal.from ? steal.from[1] : hy;
+      placeFake(fx + (steal.to[0] - fx)*e, fy + (steal.to[1] - fy)*e - (steal.blast ? 0 : Math.sin(Math.PI*u)*40), u*(steal.blast ? 1080 : 900)*(steal.right ? 1 : -1));
+    } else {
+      if (!steal.hit) { steal.hit = true; sfx.crash(); shakeCam = Math.max(shakeCam, 0.02); }
+      const v = (t - cs)/0.22, sq = v < 1 ? 1 - Math.sin(Math.PI*v)*0.45 : 1, vert = steal.edge === 'T' || steal.edge === 'B';   // écrasée contre le bord
+      placeFake(steal.to[0], steal.to[1], steal.edge === 'R' ? 90 : steal.edge === 'L' ? -90 : steal.edge === 'B' ? 180 : 0, vert ? 2 - sq : sq, vert ? sq : 2 - sq);
+      if (t > cs + 0.24) { vcur.on = true; vcur.ox = steal.to[0] - realPtr.x; vcur.oy = steal.to[1] - realPtr.y; lastPtr.x = steal.to[0]; lastPtr.y = steal.to[1]; steal = null; placeFake(lastPtr.x, lastPtr.y, 0); }
+    }
+  }
+}
+let lastPtrMove = 0;
+// la souris déplacée suit tes mouvements depuis l'endroit où elle a atterri (comme si tu l'avais vraiment là-bas)
+for (const type of ['pointermove', 'pointerdown', 'pointerup']) addEventListener(type, e => {
+  if (e.pointerType !== 'mouse') return;
+  if (type === 'pointermove') lastPtrMove = performance.now();
+  const mv = Math.hypot(e.clientX - realPtr.x, e.clientY - realPtr.y);
+  realPtr.x = e.clientX; realPtr.y = e.clientY;
+  if (!vcur.on) return;
+  if (e.target !== canvas) { vcurOff(); return; }            // retour sur l'interface : on te rend ta vraie flèche
+  // la flèche « déplacée » revient vers ta main à mesure que tu bouges (jamais de mur invisible) ;
+  // ta vraie souris bute contre un bord de l'écran : elle revient d'un coup
+  if (type === 'pointermove') {
+    const atEdge = e.clientX < 6 || e.clientY < 6 || e.clientX > innerWidth - 6 || e.clientY > innerHeight - 6;
+    const k = Math.exp(-mv/320)*(atEdge ? 0.7 : 1); vcur.ox *= k; vcur.oy *= k;
+  }
+  let x = e.clientX + vcur.ox, y = e.clientY + vcur.oy;
+  const cx = clamp(x, 2, innerWidth - 14), cy = clamp(y, 2, innerHeight - 20);
+  vcur.ox += cx - x; vcur.oy += cy - y; x = cx; y = cy;       // contre le bord, elle bute : ta main la ramène peu à peu
+  if (Math.abs(vcur.ox) < 2 && Math.abs(vcur.oy) < 2) { vcurOff(); return; }
+  Object.defineProperty(e, 'clientX', {value: x}); Object.defineProperty(e, 'clientY', {value: y});
+  if (!knock) placeFake(x, y, 0);
+}, {capture: true});
+document.addEventListener('mouseleave', vcurOff);
+// garde haute, appuis fléchis, bassin tourné vers toi ; main qui intercepte et rejette le coup
+function applyJudo(fdt){
+  if (acro || rage) return;
+  if (guardW < 0.01 && !block) return;
+  if (state !== 'anim' || rag) return;
+  actor.updateMatrixWorld(true);
+  const fwd = V().set(Math.sin(yaw), 0, Math.cos(yaw)), side = V().set(Math.cos(yaw), 0, -Math.sin(yaw));
+  const feet = {L: BN.LeftFoot.getWorldPosition(V()), R: BN.RightFoot.getWorldPosition(V())};
+  { // posture de combat : bassin un peu plus bas, buste orienté vers la souris
+    BN.Hips.getWorldPosition(t1); t1.y -= 0.045*guardW; BN.Hips.parent.worldToLocal(t1); BN.Hips.position.copy(t1); BN.Hips.updateMatrixWorld(true);
+    const a = Math.atan2(lookS.x - ox, lookS.z - oz) - yaw, ya = Math.atan2(Math.sin(a), Math.cos(a));
+    addRot('Hips', UPV, clamp(ya*0.3, -0.35, 0.35)*guardW); addRot('Spine1', fwd, 0); actor.updateMatrixWorld(true);
+  }
+  addRot('Spine2', side, 0.07*guardW); addRot('Neck', side, 0.17*guardW); actor.updateMatrixWorld(true);   // menton rentré, tête en avant : il te fixe
+  const ch = BN.Spine2.getWorldPosition(V());
+  if (block) { const b = block.t, k = b < 0.07 ? b/0.07 : 1 - smooth((b - 0.2)/0.25); addRot('Spine1', UPV, block.sg*0.32*k); addRot('Spine2', UPV, block.sg*0.22*k); addRot('Spine1', side, -0.12*k); actor.updateMatrixWorld(true); }
+  for (const sg of [1, -1]) {
+    const pre = sg > 0 ? 'Left' : 'Right', hand = BN[pre + 'Hand'].getWorldPosition(V());
+    const gT = ch.clone().addScaledVector(side, sg*0.17).addScaledVector(UPV, -0.06 + (sg > 0 ? 0.06 : 0)).addScaledVector(fwd, 0.3 + (sg > 0 ? 0.08 : 0));
+    let tgt = hand.clone().lerp(gT, guardW), w = guardW;
+    if (block && block.sg === sg) {
+      const b = block.t, k = b < 0.07 ? smooth(b/0.07) : 1 - smooth((b - 0.26)/0.2), sw = b < 0.07 ? 0 : b < 0.2 ? smooth((b - 0.07)/0.13) : 1;
+      tgt.lerp(block.tgt.clone().lerp(block.out, sw), k); w = Math.max(w, k);
+    }
+    if (steal && steal.sg === sg && (performance.now() - steal.t0) < 400) {   // le bras qui lance
+      const u = (performance.now() - steal.t0)/400; tgt.lerp(ch.clone().addScaledVector(side, sg*0.45).addScaledVector(UPV, 0.25 + 0.2*Math.sin(Math.PI*u)).addScaledVector(fwd, 0.2), Math.sin(Math.PI*u)); w = 1;
+    }
+    if (w < 0.01) continue;
+    const pole = side.clone().multiplyScalar(sg*0.7).addScaledVector(UPV, -1).addScaledVector(fwd, -0.2);
+    ik2(pre + 'Arm', pre + 'ForeArm', pre + 'Hand', tgt, pole, false);
+    // la main tenue droite, dans le prolongement de l'avant-bras : doigts vers l'avant et le haut, paume tournée vers l'intérieur
+  }
+  const pole = fwd.clone().addScaledVector(UPV, 0.1);
+  ik2('LeftUpLeg', 'LeftLeg', 'LeftFoot', feet.L, pole, true); ik2('RightUpLeg', 'RightLeg', 'RightFoot', feet.R, pole, true);
+  actor.updateMatrixWorld(true);
+}
+/* ===== acrobate : quoi qu'on lui fasse, il retombe sur ses pattes — avec style ===== */
+// on peut encore le balancer comme un sac (c'est drôle), mais il se récupère toujours : salto, vrille, réception de super-héros
+let acro = null, acroLast = '', fallLet = false, fallLuck = true, fallThrown = false;
+// au-dessus de la hauteur des lettres, il se réceptionne (9 fois sur 10) ; plus bas, il s'étale comme un sac
+const ACRO_H = () => Math.max(nameLayout ? nameLayout.top : 1.6, 1.45);
+const qAc = Q(), qYw = Q(), acA = V(), acB = V(), acC = V();
+const inLetterZone = (x, y, z) => !!nameLayout && Math.abs(x) < nameLayout.wTot/2 + 0.3 && z < NAME_Z + nameLayout.D/2 + nameLayout.fz + 0.45 && y < nameLayout.top + 0.8;
+const HIPY = () => (REST_BONE.Hips ? REST_BONE.Hips.y : PELY);
+// doigts : poing serré, index tendu (le « non non non »)
+const FING = {}, FN = ['Index', 'Middle', 'Ring', 'Pinky', 'Thumb'];
+let fingW = {L: 0, R: 0}, fingPt = {L: 0, R: 0};
+function initFingers(){
+  if (FING.ok) return; FING.ok = true;
+  actor.updateMatrixWorld(true);
+  for (const sd of ['Left', 'Right']) {
+    const i1 = BN[sd + 'HandIndex1'], p1 = BN[sd + 'HandPinky1'], m1 = BN[sd + 'HandMiddle1'], m2 = BN[sd + 'HandMiddle2'], h = BN[sd + 'Hand'];
+    if (!i1 || !p1 || !m1 || !m2) continue;
+    const across = i1.getWorldPosition(V()).sub(p1.getWorldPosition(V())).normalize();
+    const F = m2.getWorldPosition(V()).sub(m1.getWorldPosition(V())).normalize();
+    let pn = V().crossVectors(F, across).normalize();
+    // bras le long du corps : la paume regarde la cuisse
+    const hx = h.getWorldPosition(V()).x - actor.position.x; if (pn.x*Math.sign(hx) > 0) pn.negate();
+    for (const f of FN) for (const k of [1, 2, 3]) {
+      const b = BN[sd + 'Hand' + f + k];
+      if (!b) continue;
+      let dir = F.clone();
+      const nx = BN[sd + 'Hand' + f + (k + 1)] || b.children[0];
+      if (nx) { dir = nx.getWorldPosition(V()).sub(b.getWorldPosition(V())); if (dir.lengthSq() > 1e-8) dir.normalize(); else dir = F.clone(); }
+      const ax = V().crossVectors(dir, pn).normalize();
+      if (f === 'Thumb') ax.copy(V().crossVectors(dir, pn).add(across.clone().multiplyScalar(0.3))).normalize();
+      FING[sd + f + k] = {b, rest: b.quaternion.clone(), ax: ax.applyQuaternion(b.getWorldQuaternion(Q()).invert())};
+    }
+  }
+}
+// sur ce squelette, les doigts se replient autour de leur axe local Z (vérifié à l'image, mains gauche et droite)
+const FAX = new THREE.Vector3(0, 0, 1);
+const CURL = {Index: [1.25, 1.5, 1.0], Middle: [1.35, 1.55, 1.0], Ring: [1.4, 1.5, 1.0], Pinky: [1.45, 1.4, 1.0], Thumb: [0.35, 0.55, 0.5]};
+function applyFingers(){
+  fingW.L = fingW.R = 0; fingPt.L = fingPt.R = 0;   // les doigts restent ceux de l'animation
+  for (const sd of ['L', 'R']) {
+    const w = fingW[sd], pt = fingPt[sd], side = sd === 'L' ? 'Left' : 'Right';
+    if (w < 0.002 && !FING['w' + sd]) continue;
+    FING['w' + sd] = w >= 0.002;
+    for (const f of FN) for (const k of [1, 2, 3]) {
+      const F = FING[side + f + k]; if (!F) continue;
+      const a = CURL[f][k - 1]*w*(f === 'Index' ? 1 - pt : 1);
+      F.b.quaternion.copy(F.rest); if (a > 1e-4) F.b.quaternion.multiply(qAc.setFromAxisAngle(FAX, a));
+    }
+  }
+}
+function acroOK(){
+  return S.auto && !fallLet && !(TILT.on && Math.abs(TILT.t) > 0.15) && !showSk;
+}
+function startAcro(kind, T){
+  initFingers();
+  const g = 9.81*S.grav, pi = BY.pelvis.i;
+  rw = 1; renderPose(); bonesToParticles(P);
+  const p0 = BN.Hips.getWorldPosition(V()), yl = HIPY();
+  let vy = blv[pi*3 + 1], vx = blv[pi*3], vz = blv[pi*3 + 2];
+  if (kind === 'kip') { T = 0.5 + Math.random()*0.08; vy = (yl - p0.y + g*T*T/2)/T; vx = vz = 0; }
+  else if (T < 0.36) { T = 0.36; vy = (yl - p0.y + g*T*T/2)/T; }   // trop près du sol : il se donne un coup de reins
+  // point de réception : dans le champ, jamais dans les lettres
+  const p1 = V(p0.x + vx*T*0.92, 0, p0.z + vz*T*0.92);
+  p1.x = clamp(p1.x, -3.2, 3.2); p1.z = clamp(p1.z, -0.8, 2.0); clampStage(p1);
+  if (inLetterZone(p1.x, 0, p1.z)) p1.z = NAME_Z + nameLayout.D/2 + nameLayout.fz + 0.5;
+  // il atterrit face à toi
+  camera.getWorldPosition(acA);
+  const yawF = clamp(Math.atan2(acA.x - p1.x, acA.z - p1.z)*0.6, -0.5, 0.5) + (Math.random() - 0.5)*0.3;
+  // figure : salto (dans le sens où il tourne déjà), vrille, ou salto vrillé ; kip-up au sol (parfois avec une pirouette)
+  const side = V().set(Math.cos(yawF), 0, -Math.sin(yawF));
+  const spinS = bav[BY.chest.i*3]*side.x + bav[BY.chest.i*3 + 2]*side.z;
+  let fig, turns = 1, axis;
+  if (kind === 'kip') { fig = pick(['kip', 'kip', 'kipSpin', 'kipFlip']); turns = fig === 'kip' ? 0 : 1; axis = fig === 'kipSpin' ? UPV.clone() : side.clone(); }
+  else { fig = T < 0.45 ? 'flip' : pick(['flip', 'flip', 'cork', 'twist']); axis = fig === 'twist' ? UPV.clone() : fig === 'cork' ? side.clone().addScaledVector(UPV, 0.9).normalize() : side.clone(); if (T > 0.95 && fig === 'flip') turns = 2; }
+  const dir = Math.abs(spinS) > 1.5 ? Math.sign(spinS) : (Math.random() < 0.6 ? -1 : 1);
+  // réception
+  let land = kind === 'kip' ? 'light' : pick(['hero', 'spider', 'cat', 'hero', 'spider'].filter(s => s !== acroLast));
+  if (false && window.__acroF) { if (window.__acroF.land) land = window.__acroF.land; if (window.__acroF.fig) { fig = window.__acroF.fig; axis = fig === 'twist' || fig === 'kipSpin' ? UPV.clone() : fig === 'cork' ? side.clone().addScaledVector(UPV, 0.9).normalize() : side.clone(); turns = fig === 'kip' ? 0 : 1; } }
+  acroLast = land;
+  afterRise = null; walkTo = null; sulk = null; ev = null; poseLimb = null; react = null;
+  ox = p1.x; oz = p1.z; yaw = yawF;
+  toAnim(null, 'idle');
+  pinW = 1; rw = 0; HD.fill(0); HDc.fill(0); hitAny = false; guardW = 0; lookW = 0; blendDur = clamp(T*0.65, 0.22, 0.55);
+  acro = {s0: air.saltos, kind, ph: 'air', t: 0, T, p0, vy, g, p1, axis, dir, turns, fig, land, fl: pick(['dust', 'neck', 'beckon', 'dust', 'neck', 'none']), maxH: Math.max(maxH, p0.y), side};
+  sfx.whoosh();
+}
+function endAcro(){
+  if (!acro) return;
+  acro = null; fingW.L = fingW.R = 0; fingPt.L = fingPt.R = 0;
+  actor.quaternion.setFromAxisAngle(UPV, yaw);
+}
+// pendant le vol, un coup le remet en mode « sac » (pour jongler)
+function acroToRag(){ endAcro(); enterRag('fall'); fallT = 0.4; fallThrown = true; }
+const LAND = {hero: {D: 0.5, H: 0.85, R: 0.45}, spider: {D: 0.52, H: 0.7, R: 0.38}, cat: {D: 0.3, H: 0.2, R: 0.32}, light: {D: 0.24, H: 0.12, R: 0.28}};
+function applyAcro(fdt){
+  if (!acro) return;
+  if (showSk || state !== 'anim') { endAcro(); return; }
+  const A_ = acro; A_.t += fdt;
+  qYw.setFromAxisAngle(UPV, yaw);
+  const fwd = V().set(Math.sin(yaw), 0, Math.cos(yaw)), side = V().set(Math.cos(yaw), 0, -Math.sin(yaw));
+  if (A_.ph === 'air') {
+    const t = Math.min(A_.t, A_.T), u = t/A_.T;
+    const px = A_.p0.x + (A_.p1.x - A_.p0.x)*u, pz = A_.p0.z + (A_.p1.z - A_.p0.z)*u, py = A_.p0.y + A_.vy*t - A_.g*t*t/2;
+    A_.maxH = Math.max(A_.maxH, py);
+    const ur = clamp(u/0.82, 0, 1), ang = A_.dir*Math.PI*2*A_.turns*(ur*ur*(3 - 2*ur));
+    actor.quaternion.copy(qAc.setFromAxisAngle(A_.axis, ang)).multiply(qYw);
+    actor.position.set(px, 0, pz); actor.updateMatrixWorld(true);
+    // groupé : genoux à la poitrine, bras qui serrent ; les jambes se déplient pour se réceptionner
+    const tk = smooth(u/0.2)*(1 - smooth((u - 0.7)/0.25)), spread = smooth((u - 0.6)/0.3);
+    const sW = acB.set(1, 0, 0).applyQuaternion(actor.quaternion), fW = acC.set(0, 0, 1).applyQuaternion(actor.quaternion);
+    addRot('LeftUpLeg', sW, -1.75*tk); addRot('RightUpLeg', sW, -1.65*tk);
+    addRot('LeftLeg', sW, 2.2*tk); addRot('RightLeg', sW, 2.3*tk);
+    addRot('Spine', sW, 0.25*tk); addRot('Spine1', sW, 0.2*tk); addRot('Neck', sW, 0.3*tk);
+    addRot('LeftArm', sW, -1.0*tk); addRot('RightArm', sW, -1.0*tk); addRot('LeftForeArm', sW, -1.3*tk); addRot('RightForeArm', sW, -1.3*tk);
+    addRot('LeftArm', fW, 1.0*spread); addRot('RightArm', fW, -1.0*spread);
+    fingW.L = fingW.R = tk;
+    actor.updateMatrixWorld(true);
+    BN.Hips.getWorldPosition(acA);
+    actor.position.x += px - acA.x; actor.position.y += py - acA.y; actor.position.z += pz - acA.z; actor.updateMatrixWorld(true);
+    if (A_.t >= A_.T) {
+      // contact
+      A_.ph = 'land'; A_.t = 0;
+      if (A_.turns >= 1 && air.saltos === A_.s0) awardSalto();
+      const L = LAND[A_.land], big = A_.land === 'hero' || A_.land === 'spider';
+      crash(ox, oz, big ? 4.2 : 2); sfx.thud(big ? 5 : 2.5);
+      if (A_.land === 'hero') { tone('sine', 70, 28, 0.5, 0.35); shakeCam = Math.max(shakeCam, 0.07); hitStop = Math.max(hitStop, 0.06); }
+      if (A_.maxH > PELY + 0.9) discover('throw');
+      const hgt = A_.maxH - PELY + 1; if (hgt > stats.rec) stats.rec = hgt; renderDisc();
+      if (bubbleT <= 0 && Math.random() < 0.45) say(null, pick(A_.kind === 'kip' ? ['Même pas mal.', 'Next.', 'C\'est tout ?', 'Hop.'] : ['Atterrissage validé.', 'Même pas décoiffé.', 'Je retombe toujours sur mes pattes.', 'Dix sur dix, le jury.', 'Le client a validé.', 'Trop facile.']));
+    }
+    return;
+  }
+  actor.quaternion.copy(qYw);
+  const L = LAND[A_.land], tau = A_.t;
+  // pirouette du chat en se relevant
+  if (A_.land === 'cat' && tau > L.H) { const s = smooth((tau - L.H)/(L.R + 0.15)); actor.quaternion.copy(qAc.setFromAxisAngle(UPV, yaw + Math.PI*2*s*A_.dir)); }
+  actor.position.set(ox, 0, oz); actor.updateMatrixWorld(true);
+  if (A_.ph === 'land') {
+    const d0 = tau < 0.09 ? 1 - Math.pow(1 - tau/0.09, 2) : tau < L.H ? 1 : 1 - smooth((tau - L.H)/L.R);
+    const W = clamp(d0, 0, 1), drop = L.D*W;
+    const fq = A_.land === 'cat' && tau > L.H ? actor.quaternion : qYw;
+    const fwd2 = V().set(0, 0, 1).applyQuaternion(fq), side2 = V().set(1, 0, 0).applyQuaternion(fq);
+    const root = V(ox, 0, oz), feet = {L: BN.LeftFoot.getWorldPosition(V()), R: BN.RightFoot.getWorldPosition(V())};
+    BN.Hips.getWorldPosition(acA); acA.y -= drop; BN.Hips.parent.worldToLocal(acA); BN.Hips.position.copy(acA); BN.Hips.updateMatrixWorld(true);
+    // pose de réception
+    let fL, fR, pL, pR, lean, neck, hR, hL, poleHR, poleHL;
+    const up = UPV;
+    if (A_.land === 'hero') {        // genou à terre, poing au sol, l'autre bras en arrière
+      fL = root.clone().addScaledVector(side2, 0.17).addScaledVector(fwd2, 0.34); fL.y = 0.09;
+      fR = root.clone().addScaledVector(side2, -0.15).addScaledVector(fwd2, -0.4); fR.y = 0.12;
+      pL = fwd2.clone().addScaledVector(up, 0.3); pR = fwd2.clone().addScaledVector(up, -0.7);
+      lean = 0.95; neck = tau < 0.5 ? 0.3 : 0.3 - 1.0*smooth((tau - 0.5)/0.3);
+      hR = root.clone().addScaledVector(side2, -0.12).addScaledVector(fwd2, 0.2); hR.y = 0.07; poleHR = side2.clone().multiplyScalar(-1).addScaledVector(up, 0.4);
+      hL = null;
+    } else if (A_.land === 'spider') {   // accroupi très bas, genoux ouverts, une main au sol, l'autre bras levé
+      fL = root.clone().addScaledVector(side2, 0.34).addScaledVector(fwd2, 0.06); fL.y = 0.09;
+      fR = root.clone().addScaledVector(side2, -0.34).addScaledVector(fwd2, -0.02); fR.y = 0.09;
+      pL = fwd2.clone().addScaledVector(side2, 0.9); pR = fwd2.clone().addScaledVector(side2, -0.9);
+      lean = 1.05; neck = -0.7;
+      hR = root.clone().addScaledVector(fwd2, 0.26).addScaledVector(side2, -0.04); hR.y = 0.06; poleHR = side2.clone().multiplyScalar(-1).addScaledVector(up, 0.6);
+      hL = 'up';
+    } else {                              // réception féline : souple, bras écartés
+      const wide = A_.land === 'cat' ? 0.22 : 0.18;
+      fL = feet.L.clone().lerp(root.clone().addScaledVector(side2, wide).addScaledVector(fwd2, 0.04), 1); fL.y = 0.09;
+      fR = feet.R.clone().lerp(root.clone().addScaledVector(side2, -wide).addScaledVector(fwd2, -0.04), 1); fR.y = 0.09;
+      pL = fwd2.clone().addScaledVector(side2, 0.4); pR = fwd2.clone().addScaledVector(side2, -0.4);
+      lean = A_.land === 'cat' ? 0.4 : 0.3; neck = -0.2; hR = 'out'; hL = 'out';
+    }
+    for (const n of ['Spine', 'Spine1', 'Spine2']) addRot(n, side2, lean*W/3);
+    addRot('Neck', side2, neck*W);
+    actor.updateMatrixWorld(true);
+    ik2('LeftUpLeg', 'LeftLeg', 'LeftFoot', feet.L.lerp(fL, W), pL, true);
+    ik2('RightUpLeg', 'RightLeg', 'RightFoot', feet.R.lerp(fR, W), pR, true);
+    if (A_.land === 'hero') addRot('RightFoot', side2, 0.7*W);
+    const ch = BN.Spine2.getWorldPosition(V());
+    const arm = (pre, tgt, pole, w) => { const h = BN[pre + 'Hand'].getWorldPosition(V()); ik2(pre + 'Arm', pre + 'ForeArm', pre + 'Hand', h.lerp(tgt, w), pole, false); };
+    if (hR === 'out' || hL === 'out') {
+      const sp = A_.land === 'cat' ? 0.62 : 0.4;
+      arm('Left', ch.clone().addScaledVector(side2, sp).addScaledVector(up, A_.land === 'cat' ? 0.05 : -0.15).addScaledVector(fwd2, 0.12), up.clone().multiplyScalar(-1).addScaledVector(fwd2, -0.4), W);
+      arm('Right', ch.clone().addScaledVector(side2, -sp).addScaledVector(up, A_.land === 'cat' ? 0.05 : -0.15).addScaledVector(fwd2, 0.12), up.clone().multiplyScalar(-1).addScaledVector(fwd2, -0.4), W);
+    } else {
+      arm('Right', hR, poleHR, W);
+      if (hL === 'up') arm('Left', ch.clone().addScaledVector(side2, 0.45).addScaledVector(up, 0.25).addScaledVector(fwd2, -0.3), up.clone().multiplyScalar(-1).addScaledVector(fwd2, -0.5), W);
+      else arm('Left', ch.clone().addScaledVector(side2, 0.38).addScaledVector(up, 0.12).addScaledVector(fwd2, -0.5), fwd2.clone().multiplyScalar(-0.3).addScaledVector(up, -1).addScaledVector(side2, 0.5), W);
+    }
+    fingW.R = A_.land === 'hero' ? W : W*0.4; fingW.L = W*0.4;
+    actor.updateMatrixWorld(true);
+    if (tau > L.H + L.R) { A_.ph = A_.fl === 'none' ? 'end' : 'fl'; A_.t = 0; if (A_.fl === 'neck') { tone('square', 1800, 900, 0.03, 0.05, 0.35); tone('square', 1700, 800, 0.03, 0.05, 0.75); } }
+    return;
+  }
+  if (A_.ph === 'fl') {
+    // petite signature : épaules époussetées, nuque qui craque, « viens » de la main
+    const D = A_.fl === 'beckon' ? 1.3 : 1.1, k = smooth(tau/0.2)*(1 - smooth((tau - D + 0.25)/0.25));
+    const ch = BN.Spine2.getWorldPosition(V());
+    if (A_.fl === 'dust') {
+      const sh = BN.LeftShoulder.getWorldPosition(V()), br = Math.sin(tau*14)*0.07;
+      const tgt = sh.clone().addScaledVector(fwd, 0.1).addScaledVector(side, -0.02).addScaledVector(UPV, -0.05 + br);
+      const h = BN.RightHand.getWorldPosition(V()); ik2('RightArm', 'RightForeArm', 'RightHand', h.lerp(tgt, k), side.clone().multiplyScalar(-0.6).addScaledVector(UPV, -1), false);
+      addRot('Neck', UPV, 0.35*k); addRot('Neck', side, 0.15*k);
+    } else if (A_.fl === 'neck') {
+      const a = tau < 0.5 ? smooth(tau/0.3) : 1 - 2*smooth((tau - 0.45)/0.3);
+      addRot('Neck', fwd, 0.38*a*k); addRot('Head', fwd, 0.2*a*k);
+    } else if (A_.fl === 'beckon') {
+      const tgt = ch.clone().addScaledVector(fwd, 0.42).addScaledVector(side, -0.12).addScaledVector(UPV, -0.05);
+      const h = BN.RightHand.getWorldPosition(V()); ik2('RightArm', 'RightForeArm', 'RightHand', h.lerp(tgt, k), UPV.clone().multiplyScalar(-1).addScaledVector(side, -0.4), false);
+      fingW.R = k*(0.55 + 0.45*Math.max(0, Math.sin(tau*12))); addRot('Neck', side, -0.12*k);
+    }
+    actor.updateMatrixWorld(true);
+    if (tau > D) A_.ph = 'end';
+    if (A_.ph !== 'end') return;
+  }
+  // fini : il reprend sa garde ; trop loin de sa marque, il y retourne
+  endAcro();
+  homeX = ox;   // il reste là où il a atterri
+}
+
+/* ===== trop de baffes : il pète un plomb — énergie façon manga, ta souris soufflée, il s'envole, intouchable ===== */
+let rage = null, rageQ = false, rageCD = 0, rageHits = [], rageGlow = 0;
+const RAGE_T = {charge: 1.25, desc: 9.6, no: 10.65, end: 12.0};
+const auraMat = (front) => new THREE.ShaderMaterial({
+  uniforms: {uT: {value: 0}, uA: {value: 0}, uFront: {value: front}, uSeed: {value: front*7.3}},
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+  fragmentShader: `uniform float uT, uA, uFront, uSeed; varying vec2 vUv;
+float h1(float x){ return fract(sin(x*127.1 + uSeed)*43758.5453); }
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)) + uSeed)*43758.5453); }
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a*n2(p); p = p*2.03 + vec2(1.7, 9.2); a *= 0.5; } return s; }
+void main(){
+  vec2 p = vUv*2.0 - 1.0; float t = uT;
+  float hi = smoothstep(-0.35, 0.9, p.y);
+  // ondulation qui monte
+  float w = fbm(vec2(p.x*2.6, p.y*1.3 - t*2.2));
+  float px = p.x + (w - 0.5)*0.3*(0.3 + 0.7*hi);
+  // silhouette : étroite aux pieds, large au buste, puis les flammes se resserrent en pointes au-dessus de la tête
+  float wy = mix(0.26, 0.5, smoothstep(-0.85, -0.05, p.y));
+  wy = mix(wy, 0.04, smoothstep(0.2, 0.92, p.y));
+  // langues de feu : des pointes triangulaires qui filent vers le haut
+  float k = fbm(vec2(px*4.0, p.y*0.9 - t*3.0));
+  float lanes = abs(fract(px*3.0 + k*1.8 - t*0.12) - 0.5)*2.0;
+  float spike = pow(1.0 - lanes, 3.0);
+  float env = 1.0 - abs(px)/(wy + spike*0.34*hi);
+  float f = env + (k - 0.5)*0.7 - smoothstep(-0.78, -0.98, p.y)*1.5 - smoothstep(0.45, 0.9, p.y)*(1.0 - spike)*1.1 - smoothstep(0.82, 0.99, p.y)*2.0;
+  float a = smoothstep(0.0, 0.18, f);
+  float rim = smoothstep(0.0, 0.12, f)*(1.0 - smoothstep(0.18, 0.5, f));
+  float core = smoothstep(0.45, 1.0, f)*(1.0 - uFront);
+  // traits d'énergie
+  float cid = floor(p.x*22.0), rr = h1(cid), sx = fract(p.x*22.0);
+  float seg = fract(p.y*0.55 - t*(1.6 + rr*2.4) + rr*7.0);
+  float streak = smoothstep(0.18, 0.0, abs(sx - 0.5))*step(0.55, rr)*smoothstep(0.0, 0.06, seg)*smoothstep(0.45, 0.2, seg)*smoothstep(0.75, 0.3, abs(p.x))*smoothstep(-0.9, -0.5, p.y);
+  // éclairs
+  float slot = floor(t*11.0), rb = h1(slot*3.1 + 0.7), x0 = (h1(slot*1.7) - 0.5)*0.9, y0 = h1(slot*5.3)*1.1 - 0.75;
+  float xl = x0 + (n2(vec2(p.y*12.0, slot)) - 0.5)*0.24 + (n2(vec2(p.y*38.0, slot + 9.0)) - 0.5)*0.06;
+  float bolt = step(0.3, rb)*smoothstep(0.016, 0.0, abs(p.x - xl))*step(y0, p.y)*step(p.y, y0 + 0.5);
+  vec3 gold = vec3(1.0, 0.62, 0.06), pale = vec3(1.0, 0.9, 0.45), white = vec3(1.0, 0.98, 0.88);
+  vec3 c = mix(gold*0.75, gold, k)*a*0.6 + pale*rim*1.0 + white*core*0.35 + pale*streak*0.8 + vec3(0.8, 0.93, 1.0)*bolt*1.5;
+  c *= (1.0 - uFront*0.55);
+  gl_FragColor = vec4(c*uA, 1.0);
+}`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+});
+const AURA = new THREE.Group(); AURA.visible = false;
+{
+  const geo = new THREE.PlaneGeometry(3.3, 4.4);
+  const back = new THREE.Mesh(geo, auraMat(0)), front = new THREE.Mesh(geo, auraMat(1));
+  back.renderOrder = 3; front.renderOrder = 4; AURA.add(back, front); AURA.userData = {back, front};
+  scene.add(AURA);
+}
+const rageFx = document.createElement('div'); rageFx.id = 'rageFx'; document.body.appendChild(rageFx);
+{ const st = document.createElement('style'); st.textContent = '#rageFx{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;mix-blend-mode:multiply}'; document.head.appendChild(st); }
+function startRage(){
+  rageQ = false; rageCD = 26; initFingers(); ST.transfos++;
+  ev = null; walkTo = null; sulk = null; react = null; poseLimb = null; endAcro(); guardW = 0; if (curAct !== A.idle) fadeTo('idle', 0.15);
+  rage = {t: 0, burst: false, said: false, zapCD: 0, crackT: 0, hum: false};
+  HD.fill(0); HDc.fill(0); hitAny = false; pinW = 1; rw = 0; blendT = 1;
+  AURA.visible = true; rageFxStart(); rageAudio();
+  for (const m of bodyMats) m.emissive.setHex(0xffc23a);
+  bgTint.set(0xd8962a);
+  discover('angry');
+  MUS.hype = 14;
+  if (bubbleT <= 0 || true) say(null, pick(['Bon. Ça suffit.', 'Là, tu m\'énerves.', 'Tu l\'auras voulu.', 'Ok. Mode client difficile.']));
+}
+function endRage(){
+  if (!rage) return;
+  if (rage && AC && rage.t < RAGE_T.desc) { transfoStop(AC.currentTime, 0.5); musResume(AC.currentTime + 0.3); }
+  rage = null; AURA.visible = false; rageGlow = 0; rageFx.style.opacity = 0; rageFxEnd();
+  for (const m of bodyMats) m.emissive.setHex(0xfff2dd);
+  bgTint.set(0xffffff); fingW.L = fingW.R = 0; fingPt.L = fingPt.R = 0;
+}
+// bouclier d'énergie : rien ne passe
+function shieldHit(point, dir){
+  const rg = rings[ringI++ % rings.length]; rg.s.position.copy(point); rg.s.visible = true; rg.t = 0; rg.max = 0.55;
+  for (let k = 0; k < 8; k++) { const sp = sparks[sparkI++ % sparks.length]; sp.s.position.copy(point); sp.s.visible = true; sp.t = 0; sp.life = 0.3 + Math.random()*0.2; sp.v.set(Math.random() - 0.5, Math.random()*0.8, Math.random() - 0.5).normalize().multiplyScalar(2 + Math.random()*2.5); sp.len = 0.1; sp.s.material.color.setHex(0xffd24a); sp.s.material.opacity = 1; }
+  tone('square', 1500, 260, 0.14, 0.05); noise(0.1, 0.25, 5200);
+  shakeCam = Math.max(shakeCam, 0.02); hitStop = Math.max(hitStop, 0.04);
+  if (dir) knockCursor(dir, 1.9);
+}
+function rageBlastCursor(){
+  if (!lastPtr.mouse) return;
+  stealCursor(1, true);
+}
+function applyRage(fdt){
+  if (!rage) return;
+  if (showSk || state !== 'anim') { endRage(); return; }
+  const R_ = rage; R_.t += fdt; const t = R_.t, T = RAGE_T;
+  walkTo = null; ev = null; if (curAct === A.walk) fadeTo('idle', 0.15);   // il vole : jamais de marche
+  R_.zapCD -= fdt;
+  const fwd = V().set(Math.sin(yaw), 0, Math.cos(yaw)), side = V().set(Math.cos(yaw), 0, -Math.sin(yaw)), up = UPV;
+  const cW = smooth(t/0.3)*(1 - smooth((t - T.charge)/0.12));
+  const bW = t < T.charge ? 0 : smooth((t - T.charge)/0.06)*(1 - smooth((t - T.charge - 0.3)/0.4));
+  const fW = smooth((t - T.charge - 0.25)/0.45)*(1 - smooth((t - T.desc)/0.55));
+  const wW = 0, nW = smooth((t - T.no)/0.15)*(1 - smooth((t - T.no - 1.0)/0.3));   // redevenu normal : il secoue la tête, « non »
+  const hov = smooth((t - T.charge - 0.05)/0.75)*(1 - smooth((t - T.desc)/0.6));
+  // explosion d'énergie : la souris est soufflée, les lettres tremblent
+  if (!R_.burst && t >= T.charge) {
+    R_.burst = true;
+    noise(0.6, 0.5, 1300);
+    flash = Math.max(flash, 1.4); shakeCam = Math.max(shakeCam, 0.14); hitStop = Math.max(hitStop, 0.1);
+    crash(ox, oz, 7);
+    for (let i = 0; i < rings.length; i++) { const rg = rings[i]; BN.Hips.getWorldPosition(rg.s.position); rg.s.position.y = 0.1 + i*0.35; rg.s.visible = true; rg.t = 0; rg.max = 1.6 + i*0.4; }
+    rageBlastCursor();
+  }
+  if (!R_.bgBack && t > T.desc + 0.3) { R_.bgBack = true; bgTint.set(0xffffff); for (const m of bodyMats) m.emissive.setHex(0xfff2dd); }
+  if (!R_.said && t > T.no) { R_.said = true; bubbleT = 0; say(null, pick(['Non.', 'Non, non, non.', 'On ne recommence pas.', 'Pas avec moi.', 'Tu vas te calmer.'])); }
+  // il plane : léger flottement, il se recale face à ta main
+  if (hov > 0.01) { const tx = clamp(homeX + clamp((lookPt.x - homeX)*0.3, -0.7, 0.7), -3.2, 3.2); ox += (tx - ox)*Math.min(1, fdt*0.9)*fW; }
+  const lift = hov*(0.08 + Math.sin(t*2.3)*0.025);   // il plane à ras du sol
+  const land = t > T.desc + 0.45 ? Math.sin(Math.PI*clamp((t - T.desc - 0.45)/0.4, 0, 1)) : 0;
+  actor.position.set(ox, lift, oz); actor.updateMatrixWorld(true);
+  const feet = {L: BN.LeftFoot.getWorldPosition(V()), R: BN.RightFoot.getWorldPosition(V())};
+  const drop = 0.14*cW + 0.17*bW + 0.08*land;
+  if (drop > 0.002) { BN.Hips.getWorldPosition(acA); acA.y -= drop; BN.Hips.parent.worldToLocal(acA); BN.Hips.position.copy(acA); BN.Hips.updateMatrixWorld(true); }
+  const tr = Math.sin(t*71)*0.022*cW + Math.sin(t*93)*0.012*fW;
+  addRot('Spine1', fwd, tr); addRot('Spine2', side, -0.14*cW - 0.32*bW - 0.06*fW);
+  addRot('Neck', side, 0.28*cW - 0.4*bW); addRot('Neck', UPV, Math.sin(t*53)*0.03*cW + Math.sin((t - T.no)*Math.PI*2*2.1)*0.38*nW); addRot('Neck', side, 0.08*nW);
+  // jambes : campé au sol pendant la charge, une jambe repliée en vol, pointes tendues
+  addRot('LeftUpLeg', fwd, 0.1*fW); addRot('RightUpLeg', fwd, -0.1*fW); addRot('LeftLeg', side, 0.08*fW); addRot('RightLeg', side, 0.08*fW);   // jambes tendues, écartées
+  addRot('LeftFoot', side, 0.3*fW); addRot('RightFoot', side, 0.3*fW);
+  actor.updateMatrixWorld(true);
+  const plant = Math.max(cW, bW, land)*(1 - smooth(lift/0.12));
+  if (plant > 0.01) {
+    const pole = fwd.clone().addScaledVector(up, 0.1);
+    const tL = feet.L.clone().addScaledVector(side, 0.1*Math.max(cW, bW)), tR = feet.R.clone().addScaledVector(side, -0.1*Math.max(cW, bW));
+    ik2('LeftUpLeg', 'LeftLeg', 'LeftFoot', BN.LeftFoot.getWorldPosition(V()).lerp(tL, plant), pole.clone().addScaledVector(side, 0.3), true);
+    ik2('RightUpLeg', 'RightLeg', 'RightFoot', BN.RightFoot.getWorldPosition(V()).lerp(tR, plant), pole.clone().addScaledVector(side, -0.3), true);
+  }
+  // bras : poings serrés aux hanches, puis grands ouverts (l'explosion), puis le doigt qui dit non
+  const hp = BN.Hips.getWorldPosition(V()), ch = BN.Spine2.getWorldPosition(V());
+  // posture de puissance : bras tendus le long du corps, un peu écartés, coudes légèrement fléchis, poings serrés à bloc
+  const pw = Math.max(cW, bW, fW);
+  addRot('Spine2', side, -0.1*fW); addRot('Neck', side, 0.16*fW);   // torse bombé, menton baissé, regard par en dessous
+  actor.updateMatrixWorld(true);
+  for (const sg of [1, -1]) {
+    const pre = sg > 0 ? 'Left' : 'Right', h = BN[pre + 'Hand'].getWorldPosition(V());
+    const pc = hp.clone().addScaledVector(side, sg*0.3).addScaledVector(fwd, 0.05).addScaledVector(up, -0.2);
+    const pb = hp.clone().addScaledVector(side, sg*0.44).addScaledVector(fwd, 0.08).addScaledVector(up, -0.27);
+    const pf = hp.clone().addScaledVector(side, sg*0.32).addScaledVector(fwd, 0.06).addScaledVector(up, -0.23);
+    const tgt = h.clone().lerp(pc, cW).lerp(pb, bW).lerp(pf, fW);
+    // tremblement de l'énergie dans les poings
+    tgt.x += Math.sin(t*61 + sg)*0.006*pw; tgt.y += Math.sin(t*47 + sg*2)*0.006*pw;
+    const pole = side.clone().multiplyScalar(sg).addScaledVector(fwd, -0.35).addScaledVector(up, 0.2);
+  }
+  fingW.L = fingW.R = 0; fingPt.L = fingPt.R = 0;
+  actor.updateMatrixWorld(true);
+  // aura
+  const amp = (t < T.charge ? 0.25 + 0.75*smooth(t/T.charge) : 1.15 + 1.2*Math.exp(-(t - T.charge)*3)) * (1 - smooth((t - T.desc)/1.0));
+  rageGlow = amp*0.2*(0.8 + 0.2*Math.sin(t*20));
+  const {back, front} = AURA.userData;
+  back.material.uniforms.uT.value = front.material.uniforms.uT.value = t;
+  back.material.uniforms.uA.value = amp*1.5; front.material.uniforms.uA.value = amp*0.22;
+  camera.getWorldPosition(acB); const cd = acC.subVectors(acB, hp).normalize();
+  AURA.position.copy(hp).addScaledVector(up, 0.62); AURA.quaternion.copy(camera.quaternion);
+  back.position.set(0, 0, -0.4); front.position.set(0, 0, 0.35);
+  // lignes de vitesse façon manga, centrées sur lui
+  const [sx, sy] = toScreen(ch.x, ch.y, ch.z);
+  const lo = t < T.charge ? 0.22*smooth(t/T.charge) : Math.max(0.1*fW, Math.exp(-(t - T.charge)*2.6)) * (1 - smooth((t - T.desc)/0.5));
+  rageFx.style.opacity = lo.toFixed(3);
+  if (lo > 0.01) rageFx.style.background = `repeating-conic-gradient(from ${(t*37 % 360).toFixed(1)}deg at ${sx.toFixed(0)}px ${sy.toFixed(0)}px, #131917 0deg 0.55deg, transparent 0.55deg 3.1deg, #131917 3.1deg 3.4deg, transparent 3.4deg 7deg)`;
+  rageFx.style.webkitMaskImage = rageFx.style.maskImage = `radial-gradient(circle at ${sx.toFixed(0)}px ${sy.toFixed(0)}px, transparent 0, transparent ${Math.round(Math.min(innerWidth, innerHeight)*0.26)}px, #000 ${Math.round(Math.min(innerWidth, innerHeight)*0.55)}px)`;
+  // crépitements
+  R_.crackT -= fdt; if (R_.crackT <= 0 && t > 0.3 && t < T.desc && !POWER.buf) { R_.crackT = 0.12 + Math.random()*0.25; noise(0.06, 0.08 + Math.random()*0.08, 3500 + Math.random()*2500); }
+  // champ de force : approche ta souris, elle est repoussée
+  if (t > T.charge + 0.3 && t < T.desc && lastPtr.mouse && !knock && !steal && R_.zapCD <= 0) {
+    const d = Math.hypot(lastPtr.x - sx, lastPtr.y - sy);
+    if (d < 170) { R_.zapCD = 0.45; const ax = (lastPtr.x - sx)/(d || 1), ay = (lastPtr.y - sy)/(d || 1); shieldHit(V(ch.x + ax*0.35, ch.y - ay*0.35, ch.z + 0.2), V(-ax, ay, 0)); }
+  }
+  rageFxTick(fdt, R_, hp, ch);
+  if (land > 0 && !R_.landed) { R_.landed = true; crash(ox, oz, 2.5); sfx.thud(3); }
+  if (t > T.end) { endRage(); homeX = ox; }
+}
+
+/* ----- mode énergie : décor en délire, débris, onde de choc, son et musique épiques ----- */
+// fond : soleil de rayons qui tourne, cœur chauffé à blanc, flammes qui montent, coups de pinceau à l'encre
+const RBG = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.ShaderMaterial({
+  uniforms: {uT: {value: 0}, uA: {value: 0}, uC: {value: new THREE.Vector2()}, uF: {value: 0}, uK: {value: 0}},
+  vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+  fragmentShader: `uniform float uT, uA, uF, uK; uniform vec2 uC; varying vec2 vP;
+    float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)))*43758.5453); }
+    float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + vec2(1, 1)), f.x), f.y); }
+    void main(){
+      vec2 q = vP - uC; float ang = atan(q.y, q.x), rad = length(q), t = uT;
+      // deux soleils de rayons qui tournent en sens contraire
+      float r1 = step(0.5, fract(ang/6.2832*26.0 + t*0.09 + ns(vec2(rad*0.8, t))*0.12));
+      float r2 = step(0.62, fract(ang/6.2832*11.0 - t*0.06));
+      vec3 deep = vec3(0.55, 0.16, 0.02), gold = vec3(1.0, 0.62, 0.05), pale = vec3(1.0, 0.9, 0.45), hot = vec3(1.0, 0.99, 0.9);
+      vec3 c = mix(deep, gold, r1);
+      c = mix(c, pale, r2*0.55*smoothstep(6.0, 0.6, rad));
+      // flammes qui montent du sol
+      float fl = ns(vec2(q.x*2.2, q.y*0.9 - t*2.6)) + 0.5*ns(vec2(q.x*5.0, q.y*2.0 - t*3.8));
+      c = mix(c, pale, smoothstep(1.05, 1.4, fl + (-5.0 - vP.y)*0.25)*0.75);
+      // cœur chauffé à blanc, qui pulse
+      c = mix(c, hot, smoothstep(1.1 + uK*1.6, 0.0, rad)*(0.8 + 0.2*sin(t*13.0)));
+      // coups de pinceau à l'encre, en biais, qui claquent par à-coups
+      float slot = floor(t*6.0), a = -1.05 + (hs(vec2(slot, 3.0)) - 0.5)*0.3;
+      vec2 r = mat2(cos(a), -sin(a), sin(a), cos(a))*q;
+      float cell = floor(r.x*2.2), rr = hs(vec2(cell, slot)), fx = fract(r.x*2.2);
+      float y0 = (hs(vec2(cell, slot + 7.0)) - 0.5)*6.0, len = 1.2 + rr*2.8, u = (r.y - y0)/len;
+      float w = 0.04 + 0.12*rr*(1.0 - abs(u*2.0 - 1.0));
+      float ink = step(0.78, rr)*step(0.0, u)*step(u, 1.0)*step(abs(fx - 0.5), w)*step(1.3, rad);
+      c = mix(c, vec3(0.07, 0.06, 0.05), ink*0.95);
+      // éclairs
+      float bs = floor(t*9.0), bx = uC.x + (hs(vec2(bs, 1.0)) - 0.5)*7.0, xl = bx + (ns(vec2(vP.y*3.0, bs)) - 0.5)*0.9 + (ns(vec2(vP.y*11.0, bs + 4.0)) - 0.5)*0.18;
+      c = mix(c, hot, step(0.5, hs(vec2(bs, 9.0)))*smoothstep(0.035, 0.0, abs(vP.x - xl))*step(-6.0, vP.y));
+      c = mix(c, hot, uF);
+      gl_FragColor = vec4(c, uA);
+    }`,
+  transparent: true, depthWrite: false
+}));
+RBG.visible = false; RBG.renderOrder = -1; scene.add(RBG);
+// débris qui se soulèvent du sol
+const DEB = [];
+{
+  const geo = new THREE.IcosahedronGeometry(1, 0), mat = new THREE.MeshBasicMaterial({color: 0x1d1712});
+  for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(geo, mat); m.visible = false; scene.add(m); DEB.push({m, v: V(), w: V(), s: 0.03 + Math.random()*0.06, on: false}); }
+}
+// onde de choc au sol
+const SHOCK = [];
+for (let i = 0; i < 2; i++) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 64), new THREE.MeshBasicMaterial({color: 0xffe08a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide}));
+  m.rotation.x = -Math.PI/2; m.visible = false; scene.add(m); SHOCK.push({m, t: 9, d: 0});
+}
+function rageFxStart(){
+  for (const d of DEB) { d.on = false; d.m.visible = false; }
+  RBG.visible = true;
+}
+function rageFxEnd(){ RBG.visible = false; RBG.material.uniforms.uA.value = 0; for (const d of DEB) { d.on = false; d.m.visible = false; } for (const s of SHOCK) s.m.visible = false; }
+function rageFxTick(fdt, R_, hp, ch){
+  const t = R_.t, T = RAGE_T;
+  // fond : il monte pendant la charge, explose, puis s'éteint quand il redevient normal
+  const a = (t < T.charge ? 0.35*smooth(t/T.charge) : 1) * (1 - smooth((t - T.desc - 0.1)/0.6));
+  const U = RBG.material.uniforms; U.uT.value = t; U.uA.value = a; U.uF.value = t >= T.charge ? Math.exp(-(t - T.charge)*9)*0.9 : 0; U.uK.value = t < T.charge ? t/T.charge : Math.exp(-(t - T.charge)*2);
+  camera.getWorldPosition(acB); RBG.position.set(acB.x, 6, -2.45);
+  // centre des rayons : là où le regard (caméra → lui) traverse le fond
+  const k = (-2.45 - acB.z)/(ch.z - acB.z); U.uC.value.set(acB.x + (ch.x - acB.x)*k - RBG.position.x, acB.y + (ch.y - acB.y)*k - RBG.position.y);
+  // débris : ils se soulèvent pendant la charge, sont soufflés à l'explosion, retombent à la fin
+  for (const d of DEB) {
+    if (!d.on && t < T.desc && Math.random() < fdt*(t < T.charge ? 16 : 3)) {
+      d.on = true; d.m.visible = true; const an = Math.random()*Math.PI*2, r = 0.35 + Math.random()*1.1;
+      d.m.position.set(ox + Math.cos(an)*r, 0.02, oz + Math.sin(an)*r*0.7); d.v.set(0, 0.25 + Math.random()*0.9, 0); d.w.set(Math.random()*4, Math.random()*4, Math.random()*4);
+      d.m.scale.setScalar(d.s);
+    }
+    if (!d.on) continue;
+    const up = t < T.desc + 0.2;
+    d.v.y += (up ? 0.15 : -9)*fdt; d.v.multiplyScalar(up ? 0.995 : 1);
+    d.m.position.addScaledVector(d.v, fdt); d.m.rotation.x += d.w.x*fdt; d.m.rotation.y += d.w.y*fdt; d.m.rotation.z += d.w.z*fdt;
+    if (d.m.position.y > 3.4 || (!up && d.m.position.y < 0)) { d.on = false; d.m.visible = false; }
+  }
+  if (R_.burst && !R_.fxBurst) {
+    R_.fxBurst = true;
+    for (const d of DEB) if (d.on) { t1.subVectors(d.m.position, hp).setY(0).normalize(); d.v.addScaledVector(t1, 6 + Math.random()*4); d.v.y += 2; }
+    SHOCK.forEach((s, i) => { s.t = -i*0.09; s.d = 0.55 + i*0.2; s.m.position.set(ox, 0.03 + i*0.01, oz); s.m.visible = true; });
+  }
+  for (const s of SHOCK) {
+    if (!s.m.visible) continue;
+    s.t += fdt; const u = s.t/s.d; if (u >= 1) { s.m.visible = false; continue; }
+    const sc = 0.3 + 7*(1 - Math.pow(1 - Math.max(0, u), 3)); s.m.scale.set(sc, sc, sc); s.m.material.opacity = u < 0 ? 0 : 1 - u;
+  }
+  // la caméra tremble : de plus en plus pendant la charge, un grondement continu en vol
+  if (t < T.charge) shakeCam = Math.max(shakeCam, 0.006 + 0.045*smooth(t/T.charge));
+  else if (t < T.desc) shakeCam = Math.max(shakeCam, 0.012);
+  // images d'impact façon anime : stroboscope pendant la charge, rafale à l'explosion
+  const IMP = [[0.55, 0, 40, 0.5], [0.85, 1, 40, 0.6], [1.05, 0, 45, 0.7], [T.charge, 0, 85, 1], [T.charge + 0.13, 9, 70, 1], [T.charge + 0.26, 0, 70, 1]];
+  R_.imp = R_.imp || 0;
+  while (R_.imp < IMP.length && t >= IMP[R_.imp][0]) {
+    const [, m, dur, amp] = IMP[R_.imp++]; const [ix, iy] = toScreen(ch.x, ch.y, ch.z);
+    impactPos.set(ix/innerWidth, 1 - iy/innerHeight); impMode = m; impStart = performance.now(); impDur = dur; impAmp = amp; impLast = impStart;
+    grade.uniforms.uMode.value = m; grade.uniforms.uSeed.value = Math.random();
+  }
+}
+// son : l'effet fourni (montée d'énergie) calé pour que son impact tombe pile sur l'explosion
+const POWER = {buf: null, loading: false, src: null};
+function powerLoad(){
+  if (POWER.loading || !AC) return; POWER.loading = true;
+  fetch('power.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => new Promise((res, rej) => AC.decodeAudioData(b, res, rej))).then(buf => { POWER.buf = buf; }).catch(() => { POWER.loading = false; });
+}
+const POWER_HIT = 0.5;   // l'impact dans le fichier
+function epicNoise(t0, dur, vol, freq, type){
+  const len = Math.floor(AC.sampleRate*dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random()*2 - 1)*Math.pow(1 - i/len, 3);
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = buf; f.type = type || 'lowpass'; f.frequency.value = freq; g.gain.value = vol;
+  s.connect(f).connect(g).connect(AC.destination); s.start(t0);
+}
+function epicTone(t0, type, f0, f1, dur, vol, det){
+  const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + dur); if (det) o.detune.value = det;
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function taiko(t0, k){ epicTone(t0, 'sine', 96, 36, 0.5, 0.55*k); epicTone(t0, 'triangle', 180, 60, 0.12, 0.18*k); epicNoise(t0, 0.18, 0.35*k, 420); }
+// chœur synthétique (accord mineur, scies désaccordées filtrées) + cuivres en accord plaqué
+function epicPad(t0, t1, vol){
+  const out = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(500, t0); f.frequency.linearRampToValueAtTime(1500, t0 + 1.2); f.Q.value = 1.5;
+  out.gain.setValueAtTime(0.0001, t0); out.gain.linearRampToValueAtTime(vol, t0 + 0.6); out.gain.setValueAtTime(vol, t1); out.gain.linearRampToValueAtTime(0.0001, t1 + 1.3);
+  f.connect(out).connect(AC.destination);
+  for (const fr of [73.42, 146.83, 174.61, 220, 293.66, 349.23]) for (const dt of [-9, 7]) { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; o.detune.value = dt; o.connect(f); o.start(t0); o.stop(t1 + 1.4); }
+}
+function brassStab(t0, vol){
+  const out = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(4200, t0); f.frequency.exponentialRampToValueAtTime(500, t0 + 1.4);
+  out.gain.setValueAtTime(0.0001, t0); out.gain.exponentialRampToValueAtTime(vol, t0 + 0.02); out.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.8);
+  f.connect(out).connect(AC.destination);
+  for (const fr of [73.42, 110, 146.83, 174.61, 220, 293.66]) for (const dt of [-12, 0, 12]) { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; o.detune.value = dt; o.connect(f); o.start(t0); o.stop(t0 + 1.9); }
+}
+// musique de transformation : la musique du site s'arrête net (bande qui ralentit), le morceau épique part et son impact tombe sur l'explosion ;
+// à la fin, le morceau ralentit à son tour, un souffle monte et la musique du site reprend là où elle s'était arrêtée
+const TRANSFO = {buf: null, loading: false, src: null, g: null, f: null, back: 0};
+const TRANSFO_HIT = 1.64;   // le gros impact dans le morceau
+function transfoLoad(){
+  if (TRANSFO.loading || !AC) return; TRANSFO.loading = true;
+  fetch('transfo.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => new Promise((res, rej) => AC.decodeAudioData(b, res, rej))).then(buf => { TRANSFO.buf = buf; }).catch(() => { TRANSFO.loading = false; });
+}
+function tapeStop(param, t0, dur, to){ param.cancelScheduledValues(t0); param.setValueAtTime(param.value || 1, t0); param.exponentialRampToValueAtTime(to, t0 + dur); }
+function musResume(when){
+  if (!MUS.paused || !AC) return;
+  MUS.paused = false; clearTimeout(TRANSFO.back);
+  if (!MUS.started || !MUS.buf) return;
+  const t = Math.max(AC.currentTime + 0.02, when || 0), f = MUS.filt.frequency, g = MUS.out.gain;
+  let pos = MUS.resumePos || MUS_START; if (pos > MUS_LOOP_E - 0.6 || pos < MUS_LOOP_S) pos = MUS_LOOP_S;
+  MUS.cur = musPlay(pos, t, 0.25);
+  f.cancelScheduledValues(t); f.setValueAtTime(260, t); f.exponentialRampToValueAtTime(showSk ? MUS_CUT_SHOW : 20000, t + 1.4);
+  g.cancelScheduledValues(t); g.setValueAtTime(0.0001, t); g.linearRampToValueAtTime(S.snd ? (showSk ? MUS_VOL_SHOW : MUS_VOL) : 0, t + 0.6);
+}
+function transfoStop(t0, dur){
+  const T_ = TRANSFO; if (!T_.src) return;
+  try { tapeStop(T_.src.playbackRate, t0, dur, 0.28); T_.f.frequency.cancelScheduledValues(t0); T_.f.frequency.setValueAtTime(T_.f.frequency.value, t0); T_.f.frequency.exponentialRampToValueAtTime(260, t0 + dur);
+        T_.g.gain.cancelScheduledValues(t0); T_.g.gain.setValueAtTime(T_.g.gain.value, t0); T_.g.gain.linearRampToValueAtTime(0.0001, t0 + dur); T_.src.stop(t0 + dur + 0.05); } catch(e) {}
+  if (t0 <= AC.currentTime + 0.05) T_.src = null;   // arrêt immédiat : on lâche la référence (sinon on la garde pour pouvoir l'arrêter plus tôt)
+}
+function rageAudio(){
+  try { powerLoad(); transfoLoad(); } catch(e) {}
+  if (!AC || !S.snd) return;
+  const T = RAGE_T, now = AC.currentTime, tb = now + T.charge;   // instant de l'explosion
+  const haveTrack = !!TRANSFO.buf;
+  // 1. la musique du site freine comme une bande qu'on arrête
+  if (MUS.started && MUS.cur && !MUS.paused && haveTrack) {
+    MUS.resumePos = musPos(); MUS.paused = true;
+    const seg = MUS.cur, f = MUS.filt.frequency;
+    tapeStop(seg.src.playbackRate, now, 0.6, 0.2); musStop(seg, now + 0.45, 0.2);
+    f.cancelScheduledValues(now); f.setValueAtTime(Math.max(300, f.value), now); f.exponentialRampToValueAtTime(400, now + 0.6);
+    try { woosh(0.7, 1); } catch(e) {}
+  } else if (MUS.started && MUS.filt && !haveTrack) {
+    // (morceau pas encore chargé : la musique du site plonge puis revient fort)
+    const f = MUS.filt.frequency, g = MUS.out.gain;
+    f.cancelScheduledValues(now); f.setValueAtTime(Math.max(200, f.value), now); f.exponentialRampToValueAtTime(320, now + T.charge*0.9); f.setValueAtTime(320, tb - 0.02); f.exponentialRampToValueAtTime(20000, tb + 0.08);
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(MUS_VOL*0.55, now + 0.6); g.setValueAtTime(MUS_VOL*0.55, tb - 0.02); g.linearRampToValueAtTime(MUS_VOL*1.3, tb + 0.15);
+    g.setValueAtTime(MUS_VOL*1.3, now + T.desc); g.linearRampToValueAtTime(MUS_VOL, now + T.desc + 1.2);
+  }
+  // 2. le morceau de transformation : il monte filtré pendant la charge, s'ouvre en grand sur l'explosion
+  if (haveTrack) {
+    transfoStop(now, 0.05);
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    src.buffer = TRANSFO.buf; f.type = 'lowpass'; f.Q.value = 1.1;
+    f.frequency.setValueAtTime(700, now); f.frequency.exponentialRampToValueAtTime(2600, tb - 0.05); f.frequency.exponentialRampToValueAtTime(20000, tb + 0.05);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.55, now + 0.4); g.gain.linearRampToValueAtTime(0.85, tb);
+    src.connect(f).connect(g).connect(AC.destination);
+    src.start(now, Math.max(0, TRANSFO_HIT - T.charge));
+    Object.assign(TRANSFO, {src, f, g});
+    // 3. la fin : le morceau ralentit et s'éteint, un souffle monte, la musique du site repart
+    transfoStop(now + T.desc + 0.1, 1.1);
+    clearTimeout(TRANSFO.back);
+    TRANSFO.back = setTimeout(() => { try { woosh(0.8, -1); } catch(e) {} musResume(AC.currentTime + 0.45); }, (T.desc + 0.75)*1000);
+  }
+  // l'effet fourni (montée d'énergie) : son impact tombe pile sur l'explosion
+  if (POWER.buf) { const s2 = AC.createBufferSource(), g2 = AC.createGain(); s2.buffer = POWER.buf; g2.gain.value = haveTrack ? 0.55 : 0.95; s2.connect(g2).connect(AC.destination); s2.start(Math.max(now, tb - POWER_HIT)); POWER.src = s2; }
+  // explosion : un sub qui fait trembler
+  epicTone(tb, 'sine', 70, 24, 1.3, haveTrack ? 0.45 : 0.7);
+  if (!haveTrack) {
+    epicTone(now + 0.1, 'sawtooth', 110, 880, T.charge - 0.1, 0.035); epicNoise(now + 0.2, T.charge - 0.2, 0.12, 2600, 'highpass');
+    brassStab(tb, 0.075); taiko(tb, 1.2); epicPad(tb + 0.05, now + T.desc, 0.022);
+  }
+}
+
 // rotation monde ajoutée à un os
 function addRot(n, axis, a){ if (Math.abs(a) < 1e-4) return; tq.setFromAxisAngle(axis, a); BN[n].getWorldQuaternion(qB); setWorldQuat(BN[n], qB.premultiply(tq)); }
 const DOWN = V().set(0, -1, 0);
@@ -2809,7 +4094,24 @@ function applyReact(fdt, fwd, side){
   const R = react; R.t += fdt;
   const t = R.t, s = R.s, sg = R.sg;
   const env = (a, b, c) => t < a ? smooth(t/a) : t < b ? 1 : 1 - smooth((t - b)/c);
-  if (R.type === 'gut' || R.type === 'nod') {
+  if (R.type === 'tough') {
+    const a = env(0.05, 0.1, 0.32)*s, hd = R.head ? 1.4 : 0.8;
+    // la tête part avec le coup puis revient tout de suite ; le buste encaisse d'un bloc
+    addRot('Neck', UPV, R.dl*0.42*a*hd); addRot('Head', UPV, R.dl*0.18*a*hd);
+    addRot('Neck', fwd, -R.dl*0.12*a*hd);
+    const k = t1.set(-R.dz, 0, R.dx);   // axe perpendiculaire au coup (le haut du corps part dans son sens)
+    addRot('Spine1', k, 0.08*a); addRot('Spine2', k, 0.06*a);
+    addRot('Neck', side, 0.12*a);   // menton rentré
+    // puis sa signature : il s'ébroue, fait craquer sa nuque, ou relève le menton (« c'est tout ? »)
+    const pt = t - 0.42;
+    if (R.post && pt > 0) {
+      const b = pt < 0.12 ? smooth(pt/0.12) : 1 - smooth((pt - 0.55)/0.25);
+      if (R.post === 'shake') addRot('Neck', UPV, Math.sin(pt*34)*0.22*b*(1 - pt/0.8));
+      else if (R.post === 'neck') { const w = pt < 0.35 ? 1 : -1; addRot('Neck', fwd, w*0.32*b); addRot('Head', fwd, w*0.15*b); }
+      else if (R.post === 'smirk') { addRot('Neck', side, -0.22*b); addRot('Head', side, -0.1*b); }
+    }
+    if (t > (R.post ? 1.25 : 0.6)) react = null;
+  } else if (R.type === 'gut' || R.type === 'nod') {
     // souffle coupé : il se plie autour du coup, la tête tombe, puis se redresse
     const k = env(0.12, 0.32, 0.45)*s*(R.type === 'nod' ? 0.5 : 1);
     if (R.type === 'gut') for (const n of ['Spine','Spine1','Spine2']) addRot(n, side, 0.2*k);
@@ -2853,8 +4155,8 @@ function applyReact(fdt, fwd, side){
 }
 
 /* ================= mode animation ================= */
-const lookPt = V().set(0, 1.4, 3), hpv = V(), fw = V(), want = V(), pq = Q();
-let hover = false, cursorNear = false;
+const lookPt = V().set(0, 1.4, 3), lookS = V().set(0, 1.4, 3), t4 = V(), hpv = V(), fw = V(), want = V(), pq = Q();
+let hover = false, cursorNear = false, ptrIn = false;
 function animUpdate(fdt){
   if (rag) {
     // ragdoll : la mocap continue en fond, elle ne sert que de pose cible (faible) aux muscles
@@ -2863,7 +4165,7 @@ function animUpdate(fdt){
   }
   if (walkTo && !ev) {
     const dx = walkTo.x-ox, dz = walkTo.z-oz, dist = Math.hypot(dx, dz);
-    if (dist < 0.05) { walkTo = null; fadeTo('idle', 0.35); }
+    if (dist < 0.05) { walkTo = null; homeX = ox; fadeTo('idle', 0.35); }
     else {
       const d = angDiff(Math.atan2(dx, dz) - yaw);
       yaw += clamp(d, -4*fdt, 4*fdt);
@@ -2892,20 +4194,40 @@ function animUpdate(fdt){
     BN.Hips.position.lerpVectors(saved.hipsPos, t1.copy(BN.Hips.position), b);
   }
   applyAdditive(fdt);
+  applyAcro(fdt); applyRage(fdt); applyFingers();
   applyShow(fdt);
   applyGroove(fdt);
   applyTilt(fdt);
+  applyJudo(fdt);
   // il suit le curseur du regard
   if (showSk) lookPt.copy(camera.position);
-  const wantW = curAct === A.idle && !walkTo && !sulk && !ev && !poseLimb && blendT >= 1 && (hover || cursorNear || showSk) ? 1 : 0;
+  // il suit la souris (ou le doigt) du regard en permanence, comme une vraie personne :
+  // le regard part en premier (un léger retard naturel), puis la tête, le cou, et enfin le buste ;
+  // chaque étage a sa limite d'articulation (buste ±25°, cou ±35°, tête ±45° → ~100° au total ; menton ±30°)
+  const busy = !!(react || ev || sulk || hitAny);
+  const wantW = acro && acro.ph !== 'fl' ? 0 : (ptrIn || showSk) && state !== 'held' ? (busy ? 0.35 : poseLimb ? 0.6 : 1) : 0;
   lookW += (wantW - lookW)*Math.min(1, fdt*4);
+  lookS.lerp(lookPt, Math.min(1, fdt*9));
   if (lookW > 0.01) {
+    BN.Neck.getWorldPosition(hpv);
+    const dx = lookS.x - hpv.x, dz = lookS.z - hpv.z, dy = lookS.y - hpv.y;
+    let ya = Math.atan2(dx, dz) - actor.rotation.y; ya = Math.atan2(Math.sin(ya), Math.cos(ya));
+    ya = clamp(ya, -1.75, 1.75);
+    const pa = clamp(Math.atan2(dy, Math.hypot(dx, dz)), -0.55, 0.5);
+    const side = t4.set(Math.cos(actor.rotation.y), 0, -Math.sin(actor.rotation.y));
+    const w = lookW;
+    addRot('Spine1', UPV, clamp(ya*0.13, -0.22, 0.22)*w);
+    addRot('Spine2', UPV, clamp(ya*0.13, -0.22, 0.22)*w);
+    addRot('Neck', UPV, clamp(ya*0.3, -0.6, 0.6)*w);
+    addRot('Neck', side, -pa*0.4*w);
+    actor.updateMatrixWorld(true);
+    // la tête finit le mouvement, sans dépasser sa butée
     const head = BN.Head;
     head.getWorldPosition(hpv); head.getWorldQuaternion(tq);
     fw.copy(HEAD_FWD).applyQuaternion(tq);
-    want.subVectors(lookPt, hpv).normalize();
+    want.subVectors(lookS, hpv).normalize();
     tq2.setFromUnitVectors(fw, want);
-    const ang = 2*Math.acos(clamp(tq2.w, -1, 1)), lim = Math.min(ang, 0.9)*0.75*lookW;
+    const ang = 2*Math.acos(clamp(tq2.w, -1, 1)), lim = Math.min(ang, 0.8)*w;
     if (ang > 1e-4) tq2.copy(qI).slerp(tq2, lim/ang);
     head.parent.getWorldQuaternion(pq);
     head.quaternion.copy(pq.invert().multiply(tq2.multiply(tq)));
@@ -3123,7 +4445,8 @@ function impact(point, lvl){
   impMode = mode; impStart = n; impDur = lvl === 3 ? IMP_DUR[mode] : 45; impAmp = lvl === 3 ? 1 : 0.6; impLast = n;
   grade.uniforms.uMode.value = mode; grade.uniforms.uSeed.value = Math.random();
 }
-function juice(point, dir, lvl){
+function juice(point, dir, lvl, part){
+  juice.part = part;
   if (lvl >= 2) impact(point, lvl);
   letterHit(lvl);
   hitStop = Math.max(hitStop, [0, 0.035, 0.075, 0.13][lvl]);
@@ -3138,14 +4461,14 @@ function juice(point, dir, lvl){
   }
   const rg = rings[ringI++ % rings.length]; rg.s.position.copy(point); rg.s.visible = true; rg.t = 0; rg.max = 0.3 + 0.25*lvl;
   const [sx, sy] = toScreen(point.x, point.y, point.z);
-  const hp = hitPoints(lvl);
+  const hp = hitPoints(lvl, juice.part);
   // chaque coup est une demande de job : de la pichenette (petite retouche) à la grosse baffe (refonte pour hier)
   pow(pickJob(lvl) + ' +' + hp.pts + hp.tag, sx + (Math.random() - 0.5)*50, sy - 30, 'l' + lvl);
   const now = performance.now(); combo = now - comboT < 900 ? combo + 1 : 1; comboT = now;
   if (combo >= 3) { nameFX.wave = 0; const [hx, hy] = toScreen(P[0], P[1] + 0.55, P[2]); pow(COMBO[Math.min(combo, COMBO.length - 1)] || 'Combo ×' + combo + ' !', hx, hy, 'combo'); if (combo >= 5) discover('combo'); }
 }
 function updateJuice(fdt){
-  flash *= Math.pow(0.0003, fdt); for (const m of bodyMats) m.emissiveIntensity = flash;
+  flash *= Math.pow(0.0003, fdt); for (const m of bodyMats) m.emissiveIntensity = Math.max(flash, rageGlow);
   camPunch.multiplyScalar(Math.pow(0.0004, fdt));
   for (const sp of sparks) {
     if (!sp.s.visible) continue;
@@ -3164,7 +4487,7 @@ function updateJuice(fdt){
 
 /* ================= interactions ================= */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hit = V();
-const floorPlane = new THREE.Plane(V().set(0,1,0), 0), lookPlane = new THREE.Plane(V().set(0,0,1), -2.2);
+const floorPlane = new THREE.Plane(V().set(0,1,0), 0), lookPlane = new THREE.Plane(V().set(0,0,1), -0.75);
 const sv = V();
 let dragging = false, pend = null, rugDrag = null, swiping = false, overName = false;
 const namePlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -NAME_Z);
@@ -3175,7 +4498,8 @@ function toScreen(x, y, z){ sv.set(x, y, z).project(camera); return [(sv.x+1)/2*
 const nearestIdx = h => PART_IDX[h.object.userData.i];
 
 canvas.addEventListener('pointerdown', e => {
-  if (!ready) return;
+  lastPtr.mouse = e.pointerType === 'mouse';
+  if (!ready || steal) return;
   ac(); musicStart(); setNdc(e);
   { ray.setFromCamera(ndc, camera); const hw = ray.intersectObjects(WALL, false)[0]; if (hw) { wallClick(hw.object); return; } }
   const h = pickBody();
@@ -3188,13 +4512,14 @@ canvas.addEventListener('pointerdown', e => {
 });
 function beginGrab(){
   const p = pend; pend = null;
+  if (rage) { shieldHit(p.point, null); return; }
   if (showSk) { say(null, pick(['Pas pendant que je pose.', 'On ne touche pas l\'œuvre.', 'Je suis en plein shooting, là.'])); return; }
   camera.getWorldDirection(vd); vd.y = 0; vd.normalize();
   plane.setFromNormalAndCoplanarPoint(vd, p.point);
   grabTarget.copy(p.point); lastTarget.copy(p.point);
   dragging = true; canvas.style.cursor = 'grabbing';
-  const limb = [5,6,8,9,11,12,14,15].includes(p.idx);
-  // debout : main ou pied saisi = on lui fait prendre la pose (IK), il garde l'équilibre
+  const limb = [5,6,8,9].includes(p.idx);
+  // debout : main saisie = on lui fait prendre la pose (IK), il garde l'équilibre
   if (state === 'anim' && limb && curAct !== A.getup) {
     const arm = p.idx <= 9, left = arm ? p.idx <= 6 : p.idx <= 12;
     const s = left ? 'Left' : 'Right';
@@ -3204,12 +4529,15 @@ function beginGrab(){
     walkTo = null; sulk = null; ev = null; react = null;
     state = 'pose'; discover('pose'); return;
   }
-  // sinon on le soulève exactement par le point saisi (une jambe se prend par la hanche : jamais la tête en bas)
+  // sinon on le soulève exactement par le point saisi
   if (state === 'anim' || state === 'pose') enterRag('held');
-  let i = p.part;
-  if (i >= 10) i = 0;
+  let i = p.part, at = null;
+  // par la chaussure : il pend la tête en bas ; par le genou (cuisse ou tibia) : on le tient au genou, le reste pend
+  if (i === 12 || i === 15) at = p.point;
+  else if (i >= 10) { const left = i <= 12; i = left ? 11 : 14; at = BN[left ? 'LeftLeg' : 'RightLeg'].getWorldPosition(V()); }
   // tronc et tête : prise au centre du segment (pas de bascule parasite) ; bras et mains : au point touché
-  attachGrab(i, CORE.has(i) ? bodyC(i, V()) : p.point);
+  attachGrab(i, at || (CORE.has(i) ? bodyC(i, V()) : p.point));
+  if (i >= 10) { grabTarget.copy(at); lastTarget.copy(at); if (bubbleT <= 0) say(null, pick(['La tête en bas ? Sérieux ?', 'Je vois tes idées à l\'envers.', 'Comme les briefs : à l\'envers.', 'Pas par la chaussure !', 'C\'est une nouvelle approche créative ?'])); }
   state = 'held'; heldSay = 0.5; shakeAcc = 0; afterRise = null; dropSoft = false;
   discover('grab');
 }
@@ -3217,10 +4545,10 @@ let poseSay = 0;
 // ce que répond le DA
 const DA_LINES = ['Pour quand ?', 'Quel budget ?', 'C\'est pas dans le devis !', 'Tu as un brief ?', 'Encore une V12 ?', 'Je note…', 'Le client a validé ?', 'Le logo, plus gros ?', 'Ça me prend 5 minutes, hein…', 'Je fais tout, moi : 2D, 3D, film, site…'];
 const HIT_LINES = {
-  head: ['Ma tête !', 'Pas le visage !', 'J\'ai vu des étoiles.'],
-  torso: ['Ouf !', 'Hé, doucement !', 'Pas le ventre !'],
-  arm: ['Mon bras !', 'Hé, lâche ça !'],
-  leg: ['Mes jambes !', 'Ouh là !']
+  head: ['C\'est tout ?', 'Même pas mal.', 'Joli. Encore ?'],
+  torso: ['Bien tenté.', 'Je note.', 'Encore ?'],
+  arm: ['Garde haute. Toujours.', 'Raté.'],
+  leg: ['Solide sur mes appuis.', 'Pas bougé.']
 };
 const regionOf = idx => idx <= 1 ? 'head' : idx >= 10 ? 'leg' : [4,5,6,7,8,9].includes(idx) ? 'arm' : 'torso';
 function hitAt(point, dir, speed, part, lvl){
@@ -3234,23 +4562,45 @@ function hitAt(point, dir, speed, part, lvl){
     if (bubbleT <= 0 && Math.random() < 0.35) say(null, pick(['Je suis trop fort, maintenant.', 'Tu me chatouilles.', 'Essaie encore. Ou pas.', 'Niveau maître, désolé.']));
     return;
   }
+  if (rage) { shieldHit(point, dir); return; }
+  { const now = performance.now(); if (!rageHits.length || now - rageHits[rageHits.length - 1] > 200) rageHits.push(now); rageHits = rageHits.filter(x => now - x < 5000); if (rageHits.length >= 12 && rageCD <= 0 && !rageQ && !rage) { rageHits = []; rageQ = true; } }
+  if (acro && acro.ph === 'air') acroToRag();
+  { const now = performance.now(); hitTs = hitTs.filter(x => now - x < 1000); hitTs.push(now);
+    if (hitTs.length >= 9 && spamT < now && state === 'anim') { spamT = now + 1500; if (bubbleT <= 0) say(null, pick(['Trop vite. Je lis tout.', 'La rafale, je connais.'])); } }
+  if (tryBlock(point, speed, part, dir)) return;
+  if (acro) endAcro();
+  jstat.hits++;
   const region = regionOf(PART_IDX[part]);
-  juice(point, dir, lvl);
+  juice(point, dir, lvl, part);
   hitsTaken++;
   const y = dir.y*0.4;
+  // très gros coup dans les jambes : balayage, il part au tapis… et se relève aussitôt
+  if (lvl === 3 && region === 'leg' && (state === 'anim' || state === 'pose') && !rage && !acro) {
+    if (state === 'pose') { poseLimb = null; dragging = false; }
+    enterRag('fall'); fastUp = true; limpT = 0.35;
+    const k = speed*1.4;
+    for (const b of BODIES) { const leg = b.i >= 10, w = leg ? 1 : -0.35; jv.Set(dir.x*k*w, leg ? 1.2 : 0.4, dir.z*k*w); bi.SetLinearVelocity(b.id, jv); }
+    angImpulse(BY.pelvis.i, -dir.z*6, 0, dir.x*6);
+    sfx.thud(5); shakeCam = Math.max(shakeCam, 0.06);
+    if (bubbleT <= 0) say(null, pick(['Ouh !', 'Balayage ?!', 'Mes appuis !', 'Pas les chevilles !']));
+    sfx.slap(lvl); discover('swipe'); discover('smack');
+    return;
+  }
   if (state === 'anim' || state === 'pose') {
     if (state === 'pose') { poseLimb = null; state = 'anim'; dragging = false; }
     ev = null;
+    // il encaisse : tout le corps part dans le sens du coup (il recule, pivote), le haut suit en fouetté
+    startPush(point, dir, lvl, region);
     // seules les parties proches du coup lâchent leurs épingles : les pieds restent à plat, les jambes tiennent
     const prof = hitProfile(part), sc = [0, 0.7, 0.9, 1][lvl];
     for (let i = 0; i < NP; i++) HD[i] = Math.max(HDc[i], prof[i]*sc);
-    hitT = 0; hitHold = [0, 0.1, 0.17, 0.25][lvl]; hitRec = [0, 0.45, 0.6, 0.75][lvl]; updateHit(0); rw = 1;
+    hitT = 0; hitHold = [0, 0.1, 0.2, 0.32][lvl]; hitRec = [0, 0.5, 0.7, 0.95][lvl]; updateHit(0); rw = 1;
     RG.ragdoll.Activate();
-    const k = speed*(region === 'torso' ? 2.6 : region === 'head' ? 1.05 : region === 'arm' ? 0.75 : 1.6);
+    const k = speed*(region === 'torso' ? 2.6 : region === 'head' ? 1.05 : region === 'arm' ? 0.75 : 1.6)*(lvl === 3 ? 1.35 : 1);
     impulse(part, dir.x*k, y*k, dir.z*k, point);
     readBodies();   // les épingles repartent de la vitesse réelle, coup compris
     // et il réagit : souffle coupé, main sur la tête, bras secoué, jambe levée, moulinets
-    startReact(part, point, lvl);
+    R_dir.copy(dir); startReact(part, point, lvl);
   } else if (rag) {
     const k = speed*(BODIES[part].m < 3 ? 1.1 : 3.0);
     RG.ragdoll.Activate();
@@ -3261,13 +4611,12 @@ function hitAt(point, dir, speed, part, lvl){
   if (lvl === 3) discover('smack');
   const now = performance.now();
   if (lvl >= 2) { pokes = pokes.filter(x => now - x < 5000); pokes.push(now); }
-  if (pokes.length >= 5 && state === 'anim') { pokes = []; say('angry'); sfx.grump(); discover('angry'); setTimeout(() => { if (state === 'anim') sulk = {phase:'wait', t:0}; }, 1200); }
-  else if (lvl >= 2 || Math.random() < 0.35) say(null, Math.random() < 0.6 ? pick(DA_LINES) : pick(HIT_LINES[region]));
+  if (lvl >= 2 || Math.random() < 0.35) say(null, Math.random() < 0.6 ? pick(DA_LINES) : pick(HIT_LINES[region]));
 }
 /* quelles parties lâchent, et de combien (0 = tenue, 1 = libre) */
 function hitProfile(part){
   const d = new Array(NP).fill(0), L = [4,5,6], R = [7,8,9];
-  const set = (ids, v) => { for (const i of ids) d[i] = Math.max(d[i], v); };
+  const set = (ids, v) => { for (const i of ids) d[i] = Math.max(d[i], L.includes(i) || R.includes(i) ? v*(part >= 4 && part <= 9 ? 0.6 : 0.3) : v); };
   // tronc : tout le corps oscille d'un bloc depuis les chevilles (pieds plantés), les bras fouettent
   if (part <= 2) { set([1,2], 1); set([3], 0.6); set([...L, ...R], 1); set([0], 1); set([10,13], 0.5); set([11,14], 0.4); }
   else if (part === 3) { set([3], 1); set([2], 0.75); set([1], 0.45); set([...L, ...R], 0.75); set([0], 0.35); set([10,13], 0.25); set([11,14], 0.2); }
@@ -3297,20 +4646,24 @@ function updateHit(fdt){
 }
 /* réactions jouées par les muscles (cibles ajoutées à la mocap) */
 let react = null;
+let R_dir = V();
 function startReact(part, point, lvl){
   BN.Hips.getWorldPosition(t1);
   const side = t2.set(Math.cos(yaw), 0, -Math.sin(yaw)), sg = t3.subVectors(point, t1).dot(side) >= 0 ? 1 : -1;
   const s = [0, 0.55, 0.85, 1][lvl];
-  let type;
-  if (part <= 1) type = 'gut';
-  else if (part === 2) type = lvl >= 2 ? 'wind' : 'gut';
-  else if (part === 3) type = lvl >= 2 ? 'head' : 'nod';
-  else if (part <= 9) type = 'arm';
-  else type = 'leg';
-  const armSide = part >= 4 && part <= 9 ? (part <= 6 ? 1 : -1) : part >= 10 ? (part <= 12 ? 1 : -1) : sg;
-  react = {type, t:0, s, sg: armSide};
+  // dur à cuire : la tête claque dans le sens du coup et revient aussitôt, menton baissé ; garde haute ; parfois il « s'ébroue »
+  let dx = R_dir.x, dz = R_dir.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+  const dl = dx*side.x + dz*side.z;
+  const post = lvl >= 2 && Math.random() < 0.7 ? pick(['shake', 'neck', 'smirk', 'shake']) : null;
+  react = {type: 'tough', t: 0, s, sg, dl, dx, dz, post, head: part === 3 || regionOf(PART_IDX[part]) === 'head'};
+  if (post === 'neck') { tone('square', 1800, 900, 0.03, 0.05, 0.62); tone('square', 1700, 800, 0.03, 0.05, 0.95); }
 }
+// clic frénétique : à partir de 3 clics en 1,2 s, il pare tout pendant 2,5 s (aucun point)
+let hitTs = [], pokeTs = [], spamT = 0, spam = 0, lastPart = -1, samePart = 0;
 function poke(p){
+  if (rage) { shieldHit(p.point, null); return; }
+  { const now = performance.now(); pokeTs = pokeTs.filter(x => now - x < 1200); pokeTs.push(now);
+    if (pokeTs.length >= 3 && spamT < now) { spamT = now + 2500; if (bubbleT <= 0 || true) { bubbleT = 0; say(null, pick(['Le clic frénétique ? Non.', 'Tu cliques, je pare.', 'Mitrailler, c\'est pas briefer.', 'Calme. Un brief à la fois.'])); } } }
   sfx.poke(); discover('poke');
   ray.setFromCamera(ndc, camera);
   const dir = ray.ray.direction.clone(); dir.y *= 0.3; dir.normalize();
@@ -3334,15 +4687,17 @@ function swipeHit(h){
   hv.normalize();
   hitAt(h.point.clone(), hv.clone(), speed, h.object.userData.i, speed < 5.5 ? 1 : speed < 9 ? 2 : 3);
 }
-function startEvade(type, dir){
+function startEvade(type, dir, quiet){
   ev = {type, t:0, x0:ox, z0:oz, x1:ox, z1:oz};
   if (type === 'back') ev.z1 = clamp(oz - 0.45, -1.5, 2.2);
   if (type === 'side') ev.x1 = clamp(ox + dir*0.6, -3.2, 3.2);
   sfx.whoosh(); discover('dodge');
-  say(null, pick(type === 'duck' ? ['Ouh là !', 'Raté !', 'Pas la tête !'] : type === 'jump' ? ['Hop !', 'Même pas peur.', 'Hop là !'] : ['Raté !', 'Trop lent !', 'Olé !', 'Tu m\'as vu venir ?']));
+  if (!quiet || Math.random() < 0.25) say(null, pick(type === 'duck' ? ['Ouh là !', 'Raté !', 'Pas la tête !'] : type === 'jump' ? ['Hop !', 'Même pas peur.', 'Hop là !'] : ['Raté !', 'Trop lent !', 'Olé !', 'Tu m\'as vu venir ?']));
 }
 canvas.addEventListener('pointermove', e => {
-  if (!ready) return;
+  lastPtr.x = e.clientX; lastPtr.y = e.clientY; lastPtr.mouse = e.pointerType === 'mouse'; ptrIn = true;
+  if (ready && !showSk) { setNdc(e); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(lookPlane, hit)) lookPt.copy(hit); }
+  if (!ready || steal || knock) return;   // souris confisquée ou repoussée : elle ne frappe plus tant qu'elle n'est pas revenue
   setNdc(e); ray.setFromCamera(ndc, camera);
   const prevT = mouse.t; mouse.t = performance.now();
   const px = mouse.px ?? e.clientX, py = mouse.py ?? e.clientY;
@@ -3351,7 +4706,7 @@ canvas.addEventListener('pointermove', e => {
   if (dragging) {
     if (ray.ray.intersectPlane(plane, hit)) { grabTarget.copy(hit); grabTarget.y = Math.max(grabTarget.y, 0.05); grabTarget.z = clamp(grabTarget.z, -2.1, 2.7); clampStage(grabTarget); }
     // soulevé au-dessus du nom (à l'écran) : il recule dans la profondeur, juste au-dessus des lettres ; lâché là, il tombe dessus
-    if (state === 'held' && nameLayout && ray.ray.intersectPlane(namePlane, hit)) {
+    if (state === 'held' && grabPart < 10 && nameLayout && ray.ray.intersectPlane(namePlane, hit)) {   // tenu par la jambe : il pend devant, librement
       const NL = nameLayout, inX = Math.abs(hit.x) < NL.wTot/2 + 0.1;
       overName = inX && hit.y > NL.top + (overName ? 0.2 : 0.35) && hit.y < NL.top + 2.6;
       if (overName) grabTarget.set(hit.x, hit.y, NAME_Z + 0.02);
@@ -3367,12 +4722,12 @@ canvas.addEventListener('pointermove', e => {
   canvas.style.cursor = h ? 'grab' : wallHover ? 'pointer' : (ray.intersectObject(rug, false).length ? 'ew-resize' : 'default');
   const sweepOK = (e.pointerType === 'mouse' && !e.buttons) || swiping;
   // esquive : la souris fonce sur lui
-  if (!h && sweepOK && state === 'anim' && !showSk && !ev && evadeCD <= 0 && curAct !== A.walk && curAct !== A.getup && !sulk && blendT >= 1) {
+  if (!h && sweepOK && state === 'anim' && !showSk && !acro && !rage && !ev && evadeCD <= 0 && curAct !== A.walk && curAct !== A.getup && !sulk && blendT >= 1) {
     const dtv = Math.max(0.004, (mouse.t - prevT)/1000), vx = (e.clientX - px)/dtv, vy = (e.clientY - py)/dtv, sp = Math.hypot(vx, vy);
     const [ex, ey] = toScreen(P[6], P[7], P[8]), dx = ex - e.clientX, dy = ey - e.clientY, d = Math.hypot(dx, dy);
     if (sp > 950 && d < 320 && d > 25 && (vx*dx + vy*dy)/(sp*d) > 0.6) {
       evadeCD = 1.1;
-      if (Math.random() < Math.min(0.85, 0.5 + hitsTaken*0.04)) {
+      if (Math.random() < 0.8) {
         const hipY = toScreen(P[9], P[10], P[11])[1], dir = e.clientX < ex ? 1 : -1;
         const type = e.clientY > hipY ? 'jump' : e.clientY < ey ? (Math.random() < 0.6 ? 'duck' : 'back') : (Math.random() < 0.5 ? 'side' : 'back');
         startEvade(type, dir);
@@ -3400,14 +4755,22 @@ function release(){
   const up = bodyUp(BY.chest, t3), fy = Math.min(bc[BY.footL.i*3+1], bc[BY.footR.i*3+1]), pv = speedOf(0);
   // lâché calmement, droit et pas trop haut : il tente d'atterrir sur ses pieds
   dropSoft = pv < 2.2 && up.y > 0.7 && fy < 0.9;
-  state = 'fall'; fallT = 0; restT = 0; limpT = 0; rollTries = 0; maxH = bp[1]; lastVy = {};
+  state = 'fall'; fallT = 0; restT = 0; limpT = 0; rollTries = 0; maxH = bp[1]; lastVy = {}; fallLet = false; acroWant = null; fallLuck = Math.random() < 0.9; fallThrown = true;
   tutoEvent('throw');
   setDamping('fall'); musKey = '';
   if (dropSoft && fy < 0.08) landOnFeet(0.5);
 }
 canvas.addEventListener('pointerup', release);
 canvas.addEventListener('pointercancel', release);
-canvas.addEventListener('pointerleave', () => { if (!dragging) { hover = false; cursorNear = false; } });
+// la souris sort de la fenêtre pendant un lancer : on le lâche quand même (sinon il restait figé en l'air)
+addEventListener('pointerup', release);
+addEventListener('pointercancel', release);
+addEventListener('blur', () => { if (dragging || pend) release(); });
+document.addEventListener('mouseleave', () => { if (dragging) release(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && (dragging || pend)) release(); });
+addEventListener('pointermove', e => { if (dragging && e.pointerType === 'mouse' && e.buttons === 0) release(); }, {capture: true});
+canvas.addEventListener('pointerleave', () => { ptrIn = false; if (!dragging) { hover = false; cursorNear = false; } });
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') setTimeout(() => { ptrIn = false; }, 1500); });
 
 /* ================= boucle ================= */
 /* ================= post-traitement : bloom, étalonnage, vignette, grain, aberration ================= */
@@ -3697,6 +5060,7 @@ function tick(fdt){
   tiltUpdate(fdt);
   frameLogic(fdt);
   if (hitStop > 0) { hitStop -= fdt; return; }   // arrêt sur image
+  if (acroWant && rag && state === 'fall') { const w = acroWant; acroWant = null; startAcro(w.kind, w.T); }
   animUpdate(fdt);
   captureTargets(fdt);
   if (!rag) pinW = Math.min(1, pinW + fdt*1.6);
@@ -3787,7 +5151,7 @@ function loop(now){
   // grand écran : le bandeau (tuto, indices) se cale juste sous le tapis et le suit
   if (innerWidth > 700) { const [, ry] = toScreen(rug.position.x, 0, rug.position.z + RUG_D/2); $('how').style.top = Math.round(clamp(ry + 14, innerHeight*0.45, innerHeight - 165)) + 'px'; }
   else $('how').style.top = '';
-  updatePuffs(fdt); updateJuice(fdt); updatePows(fdt); updateNameFX(fdt); hudTick(fdt); hookTick(fdt); bgTick(fdt);
+  updatePuffs(fdt); updateJuice(fdt); updatePows(fdt); updateNameFX(fdt); hudTick(fdt); hookTick(fdt); bgTick(fdt); judoTick(fdt);
   shakeCam *= Math.pow(0.002, fdt);
   camera.position.copy(camPos); camera.lookAt(camTarget);
   // téléphone en vitrine : l'image est décalée vers le haut pour que le personnage occupe l'espace libre au-dessus du panneau
@@ -3811,7 +5175,7 @@ function loop(now){
 
 }
 requestAnimationFrame(loop);
-window.__rag = {P, get progs(){ return renderer.info.programs.length; }, get progNames(){ return renderer.info.programs.map(p => p.name + ":" + p.cacheKey.slice(0, 400)); }, get geoms(){ return renderer.info.memory.geometries + "g " + renderer.info.memory.textures + "t"; }, get state(){ return state; }, get act(){ return curAct && curAct.getClip().name; }, get ready(){ return ready; }, got, toScreen, rug, REST:() => REST, BY, ev:(t,d)=>startEvade(t,d), mus:()=>({started:MUS.started, pos:MUS.cur&&+musPos().toFixed(2), beat:+musBeat().toFixed(2), st:AC&&AC.state, buf:!!MUS.buf, hype:MUS.hype}), wall:()=>WALL.map(m=>toScreen(m.position.x,m.position.y,m.position.z)), ff:(sec)=>{ for (let i = 0; i < sec*120; i++) tick(DT); updateProxies(); }, get pinW(){ return pinW; }, LETTERS, get lettersAwake(){ return lettersAwake; }, get groove(){ return grooveW; }, finale:()=>window.openFinale(), tilt:(v)=>{ TILT.on = true; TILT.raw = v; return TILT; }, get dbgWord(){ return [nameWord, wordT, introDone, !!LETTERS[0].id, bc[1], bc[2]]; }, word:()=>{ nextNameWord(); return nameWord; }, get stage(){ return STAGE && {hx0: STAGE.hx(0), front: STAGE.front, gt: grabTarget.toArray()}; }, get hitAny(){ return hitAny; }, get react(){ return react && react.type; }, get rw(){ return rw; }, bc, bp, bq, proxies, hit:(part, dx, dz, sp)=>{ const p = bodyC(part, V()); hitAt(p, V().set(dx, 0, dz).normalize(), sp, part, sp < 5.5 ? 1 : sp < 9 ? 2 : 3); }, grab:(part, x, y, z)=>{ pend = {idx: PART_IDX[part], part, point: bodyC(part, V()), x:0, y:0, t:0}; beginGrab(); if (x !== undefined) grabTarget.set(x, y, z); }, move:(x, y, z)=>clampStage(grabTarget.set(x, y, z)), drop:()=>release()};
+window.__rag = {P, get progs(){ return renderer.info.programs.length; }, get progNames(){ return renderer.info.programs.map(p => p.name + ":" + p.cacheKey.slice(0, 400)); }, get geoms(){ return renderer.info.memory.geometries + "g " + renderer.info.memory.textures + "t"; }, get state(){ return state; }, get act(){ return curAct && curAct.getClip().name; }, get ready(){ return ready; }, got, toScreen, rug, REST:() => REST, BY, ev:(t,d)=>startEvade(t,d), mus:()=>({started:MUS.started, pos:MUS.cur&&+musPos().toFixed(2), beat:+musBeat().toFixed(2), st:AC&&AC.state, buf:!!MUS.buf, hype:MUS.hype}), wall:()=>WALL.map(m=>toScreen(m.position.x,m.position.y,m.position.z)), ff:(sec)=>{ for (let i = 0; i < sec*120; i++) tick(DT); updateProxies(); }, get pinW(){ return pinW; }, LETTERS, get lettersAwake(){ return lettersAwake; }, get groove(){ return grooveW; }, get look(){ return [lookW, ptrIn, curAct === A.idle, blendT, !!sulk, !!ev, !!poseLimb, !!walkTo, lookPt.toArray().map(v=>+v.toFixed(2))]; }, get judo(){ return {guardW, block: !!block, steal: !!steal, acro: acro && (acro.ph + ':' + acro.fig + ':' + acro.land), rage: rage && +rage.t.toFixed(2), n: jstat.n, hits: jstat.hits, ev: ev && ev.type, vcur: vcur.on}; }, steal:(sg)=>stealCursor(sg||1), get nl(){ return nameLayout && {top: nameLayout.top, D: nameLayout.D, fz: nameLayout.fz, w: nameLayout.wTot, PELY, HIPY: HIPY()}; }, rage:()=>{ rageQ = true; }, get acroS(){ return acro ? acro.ph + ':' + acro.fig + ':' + acro.land : null; }, get rageT(){ return rage ? rage.t : -1; }, get fallT(){ return state === 'fall' ? fallT : -1; }, get stt(){ return state + ' rag=' + rag + ' fallT=' + fallT.toFixed(2) + ' fallLet=' + fallLet; }, throwUp:(vx, vy, vz)=>{ enterRag('fall'); for (const b of BODIES) { jv.Set(vx, vy, vz); bi.SetLinearVelocity(b.id, jv); jv.Set(0, 0, 3); bi.SetAngularVelocity(b.id, jv); } }, finale:()=>window.openFinale(), tilt:(v)=>{ TILT.on = true; TILT.raw = v; return TILT; }, get dbgWord(){ return [nameWord, wordT, introDone, !!LETTERS[0].id, bc[1], bc[2]]; }, word:()=>{ nextNameWord(); return nameWord; }, get stage(){ return STAGE && {hx0: STAGE.hx(0), front: STAGE.front, gt: grabTarget.toArray()}; }, get hitAny(){ return hitAny; }, get react(){ return react && react.type; }, get rw(){ return rw; }, bc, bp, bq, proxies, hit:(part, dx, dz, sp)=>{ const p = bodyC(part, V()); hitAt(p, V().set(dx, 0, dz).normalize(), sp, part, sp < 5.5 ? 1 : sp < 9 ? 2 : 3); }, grab:(part, x, y, z)=>{ pend = {idx: PART_IDX[part], part, point: bodyC(part, V()), x:0, y:0, t:0}; beginGrab(); if (x !== undefined) grabTarget.set(x, y, z); }, move:(x, y, z)=>clampStage(grabTarget.set(x, y, z)), drop:()=>release()};
 }
 </script>
 
