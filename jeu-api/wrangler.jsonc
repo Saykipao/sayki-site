@@ -1,6 +1,6 @@
 {
-  // Classement du concours « Secouer le DA » (sayki.studio/freelance).
-  // Service séparé du site : il ne stocke que les temps et les inscriptions.
+  // Classement « Le mur des clients » du portfolio (sayki.studio/freelance).
+  // Service séparé du site : il ne stocke que les parties signées au classement.
   "name": "sayki-jeu",
   "main": "src/index.js",
   "compatibility_date": "2026-10-01",
@@ -10,5 +10,7 @@
     "bindings": [{ "name": "CLASSEMENT", "class_name": "Classement" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Classement"] }],
+  // purge quotidienne (durées de conservation annoncées dans la politique de confidentialité)
+  "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }
 }

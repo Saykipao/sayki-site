@@ -1,21 +1,29 @@
-// Classement du concours « Secouer le DA ».
-// Le chrono est mesuré côté serveur : /depart au premier coup, /fini à la 14e compétence.
-// L'inscription (prénom, nom, agence, e-mail) n'est acceptée qu'avec le certificat rendu par /fini.
+// Classement « Le mur des clients » — contrat attendu par public/freelance/index.html :
+//   GET  /scores?sort=points&limit=10 → {rows:[{pid,name,agency,points,hits,skills,saltos,flight,transfos}], totals:{players,hits,saltos,transfos}}
+//   POST /scores {id?, name, agency, email?, dur, points, hits, skills, saltos, flight, transfos} → {id, pid}
+// Jamais renvoyés : id (secret de la partie), email, dur, adresse IP.
 import { DurableObject } from "cloudflare:workers";
 
-const FIN = Date.parse("2026-12-31T22:59:59Z");            // 31 décembre 2026, 23 h 59 min 59 s à Bruxelles
 const ORIGINES = ["https://sayki.studio", "https://www.sayki.studio"];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const MIN_MS = 45000;                                      // la compétence secrète demande déjà 20 s d'attente
-const MAX_MS = 6 * 3600 * 1000;
-const CERTIF_MS = 2 * 3600 * 1000;                         // temps laissé pour remplir le formulaire
+const TRIS = ["points", "hits", "skills", "saltos", "flight", "transfos"];
+const FIN_CONCOURS = Date.parse("2026-12-31T23:00:00Z");      // 1er janvier 2027, 00:00 à Bruxelles
+const JOUR = 86400000;
+// mots refusés au classement (FR / NL / EN) : la ligne est enregistrée mais masquée
+const INTERDITS = ["connard", "connasse", "salope", "pute", "putain", "encule", "enculé", "nique", "niquer", "pd", "tapette", "bite", "couille", "merde", "batard", "bâtard", "negre", "nègre", "bougnoule", "youpin", "nazi", "hitler",
+  "kut", "klootzak", "hoer", "lul", "kanker", "tering", "flikker", "neuken",
+  "fuck", "fucker", "shit", "bitch", "cunt", "asshole", "dick", "nigger", "nigga", "faggot", "whore", "slut", "rape"];
 
-const propre = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
-const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const propre = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+const sansAccent = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const grossier = (s) => { const mots = sansAccent(s).split(/[^a-z0-9]+/); return INTERDITS.some((m) => mots.includes(sansAccent(m))); };
+const b64url = (octets) => btoa(String.fromCharCode(...octets)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const alea = (n) => b64url(crypto.getRandomValues(new Uint8Array(n)));
+const entier = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : null);
 
 function entetes(req) {
   const o = req.headers.get("Origin") || "";
-  const h = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin" };
+  const h = { "Content-Type": "application/json; charset=utf-8", "Vary": "Origin", "X-Content-Type-Options": "nosniff" };
   if (ORIGINES.includes(o) || LOCAL.test(o)) {
     h["Access-Control-Allow-Origin"] = o;
     h["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
@@ -24,104 +32,174 @@ function entetes(req) {
   }
   return h;
 }
+function objet(env) {
+  let ns = env.CLASSEMENT;
+  try { ns = env.CLASSEMENT.jurisdiction("eu"); } catch (e) {}   // données gardées dans l'Union européenne (indisponible en test local)
+  return ns.get(ns.idFromName("mur-des-clients"));
+}
 
 export default {
   async fetch(req, env) {
     const h = entetes(req);
-    const rep = (corps, status = 200) => new Response(JSON.stringify(corps), { status, headers: h });
+    const rep = (corps, status = 200, plus = {}) => new Response(JSON.stringify(corps), { status, headers: { ...h, "Cache-Control": "no-store", ...plus } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     const url = new URL(req.url);
-    let ns = env.CLASSEMENT;
-    try { ns = env.CLASSEMENT.jurisdiction("eu"); } catch (e) {}   // données gardées dans l'Union européenne (indisponible en test local)
-    const jeu = ns.get(ns.idFromName("concours-2026"));
-    const ip = req.headers.get("CF-Connecting-IP") || "?";
     try {
-      if (req.method === "GET" && url.pathname === "/classement") return rep(await jeu.top());
-      if (req.method === "POST") {
-        const o = req.headers.get("Origin") || "";
-        if (!ORIGINES.includes(o) && !LOCAL.test(o)) return rep({ ok: false, code: "origine" }, 403);
-        let d = {};
-        try { d = JSON.parse((await req.text()).slice(0, 4000) || "{}"); } catch (e) { return rep({ ok: false, code: "format" }, 400); }
-        if (url.pathname === "/depart") return rep(await jeu.depart(ip));
-        if (url.pathname === "/fini") { const r = await jeu.fini(d, ip); return rep(r, r.ok ? 200 : 400); }
-        if (url.pathname === "/inscription") { const r = await jeu.inscrire(d, ip); return rep(r, r.ok ? 200 : 400); }
+      if (url.pathname === "/scores" && req.method === "GET") {
+        const tri = TRIS.includes(url.searchParams.get("sort")) ? url.searchParams.get("sort") : "points";
+        return rep(await objet(env).liste(tri), 200, { "Cache-Control": "public, max-age=15" });
       }
-      return rep({ ok: false, code: "inconnu" }, 404);
+      if (url.pathname === "/scores" && req.method === "POST") {
+        const o = req.headers.get("Origin") || "";
+        if (!ORIGINES.includes(o) && !LOCAL.test(o)) return rep({ error: "origine" }, 403);
+        // JSON envoyé en application/json (fetch) ou en text/plain (sendBeacon) : on lit le texte dans les deux cas
+        const texte = await req.text();
+        if (texte.length > 2048) return rep({ error: "trop long" }, 413);
+        let d; try { d = JSON.parse(texte); } catch (e) { return rep({ error: "format" }, 400); }
+        if (!d || typeof d !== "object" || Array.isArray(d)) return rep({ error: "format" }, 400);
+        const r = await objet(env).envoyer(d, req.headers.get("CF-Connecting-IP") || "?");
+        return rep(r.corps, r.status);
+      }
+      if (url.pathname === "/admin" && req.method === "POST") {
+        // gestion réservée à Ludovic : inactive tant que le secret ADMIN_TOKEN n'est pas défini chez Cloudflare
+        const jeton = env.ADMIN_TOKEN || "";
+        let d = {}; try { d = JSON.parse((await req.text()).slice(0, 2048)); } catch (e) {}
+        const donne = String(d.token || "");
+        let ok = jeton.length >= 24 && donne.length === jeton.length, diff = 0;
+        for (let i = 0; i < jeton.length; i++) diff |= jeton.charCodeAt(i) ^ (donne.charCodeAt(i) || 0);
+        if (!ok || diff !== 0) return rep({ error: "refusé" }, 403);
+        return rep(await objet(env).admin(d));
+      }
+      return rep({ error: "inconnu" }, 404);
     } catch (e) {
-      return rep({ ok: false, code: "erreur" }, 500);
+      return rep({ error: "erreur" }, 500);
     }
   },
+  async scheduled(ctrl, env, ctx) { ctx.waitUntil(objet(env).purger()); },
 };
 
 export class Classement extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS inscriptions (
-      email TEXT PRIMARY KEY, prenom TEXT NOT NULL, nom TEXT NOT NULL, agence TEXT NOT NULL,
-      temps_ms INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 1, cree TEXT NOT NULL, maj TEXT NOT NULL)`);
-    this.sql.exec(`CREATE INDEX IF NOT EXISTS par_temps ON inscriptions (temps_ms, maj)`);
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, heure INTEGER NOT NULL)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS scores (
+      id TEXT PRIMARY KEY,           -- secret de la partie
+      pid TEXT UNIQUE NOT NULL,      -- identifiant public
+      name TEXT NOT NULL,
+      agency TEXT NOT NULL,
+      email TEXT,                    -- privé, jamais renvoyé
+      points INTEGER NOT NULL DEFAULT 0,
+      hits INTEGER NOT NULL DEFAULT 0,
+      skills INTEGER NOT NULL DEFAULT 0,
+      saltos INTEGER NOT NULL DEFAULT 0,
+      flight REAL NOT NULL DEFAULT 0,
+      transfos INTEGER NOT NULL DEFAULT 0,
+      dur INTEGER NOT NULL DEFAULT 0,
+      dur0 INTEGER NOT NULL DEFAULT 0,   -- durée annoncée à la création (pour vérifier la progression)
+      ip_hash TEXT,
+      updates INTEGER NOT NULL DEFAULT 0,
+      hidden INTEGER NOT NULL DEFAULT 0,     -- masqué du classement
+      excluded INTEGER NOT NULL DEFAULT 0,   -- exclu du prix
+      winner INTEGER NOT NULL DEFAULT 0,     -- gagnant désigné
+      winner_at INTEGER,
+      created_at INTEGER NOT NULL,   -- epoch ms
+      updated_at INTEGER NOT NULL,
+      last_post INTEGER NOT NULL DEFAULT 0)`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS idx_scores_points ON scores (hidden, points DESC, skills DESC, saltos DESC)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, minute INTEGER NOT NULL)`);
     ctx.blockConcurrencyWhile(async () => {
-      let brut = await ctx.storage.get("cle-signature");
-      if (!brut) { brut = hex(crypto.getRandomValues(new Uint8Array(32))); await ctx.storage.put("cle-signature", brut); }
-      this.cle = await crypto.subtle.importKey("raw", new TextEncoder().encode(brut), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      this.sel = await ctx.storage.get("sel-ip");
+      if (!this.sel) { this.sel = alea(24); await ctx.storage.put("sel-ip", this.sel); }
     });
   }
-  async signer(texte) { return hex(await crypto.subtle.sign("HMAC", this.cle, new TextEncoder().encode(texte))); }
-  // au plus `max` appels par heure et par adresse
-  limite(genre, ip, max) {
-    const heure = Math.floor(Date.now() / 3600000), cle = genre + ":" + ip;
-    const l = this.sql.exec("SELECT n, heure FROM limites WHERE cle = ?", cle).toArray()[0];
-    const n = l && l.heure === heure ? l.n + 1 : 1;
-    this.sql.exec("INSERT INTO limites (cle, n, heure) VALUES (?, ?, ?) ON CONFLICT(cle) DO UPDATE SET n = excluded.n, heure = excluded.heure", cle, n, heure);
-    if (Math.random() < 0.02) this.sql.exec("DELETE FROM limites WHERE heure < ?", heure - 1);
+  async hashIp(ip) {
+    const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(this.sel + "|" + ip));
+    return b64url(new Uint8Array(h).slice(0, 12));
+  }
+  // au plus 30 envois par minute et par adresse
+  limite(ipHash, max) {
+    const minute = Math.floor(Date.now() / 60000);
+    const l = this.sql.exec("SELECT n, minute FROM limites WHERE cle = ?", ipHash).toArray()[0];
+    const n = l && l.minute === minute ? l.n + 1 : 1;
+    this.sql.exec("INSERT INTO limites (cle, n, minute) VALUES (?, ?, ?) ON CONFLICT(cle) DO UPDATE SET n = excluded.n, minute = excluded.minute", ipHash, n, minute);
+    if (Math.random() < 0.02) this.sql.exec("DELETE FROM limites WHERE minute < ?", minute - 2);
     return n <= max;
   }
-  etat() { return { fin: new Date(FIN).toISOString(), ouvert: Date.now() <= FIN }; }
 
-  top() {
-    const top = this.sql.exec("SELECT prenom, agence, temps_ms FROM inscriptions ORDER BY temps_ms ASC, maj ASC LIMIT 10").toArray();
-    const total = this.sql.exec("SELECT COUNT(*) AS n FROM inscriptions").one().n;
-    return { ok: true, ...this.etat(), total, top: top.map((r, i) => ({ rang: i + 1, prenom: r.prenom, agence: r.agence, temps_ms: r.temps_ms })) };
+  liste(tri) {
+    const col = TRIS.includes(tri) ? tri : "points";
+    const rows = this.sql.exec(`SELECT pid, name, agency, points, hits, skills, saltos, flight, transfos FROM scores WHERE hidden = 0
+      ORDER BY ${col} DESC, points DESC, skills DESC, saltos DESC, created_at ASC LIMIT 10`).toArray();
+    const t = this.sql.exec("SELECT COUNT(*) AS players, COALESCE(SUM(hits),0) AS hits, COALESCE(SUM(saltos),0) AS saltos, COALESCE(SUM(transfos),0) AS transfos FROM scores WHERE hidden = 0").one();
+    return { rows, totals: { players: t.players, hits: t.hits, saltos: t.saltos, transfos: t.transfos } };
   }
 
-  async depart(ip) {
-    if (!this.limite("depart", ip, 200)) return { ok: false, code: "trop" };
-    const t = Date.now();
-    return { ok: true, ...this.etat(), jeton: "d." + t + "." + (await this.signer("d." + t)) };
+  async envoyer(d, ip) {
+    const ipHash = await this.hashIp(ip), maintenant = Date.now();
+    if (!this.limite(ipHash, 30)) return { status: 429, corps: { error: "trop de requêtes" } };
+    // --- validation ---
+    const name = propre(d.name, 20), agency = propre(d.agency, 32);
+    if (name.length < 1 || agency.length < 1) return { status: 400, corps: { error: "nom ou agence" } };
+    let email = null;
+    if (d.email !== undefined && d.email !== null && String(d.email).trim() !== "") {
+      email = String(d.email).trim().toLowerCase();
+      if (email.length > 80 || !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(email)) return { status: 400, corps: { error: "e-mail" } };
+    }
+    const dur = entier(d.dur), points = entier(d.points), hits = entier(d.hits), skills = entier(d.skills), saltos = entier(d.saltos), transfos = entier(d.transfos);
+    const flight = typeof d.flight === "number" && Number.isFinite(d.flight) && d.flight >= 0 ? Math.round(d.flight * 10) / 10 : null;
+    if ([dur, points, hits, skills, saltos, transfos, flight].includes(null) || skills > 14) return { status: 400, corps: { error: "nombres" } };
+    // --- vraisemblance (le score sert à attribuer un prix) ---
+    if (dur > 14400 || points > 1000 * skills + (skills === 14 ? 50000 : 0) + 120 * dur + 5000
+      || hits > 12 * dur + 50 || saltos > dur || flight > 15 || transfos > dur / 25 + 1) return { status: 400, corps: { error: "score invraisemblable" } };
+    const masque = grossier(name) || grossier(agency) ? 1 : 0;
+
+    if (d.id === undefined || d.id === null || d.id === "") {
+      // --- premier envoi : nouvelle partie ---
+      const id = alea(32), pid = alea(8);
+      this.sql.exec(`INSERT INTO scores (id, pid, name, agency, email, points, hits, skills, saltos, flight, transfos, dur, dur0, ip_hash, updates, hidden, created_at, updated_at, last_post)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)`, id, pid, name, agency, email, points, hits, skills, saltos, flight, transfos, dur, dur, ipHash, masque, maintenant, maintenant, maintenant);
+      return { status: 200, corps: { id, pid } };
+    }
+    // --- mise à jour de la même partie ---
+    const p = this.sql.exec("SELECT * FROM scores WHERE id = ?", String(d.id).slice(0, 80)).toArray()[0];
+    if (!p) return { status: 404, corps: { error: "partie inconnue" } };
+    const rep = { status: 200, corps: { id: p.id, pid: p.pid } };
+    if (maintenant - p.last_post < 5000) return rep;                                    // au plus une mise à jour toutes les 5 s
+    this.sql.exec("UPDATE scores SET last_post = ? WHERE id = ?", maintenant, p.id);
+    // rien ne peut diminuer, et on ne peut pas avoir joué plus longtemps que le temps réellement écoulé (tolérance 30 s)
+    if (points < p.points || dur < p.dur || hits < p.hits || skills < p.skills || saltos < p.saltos || transfos < p.transfos) return rep;
+    if (dur - p.dur0 > (maintenant - p.created_at) / 1000 + 30) return rep;
+    this.sql.exec(`UPDATE scores SET name = ?, agency = ?, email = COALESCE(?, email), points = ?, hits = ?, skills = ?, saltos = ?, flight = MAX(flight, ?), transfos = ?, dur = ?,
+      hidden = MAX(hidden, ?), updates = updates + 1, updated_at = ? WHERE id = ?`, name, agency, email, points, hits, skills, saltos, flight, transfos, dur, masque, maintenant, p.id);
+    return rep;
   }
 
-  async fini(d, ip) {
-    if (!this.limite("fini", ip, 60)) return { ok: false, code: "trop" };
-    const m = /^d\.(\d{13})\.([0-9a-f]{64})$/.exec(String(d.jeton || ""));
-    if (!m || (await this.signer("d." + m[1])) !== m[2]) return { ok: false, code: "jeton" };
-    const maintenant = Date.now(), ecoule = maintenant - Number(m[1]), temps = Math.round(Number(d.temps_ms));
-    if (!Number.isFinite(temps) || temps < MIN_MS || temps > MAX_MS) return { ok: false, code: "temps" };
-    // on ne peut pas annoncer moins que le temps mesuré ici entre /depart et /fini
-    if (temps < ecoule - 8000) return { ok: false, code: "temps" };
-    const c = "c." + temps + "." + maintenant;
-    return { ok: true, ...this.etat(), temps_ms: temps, certificat: c + "." + (await this.signer(c)) };
+  // Durées de conservation (politique de confidentialité) :
+  //  - e-mails des non-gagnants : effacés 30 jours après la désignation du gagnant (au plus tard 90 jours après la fin du concours) ;
+  //  - lignes du classement : supprimées 12 mois après la fin du concours ;
+  //  - gagnant : gardé jusqu'à la réalisation du prix puis 1 an (au plus tard 24 mois après la fin du concours).
+  purger(maintenant = Date.now()) {
+    const g = this.sql.exec("SELECT MAX(winner_at) AS t FROM scores WHERE winner = 1").one().t;
+    let emails = 0, lignes = 0;
+    if ((g && maintenant > g + 30 * JOUR) || maintenant > FIN_CONCOURS + 90 * JOUR)
+      emails = this.sql.exec("UPDATE scores SET email = NULL WHERE winner = 0 AND email IS NOT NULL").rowsWritten;
+    if (maintenant > FIN_CONCOURS + 365 * JOUR) lignes += this.sql.exec("DELETE FROM scores WHERE winner = 0").rowsWritten;
+    if (maintenant > FIN_CONCOURS + 730 * JOUR) lignes += this.sql.exec("DELETE FROM scores").rowsWritten;
+    return { emails, lignes };
   }
 
-  async inscrire(d, ip) {
-    if (Date.now() > FIN) return { ok: false, code: "ferme" };
-    if (!this.limite("inscription", ip, 20)) return { ok: false, code: "trop" };
-    const m = /^c\.(\d{4,8})\.(\d{13})\.([0-9a-f]{64})$/.exec(String(d.certificat || ""));
-    if (!m || (await this.signer("c." + m[1] + "." + m[2])) !== m[3]) return { ok: false, code: "certificat" };
-    if (Date.now() - Number(m[2]) > CERTIF_MS || Number(m[2]) > FIN) return { ok: false, code: "certificat" };
-    const temps = Number(m[1]);
-    const prenom = propre(d.prenom, 40), nom = propre(d.nom, 60), agence = propre(d.agence, 80), email = propre(d.email, 120).toLowerCase();
-    if (prenom.length < 1 || nom.length < 1 || agence.length < 2) return { ok: false, code: "champs" };
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return { ok: false, code: "email" };
-    if (d.reglement !== true) return { ok: false, code: "reglement" };
-    const iso = new Date().toISOString();
-    const avant = this.sql.exec("SELECT temps_ms FROM inscriptions WHERE email = ?", email).toArray()[0];
-    if (!avant) this.sql.exec("INSERT INTO inscriptions (email, prenom, nom, agence, temps_ms, essais, cree, maj) VALUES (?, ?, ?, ?, ?, 1, ?, ?)", email, prenom, nom, agence, temps, iso, iso);
-    else if (temps < avant.temps_ms) this.sql.exec("UPDATE inscriptions SET prenom = ?, nom = ?, agence = ?, temps_ms = ?, essais = essais + 1, maj = ? WHERE email = ?", prenom, nom, agence, temps, iso, email);
-    else this.sql.exec("UPDATE inscriptions SET essais = essais + 1 WHERE email = ?", email);
-    const meilleur = avant ? Math.min(avant.temps_ms, temps) : temps;
-    const rang = this.sql.exec("SELECT COUNT(*) AS n FROM inscriptions WHERE temps_ms < ?", meilleur).one().n + 1;
-    return { ok: true, rang, temps_ms: temps, meilleur_ms: meilleur, ameliore: !avant || temps < avant.temps_ms, ...this.top() };
+  admin(d) {
+    const pid = String(d.pid || "");
+    switch (d.action) {
+      case "liste": return { rows: this.sql.exec("SELECT pid, name, agency, email, points, skills, saltos, hits, dur, updates, hidden, excluded, winner, ip_hash, created_at, updated_at FROM scores ORDER BY points DESC, skills DESC, saltos DESC LIMIT 200").toArray() };
+      case "masquer": return { n: this.sql.exec("UPDATE scores SET hidden = 1 WHERE pid = ?", pid).rowsWritten };
+      case "afficher": return { n: this.sql.exec("UPDATE scores SET hidden = 0 WHERE pid = ?", pid).rowsWritten };
+      case "exclure": return { n: this.sql.exec("UPDATE scores SET excluded = 1 WHERE pid = ?", pid).rowsWritten };
+      case "reintegrer": return { n: this.sql.exec("UPDATE scores SET excluded = 0 WHERE pid = ?", pid).rowsWritten };
+      case "gagnant": return { n: this.sql.exec("UPDATE scores SET winner = 1, winner_at = ? WHERE pid = ?", Date.now(), pid).rowsWritten };
+      case "supprimer": return { n: this.sql.exec("DELETE FROM scores WHERE pid = ?", pid).rowsWritten };
+      case "purger": return this.purger(typeof d.date === "number" ? d.date : Date.now());
+      default: return { error: "action inconnue" };
+    }
   }
 }

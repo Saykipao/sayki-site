@@ -16,9 +16,28 @@ Une page en un seul fichier est chiffrée telle quelle ; pour un site en dossier
 et chaque image, vidéo ou fichier à télécharger est chiffré à part dans `f/`.
 Le mot de passe n'est écrit nulle part dans le dépôt.
 
-## Concours « Secouer le DA » (classement)
+## Classement « Le mur des clients » (concours du portfolio)
 
-`jeu-api/` : petit service Cloudflare (Worker `sayki-jeu`) qui garde le classement du concours du portfolio
-`public/freelance/`. Il est déployé par Cloudflare à chaque envoi sur `main` (dossier racine `jeu-api`),
-indépendamment du site et de la branche `staging`. Les inscriptions (prénom, nom, agence, e-mail, temps)
-sont stockées chez Cloudflare, dans l'Union européenne ; seuls le prénom, l'agence et le temps sont publics.
+`jeu-api/` : petit service Cloudflare (Worker `sayki-jeu`) qui garde le classement du portfolio `public/freelance/`.
+Cloudflare le déploie à chaque envoi sur `main` (dossier racine `/jeu-api`), indépendamment du site et de la branche `staging`.
+Le portfolio l'appelle via `const LB_API` dans `public/freelance/index.html`.
+
+- Données : table `scores` (prénom, agence, e-mail facultatif, statistiques), stockée chez Cloudflare dans l'Union européenne.
+  Publics : prénom, agence, statistiques. Jamais renvoyés : e-mail, identifiant secret de la partie, durée, adresse IP (gardée sous forme de hash).
+- Purge automatique chaque nuit : e-mails des non-gagnants 30 jours après la désignation du gagnant (au plus tard 90 jours
+  après la fin du concours), lignes du classement 12 mois après la fin du concours.
+- Concours : parties signées du 1er au 31 décembre 2026 (heure de Bruxelles), avec e-mail. Requête pour désigner le gagnant :
+
+```sql
+SELECT pid, name, agency, email, points, skills, saltos, dur, created_at
+FROM scores
+WHERE email IS NOT NULL AND excluded = 0 AND hidden = 0
+  AND created_at >= 1796079600000   -- 2026-12-01 00:00 Bruxelles
+  AND created_at <  1798758000000   -- 2027-01-01 00:00 Bruxelles
+ORDER BY points DESC, skills DESC, saltos DESC
+LIMIT 5;
+```
+
+- Modération : colonnes `hidden` (masqué du classement), `excluded` (exclu du prix), `winner` (gagnant désigné, avec `winner_at`).
+  Le point d'API `/admin` (liste avec e-mails, masquer, exclure, gagnant, supprimer) reste inactif tant que le secret
+  `ADMIN_TOKEN` n'est pas défini dans les réglages du Worker chez Cloudflare.
