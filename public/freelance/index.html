@@ -462,6 +462,10 @@ body.dark #lbInv{display:none}
   #how{top:54%;gap:6px}
   #how b{font-size:16px!important;padding:9px 13px 8px!important;box-shadow:3px 3px 0 var(--k)!important;border-width:2px}
   #how span{font-size:9.5px;padding:3px 7px}
+  #how.hint{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 102px);padding:0 14px;gap:0;align-items:stretch;text-align:left;filter:drop-shadow(4px 4px 0 var(--k))}
+  #how.hint b{display:block;max-width:none;background:#fff;border:2.5px solid var(--k);border-bottom:0;box-shadow:none!important;transform:none;padding:12px 14px 6px!important;font:700 15px/1.35 Inter,sans-serif!important;text-transform:none;letter-spacing:0}
+  #how.hint b::before{content:"Indice";display:table;margin:0 0 9px;background:#c2b8ee;border:2px solid var(--k);padding:4px 8px 3px;font:400 10.5px/1 Anton,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+  #how.hint span{display:block;background:#fff;border:2.5px solid var(--k);border-top:0;padding:0 14px 12px;font:500 12.5px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#55524c}
 }
 </style>
 
@@ -1331,6 +1335,7 @@ function exitShow(){
   // de retour dans le jeu : on relance avec l'indice de la prochaine compétence (une fois la caméra revenue)
   setTimeout(() => {
     if (showSk || TUTO.step === 1 || TUTO.step === 2) return;
+    if (innerWidth <= 700) return; // téléphone : pas d'indice automatique, seulement au toucher d'un bouton « ? »
     const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
     if (left.length) { const k = pick(left); showHow(k.h, k.s || 'Indice · prochaine compétence', 7, true); }
     else showHow('Tout est débloqué. Bravo.', 'Un vrai projet ? Le bouton Contact est là pour ça', 6, true);
@@ -1601,7 +1606,9 @@ const TUTO_TXT = () => innerWidth > 700 ? {
   2: ['Maintenant touche-moi, tire… et lâche.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
   3: ['Parfait, tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 };
-function tutoShow(){ const t = TUTO_TXT()[TUTO.step]; showHow(t[0], t[1], TUTO.step === 3 ? 4.5 : 1e9); $('how').classList.add('tuto'); }
+function tutoShow(){
+  if (TUTO.step === 3 && innerWidth <= 700) { const h = $('how'); h.classList.remove('on', 'tuto'); h.classList.add('off'); howT = 0; return; }
+  const t = TUTO_TXT()[TUTO.step]; showHow(t[0], t[1], TUTO.step === 3 ? 4.5 : 1e9); $('how').classList.add('tuto'); }
 function tutoStart(){
   TUTO.step = 1; tutoShow();
 }
@@ -1665,7 +1672,7 @@ function hudTick(dt){
   if (hintT <= 0 && introDone) {
     const idle = performance.now() - lastInput > 9000, stuck = performance.now() - lastUnlock > 22000;
     const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
-    if (left.length && (idle || stuck) && !showSk && howT <= 0 && (TUTO.step === 0 || TUTO.step === 3)) { { const k = pick(left); showHow(k.h, k.s || 'Indice · prochaine compétence', 7, true); } hintT = 20 + Math.random()*8; }
+    if (left.length && (idle || stuck) && !showSk && howT <= 0 && innerWidth > 700 && (TUTO.step === 0 || TUTO.step === 3)) { { const k = pick(left); showHow(k.h, k.s || 'Indice · prochaine compétence', 7, true); } hintT = 20 + Math.random()*8; }
     else hintT = 3;
   }
 }
