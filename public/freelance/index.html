@@ -1700,7 +1700,10 @@ const TUTO_TXT = () => innerWidth > 700 ? {
 function tutoShow(){
   const t = TUTO_TXT()[TUTO.step]; showHow(t[0], t[1], TUTO.step === 3 ? 4.5 : 1e9); $('how').classList.add('tuto'); }
 function tutoStart(){
-  TUTO.step = 1; tutoShow();
+  TUTO.step = 1;
+  // téléphone : il se présente d'abord (le titre 3D n'y est plus), puis il donne la consigne
+  if (MOB()) { sayPres(); presQ = true; return; }
+  tutoShow();
 }
 function tutoEvent(kind){
   if (TUTO.step < 1 || TUTO.step > 2) return;
@@ -1718,10 +1721,15 @@ function sayTip(t, dur){
   const b = $('bubble'); b.textContent = t.replace(/\n/g, ' '); b.classList.add('on');
   bubbleT = dur || (2.8 + t.length*0.06); tipBub = true; mobTipAt = performance.now() + 12000;
 }
+const PRES = 'Moi, c\'est Ludovic. Lead AI, directeur artistique et designer multidisciplinaire.';
+let presQ = false, presAt = 0;   // 0 = pas encore vue (ou coupée trop tôt) : il la redira à la première pause
+function sayPres(){ sayTip(PRES, 5); presAt = performance.now(); }
 // il se tait dès qu'on joue ; après 7 s sans rien faire, il souffle la suite (tuto d'abord, puis une compétence pas encore trouvée)
 function mobTipTick(){
   const now = performance.now();
+  if (presQ && bubbleT <= 0) { presQ = false; if (presAt && TUTO.step === 1 && MOB()) return tutoShow(); }   // la présentation est finie : la consigne enchaîne
   if (!MOB() || !introDone || showSk || bubbleT > 0 || now < mobTipAt || now - lastInput < 7000 || document.body.classList.contains('dark') || (typeof LB !== 'undefined' && LB.open)) return;
+  if (!presAt) return sayPres();
   if (TUTO.step === 1 || TUTO.step === 2) return sayTip(TUTO_TXT()[TUTO.step][0]);
   const left = SKILLS.filter(k => !SK[k.id] && !k.secret);
   if (left.length) { let k = pick(left); if (left.length > 1 && k.id === mobTipTick.last) k = left[(left.indexOf(k) + 1) % left.length]; mobTipTick.last = k.id; sayTip(k.h); }
@@ -5198,7 +5206,7 @@ function frameLogic(fdt){
 // cadence : 60 i/s max (même sur écran 120 Hz), 30 i/s quand on ne touche à rien ; qualité adaptative si la machine peine
 let lastRender = 0, frameAvg = 16, lastInput = performance.now(), qualT = 0;
 addEventListener('pointermove', () => { lastInput = performance.now(); }, {passive:true});
-addEventListener('pointerdown', () => { lastInput = performance.now(); if (tipBub && bubbleT > 0) { bubbleT = 0; tipBub = false; $('bubble').classList.remove('on'); } }, {passive:true});
+addEventListener('pointerdown', () => { lastInput = performance.now(); if (tipBub && bubbleT > 0) { if ($('bubble').textContent === PRES && performance.now() - presAt < 2500) presAt = 0; presQ = false; bubbleT = 0; tipBub = false; $('bubble').classList.remove('on'); } }, {passive:true});
 /* une image : animation (cible) → physique → rendu des os */
 function tick(fdt){
   time += fdt;
