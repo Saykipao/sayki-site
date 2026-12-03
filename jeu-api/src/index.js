@@ -44,12 +44,14 @@ export default {
     const rep = (corps, status = 200, plus = {}) => new Response(JSON.stringify(corps), { status, headers: { ...h, "Cache-Control": "no-store", ...plus } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     const url = new URL(req.url);
+    // deux adresses pour le même service : sayki.studio/api/jeu/… et sayki-jeu.….workers.dev/…
+    const chemin = url.pathname.replace(/^\/api\/jeu(?=\/)/, "");
     try {
-      if (url.pathname === "/scores" && req.method === "GET") {
+      if (chemin === "/scores" && req.method === "GET") {
         const tri = TRIS.includes(url.searchParams.get("sort")) ? url.searchParams.get("sort") : "points";
         return rep(await objet(env).liste(tri), 200, { "Cache-Control": "public, max-age=15" });
       }
-      if (url.pathname === "/scores" && req.method === "POST") {
+      if (chemin === "/scores" && req.method === "POST") {
         const o = req.headers.get("Origin") || "";
         if (!ORIGINES.includes(o) && !LOCAL.test(o)) return rep({ error: "origine" }, 403);
         // JSON envoyé en application/json (fetch) ou en text/plain (sendBeacon) : on lit le texte dans les deux cas
@@ -60,7 +62,7 @@ export default {
         const r = await objet(env).envoyer(d, req.headers.get("CF-Connecting-IP") || "?");
         return rep(r.corps, r.status);
       }
-      if (url.pathname === "/admin" && req.method === "POST") {
+      if (chemin === "/admin" && req.method === "POST") {
         // gestion réservée à Ludovic : inactive tant que le secret ADMIN_TOKEN n'est pas défini chez Cloudflare
         const jeton = env.ADMIN_TOKEN || "";
         let d = {}; try { d = JSON.parse((await req.text()).slice(0, 2048)); } catch (e) {}
