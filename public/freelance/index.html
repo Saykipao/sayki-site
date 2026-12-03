@@ -794,7 +794,7 @@ const FONT_ROLE = new Font({"glyphs":{"0":{"ha":646,"x_min":55,"x_max":590,"o":"
 const LETTERS = [];
 const NAME_Z = -1.85, ROLE_Z = 1.55;
 // téléphone : caméra plus serrée (immersion), visée plus basse et image décalée vers le haut (le tapis passe au-dessus du carrousel)
-const FOV_MOB = 40.7, TGT_MOB = 1.32, VOFF_MOB = 0.15;
+const FOV_MOB = 40.7, TGT_MOB = 1.32, VOFF_MOB = 0.105;
 // grand écran : un peu plus large et visée plus basse, la scène remonte au-dessus de la consigne et des compétences
 const FOV_DESK = 40, TGT_DESK = 0.74;
 // ton sur ton avec le fond : la lumière de studio sculpte les lettres, le personnage reste la vedette
@@ -820,7 +820,7 @@ function buildStageWalls(){
 function stageBounds(){
   const mob = innerWidth/innerHeight < 0.8, fov = mob ? FOV_MOB : FOV_DESK, tx = Math.tan(fov*Math.PI/360)*innerWidth/innerHeight;
   // butées de la caméra (cx, cy) ; les murs sont les bords de l'image quand la caméra est en butée
-  const cx = mob ? 0.8 : 1.4, cy = mob ? 2.6 : 2.8, tgt = mob ? TGT_MOB : TGT_DESK;
+  const cx = mob ? 0.8 : 1.4, cy = mob ? 1.7 : 2.8, tgt = mob ? TGT_MOB : TGT_DESK;
   const pitch = Math.atan((tgt - 0.55)/4.6), ty = Math.tan(pitch + Math.atan(Math.tan(fov*Math.PI/360)*(1 - 2*(mob ? VOFF_MOB : 0)))), top0 = 0.55 + 4.6*ty;
   return {mob, cx, cy, tx, ty, top0, front: mob ? 1.5 : 2.1, ceil: top0 + cy, hx: z => cx + (4.6 - z)*tx};
 }
@@ -4827,9 +4827,9 @@ function release(){
   // téléphone : le geste est court et le corps traîne derrière le doigt ; l'élan vient donc du doigt lui-même, amplifié : un simple coup de pouce l'envoie en l'air
   const mobT = innerWidth/innerHeight < 0.8, gs = grabVel.length();
   if (mobT && gs > 1.2) {
-    const k = Math.min(16, gs*1.9)/gs, tx = grabVel.x*k, ty = grabVel.y*k + (grabVel.y > 0 ? 1.5 : 0), tz = grabVel.z*k;
+    const k = Math.min(11, gs*1.35)/gs, tx = grabVel.x*k, ty = grabVel.y*k + (grabVel.y > 0 ? 1 : 0), tz = grabVel.z*k;
     for (let i = 0; i < NP; i++) { const o = i*3; jv.Set(blv[o]*0.25 + tx, blv[o+1]*0.25 + ty, blv[o+2]*0.25 + tz); bi.SetLinearVelocity(BODIES[i].id, jv); }
-    fast = Math.max(fast, gs*1.9);
+    fast = Math.max(fast, gs*1.35);
   } else
   for (let i = 0; i < NP; i++) { const l = speedOf(i), o = i*3; fast = Math.max(fast, l); if (l > 9) { const k = 9/l; jv.Set(blv[o]*k, blv[o+1]*k, blv[o+2]*k); bi.SetLinearVelocity(BODIES[i].id, jv); } }
   if (fast > 3) sfx.whoosh();
@@ -5173,7 +5173,7 @@ function loop(now){
     updateProxies();
     if (bubbleT > 0) {
       const [bx, by] = toScreen(P[0], P[1] + 0.32, P[2]);
-      const b = $('bubble'); b.style.left = clamp(bx, 130, innerWidth - 130) + 'px'; b.style.top = clamp(by, 70, innerHeight - 20) + 'px';
+      const b = $('bubble'); b.style.left = clamp(bx, 130, innerWidth - 130) + 'px'; b.style.top = clamp(by, innerWidth <= 700 ? $('ctBtn').getBoundingClientRect().bottom + 8 + b.offsetHeight : 70, innerHeight - 20) + 'px';
     }
     // cadrage voulu (vitrine ou expérience), puis petite orbite pilotée par la souris autour du point visé
     const mob = innerWidth < 700, tp = V(), tt = V(); let fov;
