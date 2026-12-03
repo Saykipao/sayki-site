@@ -7,6 +7,7 @@ import { DurableObject } from "cloudflare:workers";
 const ORIGINES = ["https://sayki.studio", "https://www.sayki.studio"];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const TRIS = ["points", "hits", "skills", "saltos", "flight", "transfos"];
+const DEBUT_CONCOURS = Date.parse("2026-11-30T23:00:00Z");    // 1er décembre 2026, 00:00 à Bruxelles
 const FIN_CONCOURS = Date.parse("2026-12-31T23:00:00Z");      // 1er janvier 2027, 00:00 à Bruxelles
 const JOUR = 86400000;
 // mots refusés au classement (FR / NL / EN) : la ligne est enregistrée mais masquée
@@ -69,6 +70,8 @@ export default {
         const donne = String(d.token || "");
         let ok = jeton.length >= 24 && donne.length === jeton.length, diff = 0;
         for (let i = 0; i < jeton.length; i++) diff |= jeton.charCodeAt(i) ^ (donne.charCodeAt(i) || 0);
+        // au plus 10 essais par minute et par adresse, pour décourager la recherche du mot de passe
+        if (!(await objet(env).essaiAdmin(req.headers.get("CF-Connecting-IP") || "?"))) return rep({ error: "trop d'essais" }, 429);
         if (!ok || diff !== 0) return rep({ error: "refusé" }, 403);
         return rep(await objet(env).admin(d));
       }
@@ -127,6 +130,8 @@ export class Classement extends DurableObject {
     if (Math.random() < 0.02) this.sql.exec("DELETE FROM limites WHERE minute < ?", minute - 2);
     return n <= max;
   }
+
+  async essaiAdmin(ip) { return this.limite("admin:" + (await this.hashIp(ip)), 10); }
 
   liste(tri) {
     const col = TRIS.includes(tri) ? tri : "points";
@@ -193,11 +198,12 @@ export class Classement extends DurableObject {
   admin(d) {
     const pid = String(d.pid || "");
     switch (d.action) {
-      case "liste": return { rows: this.sql.exec("SELECT pid, name, agency, email, points, skills, saltos, hits, dur, updates, hidden, excluded, winner, ip_hash, created_at, updated_at FROM scores ORDER BY points DESC, skills DESC, saltos DESC LIMIT 200").toArray() };
+      case "liste": return { debut: DEBUT_CONCOURS, fin: FIN_CONCOURS, rows: this.sql.exec("SELECT pid, name, agency, email, points, skills, saltos, hits, dur, updates, hidden, excluded, winner, ip_hash, created_at, updated_at FROM scores ORDER BY points DESC, skills DESC, saltos DESC LIMIT 200").toArray() };
       case "masquer": return { n: this.sql.exec("UPDATE scores SET hidden = 1 WHERE pid = ?", pid).rowsWritten };
       case "afficher": return { n: this.sql.exec("UPDATE scores SET hidden = 0 WHERE pid = ?", pid).rowsWritten };
       case "exclure": return { n: this.sql.exec("UPDATE scores SET excluded = 1 WHERE pid = ?", pid).rowsWritten };
       case "reintegrer": return { n: this.sql.exec("UPDATE scores SET excluded = 0 WHERE pid = ?", pid).rowsWritten };
+      case "pas-gagnant": return { n: this.sql.exec("UPDATE scores SET winner = 0, winner_at = NULL WHERE pid = ?", pid).rowsWritten };
       case "gagnant": return { n: this.sql.exec("UPDATE scores SET winner = 1, winner_at = ? WHERE pid = ?", Date.now(), pid).rowsWritten };
       case "supprimer": return { n: this.sql.exec("DELETE FROM scores WHERE pid = ?", pid).rowsWritten };
       case "purger": return this.purger(typeof d.date === "number" ? d.date : Date.now());

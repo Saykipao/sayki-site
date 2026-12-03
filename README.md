@@ -39,5 +39,7 @@ LIMIT 5;
 ```
 
 - Modération : colonnes `hidden` (masqué du classement), `excluded` (exclu du prix), `winner` (gagnant désigné, avec `winner_at`).
-  Le point d'API `/admin` (liste avec e-mails, masquer, exclure, gagnant, supprimer) reste inactif tant que le secret
-  `ADMIN_TOKEN` n'est pas défini dans les réglages du Worker chez Cloudflare.
+  Page de gestion pour Ludovic : `https://sayki.studio/freelance/gestion/` (liste avec e-mails, masquer, exclure, gagnant, supprimer).
+  Elle reste fermée tant que le secret `ADMIN_TOKEN` (24 caractères au moins) n'est pas défini dans les réglages du Worker
+  `sayki-jeu` chez Cloudflare ; le mot de passe n'est écrit nulle part dans le dépôt.
+- Le prix est réservé aux agences et se preste entre le 1er et le 31 janvier 2027 (règlement dans `const LEGAL` de la page).

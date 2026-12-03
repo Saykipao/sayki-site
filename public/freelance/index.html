@@ -2046,7 +2046,7 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
 const LB_API = '/api/jeu';   // service Cloudflare sayki-jeu (dossier jeu-api du dépôt), servi sur le même domaine que le site
 // le lot (texte modifiable) : pas de tirage au sort (loterie interdite en Belgique) ; il récompense une performance : le n°1 du mois au score
 // (côté serveur : concours du 1er au 31 décembre 2026 = parties signées dans cette période, avec e-mail)
-const LB_PRIZE = 'Gagnez 1 journée freelance gratuite', LB_PRIZE_SUB = 'DA, IA ou film · meilleur score du 1er au 31 décembre 2026, parmi ceux qui ont laissé leur e-mail · voir le règlement';
+const LB_PRIZE = 'Gagnez 1 journée freelance gratuite', LB_PRIZE_SUB = 'DA, IA ou film, à prester en janvier 2027 · réservé aux agences · meilleur score du 1er au 31 décembre 2026, parmi ceux qui ont laissé leur e-mail · voir le règlement';
 const LB_KEYS = [
   {k: 'points',   l: 'Score',        s: 'points',  f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'hits',     l: 'Baffes',       s: 'baffes', f: v => Math.round(v).toLocaleString('fr-BE')},
@@ -2224,6 +2224,7 @@ const LEGAL = {
   prizeValue: '650 € HTVA',
   period: 'du 1er décembre 2026 à 00:00 au 31 décembre 2026 à 23:59:59 (heure de Bruxelles)',
   host: 'Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis), via son réseau européen',
+  storage: 'GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)',
   music: 'musique créée avec Suno',
   updated: '3 décembre 2026'
 };
@@ -2240,10 +2241,11 @@ function legalHTML(){
 <p>Il s'agit d'un concours d'adresse gratuit, sans obligation d'achat. Le classement dépend des actions de chaque participant dans le jeu (gestes, lancers, figures, compétences débloquées). Ce n'est ni une loterie, ni un tirage au sort, ni un jeu de hasard au sens de la loi du 31 décembre 1851 sur les loteries et de la loi du 7 mai 1999 sur les jeux de hasard. Les rares éléments aléatoires du jeu (parades et esquives du personnage) sont accessoires et identiques pour tous les participants.</p>
 <p>La participation est entièrement gratuite. Seuls les frais habituels de connexion à Internet, propres à chaque participant, peuvent s'appliquer.</p>
 <h5>3. Qui peut participer ?</h5>
-<p>Toute personne physique âgée d'au moins 18 ans. Sont exclus : l'organisateur, ses collaborateurs et les membres de leur famille proche.</p>
+<p>Le classement est ouvert à toute personne physique âgée d'au moins 18 ans. <b>Le prix est réservé aux agences</b> : seule une personne qui travaille pour une agence (communication, publicité, marketing, digital, design, événementiel ou production) et qui indique cette agence lors de son inscription peut être désignée gagnante. L'organisateur peut demander au gagnant de justifier qu'il travaille bien pour l'agence indiquée.</p>
+<p>Sont exclus : l'organisateur, ses collaborateurs et les membres de leur famille proche.</p>
 <p>Une même personne ne peut être désignée gagnante qu'une fois ; seul son meilleur score est pris en compte.</p>
 <h5>4. Comment participer ?</h5>
-<p>Jouer sur le site ${L.site}, puis ouvrir le classement (bouton « Classement » ou « Gagnez 1 journée freelance gratuite ») et indiquer un prénom, une agence (ou « indépendant ») et une adresse e-mail. L'e-mail est facultatif pour apparaître au classement, mais nécessaire pour pouvoir être désigné gagnant, puisqu'il sert à le prévenir. Le score se met ensuite à jour automatiquement pendant la partie.</p>
+<p>Jouer sur le site ${L.site}, puis ouvrir le classement (bouton « Classement » ou « Gagnez 1 journée freelance gratuite ») et indiquer un prénom, le nom de son agence et une adresse e-mail. Les indépendants et les autres visiteurs peuvent s'inscrire au classement (en indiquant « indépendant », par exemple), mais ne concourent pas pour le prix. L'e-mail est facultatif pour apparaître au classement, mais nécessaire pour pouvoir être désigné gagnant, puisqu'il sert à le prévenir. Le score se met ensuite à jour automatiquement pendant la partie.</p>
 <h5>5. Durée</h5>
 <p>Le concours se déroule ${L.period}. Les parties signées en dehors de cette période apparaissent au classement mais ne comptent pas pour le prix. Si l'organisateur décide d'organiser une nouvelle édition, ses dates seront annoncées sur le site et le présent règlement sera mis à jour.</p>
 <h5>6. Désignation du gagnant</h5>
@@ -2252,7 +2254,7 @@ function legalHTML(){
 <p>L'organisateur vérifie la vraisemblance des scores (durée de jeu, cohérence des statistiques). Est exclu tout score obtenu de manière déloyale : script, robot, modification du code du site, manipulation des échanges avec le serveur, participations multiples sous des identités différentes ou toute autre fraude. Le prix revient alors au participant éligible suivant.</p>
 <h5>7. Le prix</h5>
 <p>Une (1) journée de prestation freelance (8 heures) réalisée par Ludovic, au choix du gagnant : direction artistique, accompagnement à l'intelligence artificielle (méthodes, formation) ou film (conception, pré-production). Valeur commerciale indicative : ${L.prizeValue}.</p>
-<p>La journée est réalisée à distance ou dans un lieu convenu en Belgique, à une date fixée d'un commun accord dans les 6 mois qui suivent l'annonce du gagnant. Elle peut bénéficier à l'entreprise ou à l'agence du gagnant. Le prix n'est ni échangeable, ni remboursable, ni convertible en argent. Ne sont pas compris : les frais de tiers (licences, crédits d'outils payants, achats de médias, déplacements à l'étranger).</p>
+<p>La journée est réalisée à distance ou dans un lieu convenu en Belgique, à une date fixée d'un commun accord <b>entre le 1er et le 31 janvier 2027</b>. Si aucune date ne peut être trouvée dans cette période du fait du gagnant, le prix est perdu. La journée bénéficie à l'agence du gagnant. Le prix n'est ni échangeable, ni remboursable, ni convertible en argent. Ne sont pas compris : les frais de tiers (licences, crédits d'outils payants, achats de médias, déplacements à l'étranger).</p>
 <p>Le gagnant peut utiliser librement pour ses propres besoins les créations réalisées pendant la journée. L'organisateur peut les présenter dans son portfolio, sauf demande contraire du gagnant.</p>
 <h5>8. Annonce et contact</h5>
 <p>Le gagnant est prévenu par e-mail dans les 10 jours qui suivent la fin du concours. Sans réponse de sa part dans les 14 jours, le prix est attribué au participant éligible suivant. Avec son accord, son prénom et son agence peuvent être mentionnés sur le site comme gagnant du mois.</p>
@@ -2286,7 +2288,7 @@ function legalHTML(){
 </ul>
 <p>Pas de prospection, pas de newsletter, pas de profilage, pas de publicité, pas de revente. Votre e-mail n'est jamais affiché.</p>
 <h5>Qui y a accès ?</h5>
-<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Cloudflare peut traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
+<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Les données du classement y sont stockées dans l'Union européenne. Les fichiers du site (pages, images, sons) sont stockés chez ${L.storage}, qui peut traiter à ce titre des données techniques de connexion, mais ne reçoit aucune donnée du classement. Cloudflare et GitHub peuvent traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
 <h5>Combien de temps ?</h5>
 <ul>
 <li>Classement (prénom, agence, statistiques) : 12 mois après la fin du concours, puis suppression.</li>
@@ -2320,7 +2322,7 @@ function legalHTML(){
 <p class="lg-date">Version du ${L.updated}</p>
 <p><b>Éditeur du site</b><br>${L.company}<br>${L.address}<br>${L.bce}<br>${L.vat}<br>E-mail : ${L.email}<br>Téléphone : ${L.phone}</p>
 <p><b>Responsable de la publication</b><br>Ludovic, fondateur et directeur artistique de Sayki Studio.</p>
-<p><b>Hébergement</b><br>${L.host}.</p>
+<p><b>Hébergement</b><br>Le site est servi aux visiteurs par ${L.host}. Ses fichiers sont stockés chez ${L.storage}.</p>
 <p><b>Propriété intellectuelle</b><br>Le site, son personnage, ses textes, ses visuels, ses animations et ses sons sont protégés par le droit d'auteur. Toute reproduction ou réutilisation sans autorisation écrite est interdite. Musique : ${L.music}.</p>
 <p><b>Liens</b><br><a href="#" data-lg="reglement">Règlement du concours</a> · <a href="#" data-lg="vie">Confidentialité</a> · <a href="#" data-lg="cookies">Cookies</a></p>`
   };
