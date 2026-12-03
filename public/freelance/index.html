@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#131917">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#131917}</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#131917;touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sayki Studio">
 <meta property="og:title" content="Secouez le DA. Portfolio interactif de Ludovic">
@@ -5222,8 +5222,22 @@ function loop(now){
     renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); grade.uniforms.uPowOn.value = 1;
   } else grade.uniforms.uPowOn.value = 0;
   composer.render();
+  // les zones derrière les barres du navigateur (iPhone) prennent la couleur du décor : plus de bandes noires
+  if (now - edgeT > 250) { edgeT = now;
+    let col = '#060606';
+    if (!document.body.classList.contains('dark')) { try {
+      const gl = renderer.getContext(); renderer.setRenderTarget(null);
+      gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight - 3, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, edgePx);
+      if (edgePx[3]) col = 'rgb(' + edgePx[0] + ',' + edgePx[1] + ',' + edgePx[2] + ')'; else col = '';
+    } catch(e) { col = ''; } }
+    if (col && col !== edgeCol) { edgeCol = col; document.documentElement.style.backgroundColor = document.body.style.backgroundColor = col; if (edgeMeta) edgeMeta.content = col; }
+  }
 
 }
+let edgeT = 0, edgeCol = ''; const edgePx = new Uint8Array(4), edgeMeta = document.querySelector('meta[name="theme-color"]');
+// pas de zoom de page (pincement ; le double tap est coupé par touch-action) : sur iPhone il décale toute l'interface
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), {passive: false});
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
 requestAnimationFrame(loop);
 window.__rag = {P, get progs(){ return renderer.info.programs.length; }, get progNames(){ return renderer.info.programs.map(p => p.name + ":" + p.cacheKey.slice(0, 400)); }, get geoms(){ return renderer.info.memory.geometries + "g " + renderer.info.memory.textures + "t"; }, get state(){ return state; }, get act(){ return curAct && curAct.getClip().name; }, get ready(){ return ready; }, got, toScreen, rug, REST:() => REST, BY, ev:(t,d)=>startEvade(t,d), mus:()=>({started:MUS.started, pos:MUS.cur&&+musPos().toFixed(2), beat:+musBeat().toFixed(2), st:AC&&AC.state, buf:!!MUS.buf, hype:MUS.hype}), wall:()=>WALL.map(m=>toScreen(m.position.x,m.position.y,m.position.z)), ff:(sec)=>{ for (let i = 0; i < sec*120; i++) tick(DT); updateProxies(); }, get pinW(){ return pinW; }, LETTERS, get lettersAwake(){ return lettersAwake; }, get groove(){ return grooveW; }, get look(){ return [lookW, ptrIn, curAct === A.idle, blendT, !!sulk, !!ev, !!poseLimb, !!walkTo, lookPt.toArray().map(v=>+v.toFixed(2))]; }, get judo(){ return {guardW, block: !!block, steal: !!steal, acro: acro && (acro.ph + ':' + acro.fig + ':' + acro.land), rage: rage && +rage.t.toFixed(2), n: jstat.n, hits: jstat.hits, ev: ev && ev.type, vcur: vcur.on}; }, steal:(sg)=>stealCursor(sg||1), get nl(){ return nameLayout && {top: nameLayout.top, D: nameLayout.D, fz: nameLayout.fz, w: nameLayout.wTot, PELY, HIPY: HIPY()}; }, rage:()=>{ rageQ = true; }, get acroS(){ return acro ? acro.ph + ':' + acro.fig + ':' + acro.land : null; }, get rageT(){ return rage ? rage.t : -1; }, get fallT(){ return state === 'fall' ? fallT : -1; }, get stt(){ return state + ' rag=' + rag + ' fallT=' + fallT.toFixed(2) + ' fallLet=' + fallLet; }, throwUp:(vx, vy, vz)=>{ enterRag('fall'); for (const b of BODIES) { jv.Set(vx, vy, vz); bi.SetLinearVelocity(b.id, jv); jv.Set(0, 0, 3); bi.SetAngularVelocity(b.id, jv); } }, finale:()=>window.openFinale(), tilt:(v)=>{ TILT.on = true; TILT.raw = v; return TILT; }, get dbgWord(){ return [nameWord, wordT, introDone, !!LETTERS[0].id, bc[1], bc[2]]; }, word:()=>{ nextNameWord(); return nameWord; }, get stage(){ return STAGE && {hx0: STAGE.hx(0), front: STAGE.front, gt: grabTarget.toArray()}; }, get hitAny(){ return hitAny; }, get react(){ return react && react.type; }, get rw(){ return rw; }, bc, bp, bq, proxies, hit:(part, dx, dz, sp)=>{ const p = bodyC(part, V()); hitAt(p, V().set(dx, 0, dz).normalize(), sp, part, sp < 5.5 ? 1 : sp < 9 ? 2 : 3); }, grab:(part, x, y, z)=>{ pend = {idx: PART_IDX[part], part, point: bodyC(part, V()), x:0, y:0, t:0}; beginGrab(); if (x !== undefined) grabTarget.set(x, y, z); }, move:(x, y, z)=>clampStage(grabTarget.set(x, y, z)), drop:()=>release()};
 }
