@@ -1677,7 +1677,7 @@ function renderSkills(newId){
     b.style.setProperty('--c', k.c); b.style.setProperty('--ct', k.c === '#004751' ? '#fff' : 'var(--k)'); b.textContent = on ? k.n : '?'; b.dataset.id = k.id;
     if (showSk && showSk.id === k.id) b.classList.add('cur');
     b.setAttribute('aria-label', on ? k.n : 'Compétence à débloquer');
-    b.addEventListener('click', e => { e.stopPropagation(); if (!on) { $('sktip').classList.add('done'); try { sessionStorage.setItem('ragdoll-sktip', '1'); } catch(err) {} } if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Parfois, il faut juste me laisser tranquille.' : k.h, k.s); });
+    b.addEventListener('click', e => { e.stopPropagation(); if (!on) { $('sktip').classList.add('done'); } if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Parfois, il faut juste me laisser tranquille.' : k.h, k.s); });
     $('skrow').appendChild(b);
   });
   $('skn').textContent = nSkills() + ' / ' + SKILLS.length;
@@ -1685,7 +1685,7 @@ function renderSkills(newId){
   if (typeof refreshSkillWall === 'function') refreshSkillWall(newId);
 }
 let tipT = 0, howT = 0;
-try { if (sessionStorage.getItem('ragdoll-sktip')) $('sktip').classList.add('done'); } catch(e) {}
+try { sessionStorage.removeItem('ragdoll-sktip'); } catch(e) {}
 /* mini tuto : 1) le secouer  2) le lancer  3) « compris » — puis le bandeau s'en va ; déjà fait = on ne le remontre pas */
 const TUTO = {step:0, hit:false, thr:false};
 const TUTO_TXT = () => innerWidth > 700 ? {
