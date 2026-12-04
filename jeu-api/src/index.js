@@ -115,6 +115,10 @@ export class Classement extends DurableObject {
     ctx.blockConcurrencyWhile(async () => {
       this.sel = await ctx.storage.get("sel-ip");
       if (!this.sel) { this.sel = alea(24); await ctx.storage.put("sel-ip", this.sel); }
+      // remise à zéro du classement, une seule fois, au lancement public (4 déc. 2026) : les scores de test sont supprimés.
+      // Pour refaire une remise à zéro un jour, changer cette étiquette ; sinon ce bloc ne fait plus rien.
+      const RAZ = "2026-12-04-lancement";
+      if ((await ctx.storage.get("raz")) !== RAZ) { this.sql.exec("DELETE FROM scores"); this.sql.exec("DELETE FROM limites"); await ctx.storage.put("raz", RAZ); }
     });
   }
   async hashIp(ip) {
