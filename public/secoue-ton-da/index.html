@@ -5354,10 +5354,14 @@ objets dessinés : ${inf.calls}, triangles : ${inf.triangles}
 ${gpu}`;
   P_.n = P_.tick = P_.rend = P_.gap = P_.worst = P_.raf = P_.rafN = 0;
 }
-// cadence maximale : 60 images/s par défaut ; ?fps=120 pour essayer plus haut sur un écran rapide (test)
-const FPS_MAX = Math.min(240, Math.max(30, +(/[?&]fps=(\d+)/.exec(location.search) || [])[1] || 60)), FRAME_MIN = 1000/FPS_MAX - 1.2;
+// cadence maximale : 60 images/s, ou 120 sur un écran rapide d'ordinateur (détecté au démarrage) ; ?fps=60 ou ?fps=120 pour forcer
+const FPS_ASK = +(/[?&]fps=(\d+)/.exec(location.search) || [])[1] || 0;
+let FRAME_MIN = 1000/Math.min(240, Math.max(30, FPS_ASK || 60)) - 1.2, hzN = 0, hzSum = 0, hzLast = 0;
 function loop(now){
   requestAnimationFrame(loop);
+  // mesure de la fréquence de l'écran sur les premières images ; au-delà de 100 Hz, on passe à 120 images/s (ordinateur seulement)
+  if (hzN < 60) { if (hzLast) { const d = now - hzLast; if (d < 50) { hzSum += d; hzN++; } } hzLast = now;
+    if (hzN === 60 && !FPS_ASK && innerWidth > 700 && hzSum/60 < 10) FRAME_MIN = 1000/120 - 1.2; }
   if (PERF) { if (PERF.lastRaf) { PERF.raf += now - PERF.lastRaf; PERF.rafN++; } PERF.lastRaf = now; }
   const calm = ready && !rag && rw <= 0 && !ev && !dragging && hitStop <= 0 && now - lastInput > 4000 && bubbleT <= 0;
   if (now - lastRender < FRAME_MIN) return;
