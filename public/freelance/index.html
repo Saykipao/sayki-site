@@ -545,13 +545,19 @@ body.dark #lbInv{display:none}
 #skills button:not(.on){font-size:19px;padding:7px 13px 6px}
 #skills button.on{color:var(--ct,#131917);background:var(--c)}
 #skills .sk-head{display:none}
+/* toutes les cases sur une ligne tant que l'écran le permet (noms sur deux lignes dans la case), sinon deux rangées */
+#skills{width:98vw}
+#skills .sk-row{gap:8px 7px}
+#skills button{height:48px;display:grid;place-items:center}
+#skills button.on{white-space:normal;text-wrap:balance;line-height:1.06;font-size:13.5px;letter-spacing:.03em;padding:4px 10px 3px;max-width:152px;text-align:center}
 #skills .sk-tip{order:-1;display:block;position:relative;max-width:none;margin:0 0 6px;background:#c2b8ee;color:var(--k);border:2px solid var(--k);box-shadow:3px 3px 0 var(--k);padding:7px 14px 6px;font:400 14px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;transform:skewX(-7deg) rotate(-1deg);pointer-events:none;animation:skTipBob 1.1s ease-in-out infinite}
 #skills .sk-tip::before{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top:10px solid var(--k)}
 #skills .sk-tip::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top:7px solid #c2b8ee}
 }
 @media (min-width:701px) and (prefers-reduced-motion:reduce){#skills .sk-tip{animation:none}}
-/* téléphone : « Brief Power XP » sur trois petites lignes, pour que la barre du haut tienne même avec un gros score */
-@media (max-width:700px){#hud .sc span{font-size:7px;line-height:1.08;width:min-content;white-space:normal;text-align:left;letter-spacing:.04em}}
+/* téléphone : « Briefing Power XP » sur trois petites lignes, pour que la barre du haut tienne même avec un gros score */
+@media (max-width:700px){#hud .sc span{font-size:7.5px;line-height:1.1;white-space:nowrap;text-align:left;letter-spacing:.04em}}
+#hud .sc span{line-height:1.1;text-align:left}
 /* téléphone : ni bandeau ni carte, tout passe par sa bulle ; le trophée palpite quand il y a une place à prendre */
 @media (max-width:700px){#how,#lbInv{display:none!important}
 #bubble{max-width:214px;font-size:11.5px;line-height:1.22;text-wrap:balance}
@@ -604,12 +610,12 @@ body #lbInv button.x{width:32px;font-size:16px}
     <h3 id="lbH2" tabindex="-1">Gagne 1 journée de freelance gratuite</h3>
     <div class="lb-how">
       <ol>
-        <li><span><b>Briefe-moi.</b> Ici, chaque baffe est un brief. Baffes, lancers, saltos, compétences débloquées : tout rapporte du Brief Power XP.</span></li>
+        <li><span><b>Briefe-moi.</b> Ici, chaque baffe est un brief. Baffes, lancers, saltos, compétences débloquées : tout rapporte du Briefing Power XP.</span></li>
         <li><span><b>Enregistre ton score</b> avec ton prénom, ton agence et ton e-mail.</span></li>
-        <li><span><b>Sois premier le 31 décembre.</b> Le client qui a le plus de Brief Power XP gagne la journée pour son agence.</span></li>
+        <li><span><b>Sois premier le 31 décembre.</b> Le client qui a le plus de Briefing Power XP gagne la journée pour son agence.</span></li>
       </ol>
     </div>
-    <div class="lb-me"><span>Ton Brief Power XP</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
+    <div class="lb-me"><span>Ton Briefing Power XP</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
     <form id="lbForm" autocomplete="on" novalidate>
       <label>Prénom<input id="lbName" name="given-name" autocomplete="given-name" maxlength="20"></label>
       <label>Agence<input id="lbAgency" name="organization" autocomplete="organization" maxlength="32"></label>
@@ -639,7 +645,7 @@ body #lbInv button.x{width:32px;font-size:16px}
 </header>
 
 <nav class="looks" id="looks" aria-label="Rendu de l'image"><b>Rendu</b></nav>
-<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>Brief Power XP</span></div><div class="rank" id="rank">Nouveau client</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
+<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>Briefing<br>Power XP</span></div><div class="rank" id="rank">Nouveau client</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
 <div id="fakeCur" hidden aria-hidden="true"><svg viewBox="0 0 24 34" width="26" height="36"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#131917" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
 <button type="button" id="sndBtn" aria-pressed="true">♪ Son</button>
 <div id="skills" aria-label="Compétences à débloquer"><div class="sk-head"><span>Compétences</span><b id="skn">0 / 14</b></div><div class="sk-row" id="skrow"></div><div class="sk-tip" id="sktip"><span class="sk-tip-m">Touche</span><span class="sk-tip-d">Clique sur</span> « ? » pour avoir des indices</div></div>
@@ -2177,7 +2183,7 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
   // fin de l'histoire : tout est débloqué → la boule à facettes descend, on fait la fête, et les coordonnées s'affichent
   window.openFinale = () => {
     if (showSk) exitShow();
-    setTx('14 / 14 · Fin de partie', 'Bravo&nbsp;!<br>Vous avez tout débloqué.', 'Vous connaissez toutes mes compétences, et vous avez ' + Math.round(score).toLocaleString('fr-BE') + ' Brief Power XP. On est faits pour s\'entendre : il ne manque plus que le vrai.');
+    setTx('14 / 14 · Fin de partie', 'Bravo&nbsp;!<br>Vous avez tout débloqué.', 'Vous connaissez toutes mes compétences, et vous avez ' + Math.round(score).toLocaleString('fr-BE') + ' Briefing Power XP. On est faits pour s\'entendre : il ne manque plus que le vrai.');
     const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
     document.body.classList.add('dark', 'disco'); bgTint.set(0x2a1060); try { sfx.tada(); woosh(0.6, 1); } catch(e) {}
     try { sessionStorage.setItem('ragdoll-finale-v1', '1'); } catch(e) {}
@@ -2202,7 +2208,7 @@ const LB_API = '/api/jeu';   // service Cloudflare sayki-jeu (dossier jeu-api du
 // (côté serveur : concours du 1er au 31 décembre 2026 = parties signées dans cette période, avec e-mail)
 const LB_PRIZE = 'Gagnez 1 journée freelance gratuite', LB_PRIZE_SUB = 'DA, IA ou film, à prester en janvier 2027 · réservé aux agences · meilleur score du 1er au 31 décembre 2026, parmi ceux qui ont laissé leur e-mail · voir le règlement';
 const LB_KEYS = [
-  {k: 'points',   l: 'Score',        s: 'Brief Power XP',  f: v => Math.round(v).toLocaleString('fr-BE')},
+  {k: 'points',   l: 'Score',        s: 'Briefing Power XP',  f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'hits',     l: 'Baffes',       s: 'baffes', f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'skills',   l: 'Compétences',  s: '/ 14',   f: v => Math.round(v)},
   {k: 'saltos',   l: 'Saltos',       s: 'saltos', f: v => Math.round(v)},
@@ -2259,7 +2265,7 @@ function lbRenderMine(){
   $('lbSign').textContent = LB.id ? 'Mettre à jour' : 'Enregistrer mon score';
   // sous le classement : où j'en suis, puis le bouton pour enregistrer son score
   { const pts = st.points.toLocaleString('fr-BE'), rk = LB.cache ? lbRankOf(st.points) : 0, pos = rk ? (rk === 1 ? '1er' : rk + 'e') : '', ok = LB.id && LB.email;
-    $('lbLine').textContent = ok ? `C'est enregistré : ${pts} Brief Power XP${pos ? ', ' + pos : ''}. Ton score se met à jour tout seul.` : LB.id ? `Tes ${pts} Brief Power XP sont affichés, mais il manque ton e-mail pour gagner.` : `Tu as ${pts} Brief Power XP${pos && rk <= 10 ? ' : tu serais ' + pos : ''}.`;
+    $('lbLine').textContent = ok ? `C'est enregistré : ${pts} Briefing Power XP${pos ? ', ' + pos : ''}. Ton score se met à jour tout seul.` : LB.id ? `Tes ${pts} Briefing Power XP sont affichés, mais il manque ton e-mail pour gagner.` : `Tu as ${pts} Briefing Power XP${pos && rk <= 10 ? ' : tu serais ' + pos : ''}.`;
     $('lbCta').hidden = !!ok; $('lbEdit').hidden = !ok; }
   $('lbFormNote').textContent = LB.id ? (LB.email ? 'Ton score est enregistré. Continue : il se met à jour tout seul.' : 'Ton score est affiché. Ajoute ton e-mail pour pouvoir gagner.') : '';
 }
@@ -2316,7 +2322,7 @@ function lbTick(){
     const rows = LB.cache, tenth = rows.length >= 10 ? (rows[9].points || 0) : 0, rank = lbRankOf(st.points);
     let msg = null;
     if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es 1er du classement. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du classement. Le n°1 de décembre gagne :`];
-    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `Déjà ${st.points.toLocaleString('fr-BE')} Brief Power XP. Le n°1 de décembre gagne :`]; } }
+    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `Déjà ${st.points.toLocaleString('fr-BE')} Briefing Power XP. Le n°1 de décembre gagne :`]; } }
     if (msg) { LB.invites++; LB.lastInv = now; lbNotice(msg[0], msg[1], true); }
     return;
   }
