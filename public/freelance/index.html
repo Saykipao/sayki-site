@@ -589,7 +589,7 @@ body #lbInv button.x{width:32px;font-size:16px}
     <h3 id="lbH2" tabindex="-1">Gagne 1 journée de freelance gratuite</h3>
     <div class="lb-how">
       <ol>
-        <li><span><b>Joue.</b> Chaque baffe, chaque figure et chaque compétence débloquée rapporte des points.</span></li>
+        <li><span><b>Joue.</b> Chaque baffe, chaque figure et chaque compétence débloquée rapporte des briefs.</span></li>
         <li><span><b>Enregistre ton score</b> avec ton prénom, ton agence et ton e-mail.</span></li>
         <li><span><b>Sois premier le 31 décembre.</b> Le meilleur score gagne la journée pour son agence.</span></li>
       </ol>
@@ -624,7 +624,7 @@ body #lbInv button.x{width:32px;font-size:16px}
 </header>
 
 <nav class="looks" id="looks" aria-label="Rendu de l'image"><b>Rendu</b></nav>
-<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>points</span></div><div class="rank" id="rank">Client pressé</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
+<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>briefs</span></div><div class="rank" id="rank">Client pressé</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
 <div id="fakeCur" hidden aria-hidden="true"><svg viewBox="0 0 24 34" width="26" height="36"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#131917" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
 <button type="button" id="sndBtn" aria-pressed="true">♪ Son</button>
 <div id="skills" aria-label="Compétences à débloquer"><div class="sk-head"><span>Compétences</span><b id="skn">0 / 14</b></div><div class="sk-row" id="skrow"></div><div class="sk-tip" id="sktip">Touche « ? » pour avoir des indices</div></div>
@@ -1324,7 +1324,7 @@ const SHOW = {
   leadai: {pose:'cross', cam:'E', style:6, props:['ring'], yaw:0.15, txt:'J\'utilise l\'IA tous les jours depuis quatre ans, sur de vrais projets clients. Je sais ce qu\'elle fait bien, ce qu\'elle fait mal, et comment l\'intégrer dans une équipe créative sans tout casser.', li:['Workflows IA pour agences et studios', 'Choix des outils et pipelines', 'Accompagnement des équipes']},
   multi:  {pose:'hips', cam:'D', style:1, props:['orbit'], yaw:0, txt:'Graphiste, web designer, directeur artistique, réalisateur : j\'ai touché à tout. Je parle la langue de chaque métier autour de la table.', li:['Print, web, 3D, vidéo', 'Une seule vision, du début à la fin', 'Des renforts freelances quand il faut']},
   story:  {pose:'think', cam:'B', style:4, props:['bookOrbit'], yaw:-0.2, txt:'Vos clients n\'aiment pas les vidéos. Ils aiment les histoires. Je trouve le point de vue, le personnage et le retournement qui font qu\'on regarde jusqu\'au bout.', li:['Concepts et scripts', 'Voix off et dialogues', 'Récits de 60 à 90 secondes']},
-  game:   {pose:'present', cam:'C', style:9, props:['padOrbit'], yaw:0.25, txt:'Pendant près de dix ans, j\'ai dirigé l\'équipe design de Hilarious : des jeux et des activations pour Proximus, Tomorrowland, les Diables Rouges ou L\'Oréal. Ce site, c\'est un peu un retour aux sources.', li:['Concepts de jeux et d\'activations', 'Univers, personnages et 3D', 'Des interfaces qui donnent envie de jouer']},
+  game:   {pose:'present', cam:'C', style:9, props:['padOrbit'], yaw:0.25, txt:'Pendant près de dix ans, j\'ai dirigé l\'équipe design de Hilarious : des jeux et des activations pour Proximus, Tomorrowland, les Diables Rouges ou L\'Oréal. Ce site, c\'est un peu un retour aux sources.', li:['Concepts créa pour activations de marque et mini-jeux', 'Univers, personnages et 3D', 'Des interfaces qui donnent envie de jouer']},
   pub:    {pose:'point', cam:'A', style:0, props:['mega'], yaw:0.3, txt:'Des spots de 60 à 90 secondes qui racontent vraiment quelque chose. Un personnage, une tension, une chute. Et une marque qu\'on retient.', li:['Concepts et scripts publicitaires', 'Production IA ou hybride', 'Déclinaisons pour les réseaux']},
   styles: {pose:'present', cam:'A', style:8, props:['artOrbit'], yaw:0.2, txt:'Painterly, anime, BD tramée, réaliste… Je ne vends pas un style, je trouve celui qui sert une marque. Le nom derrière moi en a déjà changé dix fois.', li:['Recherche de style sur mesure', 'Pas de rendu « IA par défaut »', 'Cohérence sur toute une série']},
   forma:  {pose:'point', cam:'F', style:4, props:['cap'], yaw:-0.35, txt:'Je forme des équipes créatives et des entreprises à travailler avec l\'IA. Pas de démos magiques : des méthodes concrètes, testées sur de vrais projets.', li:['Formations pour agences et entreprises', 'Workflows image, vidéo, voix', 'Ateliers pratiques']},
@@ -2187,7 +2187,7 @@ const LB_API = '/api/jeu';   // service Cloudflare sayki-jeu (dossier jeu-api du
 // (côté serveur : concours du 1er au 31 décembre 2026 = parties signées dans cette période, avec e-mail)
 const LB_PRIZE = 'Gagnez 1 journée freelance gratuite', LB_PRIZE_SUB = 'DA, IA ou film, à prester en janvier 2027 · réservé aux agences · meilleur score du 1er au 31 décembre 2026, parmi ceux qui ont laissé leur e-mail · voir le règlement';
 const LB_KEYS = [
-  {k: 'points',   l: 'Score',        s: 'points',  f: v => Math.round(v).toLocaleString('fr-BE')},
+  {k: 'points',   l: 'Score',        s: 'briefs',  f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'hits',     l: 'Baffes',       s: 'baffes', f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'skills',   l: 'Compétences',  s: '/ 14',   f: v => Math.round(v)},
   {k: 'saltos',   l: 'Saltos',       s: 'saltos', f: v => Math.round(v)},
@@ -2244,7 +2244,7 @@ function lbRenderMine(){
   $('lbSign').textContent = LB.id ? 'Mettre à jour' : 'Enregistrer mon score';
   // sous le classement : où j'en suis, puis le bouton pour enregistrer son score
   { const pts = st.points.toLocaleString('fr-BE'), rk = LB.cache ? lbRankOf(st.points) : 0, pos = rk ? (rk === 1 ? '1er' : rk + 'e') : '', ok = LB.id && LB.email;
-    $('lbLine').textContent = ok ? `Ton score est enregistré : ${pts} points${pos ? ', ' + pos : ''}. Il se met à jour tout seul.` : LB.id ? `Ton score est affiché (${pts} points), mais il manque ton e-mail pour gagner.` : `Ton score : ${pts} points${pos && rk <= 10 ? ', tu serais ' + pos : ''}.`;
+    $('lbLine').textContent = ok ? `Ton score est enregistré : ${pts} briefs${pos ? ', ' + pos : ''}. Il se met à jour tout seul.` : LB.id ? `Ton score est affiché (${pts} briefs), mais il manque ton e-mail pour gagner.` : `Ton score : ${pts} briefs${pos && rk <= 10 ? ', tu serais ' + pos : ''}.`;
     $('lbCta').hidden = !!ok; $('lbEdit').hidden = !ok; }
   $('lbFormNote').textContent = LB.id ? (LB.email ? 'Ton score est enregistré. Continue à jouer : il se met à jour tout seul.' : 'Ton score est affiché. Ajoute ton e-mail pour pouvoir gagner.') : '';
 }
@@ -2301,7 +2301,7 @@ function lbTick(){
     const rows = LB.cache, tenth = rows.length >= 10 ? (rows[9].points || 0) : 0, rank = lbRankOf(st.points);
     let msg = null;
     if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es 1er du classement. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du classement. Le n°1 de décembre gagne :`];
-    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `${st.points.toLocaleString('fr-BE')} points. Le n°1 de décembre gagne :`]; } }
+    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `${st.points.toLocaleString('fr-BE')} briefs. Le n°1 de décembre gagne :`]; } }
     if (msg) { LB.invites++; LB.lastInv = now; lbNotice(msg[0], msg[1], true); }
     return;
   }
