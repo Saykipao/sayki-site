@@ -579,7 +579,7 @@ body #lbInv button.x{width:32px;font-size:16px}
   <div id="lbP1">
     <h3 id="lbH">Classement</h3>
     <div class="lb-list" id="lbList"></div>
-    <p class="lb-local" id="lbLocal" hidden>Aperçu : le classement n'est pas encore en ligne. Seuls les briefs enregistrés sur cet appareil s'affichent.</p>
+    <p class="lb-local" id="lbLocal" hidden>Aperçu : le classement n'est pas encore en ligne. Seuls les scores enregistrés sur cet appareil s'affichent.</p>
     <p class="lb-line" id="lbLine"></p>
     <button type="button" class="lb-cta" id="lbCta">Gagne 1 journée<br>de freelance gratuite</button>
     <button type="button" class="lb-edit" id="lbEdit" hidden>Modifier mes infos</button>
@@ -589,17 +589,17 @@ body #lbInv button.x{width:32px;font-size:16px}
     <h3 id="lbH2" tabindex="-1">Gagne 1 journée de freelance gratuite</h3>
     <div class="lb-how">
       <ol>
-        <li><span><b>Briefe-moi.</b> Chaque baffe est un brief. Les figures et les compétences débloquées en rapportent encore plus.</span></li>
-        <li><span><b>Enregistre tes briefs</b> avec ton prénom, ton agence et ton e-mail.</span></li>
-        <li><span><b>Sois premier le 31 décembre.</b> Celui qui m'a envoyé le plus de briefs gagne la journée pour son agence.</span></li>
+        <li><span><b>Joue.</b> Baffes, lancers, saltos, compétences débloquées : tout rapporte des XP.</span></li>
+        <li><span><b>Enregistre ton score</b> avec ton prénom, ton agence et ton e-mail.</span></li>
+        <li><span><b>Sois premier le 31 décembre.</b> Celui qui a le plus d'XP gagne la journée pour son agence.</span></li>
       </ol>
     </div>
-    <div class="lb-me"><span>Tes briefs</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
+    <div class="lb-me"><span>Ton score</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
     <form id="lbForm" autocomplete="on" novalidate>
       <label>Prénom<input id="lbName" name="given-name" autocomplete="given-name" maxlength="20"></label>
       <label>Agence<input id="lbAgency" name="organization" autocomplete="organization" maxlength="32"></label>
       <label class="full">E-mail<input id="lbEmail" type="email" inputmode="email" name="email" autocomplete="email" maxlength="80"><i>Uniquement pour te prévenir si tu gagnes. Jamais affiché.</i></label>
-      <button type="submit" id="lbSign">Enregistrer mes briefs</button>
+      <button type="submit" id="lbSign">Enregistrer mon score</button>
       <small id="lbFormNote" role="status"></small>
       <small class="lb-priv">Du 1er au 31 décembre 2026 · réservé aux agences · 18 ans et plus · journée de DA, d'IA ou de film, à prester en janvier 2027. <a href="#" data-lg="reglement">Règlement</a> · <a href="#" data-lg="vie">Confidentialité</a></small>
     </form>
@@ -624,7 +624,7 @@ body #lbInv button.x{width:32px;font-size:16px}
 </header>
 
 <nav class="looks" id="looks" aria-label="Rendu de l'image"><b>Rendu</b></nav>
-<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>briefs</span></div><div class="rank" id="rank">Client pressé</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
+<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>XP</span></div><div class="rank" id="rank">Client pressé</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
 <div id="fakeCur" hidden aria-hidden="true"><svg viewBox="0 0 24 34" width="26" height="36"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#131917" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
 <button type="button" id="sndBtn" aria-pressed="true">♪ Son</button>
 <div id="skills" aria-label="Compétences à débloquer"><div class="sk-head"><span>Compétences</span><b id="skn">0 / 14</b></div><div class="sk-row" id="skrow"></div><div class="sk-tip" id="sktip">Touche « ? » pour avoir des indices</div></div>
@@ -1701,7 +1701,7 @@ try { sessionStorage.removeItem('ragdoll-sktip'); } catch(e) {}
 /* mini tuto : 1) le secouer  2) le lancer  3) « compris » — puis le bandeau s'en va ; déjà fait = on ne le remontre pas */
 const TUTO = {step:0, hit:false, thr:false};
 const TUTO_TXT = () => innerWidth > 700 ? {
-  1: ['Envoie-moi ton premier brief : passe vite la souris sur moi.', 'Étape 1 / 2 · ici, chaque baffe est un brief'],
+  1: ['Envoie-moi ton premier brief : passe vite la souris sur moi.', 'Étape 1 / 2 · chaque baffe est un brief, et rapporte des XP'],
   2: ['Maintenant clique, maintiens… et lance-moi.', 'Étape 2 / 2 · je m\'adapte à toutes les situations, même les plus compliquées'],
   3: ['Brief reçu. Tu as compris.', 'Chaque figure débloque une compétence : à toi de les trouver']
 } : {
@@ -2162,7 +2162,7 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
   // fin de l'histoire : tout est débloqué → la boule à facettes descend, on fait la fête, et les coordonnées s'affichent
   window.openFinale = () => {
     if (showSk) exitShow();
-    setTx('14 / 14 · Fin de partie', 'Bravo&nbsp;!<br>Vous avez tout débloqué.', 'Vous connaissez toutes mes compétences, et vous m\'avez envoyé ' + Math.round(score).toLocaleString('fr-BE') + ' briefs. Il ne manque plus que le vrai.');
+    setTx('14 / 14 · Fin de partie', 'Bravo&nbsp;!<br>Vous avez tout débloqué.', 'Vous connaissez toutes mes compétences, je connais votre force de frappe. Il ne manque plus que votre brief.');
     const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
     document.body.classList.add('dark', 'disco'); bgTint.set(0x2a1060); try { sfx.tada(); woosh(0.6, 1); } catch(e) {}
     try { sessionStorage.setItem('ragdoll-finale-v1', '1'); } catch(e) {}
@@ -2187,7 +2187,7 @@ const LB_API = '/api/jeu';   // service Cloudflare sayki-jeu (dossier jeu-api du
 // (côté serveur : concours du 1er au 31 décembre 2026 = parties signées dans cette période, avec e-mail)
 const LB_PRIZE = 'Gagnez 1 journée freelance gratuite', LB_PRIZE_SUB = 'DA, IA ou film, à prester en janvier 2027 · réservé aux agences · meilleur score du 1er au 31 décembre 2026, parmi ceux qui ont laissé leur e-mail · voir le règlement';
 const LB_KEYS = [
-  {k: 'points',   l: 'Score',        s: 'briefs',  f: v => Math.round(v).toLocaleString('fr-BE')},
+  {k: 'points',   l: 'Score',        s: 'XP',  f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'hits',     l: 'Baffes',       s: 'baffes', f: v => Math.round(v).toLocaleString('fr-BE')},
   {k: 'skills',   l: 'Compétences',  s: '/ 14',   f: v => Math.round(v)},
   {k: 'saltos',   l: 'Saltos',       s: 'saltos', f: v => Math.round(v)},
@@ -2241,12 +2241,12 @@ function lbRenderMine(){
   const st = lbStats();
   $('lbMeScore').textContent = st.points.toLocaleString('fr-BE'); $('lbMeRank').textContent = $('rank').textContent;
   $('lbMeMini').textContent = `${st.skills} / 14 compétences · ${st.hits} baffe${st.hits > 1 ? 's' : ''} · ${st.saltos} salto${st.saltos > 1 ? 's' : ''}` + (st.transfos ? ` · ${st.transfos} pétage${st.transfos > 1 ? 's' : ''} de plomb` : '');
-  $('lbSign').textContent = LB.id ? 'Mettre à jour' : 'Enregistrer mes briefs';
+  $('lbSign').textContent = LB.id ? 'Mettre à jour' : 'Enregistrer mon score';
   // sous le classement : où j'en suis, puis le bouton pour enregistrer son score
   { const pts = st.points.toLocaleString('fr-BE'), rk = LB.cache ? lbRankOf(st.points) : 0, pos = rk ? (rk === 1 ? '1er' : rk + 'e') : '', ok = LB.id && LB.email;
-    $('lbLine').textContent = ok ? `C'est enregistré : ${pts} briefs${pos ? ', ' + pos : ''}. Le compteur se met à jour tout seul.` : LB.id ? `Tes ${pts} briefs sont affichés, mais il manque ton e-mail pour gagner.` : `Tu m'as envoyé ${pts} briefs${pos && rk <= 10 ? ' : tu serais ' + pos : ''}.`;
+    $('lbLine').textContent = ok ? `C'est enregistré : ${pts} XP${pos ? ', ' + pos : ''}. Ton score se met à jour tout seul.` : LB.id ? `Tes ${pts} XP sont affichés, mais il manque ton e-mail pour gagner.` : `Tu as ${pts} XP${pos && rk <= 10 ? ' : tu serais ' + pos : ''}.`;
     $('lbCta').hidden = !!ok; $('lbEdit').hidden = !ok; }
-  $('lbFormNote').textContent = LB.id ? (LB.email ? 'Tes briefs sont enregistrés. Continue : le compteur se met à jour tout seul.' : 'Tes briefs sont affichés. Ajoute ton e-mail pour pouvoir gagner.') : '';
+  $('lbFormNote').textContent = LB.id ? (LB.email ? 'Ton score est enregistré. Continue à jouer : il se met à jour tout seul.' : 'Ton score est affiché. Ajoute ton e-mail pour pouvoir gagner.') : '';
 }
 async function lbRenderList(){
   const list = $('lbList'), foot = $('lbFoot');
@@ -2301,7 +2301,7 @@ function lbTick(){
     const rows = LB.cache, tenth = rows.length >= 10 ? (rows[9].points || 0) : 0, rank = lbRankOf(st.points);
     let msg = null;
     if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es 1er du classement. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du classement. Le n°1 de décembre gagne :`];
-    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `Déjà ${st.points.toLocaleString('fr-BE')} briefs. Le n°1 de décembre gagne :`]; } }
+    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `Déjà ${st.points.toLocaleString('fr-BE')} XP. Le n°1 de décembre gagne :`]; } }
     if (msg) { LB.invites++; LB.lastInv = now; lbNotice(msg[0], msg[1], true); }
     return;
   }
