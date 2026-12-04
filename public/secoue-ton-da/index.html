@@ -4858,7 +4858,8 @@ function hitAt(point, dir, speed, part, lvl){
   if (lvl >= 2) { pokes = pokes.filter(x => now - x < 5000); pokes.push(now); }
   voxHits = voxHits.filter(x => now - x < 2600); voxHits.push(now); bumpMute = now + 260;
   const acharne = voxHits.length >= 6 || lvl >= 3;
-  if (!(acharne && voice(air.on ? 'criVol' : 'cri', lvl >= 3 ? 0.6 : 0.4, {gap: 2400, cut: true}))) {
+  // les grands cris, uniquement quand il est en l'air ; au sol, seulement les petits cris
+  if (!(acharne && air.on && voice(Math.random() < 0.35 ? 'criVol' : 'cri', lvl >= 3 ? 0.6 : 0.45, {gap: 2400, cut: true}))) {
     grunt('tape', 0.8);   // un petit cri sur presque chaque coup
     if (lvl >= 2 || Math.random() < 0.35) say(null, Math.random() < 0.6 ? pick(DA_LINES) : pick(HIT_LINES[region]));
   }
