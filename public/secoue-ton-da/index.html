@@ -2546,7 +2546,22 @@ const sfx = {
    Un seul fichier (voix.mp3) qui contient toutes les répliques à la suite ; VOX donne, par situation, [début en s, durée en s, texte de la bulle].
    Il ne parle pas à chaque fois : chaque appel a une probabilité, un délai minimum depuis la dernière réplique, et il ne se coupe pas la parole. */
 const VOX = {"cri":[[0.15,0.718,"Aïe !"],[1.018,1.473,"Aaah ! C'est noté !"],[2.641,1.234,"Brief reçu !"],[4.026,1.493,"Ouaïe ! J'ai compris !"],[5.669,1.834,"Aaah, mes lombaires !"],[7.653,2.259,"Ouh la vache !"],[10.062,1.48,"J'ai plus vingt ans !"],[11.692,1.322,"Mes dents !"],[13.164,1.887,"Je note, je note, je note !"],[15.201,3.049,"Aïe ! Aïe ! Aïe ! Mais aïe !"],[18.399,2.312,"Vingt ans de métier !"],[20.861,1.929,"J'aurais dû faire compta !"]],"criVol":[[22.939,1.066,"Même en l'air ?!"],[24.155,1.724,"Je sais plus où est le haut !"],[26.029,1.44,"Maman !"]],"souleve":[[27.62,2.537,"Oh, on m'emmène en réunion ?"],[30.306,3.07,"J'ai le vertige, mais je te suis."],[33.526,3.237,"Je pèse septante-cinq kilos, bon courage."],[36.913,2.966,"Vu d'ici, j'ai le crâne qui brille, non ?"]],"pied":[[40.029,3.91,"Par le pied ? Original, comme brief."],[44.089,2.21,"Je vois ton projet sous un autre angle."],[46.449,2.48,"Retourne-moi quand t'as validé."]],"secoue":[[49.078,2.389,"Les idées tombent, là !"],[51.617,3.196,"Je vais être malade… mais créatif."],[54.962,2.86,"Mes neurones se mélangent, c'est peut-être mieux."]],"lance":[[57.972,2.22,"Woooaaah !"],[60.342,2.135,"J'ai le vertige !"],[62.627,2.22,"Maman !"],[64.998,2.068,"J'ai pas d'assurance pour ça !"]],"sommet":[[67.216,3.518,"Ah. On voit tout le projet, d'ici."],[70.884,2.22,"Bon. Ça va faire mal."],[73.254,2.614,"C'est haut, quand même, ton ambition."]],"salto":[[76.018,2.44,"Et hop, triple !"],[78.608,2.13,"T'as vu ça ? Moi non plus."],[80.888,2.256,"À mon âge, quand même…"]],"crash":[[83.294,2.839,"Aïe. Brief reçu."],[86.283,2.963,"Ça, c'était le dos."],[89.396,3.485,"Je vois des étoiles… et ton logo."],[93.031,2.859,"Ça va, ça va, je facture pas la chute."],[96.04,1.357,"Personne filme, hein ?"]],"pieds":[[97.547,2.17,"Atterrissage parfait."],[99.867,1.843,"Dix sur dix, le jury."],[101.86,2.506,"Comme un chat. Un vieux chat."]],"tapis":[[104.516,2.268,"Le tapis ? Bien vu."],[106.934,1.659,"Qui a ciré le sol ?"]],"glisse":[[108.743,1.816,"Je glisse !"]],"perche":[[110.709,1.925,"Quelqu'un peut m'aider à descendre ?"],[112.784,2.369,"Je reste là, je réfléchis à ton brief."],[115.302,1.575,"Joli point de vue."]],"esquive":[[117.028,1.048,"Raté !"],[118.226,2.315,"Presque. J'ai encore des réflexes."],[120.691,2.15,"Vingt ans d'esquive en réunion."]],"pause":[[122.991,3.43,"Deux secondes. Je respire."],[126.571,3.52,"Vingt ans de métier, jamais autant briefé."],[130.241,3.22,"Je fais une pause, je suis plus tout jeune."],[133.611,1.875,"Faut que je me remette au sport."]],"retour":[[135.636,2.17,"Me revoilà. On reprend ?"],[137.956,1.57,"Allez. Je t'écoute."]],"ennui":[[139.676,1.583,"T'as pas un petit brief, là ?"],[141.409,2.239,"Allô ? Je suis dispo, hein."],[143.798,1.998,"La la la… ah, t'es là."]],"competence":[[145.946,1.64,"Ah ben voilà !"],[147.736,1.327,"Ça, je sais faire."],[149.213,1.82,"T'en veux une autre ? Cherche."]],"fin":[[151.183,2.104,"T'as tout trouvé, chapeau."],[153.437,3.957,"Bon. Maintenant, envoie-moi un vrai brief."]],"son":[[157.544,0.44,""],[158.134,0.556,""],[158.84,1.71,""],[160.7,0.256,""],[161.106,0.974,""],[162.23,0.56,""]]};
-let voxBuf = null, voxSrc = null, voxEnd = 0, voxLastAt = 0, voxHits = [];
+// petits cris sans paroles, tirés de la liste « son » : 0 hmpf, 1 ouf, 2 rhooo, 3 ha, 4 ouh là là, 5 pfiou
+VOX.tape = [VOX.son[0], VOX.son[0], VOX.son[1]];   // quand on le tape (le « hmpf » sort deux fois plus souvent)
+VOX.attrape = [VOX.son[3]];                        // « ha ! » à chaque fois qu'on l'attrape
+VOX.gemit = [VOX.son[2], VOX.son[4]];              // après une chute
+VOX.souffle = [VOX.son[5]];                        // quand il retombe sur ses pieds
+let voxBuf = null, voxSrc = null, voxEnd = 0, voxLastAt = 0, voxHits = [], gruntAt = 0;
+// petit cri : pas de bulle, jamais par-dessus une réplique, hauteur un peu variée pour ne pas entendre deux fois le même
+function grunt(cat, p, gap){
+  if (!voxBuf || !S.snd || !AC || !introDone || showSk) return false;
+  const now = performance.now(); if (now - gruntAt < (gap == null ? 240 : gap) || AC.currentTime < voxEnd || Math.random() > (p == null ? 1 : p)) return false;
+  const L = VOX[cat], l = L[Math.floor(Math.random()*L.length)];
+  try { const src = AC.createBufferSource(), g = AC.createGain(); src.buffer = voxBuf; src.playbackRate.value = 0.93 + Math.random()*0.17; g.gain.value = VOX_VOL*0.9;
+    src.connect(g).connect(AC.destination); src.start(0, l[0], l[1]); gruntAt = now; } catch(e) { return false; }
+  return true;
+}
+const VOX_VOL = 0.5;   // volume des voix par rapport aux bruitages et à la musique
 async function voxLoad(){
   try {
     const a = ac(); if (!a || voxBuf || voxLoad.busy) return; voxLoad.busy = true;
@@ -2573,7 +2588,7 @@ function voice(cat, p, o){
   const i = L.bag.pop(); L.last = i; const s = L[i][0], d = L[i][1], t = L[i][2];
   try {
     if (voxSrc) { try { voxSrc.stop(); } catch(e) {} }
-    const src = AC.createBufferSource(), g = AC.createGain(); src.buffer = voxBuf; g.gain.value = o.vol || 0.95;
+    const src = AC.createBufferSource(), g = AC.createGain(); src.buffer = voxBuf; g.gain.value = o.vol || VOX_VOL;
     src.connect(g).connect(AC.destination); src.start(0, s, d); voxSrc = src; voxEnd = AC.currentTime + d; voxLastAt = now;
   } catch(e) { return false; }
   if (t) { $('bubble').textContent = t; $('bubble').classList.add('on'); tipBub = false; bubbleT = Math.max(1.2, d + 0.5); }
@@ -3134,6 +3149,7 @@ function renderPose(){
 }
 /* prise : un point du corps est attaché à une main invisible */
 function attachGrab(i, point){
+  grunt('attrape', 1, 0);
   detachGrab(); fallLet = false; acroWant = null;
   kinPos.copy(point); jr.Set(point.x, point.y, point.z);
   bi.SetPositionAndRotation(kinId, jr, jqI, Jolt.EActivation_Activate);
@@ -3343,7 +3359,7 @@ function landOnFeet(impact){
   dropSoft = false;
   toAnim(null, 'idle'); blendDur = 0.3;
   landDip = clamp(0.05 + impact*0.03, 0.06, 0.2); landT = 0;
-  homeX = ox; discover('feet'); if (impact > 2.3) { sfx.thud(impact*0.6); voice('pieds', 0.6) || say('landFeet'); } else if (Math.random() < 0.5) say('feet');
+  homeX = ox; discover('feet'); if (impact > 2.3) { sfx.thud(impact*0.6); voice('pieds', 0.5) || (grunt('souffle', 0.6), say('landFeet')); } else if (Math.random() < 0.5) say('feet');
   afterRise = null;
 }
 function tryGetUp(){
@@ -3355,7 +3371,7 @@ function tryGetUp(){
     if (rolling <= 0) { rolling = 0.45; rollTries++; restT = 0; fallT = 1; RG.ragdoll.Activate(); if (rollTries === 1) { say('roll'); discover('roll'); } }
     return;
   }
-  if (hardFall) voice('crash', 0.6, {gap: 1800, cut: true}) || say(Math.random() < 0.5 ? 'crash' : 'land');
+  if (hardFall) voice('crash', 0.5, {gap: 1800, cut: true}) || (grunt('gemit', 0.6), say(Math.random() < 0.5 ? 'crash' : 'land'));
   const hard = hardFall; hardFall = false;
   // relevé loin de sa marque : il y retourne à pied (il ne part jamais de lui-même)
   afterRise = () => { if (Math.hypot(ox, oz) > 0.7 && !onRug()) { walkTo = {x:0, z:0}; say('walk'); } else if (hard) sadT = 3; };
@@ -4837,8 +4853,10 @@ function hitAt(point, dir, speed, part, lvl){
   if (lvl >= 2) { pokes = pokes.filter(x => now - x < 5000); pokes.push(now); }
   voxHits = voxHits.filter(x => now - x < 2600); voxHits.push(now);
   const acharne = voxHits.length >= 6 || lvl >= 3;
-  if (!(acharne ? voice(air.on ? 'criVol' : 'cri', lvl >= 3 ? 0.6 : 0.4, {gap: 2400, cut: true}) : voice('son', 0.2, {gap: 2600})))
+  if (!(acharne && voice(air.on ? 'criVol' : 'cri', lvl >= 3 ? 0.6 : 0.4, {gap: 2400, cut: true}))) {
+    grunt('tape', 0.8);   // un petit cri sur presque chaque coup
     if (lvl >= 2 || Math.random() < 0.35) say(null, Math.random() < 0.6 ? pick(DA_LINES) : pick(HIT_LINES[region]));
+  }
 }
 /* quelles parties lâchent, et de combien (0 = tenue, 1 = libre) */
 function hitProfile(part){
