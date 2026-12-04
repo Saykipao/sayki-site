@@ -2547,8 +2547,8 @@ const sfx = {
    Il ne parle pas à chaque fois : chaque appel a une probabilité, un délai minimum depuis la dernière réplique, et il ne se coupe pas la parole. */
 const VOX = {"cri":[[0.15,0.718,"Aïe !"],[1.018,1.473,"Aaah ! C'est noté !"],[2.641,1.234,"Brief reçu !"],[4.026,1.493,"Ouaïe ! J'ai compris !"],[5.669,1.834,"Aaah, mes lombaires !"],[7.653,2.259,"Ouh la vache !"],[10.062,1.48,"J'ai plus vingt ans !"],[11.692,1.322,"Mes dents !"],[13.164,1.887,"Je note, je note, je note !"],[15.201,3.049,"Aïe ! Aïe ! Aïe ! Mais aïe !"],[18.399,2.312,"Vingt ans de métier !"],[20.861,1.929,"J'aurais dû faire compta !"]],"criVol":[[22.939,1.066,"Même en l'air ?!"],[24.155,1.724,"Je sais plus où est le haut !"],[26.029,1.44,"Maman !"]],"souleve":[[27.62,2.537,"Oh, on m'emmène en réunion ?"],[30.306,3.07,"J'ai le vertige, mais je te suis."],[33.526,3.237,"Je pèse septante-cinq kilos, bon courage."],[36.913,2.966,"Vu d'ici, j'ai le crâne qui brille, non ?"]],"pied":[[40.029,3.91,"Par le pied ? Original, comme brief."],[44.089,2.21,"Je vois ton projet sous un autre angle."],[46.449,2.48,"Retourne-moi quand t'as validé."]],"secoue":[[49.078,2.389,"Les idées tombent, là !"],[51.617,3.196,"Je vais être malade… mais créatif."],[54.962,2.86,"Mes neurones se mélangent, c'est peut-être mieux."]],"lance":[[57.972,2.22,"Woooaaah !"],[60.342,2.135,"J'ai le vertige !"],[62.627,2.22,"Maman !"],[64.998,2.068,"J'ai pas d'assurance pour ça !"]],"sommet":[[67.216,3.518,"Ah. On voit tout le projet, d'ici."],[70.884,2.22,"Bon. Ça va faire mal."],[73.254,2.614,"C'est haut, quand même, ton ambition."]],"salto":[[76.018,2.44,"Et hop, triple !"],[78.608,2.13,"T'as vu ça ? Moi non plus."],[80.888,2.256,"À mon âge, quand même…"]],"crash":[[83.294,2.839,"Aïe. Brief reçu."],[86.283,2.963,"Ça, c'était le dos."],[89.396,3.485,"Je vois des étoiles… et ton logo."],[93.031,2.859,"Ça va, ça va, je facture pas la chute."],[96.04,1.357,"Personne filme, hein ?"]],"pieds":[[97.547,2.17,"Atterrissage parfait."],[99.867,1.843,"Dix sur dix, le jury."],[101.86,2.506,"Comme un chat. Un vieux chat."]],"tapis":[[104.516,2.268,"Le tapis ? Bien vu."],[106.934,1.659,"Qui a ciré le sol ?"]],"glisse":[[108.743,1.816,"Je glisse !"]],"perche":[[110.709,1.925,"Quelqu'un peut m'aider à descendre ?"],[112.784,2.369,"Je reste là, je réfléchis à ton brief."],[115.302,1.575,"Joli point de vue."]],"esquive":[[117.028,1.048,"Raté !"],[118.226,2.315,"Presque. J'ai encore des réflexes."],[120.691,2.15,"Vingt ans d'esquive en réunion."]],"pause":[[122.991,3.43,"Deux secondes. Je respire."],[126.571,3.52,"Vingt ans de métier, jamais autant briefé."],[130.241,3.22,"Je fais une pause, je suis plus tout jeune."],[133.611,1.875,"Faut que je me remette au sport."]],"retour":[[135.636,2.17,"Me revoilà. On reprend ?"],[137.956,1.57,"Allez. Je t'écoute."]],"ennui":[[139.676,1.583,"T'as pas un petit brief, là ?"],[141.409,2.239,"Allô ? Je suis dispo, hein."],[143.798,1.998,"La la la… ah, t'es là."]],"competence":[[145.946,1.64,"Ah ben voilà !"],[147.736,1.327,"Ça, je sais faire."],[149.213,1.82,"T'en veux une autre ? Cherche."]],"fin":[[151.183,2.104,"T'as tout trouvé, chapeau."],[153.437,3.957,"Bon. Maintenant, envoie-moi un vrai brief."]],"son":[[157.544,0.44,""],[158.134,0.556,""],[158.84,1.71,""],[160.7,0.256,""],[161.106,0.974,""],[162.23,0.56,""]]};
 // petits cris sans paroles, tirés de la liste « son » : 0 hmpf, 1 ouf, 2 rhooo, 3 ha, 4 ouh là là, 5 pfiou
-VOX.tape = [VOX.son[0], VOX.son[0], VOX.son[1]];   // quand on le tape (le « hmpf » sort deux fois plus souvent)
-VOX.choc = [VOX.son[1], VOX.son[0], VOX.son[1]];   // quand il percute le sol ou les lettres (surtout le « ouf »)
+VOX.tape = [VOX.son[0], VOX.son[0], VOX.son[0], VOX.son[0], VOX.son[0], VOX.son[1]];   // quand on le tape (presque toujours le « hmpf », un « ouf » de temps en temps)
+VOX.choc = [VOX.son[1], VOX.son[0], VOX.son[0]];   // quand il percute le sol ou les lettres
 VOX.attrape = [VOX.son[3]];                        // « ha ! » à chaque fois qu'on l'attrape
 VOX.gemit = [VOX.son[2], VOX.son[4]];              // après une chute
 VOX.souffle = [VOX.son[5]];                        // quand il retombe sur ses pieds
@@ -3305,14 +3305,14 @@ function fallLogic(){
   }
   // choc contre les lettres ou un mur : le bassin change brutalement de vitesse sans que ce soit le sol, une baffe ou un lâcher
   { const dv = Math.hypot(blv[0] - bumpV[0], blv[1] - bumpV[1], blv[2] - bumpV[2]), nowB = performance.now();
-    if (dv > 4.2 && fallT > 0.08 && state !== 'held' && !(wb && worst > 1.8) && nowB > bumpMute) { bumpMute = nowB + 320; sfx.thud(Math.min(3.5, dv*0.45)); grunt('choc', 0.85, 280); }
+    if (dv > 4.2 && fallT > 0.08 && state !== 'held' && !(wb && worst > 1.8) && nowB > bumpMute) { bumpMute = nowB + 320; sfx.thud(Math.min(3.5, dv*0.45)); grunt('choc', 0.45, 600); }
     bumpV[0] = blv[0]; bumpV[1] = blv[1]; bumpV[2] = blv[2]; }
   if (wb && worst > 1.8 && fallT > 0.08) {
     // atterrissage sur les pieds, droit et pas trop vite : il amortit et reste debout
     const up = bodyUp(BY.chest, t3);
     if (dropSoft && (wb.n.startsWith('foot') || wb.n.startsWith('shin')) && up.y > 0.75 && worst < 4.5) { landOnFeet(worst); return; }
-    if (worst > 2.6) { sfx.thud(worst*1.2); grunt('choc', 0.9, 280); bumpMute = performance.now() + 320; crash(bc[wb.i*3], bc[wb.i*3+2], worst); limpT = 0.9; hardFall = true; stats.falls++; if (worst > 5) discover('land'); }
-    else { sfx.thud(worst*0.6); grunt('choc', 0.4, 280); }
+    if (worst > 2.6) { sfx.thud(worst*1.2); grunt('choc', 0.6, 600); bumpMute = performance.now() + 320; crash(bc[wb.i*3], bc[wb.i*3+2], worst); limpT = 0.9; hardFall = true; stats.falls++; if (worst > 5) discover('land'); }
+    else { sfx.thud(worst*0.6); grunt('choc', 0.2, 600); }
     if (maxH > PELY + 0.9) discover('throw');
     const hgt = maxH - PELY + 1; if (hgt > stats.rec) stats.rec = hgt;
     renderDisc(); maxH = pelY; dropSoft = false;
@@ -5217,10 +5217,13 @@ const grade = new ShaderPass({
 composer.addPass(grade);
 // ShaderPass clone ses uniforms : on rebranche les objets partagés
 grade.uniforms.uPow.value = powRT.texture; grade.uniforms.uImpactPos.value = impactPos;
+// densité de calcul : plafonnée par un budget de pixels, plus serré à 120 images/s (deux fois plus d'images à produire : sinon la machine chauffe)
+let HI_FPS = +(/[?&]fps=(\d+)/.exec(location.search) || [])[1] > 90;
+function pixRatio(w, h){ return Math.min(devicePixelRatio, w < 700 ? 1.25 : 1.5, Math.sqrt((HI_FPS ? 3.6e6 : 8.5e6)/(w*h)))*quality; }
 function resize(){
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w/h;
-  if (typeof composer !== 'undefined') { composer.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.25 : 1.5)*quality); composer.setSize(w, h); grade.uniforms.uRes.value.set(w, h); const pr = Math.min(devicePixelRatio, w < 700 ? 1.25 : 1.5)*quality; grade.uniforms.uTexel.value.set(1/(w*pr), 1/(h*pr)); }
+  if (typeof composer !== 'undefined') { const pr = pixRatio(w, h); composer.setPixelRatio(pr); composer.setSize(w, h); grade.uniforms.uRes.value.set(w, h); grade.uniforms.uTexel.value.set(1/(w*pr), 1/(h*pr)); }
   camera.fov = w/h < 0.8 ? FOV_MOB : FOV_DESK; camera.updateProjectionMatrix();
   powCam.right = w; powCam.top = h; powCam.updateProjectionMatrix(); powRT.setSize(w, h);
 }
@@ -5342,7 +5345,7 @@ if (PERF) { const e = PERF.el = document.createElement('pre'); e.style.cssText =
 function perfShow(){
   const P_ = PERF, n = Math.max(1, P_.n), gl = renderer.getContext(), inf = renderer.info.render;
   let gpu = '?'; try { const x = gl.getExtension('WEBGL_debug_renderer_info'); if (x) gpu = gl.getParameter(x.UNMASKED_RENDERER_WEBGL); } catch(e) {}
-  const pr_ = Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5)*quality;
+  const pr_ = pixRatio(innerWidth, innerHeight);
   const fps = 1000/(P_.gap/n), hz = P_.rafN ? Math.round(1000/(P_.raf/P_.rafN)) : 0;
   P_.el.textContent = `${fps.toFixed(0)} images/s   (écran ${hz} Hz)
 image : ${(P_.gap/n).toFixed(1)} ms en moyenne, pire ${P_.worst.toFixed(0)} ms
@@ -5361,10 +5364,10 @@ function loop(now){
   requestAnimationFrame(loop);
   // mesure de la fréquence de l'écran sur les premières images ; au-delà de 100 Hz, on passe à 120 images/s (ordinateur seulement)
   if (hzN < 60) { if (hzLast) { const d = now - hzLast; if (d < 50) { hzSum += d; hzN++; } } hzLast = now;
-    if (hzN === 60 && !FPS_ASK && innerWidth > 700 && hzSum/60 < 10) FRAME_MIN = 1000/120 - 1.2; }
+    if (hzN === 60 && (FPS_ASK ? FPS_ASK > 90 : innerWidth > 700 && hzSum/60 < 10)) { HI_FPS = true; resize(); } }
   if (PERF) { if (PERF.lastRaf) { PERF.raf += now - PERF.lastRaf; PERF.rafN++; } PERF.lastRaf = now; }
   const calm = ready && !rag && rw <= 0 && !ev && !dragging && hitStop <= 0 && now - lastInput > 4000 && bubbleT <= 0;
-  if (now - lastRender < FRAME_MIN) return;
+  if (now - lastRender < (HI_FPS && !FPS_ASK ? (calm ? 1000/60 - 1.2 : 1000/120 - 1.2) : FRAME_MIN)) return;
   if (PERF && lastRender) { const g = now - lastRender; PERF.gap += g; PERF.n++; if (g > PERF.worst) PERF.worst = g; if (now - (PERF.shown || 0) > 1000) { PERF.shown = now; perfShow(); } }
   frameAvg += (Math.min(100, now - lastRender) - frameAvg)*0.05; lastRender = now;
   qualT += 1;
