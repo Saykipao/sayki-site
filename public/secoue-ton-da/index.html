@@ -5336,14 +5336,34 @@ function tick(fdt){
   syncLetters();
   airUpdate(fdt);
 }
+// ?perf au bout de l'adresse : petit tableau de mesures (cadence, temps par poste, résolution) pour diagnostiquer la fluidité
+const PERF = /[?&]perf\b/.test(location.search) ? {el: null, n: 0, tick: 0, rend: 0, gap: 0, worst: 0, raf: 0, rafN: 0, lastRaf: 0, t0: 0} : null;
+if (PERF) { const e = PERF.el = document.createElement('pre'); e.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:8px 10px;background:rgba(0,0,0,.82);color:#0aef8d;font:12px/1.35 ui-monospace,Menlo,monospace;pointer-events:none;white-space:pre'; document.body.appendChild(e); }
+function perfShow(){
+  const P_ = PERF, n = Math.max(1, P_.n), gl = renderer.getContext(), inf = renderer.info.render;
+  let gpu = '?'; try { const x = gl.getExtension('WEBGL_debug_renderer_info'); if (x) gpu = gl.getParameter(x.UNMASKED_RENDERER_WEBGL); } catch(e) {}
+  const fps = 1000/(P_.gap/n), hz = P_.rafN ? Math.round(1000/(P_.raf/P_.rafN)) : 0;
+  P_.el.textContent = `${fps.toFixed(0)} images/s   (écran ${hz} Hz)
+image : ${(P_.gap/n).toFixed(1)} ms en moyenne, pire ${P_.worst.toFixed(0)} ms
+jeu + physique : ${(P_.tick/n).toFixed(1)} ms
+rendu 3D + effets : ${(P_.rend/n).toFixed(1)} ms
+résolution : ${gl.drawingBufferWidth} x ${gl.drawingBufferHeight}  (fenêtre ${innerWidth} x ${innerHeight}, écran x${devicePixelRatio})
+qualité auto : ${Math.round(quality*100)} %
+objets dessinés : ${inf.calls}, triangles : ${inf.triangles}
+${gpu}`;
+  P_.n = P_.tick = P_.rend = P_.gap = P_.worst = P_.raf = P_.rafN = 0;
+}
 function loop(now){
   requestAnimationFrame(loop);
+  if (PERF) { if (PERF.lastRaf) { PERF.raf += now - PERF.lastRaf; PERF.rafN++; } PERF.lastRaf = now; }
   const calm = ready && !rag && rw <= 0 && !ev && !dragging && hitStop <= 0 && now - lastInput > 4000 && bubbleT <= 0;
   if (now - lastRender < 15.5) return;
+  if (PERF && lastRender) { const g = now - lastRender; PERF.gap += g; PERF.n++; if (g > PERF.worst) PERF.worst = g; if (now - (PERF.shown || 0) > 1000) { PERF.shown = now; perfShow(); } }
   frameAvg += (Math.min(100, now - lastRender) - frameAvg)*0.05; lastRender = now;
   qualT += 1;
   if (qualT > 90) { qualT = 0; const q = frameAvg > 24 && !calm ? Math.max(0.6, quality - 0.15) : frameAvg < 17.5 ? Math.min(1, quality + 0.1) : quality; if (q !== quality) { quality = q; resize(); } }
   const fdt = Math.min(0.05, (now-last)/1000); last = now;
+  if (PERF) PERF.t0 = performance.now();
   if (ready) {
     tick(fdt);
     if (dragging) { const iv = 1/Math.max(fdt, 1e-3); grabVel.x += ((grabTarget.x - lastTarget.x)*iv - grabVel.x)*0.35; grabVel.y += ((grabTarget.y - lastTarget.y)*iv - grabVel.y)*0.35; grabVel.z += ((grabTarget.z - lastTarget.z)*iv - grabVel.z)*0.35;
@@ -5446,7 +5466,9 @@ function loop(now){
     renderer.setRenderTarget(powRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(powScene, powCam);
     renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); grade.uniforms.uPowOn.value = 1;
   } else grade.uniforms.uPowOn.value = 0;
+  let perfT1 = 0; if (PERF) { perfT1 = performance.now(); PERF.tick += perfT1 - PERF.t0; }
   composer.render();
+  if (PERF) { renderer.getContext().finish(); PERF.rend += performance.now() - perfT1; }   // finish() attend la carte graphique : on mesure le vrai coût du rendu
   // les zones derrière les barres du navigateur (iPhone) prennent la couleur du décor : plus de bandes noires
   if (now - edgeT > 250) { edgeT = now;
     let col = '#060606';
