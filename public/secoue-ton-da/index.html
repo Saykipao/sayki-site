@@ -5342,12 +5342,13 @@ if (PERF) { const e = PERF.el = document.createElement('pre'); e.style.cssText =
 function perfShow(){
   const P_ = PERF, n = Math.max(1, P_.n), gl = renderer.getContext(), inf = renderer.info.render;
   let gpu = '?'; try { const x = gl.getExtension('WEBGL_debug_renderer_info'); if (x) gpu = gl.getParameter(x.UNMASKED_RENDERER_WEBGL); } catch(e) {}
+  const pr_ = Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5)*quality;
   const fps = 1000/(P_.gap/n), hz = P_.rafN ? Math.round(1000/(P_.raf/P_.rafN)) : 0;
   P_.el.textContent = `${fps.toFixed(0)} images/s   (écran ${hz} Hz)
 image : ${(P_.gap/n).toFixed(1)} ms en moyenne, pire ${P_.worst.toFixed(0)} ms
 jeu + physique : ${(P_.tick/n).toFixed(1)} ms
 rendu 3D + effets : ${(P_.rend/n).toFixed(1)} ms
-résolution : ${gl.drawingBufferWidth} x ${gl.drawingBufferHeight}  (fenêtre ${innerWidth} x ${innerHeight}, écran x${devicePixelRatio})
+résolution calculée : ${Math.round(innerWidth*pr_)} x ${Math.round(innerHeight*pr_)}  (fenêtre ${innerWidth} x ${innerHeight}, écran x${devicePixelRatio})
 qualité auto : ${Math.round(quality*100)} %
 objets dessinés : ${inf.calls}, triangles : ${inf.triangles}
 ${gpu}`;
@@ -5466,7 +5467,7 @@ function loop(now){
     renderer.setRenderTarget(powRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(powScene, powCam);
     renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); grade.uniforms.uPowOn.value = 1;
   } else grade.uniforms.uPowOn.value = 0;
-  let perfT1 = 0; if (PERF) { perfT1 = performance.now(); PERF.tick += perfT1 - PERF.t0; }
+  let perfT1 = 0; if (PERF) { perfT1 = performance.now(); PERF.tick += perfT1 - PERF.t0; renderer.info.autoReset = false; renderer.info.reset(); }
   composer.render();
   if (PERF) { renderer.getContext().finish(); PERF.rend += performance.now() - perfT1; }   // finish() attend la carte graphique : on mesure le vrai coût du rendu
   // les zones derrière les barres du navigateur (iPhone) prennent la couleur du décor : plus de bandes noires
