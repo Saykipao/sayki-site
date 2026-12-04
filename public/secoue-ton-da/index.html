@@ -1794,6 +1794,7 @@ function unlockSkill(id){
   if (SK[id] || !introDone) return;
   const k = SKILLS.find(s => s.id === id); if (!k) return;
   SK[id] = true; saveGame(); renderSkills(id); sfx.tada(); addPoints(1000);
+  setTimeout(() => voice(nSkills() === SKILLS.length ? 'fin' : 'competence', 0.6, {gap: 1500}), 700);
   // téléphone : pas de carte qui coupe le jeu, juste le bouton qui se débloque dans le carrousel (il vient au centre)
   // pas de carte qui coupe le jeu : le bouton se débloque sous les yeux (au téléphone, le carrousel l'amène au centre)
   { const row = $('skrow'), btn = row.querySelector('[data-id="' + id + '"]');
@@ -1857,7 +1858,7 @@ const air = {on:false, t:0, spin:0, saltos:0, jug:0, inv:false, ax:0, ay:1, az:0
 function awardSalto(){
   air.saltos++; ST.saltos++; MUS.hype = 14;
   const p = 400*air.saltos; addPoints(p);
-  const [sx, sy] = toScreen(P[6], P[7] + 0.4, P[8]); pow('Salto ×' + air.saltos + ' ! +' + p, sx, sy, 'combo');
+  const [sx, sy] = toScreen(P[6], P[7] + 0.4, P[8]); pow('Salto ×' + air.saltos + ' ! +' + p, sx, sy, 'combo'); voice('salto', 0.5, {gap: 2200});
   unlockSkill('salto');
 }
 function airUpdate(dt){
@@ -1869,8 +1870,8 @@ function airUpdate(dt){
   if (flying) {
     // rotation de l'axe du corps (bassin → tête) : un salto = au moins 3/4 de tour en passant la tête en bas
     let x = bp[9] - bp[0], y = bp[10] - bp[1], z = bp[11] - bp[2]; const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
-    if (!air.on) { air.on = true; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
-    air.t += dt;
+    if (!air.on) { air.on = true; air.said = false; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
+    air.t += dt; if (air.t > 1.0 && !air.said) { air.said = true; voice('sommet', 0.4, {gap: 2500}); }
     air.spin += Math.acos(clamp(x*air.ax + y*air.ay + z*air.az, -1, 1)); air.ax = x; air.ay = y; air.az = z;
     if (y < -0.25) air.inv = true;
     if (air.spin > 4.2 && air.inv) { air.spin = 0; air.inv = false; awardSalto(); }
@@ -2169,6 +2170,7 @@ function introGo(){
   if (!MUS.buf) musicLoad();
   musicStart();
   setTimeout(tutoStart, 900); try { woosh(0.7, 1); } catch(e) {}
+  voxLoad();
   i.classList.add('out'); setTimeout(() => i.remove(), 400); document.body.classList.remove('dark'); bgTint.set(0xffffff);
   setTimeout(() => { if (bubbleT <= 0) say(null, pick(['Allez-y, je ne sens rien.', 'Doucement, je viens de me coiffer.', 'Le premier qui me lance paie le café.'])); }, 900);
 }
@@ -2539,6 +2541,44 @@ const sfx = {
   grump: () => tone('sawtooth', 140, 95, 0.35, 0.06),
   tada: () => { tone('triangle', 523, 523, 0.12, 0.08); tone('triangle', 784, 784, 0.25, 0.08, 0.11); }
 };
+
+/* ================= voix du personnage =================
+   Un seul fichier (voix.mp3) qui contient toutes les répliques à la suite ; VOX donne, par situation, [début en s, durée en s, texte de la bulle].
+   Il ne parle pas à chaque fois : chaque appel a une probabilité, un délai minimum depuis la dernière réplique, et il ne se coupe pas la parole. */
+const VOX = {"cri":[[0.15,0.718,"Aïe !"],[1.018,1.473,"Aaah ! C'est noté !"],[2.641,1.234,"Brief reçu !"],[4.026,1.493,"Ouaïe ! J'ai compris !"],[5.669,1.834,"Aaah, mes lombaires !"],[7.653,2.259,"Ouh la vache !"],[10.062,1.48,"J'ai plus vingt ans !"],[11.692,1.322,"Mes dents !"],[13.164,1.887,"Je note, je note, je note !"],[15.201,3.049,"Aïe ! Aïe ! Aïe ! Mais aïe !"],[18.399,2.312,"Vingt ans de métier !"],[20.861,1.929,"J'aurais dû faire compta !"]],"criVol":[[22.939,1.066,"Même en l'air ?!"],[24.155,1.724,"Je sais plus où est le haut !"],[26.029,1.44,"Maman !"]],"souleve":[[27.62,2.537,"Oh, on m'emmène en réunion ?"],[30.306,3.07,"J'ai le vertige, mais je te suis."],[33.526,3.237,"Je pèse septante-cinq kilos, bon courage."],[36.913,2.966,"Vu d'ici, j'ai le crâne qui brille, non ?"]],"pied":[[40.029,3.91,"Par le pied ? Original, comme brief."],[44.089,2.21,"Je vois ton projet sous un autre angle."],[46.449,2.48,"Retourne-moi quand t'as validé."]],"secoue":[[49.078,2.389,"Les idées tombent, là !"],[51.617,3.196,"Je vais être malade… mais créatif."],[54.962,2.86,"Mes neurones se mélangent, c'est peut-être mieux."]],"lance":[[57.972,2.22,"Woooaaah !"],[60.342,2.135,"J'ai le vertige !"],[62.627,2.22,"Maman !"],[64.998,2.068,"J'ai pas d'assurance pour ça !"]],"sommet":[[67.216,3.518,"Ah. On voit tout le projet, d'ici."],[70.884,2.22,"Bon. Ça va faire mal."],[73.254,2.614,"C'est haut, quand même, ton ambition."]],"salto":[[76.018,2.44,"Et hop, triple !"],[78.608,2.13,"T'as vu ça ? Moi non plus."],[80.888,2.256,"À mon âge, quand même…"]],"crash":[[83.294,2.839,"Aïe. Brief reçu."],[86.283,2.963,"Ça, c'était le dos."],[89.396,3.485,"Je vois des étoiles… et ton logo."],[93.031,2.859,"Ça va, ça va, je facture pas la chute."],[96.04,1.357,"Personne filme, hein ?"]],"pieds":[[97.547,2.17,"Atterrissage parfait."],[99.867,1.843,"Dix sur dix, le jury."],[101.86,2.506,"Comme un chat. Un vieux chat."]],"tapis":[[104.516,2.268,"Le tapis ? Bien vu."],[106.934,1.659,"Qui a ciré le sol ?"]],"glisse":[[108.743,1.816,"Je glisse !"]],"perche":[[110.709,1.925,"Quelqu'un peut m'aider à descendre ?"],[112.784,2.369,"Je reste là, je réfléchis à ton brief."],[115.302,1.575,"Joli point de vue."]],"esquive":[[117.028,1.048,"Raté !"],[118.226,2.315,"Presque. J'ai encore des réflexes."],[120.691,2.15,"Vingt ans d'esquive en réunion."]],"pause":[[122.991,3.43,"Deux secondes. Je respire."],[126.571,3.52,"Vingt ans de métier, jamais autant briefé."],[130.241,3.22,"Je fais une pause, je suis plus tout jeune."],[133.611,1.875,"Faut que je me remette au sport."]],"retour":[[135.636,2.17,"Me revoilà. On reprend ?"],[137.956,1.57,"Allez. Je t'écoute."]],"ennui":[[139.676,1.583,"T'as pas un petit brief, là ?"],[141.409,2.239,"Allô ? Je suis dispo, hein."],[143.798,1.998,"La la la… ah, t'es là."]],"competence":[[145.946,1.64,"Ah ben voilà !"],[147.736,1.327,"Ça, je sais faire."],[149.213,1.82,"T'en veux une autre ? Cherche."]],"fin":[[151.183,2.104,"T'as tout trouvé, chapeau."],[153.437,3.957,"Bon. Maintenant, envoie-moi un vrai brief."]],"son":[[157.544,0.44,""],[158.134,0.556,""],[158.84,1.71,""],[160.7,0.256,""],[161.106,0.974,""],[162.23,0.56,""]]};
+let voxBuf = null, voxSrc = null, voxEnd = 0, voxLastAt = 0, voxHits = [];
+async function voxLoad(){
+  try {
+    const a = ac(); if (!a || voxBuf || voxLoad.busy) return; voxLoad.busy = true;
+    const ab = await (await fetch('voix.mp3')).arrayBuffer();
+    const buf = await new Promise((ok, ko) => a.decodeAudioData(ab, ok, ko));
+    // chaque réplique doit partir à la milliseconde : on recale son début sur la première vraie attaque du son (le mp3 décale un peu selon les navigateurs)
+    const d = buf.getChannelData(0), sr = buf.sampleRate;
+    for (const c in VOX) for (const l of VOX[c]) {
+      let i = Math.max(0, Math.floor((l[0] - 0.09)*sr)); const e = Math.min(d.length, Math.floor((l[0] + 0.13)*sr));
+      while (i < e && Math.abs(d[i]) < 0.02) i++;
+      if (i < e) { const st = Math.max(0, i/sr - 0.002); l[1] = Math.max(0.15, l[1] - (st - l[0])); l[0] = st; }
+    }
+    voxBuf = buf;
+  } catch(e) {} finally { voxLoad.busy = false; }
+}
+// p : chance de parler ; o.gap : silence minimum depuis la dernière réplique (ms) ; o.cut : peut couper la réplique en cours (cris, chutes)
+function voice(cat, p, o){
+  o = o || {};
+  if (!voxBuf || !S.snd || !AC || !introDone || showSk || performance.now() - introAt < 8000) return false;
+  const now = performance.now(), L = VOX[cat]; if (!L) return false;
+  if (AC.currentTime < voxEnd && !o.cut) return false;
+  if (now - voxLastAt < (o.gap || 3500) || Math.random() > (p == null ? 1 : p)) return false;
+  if (!L.bag || !L.bag.length) { L.bag = L.map((_, i) => i).sort(() => Math.random() - 0.5); if (L.length > 1 && L.bag[L.bag.length - 1] === L.last) L.bag.reverse(); }
+  const i = L.bag.pop(); L.last = i; const s = L[i][0], d = L[i][1], t = L[i][2];
+  try {
+    if (voxSrc) { try { voxSrc.stop(); } catch(e) {} }
+    const src = AC.createBufferSource(), g = AC.createGain(); src.buffer = voxBuf; g.gain.value = o.vol || 0.95;
+    src.connect(g).connect(AC.destination); src.start(0, s, d); voxSrc = src; voxEnd = AC.currentTime + d; voxLastAt = now;
+  } catch(e) { return false; }
+  if (t) { $('bubble').textContent = t; $('bubble').classList.add('on'); tipBub = false; bubbleT = Math.max(1.2, d + 0.5); }
+  return true;
+}
 
 /* ================= bulles ================= */
 const LINES = {
@@ -3287,7 +3327,7 @@ function fallLogic(){
   }
   // il y reste (c'est drôle), il râle de temps en temps ; on le décroche à la main
   perchT = perched && speedOf(0) < 0.8 ? perchT + DT : 0;
-  if (perchT > 1.2) { unlockSkill('leadai'); perchT = -4.5 - Math.random()*3; if (bubbleT <= 0) say(null, pick(['Quelqu\'un peut m\'aider à descendre ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.', 'C\'est mon métier, je fais ce que je veux.', 'J\'ai le vertige…', 'On m\'oublie pas, hein ?'])); }
+  if (perchT > 1.2) { unlockSkill('leadai'); perchT = -4.5 - Math.random()*3; if (bubbleT <= 0) voice('perche', 0.7) || say(null, pick(['Quelqu\'un peut m\'aider à descendre ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.', 'C\'est mon métier, je fais ce que je veux.', 'J\'ai le vertige…', 'On m\'oublie pas, hein ?'])); }
   if (perched) return;
   if (!perched && S.auto) {
     // au sol : il ne traîne pas, il se relève d'un coup de reins (kip-up) ; dans les lettres ou téléphone penché, comme avant
@@ -3303,7 +3343,7 @@ function landOnFeet(impact){
   dropSoft = false;
   toAnim(null, 'idle'); blendDur = 0.3;
   landDip = clamp(0.05 + impact*0.03, 0.06, 0.2); landT = 0;
-  homeX = ox; discover('feet'); if (impact > 2.3) { sfx.thud(impact*0.6); say('landFeet'); } else if (Math.random() < 0.5) say('feet');
+  homeX = ox; discover('feet'); if (impact > 2.3) { sfx.thud(impact*0.6); voice('pieds', 0.6) || say('landFeet'); } else if (Math.random() < 0.5) say('feet');
   afterRise = null;
 }
 function tryGetUp(){
@@ -3315,7 +3355,7 @@ function tryGetUp(){
     if (rolling <= 0) { rolling = 0.45; rollTries++; restT = 0; fallT = 1; RG.ragdoll.Activate(); if (rollTries === 1) { say('roll'); discover('roll'); } }
     return;
   }
-  if (hardFall) say(Math.random() < 0.5 ? 'crash' : 'land');
+  if (hardFall) voice('crash', 0.6, {gap: 1800, cut: true}) || say(Math.random() < 0.5 ? 'crash' : 'land');
   const hard = hardFall; hardFall = false;
   // relevé loin de sa marque : il y retourne à pied (il ne part jamais de lui-même)
   afterRise = () => { if (Math.hypot(ox, oz) > 0.7 && !onRug()) { walkTo = {x:0, z:0}; say('walk'); } else if (hard) sadT = 3; };
@@ -3331,7 +3371,7 @@ function slideOff(){
     const core = b.i <= 3 || b.i === 10 || b.i === 13;
     impulse(b.i, 0, (behind ? (core ? 3.0 : 1.2) : (core ? 0.8 : 0.3))*b.m*s, (behind ? 1.6 : 1.3)*b.m*s);
   }
-  if (slideN === 1) say(null, pick(['Je descends comment, moi ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.']));
+  if (slideN === 1) voice('perche', 0.6) || say(null, pick(['Je descends comment, moi ?', 'Joli point de vue.', 'Je reste là, c\'est bien aussi.']));
 }
 function airReflex(){
   // seulement en vrai vol (pas affalé sur un obstacle), et on laisse tourner les saltos
@@ -4362,7 +4402,7 @@ function animUpdate(fdt){
   if (sulk) {
     sulk.t += fdt;
     if (sulk.phase === 'go' && !walkTo) { sulk.phase = 'wait'; sulk.t = 0; }
-    else if (sulk.phase === 'wait' && sulk.t > 4) { sulk = null; say('back'); }
+    else if (sulk.phase === 'wait' && sulk.t > 4) { sulk = null; voice('retour', 0.8) || say('back'); }
     else if (sulk.phase === 'back' && !walkTo) sulk = null;
   }
   sadT -= fdt;
@@ -4721,7 +4761,7 @@ function beginGrab(){
   else if (i >= 10) { const left = i <= 12; i = left ? 11 : 14; at = BN[left ? 'LeftLeg' : 'RightLeg'].getWorldPosition(V()); }
   // tronc et tête : prise au centre du segment (pas de bascule parasite) ; bras et mains : au point touché
   attachGrab(i, at || (CORE.has(i) ? bodyC(i, V()) : p.point));
-  if (i >= 10) { grabTarget.copy(at); lastTarget.copy(at); if (bubbleT <= 0) say(null, pick(['La tête en bas ? Sérieux ?', 'Je vois tes idées à l\'envers.', 'Comme les briefs : à l\'envers.', 'Pas par la chaussure !', 'C\'est une nouvelle approche créative ?'])); }
+  if (i >= 10) { grabTarget.copy(at); lastTarget.copy(at); if (bubbleT <= 0) voice('pied', 0.7) || say(null, pick(['La tête en bas ? Sérieux ?', 'Je vois tes idées à l\'envers.', 'Comme les briefs : à l\'envers.', 'Pas par la chaussure !', 'C\'est une nouvelle approche créative ?'])); }
   state = 'held'; heldSay = 0.5; shakeAcc = 0; afterRise = null; dropSoft = false;
   discover('grab');
 }
@@ -4795,7 +4835,10 @@ function hitAt(point, dir, speed, part, lvl){
   if (lvl === 3) discover('smack');
   const now = performance.now();
   if (lvl >= 2) { pokes = pokes.filter(x => now - x < 5000); pokes.push(now); }
-  if (lvl >= 2 || Math.random() < 0.35) say(null, Math.random() < 0.6 ? pick(DA_LINES) : pick(HIT_LINES[region]));
+  voxHits = voxHits.filter(x => now - x < 2600); voxHits.push(now);
+  const acharne = voxHits.length >= 6 || lvl >= 3;
+  if (!(acharne ? voice(air.on ? 'criVol' : 'cri', lvl >= 3 ? 0.6 : 0.4, {gap: 2400, cut: true}) : voice('son', 0.2, {gap: 2600})))
+    if (lvl >= 2 || Math.random() < 0.35) say(null, Math.random() < 0.6 ? pick(DA_LINES) : pick(HIT_LINES[region]));
 }
 /* quelles parties lâchent, et de combien (0 = tenue, 1 = libre) */
 function hitProfile(part){
@@ -4876,7 +4919,7 @@ function startEvade(type, dir, quiet){
   if (type === 'back') ev.z1 = clamp(oz - 0.45, -1.5, 2.2);
   if (type === 'side') ev.x1 = clamp(ox + dir*0.6, -3.2, 3.2);
   sfx.whoosh(); discover('dodge');
-  if (!quiet || Math.random() < 0.25) say(null, pick(type === 'duck' ? ['Ouh là !', 'Raté !', 'Pas la tête !'] : type === 'jump' ? ['Hop !', 'Même pas peur.', 'Hop là !'] : ['Raté !', 'Trop lent !', 'Olé !', 'Tu m\'as vu venir ?']));
+  if (!quiet || Math.random() < 0.25) voice('esquive', 0.35) || say(null, pick(type === 'duck' ? ['Ouh là !', 'Raté !', 'Pas la tête !'] : type === 'jump' ? ['Hop !', 'Même pas peur.', 'Hop là !'] : ['Raté !', 'Trop lent !', 'Olé !', 'Tu m\'as vu venir ?']));
 }
 canvas.addEventListener('pointermove', e => {
   lastPtr.x = e.clientX; lastPtr.y = e.clientY; lastPtr.mouse = e.pointerType === 'mouse'; ptrIn = true;
@@ -4946,6 +4989,7 @@ function release(){
   const up = bodyUp(BY.chest, t3), fy = Math.min(bc[BY.footL.i*3+1], bc[BY.footR.i*3+1]), pv = speedOf(0);
   // lâché calmement, droit et pas trop haut : il tente d'atterrir sur ses pieds
   dropSoft = pv < 2.2 && up.y > 0.7 && fy < 0.9 && !(mobT && gs > 1.2);
+  if (fast > 7) voice('lance', 0.5, {gap: 2500, cut: true});
   state = 'fall'; fallT = 0; restT = 0; limpT = 0; rollTries = 0; maxH = bp[1]; lastVy = {}; fallLet = false; acroWant = null; fallLuck = Math.random() < 0.9; fallThrown = true;
   tutoEvent('throw');
   setDamping('fall'); musKey = '';
@@ -5196,7 +5240,7 @@ function frameLogic(fdt){
   if (state === 'held') {
     heldSay -= fdt;
     if (dragSpeed > 2.6) shakeAcc += fdt*dragSpeed; else shakeAcc = Math.max(0, shakeAcc - fdt*0.8);
-    if (heldSay <= 0) { say(shakeAcc > 3 ? 'shake' : 'held'); heldSay = 3.2 + Math.random()*1.5; }
+    if (heldSay <= 0) { voice(shakeAcc > 3 ? 'secoue' : 'souleve', 0.6) || say(shakeAcc > 3 ? 'shake' : 'held'); heldSay = 3.2 + Math.random()*1.5; }
   }
   // pose : il tient tant que c'est humainement possible
   if (state === 'pose' && poseLimb) {
@@ -5228,17 +5272,17 @@ function frameLogic(fdt){
       enterRag('fall'); dropSoft = false;
       for (const n of ['footL','footR','shinL','shinR']) { const o = BY[n].i*3; jv.Set(rugVel*1.1, blv[o+1] + 0.5, blv[o+2]); bi.SetLinearVelocity(BY[n].id, jv); }
       for (const n of ['chest','head']) { const o = BY[n].i*3; jv.Set(-rugVel*0.25, blv[o+1], blv[o+2] - 0.6); bi.SetLinearVelocity(BY[n].id, jv); }
-      hardFall = true; say('rugFall'); sfx.slip(); discover('rug');
+      hardFall = true; voice('tapis', 0.7, {cut: true}) || say('rugFall'); sfx.slip(); discover('rug');
     } else if (Math.abs(rugVel) > 0.08) {
       ox += dx; walkTo = null;
-      if (Math.abs(rugVel) > 0.6) { discover('ride'); if (bubbleT <= 0 && Math.random() < 0.02) say('ride'); }
+      if (Math.abs(rugVel) > 0.6) { discover('ride'); if (bubbleT <= 0 && Math.random() < 0.02) voice('glisse') || say('ride'); }
     }
   }
   if (state === 'anim' && !showSk && !walkTo && !sulk && !ev && curAct === A.idle && !dragging) {
     idleT += fdt;
     if (idleT > 2.5 && Math.hypot(ox, oz) > 0.8 && !onRug()) { walkTo = {x:0, z:0}; idleT = -3; }
     else if (introDone && performance.now() - lastInput > 20000 && !SK.music && !showSk) { unlockSkill('music'); say(null, '♪ Lalalaa… ♫ (oh, vous êtes encore là ?)'); idleT = -8; }
-    else if (idleT > 9) { fadeTo(Math.random() < 0.5 ? 'agree' : 'headShake', 0.3); say('bored'); discover('bored'); idleT = -6 - Math.random()*5; }
+    else if (idleT > 9) { fadeTo(Math.random() < 0.5 ? 'agree' : 'headShake', 0.3); voice('ennui', 0.6) || say('bored'); discover('bored'); idleT = -6 - Math.random()*5; }
   } else if (state !== 'anim') idleT = -3;
 }
 // cadence : 60 i/s max (même sur écran 120 Hz), 30 i/s quand on ne touche à rien ; qualité adaptative si la machine peine
