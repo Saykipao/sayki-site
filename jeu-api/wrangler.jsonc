@@ -1,5 +1,5 @@
 {
-  // Classement « Le mur des clients » du portfolio (sayki.studio/freelance).
+  // Classement « Le mur des clients » du portfolio (sayki.studio/secoue-ton-da).
   // Service séparé du site : il ne stocke que les parties signées au classement.
   "name": "sayki-jeu",
   "main": "src/index.js",

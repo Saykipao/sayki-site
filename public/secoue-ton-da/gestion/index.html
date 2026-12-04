@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Gestion du classement · Le mur des clients</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--k:#131917;--dots:radial-gradient(circle,rgba(19,25,23,.13) 30%,transparent 34%) 0 0/6px 6px}
+*{box-sizing:border-box}
+body{margin:0;padding:28px clamp(14px,3vw,40px) 60px;background:var(--dots),#e9efe4;color:var(--k);font:500 14px/1.5 Inter,system-ui,sans-serif}
+h1{margin:0 0 4px;font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.sous{margin:0 0 22px;color:#55524c}
+.carte{background:#fff;border:3px solid var(--k);box-shadow:6px 6px 0 var(--k);padding:18px 20px;margin:0 0 22px;max-width:560px}
+label{display:block;font-weight:700;margin:0 0 6px}
+input[type=password]{width:100%;height:44px;padding:0 12px;border:2.5px solid var(--k);font:500 16px Inter,sans-serif;background:#fff}
+button{cursor:pointer;border:2.5px solid var(--k);background:#fff;color:var(--k);font:400 13px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px 6px;box-shadow:2px 2px 0 var(--k)}
+button.p{background:var(--k);color:#fff;font-size:16px;padding:12px 18px 10px;margin-top:12px;box-shadow:4px 4px 0 #9540ff}
+button.d{background:#ff2bd6;color:#fff}button.g{background:#0aef8d}
+button[disabled]{opacity:.5;cursor:progress}
+button:focus-visible,input:focus-visible{outline:3px solid #9540ff;outline-offset:2px}
+#msg{min-height:22px;margin:10px 0 0;font-weight:700;color:#b3005e}
+.res{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 14px;font-weight:700}
+.res b{font:400 22px/1 Anton,Impact,sans-serif;margin-right:6px}
+.tab{overflow-x:auto;background:#fff;border:3px solid var(--k);box-shadow:6px 6px 0 var(--k)}
+table{border-collapse:collapse;width:100%;min-width:980px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #d9ddd3;vertical-align:middle;white-space:nowrap}
+th{background:var(--k);color:#fff;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+td.n{text-align:right}
+tr.masque td{color:#8a8880;text-decoration:line-through}tr.masque td.act,tr.masque td.et{text-decoration:none}
+tr.gagnant td{background:#fff6c9}
+.et span{display:inline-block;margin-right:4px;padding:2px 6px;border:1.5px solid var(--k);font-size:11px;font-weight:700;background:#fff}
+.et .ok{background:#0aef8d}.et .ko{background:#e4e9df;color:#55524c}.et .w{background:#ffd23a}.et .x{background:#ff2bd6;color:#fff}
+.act button{margin-right:5px}
+.aide{max-width:760px;margin:22px 0 0;color:#3c3a35}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Gestion du classement</h1>
+<p class="sous">Le mur des clients · réservé à Ludovic. Rien n'est gardé dans ce navigateur : le mot de passe est redemandé à chaque visite.</p>
+
+<form class="carte" id="f" autocomplete="off">
+  <label for="mdp">Mot de passe de gestion</label>
+  <input id="mdp" type="password" autocomplete="off" required>
+  <button class="p" id="ok" type="submit">Ouvrir</button>
+  <div id="msg" role="alert"></div>
+</form>
+
+<div id="zone" hidden>
+  <div class="res" id="res"></div>
+  <div class="tab"><table><thead><tr><th>#</th><th>Prénom</th><th>Agence</th><th>E-mail</th><th>Score</th><th>Comp.</th><th>Saltos</th><th>Baffes</th><th>Durée</th><th>Signé le</th><th>État</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="aide"><b>Éligible</b> = e-mail renseigné, non exclu, non masqué, partie signée entre le 1er et le 31 décembre 2026. Le prix étant réservé aux agences, vérifiez l'agence indiquée avant de désigner le gagnant.<br>
+  <b>Masquer</b> retire la ligne du classement public. <b>Exclure</b> la laisse visible mais la retire du prix. <b>Gagnant</b> lance le compte à rebours : 30 jours plus tard, les e-mails des autres participants sont effacés automatiquement. <b>Supprimer</b> efface la ligne définitivement (demande d'effacement, par exemple).</p>
+</div>
+
+<script>
+(function(){
+  var API = '/api/jeu/admin', jeton = '';
+  var $ = function(i){ return document.getElementById(i); };
+  function appel(corps){
+    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({token: jeton}, corps)), cache: 'no-store'})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || r.status); e.status = r.status; throw e; } return j; }); });
+  }
+  function el(tag, txt, cls){ var e = document.createElement(tag); if (txt !== undefined && txt !== null) e.textContent = txt; if (cls) e.className = cls; return e; }
+  function duree(s){ var m = Math.floor(s/60); return m + ' min ' + String(s%60).padStart(2, '0'); }
+  function quand(ms){ return new Date(ms).toLocaleString('fr-BE', {timeZone: 'Europe/Brussels', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'}); }
+  function bouton(txt, cls, fait){
+    var b = el('button', txt, cls), arme = false; b.type = 'button';
+    b.addEventListener('click', function(){
+      if (cls === 'd' && !arme) { arme = true; b.textContent = 'Sûr ? Recliquer'; setTimeout(function(){ arme = false; b.textContent = txt; }, 3500); return; }
+      b.disabled = true; fait().then(charger).catch(function(e){ $('msg').textContent = 'Échec : ' + e.message; b.disabled = false; });
+    });
+    return b;
+  }
+  function afficher(d){
+    var tb = $('tb'); tb.textContent = '';
+    var elig = 0, mails = 0;
+    d.rows.forEach(function(r, i){
+      var dansPeriode = r.created_at >= d.debut && r.created_at < d.fin, ok = !!r.email && !r.excluded && !r.hidden && dansPeriode;
+      if (ok) elig++; if (r.email) mails++;
+      var tr = el('tr'); if (r.hidden) tr.className = 'masque'; if (r.winner) tr.className = 'gagnant';
+      tr.appendChild(el('td', i + 1));
+      tr.appendChild(el('td', r.name)); tr.appendChild(el('td', r.agency)); tr.appendChild(el('td', r.email || '—'));
+      tr.appendChild(el('td', Number(r.points).toLocaleString('fr-BE'), 'n')); tr.appendChild(el('td', r.skills + ' / 14', 'n')); tr.appendChild(el('td', r.saltos, 'n')); tr.appendChild(el('td', r.hits, 'n'));
+      tr.appendChild(el('td', duree(r.dur), 'n')); tr.appendChild(el('td', quand(r.created_at)));
+      var et = el('td', null, 'et');
+      if (r.winner) et.appendChild(el('span', 'Gagnant', 'w'));
+      et.appendChild(el('span', ok ? 'Éligible' : (!r.email ? 'Sans e-mail' : !dansPeriode ? 'Hors période' : 'Non éligible'), ok ? 'ok' : 'ko'));
+      if (r.hidden) et.appendChild(el('span', 'Masqué', 'x')); if (r.excluded) et.appendChild(el('span', 'Exclu', 'x'));
+      tr.appendChild(et);
+      var act = el('td', null, 'act');
+      act.appendChild(bouton(r.hidden ? 'Afficher' : 'Masquer', '', function(){ return appel({action: r.hidden ? 'afficher' : 'masquer', pid: r.pid}); }));
+      act.appendChild(bouton(r.excluded ? 'Réintégrer' : 'Exclure', '', function(){ return appel({action: r.excluded ? 'reintegrer' : 'exclure', pid: r.pid}); }));
+      act.appendChild(bouton(r.winner ? 'Plus gagnant' : 'Gagnant', 'g', function(){ return appel({action: r.winner ? 'pas-gagnant' : 'gagnant', pid: r.pid}); }));
+      act.appendChild(bouton('Supprimer', 'd', function(){ return appel({action: 'supprimer', pid: r.pid}); }));
+      tr.appendChild(act); tb.appendChild(tr);
+    });
+    var res = $('res'); res.textContent = '';
+    [[d.rows.length, 'parties signées'], [mails, 'avec e-mail'], [elig, 'éligibles au prix']].forEach(function(x){ var s = el('span'); s.appendChild(el('b', x[0])); s.appendChild(document.createTextNode(x[1])); res.appendChild(s); });
+    if (d.rows.length >= 200) res.appendChild(el('span', 'Seules les 200 premières lignes sont affichées.'));
+  }
+  function charger(){ return appel({action: 'liste'}).then(function(d){ $('msg').textContent = ''; $('f').hidden = true; $('zone').hidden = false; afficher(d); }); }
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault(); jeton = $('mdp').value; $('ok').disabled = true; $('msg').textContent = '';
+    charger().catch(function(err){
+      jeton = '';
+      $('msg').textContent = err.status === 403 ? 'Mot de passe refusé. S\'il n\'a pas encore été défini chez Cloudflare (secret ADMIN_TOKEN du Worker sayki-jeu), la gestion reste fermée.' : err.status === 429 ? 'Trop d\'essais. Patientez une minute.' : 'Le serveur ne répond pas (' + err.message + ').';
+    }).then(function(){ $('ok').disabled = false; $('mdp').value = ''; });
+  });
+})();
+</script>
+</body>
+</html>

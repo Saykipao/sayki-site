@@ -18,9 +18,9 @@ Le mot de passe n'est écrit nulle part dans le dépôt.
 
 ## Classement « Le mur des clients » (concours du portfolio)
 
-`jeu-api/` : petit service Cloudflare (Worker `sayki-jeu`) qui garde le classement du portfolio `public/freelance/`.
+`jeu-api/` : petit service Cloudflare (Worker `sayki-jeu`) qui garde le classement du portfolio `public/secoue-ton-da/`.
 Cloudflare le déploie à chaque envoi sur `main` (dossier racine `/jeu-api`), indépendamment du site et de la branche `staging`.
-Il répond sur `https://sayki.studio/api/jeu/…` (même domaine que le site) ; le portfolio l'appelle via `const LB_API = '/api/jeu'` dans `public/freelance/index.html`.
+Il répond sur `https://sayki.studio/api/jeu/…` (même domaine que le site) ; le portfolio l'appelle via `const LB_API = '/api/jeu'` dans `public/secoue-ton-da/index.html`.
 
 - Données : table `scores` (prénom, agence, e-mail facultatif, statistiques), stockée chez Cloudflare dans l'Union européenne.
   Publics : prénom, agence, statistiques. Jamais renvoyés : e-mail, identifiant secret de la partie, durée, adresse IP (gardée sous forme de hash).
@@ -39,7 +39,7 @@ LIMIT 5;
 ```
 
 - Modération : colonnes `hidden` (masqué du classement), `excluded` (exclu du prix), `winner` (gagnant désigné, avec `winner_at`).
-  Page de gestion pour Ludovic : `https://sayki.studio/freelance/gestion/` (liste avec e-mails, masquer, exclure, gagnant, supprimer).
+  Page de gestion pour Ludovic : `https://sayki.studio/secoue-ton-da/gestion/` (liste avec e-mails, masquer, exclure, gagnant, supprimer).
   Elle reste fermée tant que le secret `ADMIN_TOKEN` (24 caractères au moins) n'est pas défini dans les réglages du Worker
   `sayki-jeu` chez Cloudflare ; le mot de passe n'est écrit nulle part dans le dépôt.
 - Le prix est réservé aux agences et se preste entre le 1er et le 31 janvier 2027 (règlement dans `const LEGAL` de la page).

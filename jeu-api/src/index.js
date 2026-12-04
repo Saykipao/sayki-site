@@ -1,4 +1,4 @@
-// Classement « Le mur des clients » — contrat attendu par public/freelance/index.html :
+// Classement « Le mur des clients » — contrat attendu par public/secoue-ton-da/index.html :
 //   GET  /scores?sort=points&limit=10 → {rows:[{pid,name,agency,points,hits,skills,saltos,flight,transfos}], totals:{players,hits,saltos,transfos}}
 //   POST /scores {id?, name, agency, email?, dur, points, hits, skills, saltos, flight, transfos} → {id, pid}
 // Jamais renvoyés : id (secret de la partie), email, dur, adresse IP.
