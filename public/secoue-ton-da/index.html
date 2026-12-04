@@ -687,6 +687,21 @@ body #lbInv button.x{width:32px;font-size:16px}
   </details>
 </div>
 
+<script>
+/* ---------- statistiques (PostHog, serveurs européens), comme sur sayki.studio ----------
+   Mesure anonyme, sans cookie : rien n'est stocké dans le navigateur (persistence « memory »), pas d'enregistrement de session, pas de carte des clics.
+   sk('nom', {détails}) envoie un événement ; sayki.studio/?moi exclut les visites de Ludovic sur cet appareil. */
+const PH_KEY='phc_kMXgZRGFE86MCGkyeY5pncC39QXzkis2kxg9nQdzzt5V';
+function sk(n,p,beacon){ try{ if(window.posthog&&posthog.capture) posthog.capture(n,Object.assign({page:'secoue-ton-da'},p||{}),beacon?{transport:'sendBeacon'}:undefined); }catch(e){} }
+(function(){
+  try{ const q=new URLSearchParams(location.search); if(q.has('moi')){ if(q.get('moi')==='non') localStorage.removeItem('sayki-moi'); else localStorage.setItem('sayki-moi','1'); } if(localStorage.getItem('sayki-moi')==='1') return; }catch(e){}
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(PH_KEY,{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',person_profiles:'identified_only',
+    persistence:'memory',capture_pageview:true,capture_pageleave:true,autocapture:false,
+    enable_heatmaps:false,disable_session_recording:true,disable_surveys:true});
+  posthog.register({appareil: innerWidth<=700?'téléphone':'ordinateur'});
+})();
+</script>
 <script type="importmap">{"imports":{"three":"./lib/three/build/three.module.js","three/addons/":"./lib/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -1715,7 +1730,7 @@ function renderSkills(newId){
     b.style.setProperty('--c', k.c); b.style.setProperty('--ct', inkOn(k.c)); b.textContent = on ? k.n : '?'; b.dataset.id = k.id;
     if (showSk && showSk.id === k.id) b.classList.add('cur');
     b.setAttribute('aria-label', on ? k.n : 'Compétence à débloquer');
-    b.addEventListener('click', e => { e.stopPropagation(); if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Parfois, il faut juste me laisser tranquille.' : k.h, k.s); });
+    b.addEventListener('click', e => { e.stopPropagation(); sk(on ? 'competence_ouverte' : 'indice_demande', {competence: k.n}); if (on) enterShow(k.id); else showTip(k.secret ? 'Compétence secrète. Parfois, il faut juste me laisser tranquille.' : k.h, k.s); });
     $('skrow').appendChild(b);
   });
   $('skn').textContent = nSkills() + ' / ' + SKILLS.length;
@@ -1794,6 +1809,7 @@ function unlockSkill(id){
   if (SK[id] || !introDone) return;
   const k = SKILLS.find(s => s.id === id); if (!k) return;
   SK[id] = true; saveGame(); renderSkills(id); sfx.tada(); addPoints(1000);
+  sk('competence_debloquee', {competence: k.n, nombre: nSkills()}); if (nSkills() === SKILLS.length) sk('tout_debloque', {score: Math.round(score)});
   setTimeout(() => voice(nSkills() === SKILLS.length ? 'fin' : 'competence', 0.6, {gap: 1500}), 700);
   // téléphone : pas de carte qui coupe le jeu, juste le bouton qui se débloque dans le carrousel (il vient au centre)
   // pas de carte qui coupe le jeu : le bouton se débloque sous les yeux (au téléphone, le carrousel l'amène au centre)
@@ -2170,7 +2186,7 @@ function introGo(){
   if (!MUS.buf) musicLoad();
   musicStart();
   setTimeout(tutoStart, 900); try { woosh(0.7, 1); } catch(e) {}
-  voxLoad();
+  voxLoad(); sk('partie_lancee');
   i.classList.add('out'); setTimeout(() => i.remove(), 400); document.body.classList.remove('dark'); bgTint.set(0xffffff);
   setTimeout(() => { if (bubbleT <= 0) say(null, pick(['Allez-y, je ne sens rien.', 'Doucement, je viens de me coiffer.', 'Le premier qui me lance paie le café.'])); }, 900);
 }
@@ -2185,7 +2201,7 @@ const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site:
   L.insertAdjacentHTML('beforeend', `<a class="ct-site" href="${CONTACT.site}" target="_blank" rel="noopener">ou passez voir sayki.studio ↗</a><button type="button" id="ctBack">Retour au jeu</button><small class="ct-legal"><a href="#" data-lg="mentions">Mentions légales</a> · <a href="#" data-lg="vie">Confidentialité</a></small>`);
   const TX = {tag: $('ctTag').textContent, h: $('ctH').innerHTML, p: $('ctP').textContent};
   const setTx = (t, h, p) => { $('ctTag').textContent = t; $('ctH').innerHTML = h; $('ctP').textContent = p; };
-  const open = () => { if (!$('contact').hidden) return; setTx(TX.tag, TX.h, TX.p); const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); document.body.classList.add('dark'); bgTint.set(0x15151a); musSlow(true); };
+  const open = () => { if (!$('contact').hidden) return; sk('contact_ouvert'); setTx(TX.tag, TX.h, TX.p); const c = $('contact'); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); document.body.classList.add('dark'); bgTint.set(0x15151a); musSlow(true); };
   const close = () => { if ($('contact').hidden) return; $('contact').hidden = true; const wasDisco = document.body.classList.contains('disco'); document.body.classList.remove('dark', 'disco'); const k = showSk && SKILLS.find(x => x.id === showSk.id); bgTint.set(k ? k.c : 0xffffff); if (!wasDisco) musSlow(false); };
   // fin de l'histoire : tout est débloqué → la boule à facettes descend, on fait la fête, et les coordonnées s'affichent
   window.openFinale = () => {
@@ -2351,10 +2367,12 @@ setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 6000
 setTimeout(lbRefreshCache, 3000);
 // deux écrans : 1 = le classement, 2 = le formulaire (avec toute l'explication)
 function lbTab(n, focus){
+  if (n === 2 && $('lbP2').hidden) sk('inscription_ouverte');
   $('lbP1').hidden = n !== 1; $('lbP2').hidden = n !== 2; $('lb').setAttribute('aria-labelledby', n === 2 ? 'lbH2' : 'lbH'); $('lb').scrollTop = 0;
   if (focus) (n === 2 ? $('lbH2') : (LB.id && LB.email ? $('lbEdit') : $('lbCta'))).focus({preventScroll: true});
 }
 function lbOpen(tab){
+  sk('classement_ouvert');
   $('lbBtn').classList.remove('pulse');
   const p = $('lb'); if (!p.hidden) return;
   if (showSk) exitShow();
@@ -2384,7 +2402,7 @@ function lbClose(){ if ($('lb').hidden) return; LB.open = false; $('lb').hidden 
       await lbRefreshCache(); LB.rank = lbRankOf(lbStats().points);
       try { sessionStorage.setItem('ludo-lb-me', JSON.stringify({name, agency, email, id: LB.id, pid: LB.pid})); } catch(e) {}
       try { sfx.tada(); } catch(e) {}
-      lbRenderMine(); await lbRenderList(); if (email) lbTab(1, true);
+      lbRenderMine(); await lbRenderList(); sk('score_enregistre', {avec_email: !!email, score: Math.round(score)}); if (email) lbTab(1, true);
     } catch(err) { $('lbFormNote').textContent = 'Raté, le serveur a pris une baffe. Réessaie.'; }
     LB.busy = false; $('lbSign').disabled = false;
   });
@@ -2409,7 +2427,7 @@ const LEGAL = {
   host: 'Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis), via son réseau européen',
   storage: 'GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)',
   music: 'musique créée avec Suno',
-  updated: '3 décembre 2026'
+  updated: '4 décembre 2026'
 };
 function legalHTML(){
   const L = {}; for (const k in LEGAL) { const v = String(LEGAL[k]).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); L[k] = /^\[.*\]$/.test(LEGAL[k]) ? `<mark>${v}</mark>` : v; }
@@ -2462,15 +2480,18 @@ function legalHTML(){
 <li><b>Le classement</b> : le prénom et l'agence que vous indiquez, vos statistiques de partie (score, baffes, compétences, saltos, plus long vol, « pétages de plomb », durée de jeu), un identifiant de partie aléatoire et la date.</li>
 <li><b>L'e-mail</b> (facultatif) : uniquement si vous voulez pouvoir être désigné gagnant.</li>
 <li><b>Données techniques</b> : comme tout site, l'hébergeur traite votre adresse IP et des informations de connexion pour afficher le site et le protéger contre les abus.</li>
+<li><b>Mesure de fréquentation</b> : nombre de visites et actions de jeu (partie lancée, compétences débloquées ou ouvertes, ouverture du classement et du contact, score et durée de la partie), avec le type d'appareil, le navigateur et le pays. Ces mesures sont anonymes : aucun cookie, rien n'est stocké dans votre navigateur, vous n'êtes pas reconnu d'une visite à l'autre, et elles ne sont jamais reliées à votre inscription au classement. Outil : PostHog, serveurs dans l'Union européenne.</li>
 </ul>
 <h5>Pourquoi et sur quelle base ?</h5>
 <ul>
 <li>Afficher votre prénom, votre agence et votre score au classement : votre consentement (art. 6.1.a du RGPD), que vous donnez en vous inscrivant et que vous pouvez retirer à tout moment.</li>
 <li>Organiser le concours, vérifier les scores et prévenir le gagnant : l'exécution du <a href="#" data-lg="reglement">règlement</a> auquel vous participez (art. 6.1.b).</li>
 <li>Sécuriser le site et empêcher la triche : notre intérêt légitime (art. 6.1.f).</li>
+<li>Savoir combien de personnes jouent et ce qui les intéresse, pour améliorer le site : notre intérêt légitime (art. 6.1.f).</li>
 </ul>
 <p>Pas de prospection, pas de newsletter, pas de profilage, pas de publicité, pas de revente. Votre e-mail n'est jamais affiché.</p>
 <h5>Qui y a accès ?</h5>
+<p>Les mesures de fréquentation anonymes sont traitées par PostHog (serveurs dans l'Union européenne), qui agit comme sous-traitant.</p>
 <p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Les données du classement y sont stockées dans l'Union européenne. Les fichiers du site (pages, images, sons) sont stockés chez ${L.storage}, qui peut traiter à ce titre des données techniques de connexion, mais ne reçoit aucune donnée du classement. Cloudflare et GitHub peuvent traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
 <h5>Combien de temps ?</h5>
 <ul>
@@ -2478,6 +2499,7 @@ function legalHTML(){
 <li>E-mail des participants non gagnants : supprimé 30 jours après la désignation du gagnant.</li>
 <li>Données du gagnant : jusqu'à la réalisation du prix, puis 1 an comme preuve de l'attribution.</li>
 <li>Journaux techniques de l'hébergeur : quelques jours, selon ses durées standard.</li>
+<li>Mesures de fréquentation anonymes : 12 mois au maximum.</li>
 </ul>
 <h5>Vos droits</h5>
 <p>Vous pouvez à tout moment demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, vous opposer au traitement, demander la portabilité ou retirer votre consentement, par simple e-mail à ${L.email}. Nous répondons dans un délai d'un mois.</p>
@@ -2488,7 +2510,7 @@ function legalHTML(){
   cookies: `
 <h4>Cookies et stockage</h4>
 <p class="lg-date">Version du ${L.updated}</p>
-<p>Ce site n'utilise <b>aucun cookie publicitaire</b>, <b>aucun outil de mesure d'audience</b> et <b>aucun traceur de réseau social</b>. C'est pourquoi il ne vous demande pas votre accord.</p>
+<p>Ce site n'utilise <b>aucun cookie publicitaire</b> et <b>aucun traceur de réseau social</b>. Il mesure sa fréquentation de façon anonyme, <b>sans cookie</b> et sans rien stocker dans votre navigateur (voir <a href="#" data-lg="vie">confidentialité</a>). C'est pourquoi il ne vous demande pas votre accord.</p>
 <h5>Ce qui est stocké dans votre navigateur</h5>
 <p>Pendant votre visite uniquement (stockage de session, effacé à la fermeture de l'onglet), et seulement ce qui est strictement nécessaire au jeu que vous avez lancé :</p>
 <ul>
@@ -5357,6 +5379,8 @@ objets dessinés : ${inf.calls}, triangles : ${inf.triangles}
 ${gpu}`;
   P_.n = P_.tick = P_.rend = P_.gap = P_.worst = P_.raf = P_.rafN = 0;
 }
+document.addEventListener('click', e => { const a = e.target.closest('#contact a[href]'); if (!a) return; const h = a.getAttribute('href'); sk('contact_clic', {type: /^mailto:/.test(h) ? 'e-mail' : /^tel:/.test(h) ? 'téléphone' : /linkedin/.test(h) ? 'LinkedIn' : 'site'}); });
+addEventListener('pagehide', () => { if (!introDone) return; sk('partie_fin', {score: Math.round(score), competences: nSkills(), baffes: jstat.hits, duree_s: Math.round((performance.now() - introAt)/1000)}, true); });
 // cadence maximale : 60 images/s, ou 120 sur un écran rapide d'ordinateur (détecté au démarrage) ; ?fps=60 ou ?fps=120 pour forcer
 const FPS_ASK = +(/[?&]fps=(\d+)/.exec(location.search) || [])[1] || 0;
 let FRAME_MIN = 1000/Math.min(240, Math.max(30, FPS_ASK || 60)) - 1.2, hzN = 0, hzSum = 0, hzLast = 0;
