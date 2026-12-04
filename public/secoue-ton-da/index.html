@@ -5354,11 +5354,13 @@ objets dessinés : ${inf.calls}, triangles : ${inf.triangles}
 ${gpu}`;
   P_.n = P_.tick = P_.rend = P_.gap = P_.worst = P_.raf = P_.rafN = 0;
 }
+// cadence maximale : 60 images/s par défaut ; ?fps=120 pour essayer plus haut sur un écran rapide (test)
+const FPS_MAX = Math.min(240, Math.max(30, +(/[?&]fps=(\d+)/.exec(location.search) || [])[1] || 60)), FRAME_MIN = 1000/FPS_MAX - 1.2;
 function loop(now){
   requestAnimationFrame(loop);
   if (PERF) { if (PERF.lastRaf) { PERF.raf += now - PERF.lastRaf; PERF.rafN++; } PERF.lastRaf = now; }
   const calm = ready && !rag && rw <= 0 && !ev && !dragging && hitStop <= 0 && now - lastInput > 4000 && bubbleT <= 0;
-  if (now - lastRender < 15.5) return;
+  if (now - lastRender < FRAME_MIN) return;
   if (PERF && lastRender) { const g = now - lastRender; PERF.gap += g; PERF.n++; if (g > PERF.worst) PERF.worst = g; if (now - (PERF.shown || 0) > 1000) { PERF.shown = now; perfShow(); } }
   frameAvg += (Math.min(100, now - lastRender) - frameAvg)*0.05; lastRender = now;
   qualT += 1;
