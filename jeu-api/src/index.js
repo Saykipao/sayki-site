@@ -309,7 +309,8 @@ export class Classement extends DurableObject {
       if ([points, hits, skills, saltos].includes(null) || skills > 14) return { status: 400, corps: { error: "nombres" } };
       // vraisemblance : le score d'une partie ne peut pas dépasser ce qu'on peut faire dans le temps réellement écoulé (serveur)
       const t = Math.min(CHRONO, ecoule + 3);
-      if (points > 1000 * skills + (skills === 14 ? 50000 : 0) + 160 * t + 3000 || hits > 12 * t + 20 || saltos > t)
+      // (large : une baffe en vol rapporte jusqu'à ~450, une chaîne de saltos 400 × n ; on ne veut jamais refuser un vrai joueur)
+      if (points > 1000 * skills + 800 * t + 300 * saltos * saltos + 5000 || hits > 15 * t + 20 || saltos > t)
         return { status: 400, corps: { error: "score invraisemblable" } };
       if (points < p.points || hits < p.hits || skills < p.skills || saltos < p.saltos) return ok;   // rien ne diminue dans une partie
       this.sql.exec("UPDATE parties SET points = ?, hits = ?, skills = ?, saltos = ?, last_post = ?, fin = ? WHERE id = ?", points, hits, skills, saltos, maintenant, fin ? 1 : 0, p.id);
