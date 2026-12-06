@@ -51,17 +51,17 @@ tr.gagnant td{background:#fff6c9}
 
 <div id="zone" hidden>
   <div class="res" id="res"></div>
-  <div class="tab"><table><thead><tr><th>#</th><th>Prénom</th><th>Agence</th><th>E-mail</th><th>Score</th><th>Comp.</th><th>Saltos</th><th>Baffes</th><th>Durée</th><th>Signé le</th><th>État</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <p class="aide"><b>Éligible</b> = e-mail renseigné, non exclu, non masqué, partie signée entre le 1er et le 31 décembre 2026. Le prix étant réservé aux agences, vérifiez l'agence indiquée avant de désigner le gagnant.<br>
+  <div class="tab"><table><thead><tr><th>#</th><th>Pseudo</th><th>Prénom</th><th>Agence</th><th>E-mail</th><th>Meilleur chrono</th><th>Comp.</th><th>Baffes</th><th>Chronos</th><th>Validé le</th><th>État</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="aide"><b>Éligible</b> = score validé (prénom + e-mail) avant la fin du concours, non exclu, non masqué. Seul le meilleur chrono de 90 secondes de chaque joueur compte. Le prix étant réservé aux agences, vérifiez l'agence indiquée avant de désigner le gagnant.<br>
   <b>Masquer</b> retire la ligne du classement public. <b>Exclure</b> la laisse visible mais la retire du prix. <b>Gagnant</b> lance le compte à rebours : 30 jours plus tard, les e-mails des autres participants sont effacés automatiquement. <b>Supprimer</b> efface la ligne définitivement (demande d'effacement, par exemple).</p>
 </div>
 
 <script>
 (function(){
-  var API = '/api/jeu/admin', jeton = '';
+  var API = '/api/jeu/admin', jeton = '', BASE = new URLSearchParams(location.search).get('base') === 'test' ? 'test' : 'prod';
   var $ = function(i){ return document.getElementById(i); };
   function appel(corps){
-    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({token: jeton}, corps)), cache: 'no-store'})
+    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({token: jeton, v: 2, base: BASE}, corps)), cache: 'no-store'})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || r.status); e.status = r.status; throw e; } return j; }); });
   }
   function el(tag, txt, cls){ var e = document.createElement(tag); if (txt !== undefined && txt !== null) e.textContent = txt; if (cls) e.className = cls; return e; }
@@ -79,16 +79,16 @@ tr.gagnant td{background:#fff6c9}
     var tb = $('tb'); tb.textContent = '';
     var elig = 0, mails = 0;
     d.rows.forEach(function(r, i){
-      var dansPeriode = r.created_at >= d.debut && r.created_at < d.fin, ok = !!r.email && !r.excluded && !r.hidden && dansPeriode;
+      var dansPeriode = !!r.valide_at && r.valide_at < d.fin, ok = !!r.email && !r.excluded && !r.hidden && dansPeriode && r.points > 0;
       if (ok) elig++; if (r.email) mails++;
       var tr = el('tr'); if (r.hidden) tr.className = 'masque'; if (r.winner) tr.className = 'gagnant';
       tr.appendChild(el('td', i + 1));
-      tr.appendChild(el('td', r.name)); tr.appendChild(el('td', r.agency)); tr.appendChild(el('td', r.email || '—'));
-      tr.appendChild(el('td', Number(r.points).toLocaleString('fr-BE'), 'n')); tr.appendChild(el('td', r.skills + ' / 14', 'n')); tr.appendChild(el('td', r.saltos, 'n')); tr.appendChild(el('td', r.hits, 'n'));
-      tr.appendChild(el('td', duree(r.dur), 'n')); tr.appendChild(el('td', quand(r.created_at)));
+      tr.appendChild(el('td', r.pseudo)); tr.appendChild(el('td', r.prenom || '—')); tr.appendChild(el('td', r.agency || '—')); tr.appendChild(el('td', r.email || '—'));
+      tr.appendChild(el('td', Number(r.points).toLocaleString('fr-BE'), 'n')); tr.appendChild(el('td', (r.skills || 0) + ' / 14', 'n')); tr.appendChild(el('td', r.hits || 0, 'n'));
+      tr.appendChild(el('td', r.parties || 0, 'n')); tr.appendChild(el('td', r.valide_at ? quand(r.valide_at) : '—'));
       var et = el('td', null, 'et');
       if (r.winner) et.appendChild(el('span', 'Gagnant', 'w'));
-      et.appendChild(el('span', ok ? 'Éligible' : (!r.email ? 'Sans e-mail' : !dansPeriode ? 'Hors période' : 'Non éligible'), ok ? 'ok' : 'ko'));
+      et.appendChild(el('span', ok ? 'Éligible' : (!r.email ? 'Non validé' : !dansPeriode ? 'Hors période' : 'Non éligible'), ok ? 'ok' : 'ko'));
       if (r.hidden) et.appendChild(el('span', 'Masqué', 'x')); if (r.excluded) et.appendChild(el('span', 'Exclu', 'x'));
       tr.appendChild(et);
       var act = el('td', null, 'act');
@@ -99,8 +99,8 @@ tr.gagnant td{background:#fff6c9}
       tr.appendChild(act); tb.appendChild(tr);
     });
     var res = $('res'); res.textContent = '';
-    [[d.rows.length, 'parties signées'], [mails, 'avec e-mail'], [elig, 'éligibles au prix']].forEach(function(x){ var s = el('span'); s.appendChild(el('b', x[0])); s.appendChild(document.createTextNode(x[1])); res.appendChild(s); });
-    if (d.rows.length >= 200) res.appendChild(el('span', 'Seules les 200 premières lignes sont affichées.'));
+    [[d.rows.length, 'joueurs'], [mails, 'validés'], [elig, 'éligibles au prix']].forEach(function(x){ var s = el('span'); s.appendChild(el('b', x[0])); s.appendChild(document.createTextNode(x[1])); res.appendChild(s); });
+    if (BASE === 'test') res.appendChild(el('span', 'Base de test')); if (d.rows.length >= 300) res.appendChild(el('span', 'Seules les 300 premières lignes sont affichées.'));
   }
   function charger(){ return appel({action: 'liste'}).then(function(d){ $('msg').textContent = ''; $('f').hidden = true; $('zone').hidden = false; afficher(d); }); }
   $('f').addEventListener('submit', function(e){

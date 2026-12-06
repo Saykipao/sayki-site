@@ -576,6 +576,97 @@ body #lbInv b{font-size:12.5px;line-height:1.12;margin:4px 0 6px}
 body #lbInv button{font-size:11.5px;padding:6px 8px 5px;border-width:2px;white-space:nowrap}
 body #lbInv button.x{width:32px;font-size:16px}
 }
+
+/* ===== version 2 : pseudo, chrono de 90 s, fin de partie ===== */
+#intro .in-ps{margin:0 0 14px}
+#intro .in-ps label{display:block;margin:0 0 6px;font:800 11px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#55524c}
+#intro .in-pr{display:flex;gap:6px}
+#inPseudo{flex:1;min-width:0;border:2.5px solid var(--k);background:#fff;color:var(--k);padding:11px 12px 10px;font:700 16px/1 Inter,sans-serif;border-radius:0;outline:none;color-scheme:light}
+#inPseudo:focus{box-shadow:3px 3px 0 #9540ff}
+#inDice{flex:none;width:46px;cursor:pointer;border:2.5px solid var(--k);background:#ffd23a;color:var(--k);font:700 22px/1 Inter,sans-serif;box-shadow:3px 3px 0 var(--k)}
+#inDice:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--k)}
+#intro small#inMsg{display:block;min-height:0;margin:6px 0 0;text-align:left;font:600 12px/1.35 Inter,sans-serif;text-transform:none;letter-spacing:0;color:#55524c}
+#intro small#inMsg:empty{display:none}
+#intro small#inMsg.err{color:#b3261e}
+#inSolo{display:block;margin:10px auto 0;padding:4px 6px;cursor:pointer;border:0;background:none;color:#55524c;font:600 12.5px/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#intro.solo .in-ps{opacity:.45}
+#inRec[hidden]{display:none}
+#inRec{display:inline;margin:6px 0 0;padding:0;cursor:pointer;border:0;background:none;color:#131917;font:700 12px/1.3 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.rec-link{display:inline;margin:0 0 0 4px;padding:0;cursor:pointer;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#recBack{position:fixed;inset:0;z-index:30;background:rgba(19,25,23,.5)}
+#recBack[hidden],#recup[hidden],#recup [hidden]{display:none}
+#recup{position:fixed;left:50%;top:50%;z-index:31;width:min(400px,calc(100vw - 32px));transform:translate(-50%,-50%) rotate(-1deg);background:#fff;border:3px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:24px 22px 18px;color:var(--k);animation:ctIn .4s steps(4)}
+#recup .x{position:absolute;right:10px;top:10px;width:34px;height:34px;padding:0;cursor:pointer;border:2.5px solid var(--k);background:#fff;color:var(--k);font:700 22px/26px Inter,Arial,sans-serif;box-shadow:2px 2px 0 var(--k)}
+#recup h3{margin:0 40px 8px 0;font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+#recup p{margin:0 0 12px;font:500 14px/1.45 Inter,sans-serif}
+#recup input{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;border:2.5px solid var(--k);background:#fff;padding:11px 12px 10px;font:600 16px/1 Inter,sans-serif;color:var(--k);border-radius:0;outline:none;color-scheme:light}
+#recup input:focus{box-shadow:3px 3px 0 #9540ff}
+#recCode{font:400 30px/1 Anton,Impact,sans-serif!important;letter-spacing:.18em;text-align:center}
+#recup .rec-go{display:block;width:100%;cursor:pointer;border:2.5px solid var(--k);background:#0aef8d;color:var(--k);padding:12px 12px 10px;font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:4px 4px 0 var(--k)}
+#recup .rec-go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--k)}
+#recup .rec-go:disabled{opacity:.55;cursor:default}
+#recup .rec-alt{display:block;margin:10px auto 0;padding:2px 4px;cursor:pointer;border:0;background:none;color:#55524c;font:600 12.5px/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#recMsg{display:block;margin:10px 0 0;font:600 13px/1.4 Inter,sans-serif;color:#55524c}
+#recMsg:empty{display:none}
+#recMsg.err{color:#b3261e}
+#hud .chr{pointer-events:auto;cursor:default;border:2.5px solid var(--k);background:#fff;color:var(--k);box-shadow:3px 3px 0 var(--k);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;padding:6px 10px 4px;transform:skewX(-7deg);font-variant-numeric:tabular-nums;margin-left:8px}
+#hud .chr.on{background:#0aef8d}
+#hud .chr.hot{background:#ff3b30;color:#fff;animation:chrHot .5s steps(2) infinite}
+#hud .chr.free{cursor:pointer;background:#ffd23a;font-size:14px}
+#hud .chr.on,#hud .chr.hot{cursor:pointer}
+#hud .chr i{font-style:normal;margin-left:6px;opacity:.75}
+#hud .chr.ask{cursor:pointer;background:#ffd23a;color:var(--k);animation:chrHot .4s steps(2) infinite}
+#hud .chr[hidden]{display:none}
+@keyframes chrHot{50%{transform:skewX(-7deg) scale(1.08)}}
+#cdown{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 17vh);z-index:9;transform:translateX(-50%);pointer-events:none;font:400 92px/1 Anton,Impact,sans-serif;color:var(--k);text-transform:uppercase;background:#fff;border:4px solid var(--k);box-shadow:7px 7px 0 var(--k);padding:12px 26px 4px;transform-origin:50% 50%}
+#cdown[hidden]{display:none}
+#cdown.go{background:#0aef8d}
+#cdown.pop{animation:cdPop .35s steps(4)}
+@keyframes cdPop{0%{transform:translateX(-50%) scale(1.8) rotate(-6deg);opacity:0}100%{transform:translateX(-50%) scale(1) rotate(0);opacity:1}}
+#finBack{position:fixed;inset:0;z-index:11}
+#finBack[hidden]{display:none}
+#fin{position:fixed;left:50%;top:50%;z-index:12;width:min(440px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;transform:translate(-50%,-50%) rotate(-1.2deg);background:linear-gradient(#fff 0 78%,transparent 78%),var(--dots),#fff;border:3px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:22px 22px 18px;color:var(--k)}
+#fin[hidden]{display:none}
+#fin.in{animation:ctIn .4s steps(4)}
+#fin .tag{display:inline-block;background:#ff3b30;color:#fff;border:2px solid var(--k);padding:5px 9px 4px;font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg)}
+#fin .fin-score{display:flex;align-items:last baseline;gap:10px;margin:12px 0 4px}
+#fin .fin-score b{font:400 64px/.9 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+#fin .fin-score span{font:800 13px/1.1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase}
+#fin .fin-line{margin:0 0 12px;font:700 14px/1.4 Inter,sans-serif;min-height:1.4em}
+#fin .fin-pitch{grid-column:1/-1;margin:0 0 2px;font:800 13px/1.35 Inter,sans-serif}
+#finForm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+#finForm[hidden]{display:none}
+#finForm label{display:block;font:700 12px/1.2 Inter,sans-serif;color:#131917}
+#finForm label em{font-style:normal;font-weight:500;color:#6b6862}
+#finForm label.full{grid-column:1/-1}
+#finForm label[hidden]{display:none}
+#finForm label i{display:block;margin-top:4px;font:500 11px/1.3 Inter,sans-serif;font-style:normal;color:#6b6862}
+#finForm input{display:block;width:100%;margin-top:5px;min-width:0;border:2.5px solid var(--k);background:#fff;padding:10px 11px 9px;font:600 16px/1 Inter,sans-serif;color:var(--k);border-radius:0;outline:none;color-scheme:light}
+#finForm input:focus{box-shadow:3px 3px 0 #9540ff}
+#finForm button{grid-column:1/-1;cursor:pointer;border:2.5px solid var(--k);background:var(--k);color:#fff;box-shadow:3px 3px 0 #9540ff;font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:13px 14px 11px;transform:skewX(-7deg)}
+#finForm button:disabled{opacity:.6}
+#finForm small{grid-column:1/-1;font:600 12px/1.35 Inter,sans-serif;color:#55524c;text-align:center}
+#finForm small:empty{display:none}
+#fin .fin-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fin .fin-act button{cursor:pointer;border:2.5px solid var(--k);background:#ffd23a;color:var(--k);box-shadow:3px 3px 0 var(--k);font:400 16px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:12px 10px 10px;transform:skewX(-7deg)}
+#fin .fin-act #finFree{background:#fff}
+#fin.ok .fin-act #finReplay{background:#0aef8d}
+#lbForm label em{font-style:normal;font-weight:500;color:#6b6862}
+#lbForm label[hidden]{display:none}
+#lb .lb-nv{display:inline-block;margin-left:6px;padding:2px 5px 1px;border:1.5px solid #8a867d;color:#6b6862;font:700 9.5px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;vertical-align:2px}
+#lb .lb-replay{background:#0aef8d}
+#lb .lb-cta[hidden],#lb .lb-edit[hidden]{display:none}
+@media (max-width:700px){
+  #hud .chr{font-size:15px;padding:0 8px;height:32px;display:flex;align-items:center;border-width:2px;box-shadow:2px 2px 0 var(--k);margin-left:0}
+  #hud .chr.free{font-size:11px}
+  #hud .cnt{display:none!important}
+  #cdown{top:calc(env(safe-area-inset-top,0px) + 64px);font-size:64px;padding:8px 20px 2px;border-width:3px;box-shadow:5px 5px 0 var(--k)}
+  #fin{padding:18px 16px 14px}
+  #fin .fin-score b{font-size:52px}
+  #finForm{grid-template-columns:1fr}
+  #intro .in-card{padding:22px 20px 18px}
+  #intro p{margin-bottom:14px}
+}
 </style>
 
 <canvas id="c" aria-label="Studio 3D avec un personnage à attraper"></canvas>
@@ -586,8 +677,15 @@ body #lbInv button.x{width:32px;font-size:16px}
     <span class="in-tag">Ludovic · Portfolio à secouer</span>
     <h1 id="inH"><span>Les idées ne tombent pas du ciel.</span><span>Elles tombent du DA.</span></h1>
     <p>Il suffit de le briefer. Ici, chaque baffe est un brief : plus vous m'en envoyez, plus mes compétences se débloquent. J'ai signé la décharge.</p>
+    <div class="in-ps">
+      <label for="inPseudo">Ton pseudo, affiché au classement</label>
+      <div class="in-pr"><input id="inPseudo" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" id="inDice" aria-label="Proposer un autre pseudo" title="Un autre pseudo">↻</button></div>
+      <small id="inMsg" role="status"></small>
+      <button type="button" id="inRec">Déjà un pseudo validé ailleurs ? Récupère-le</button>
+    </div>
     <div class="in-bar"><i id="inBar"></i><span id="pct">0 %</span></div>
     <button type="button" id="inGo" disabled>Échauffement du DA…</button>
+    <button type="button" id="inSolo">Jouer sans classement</button>
     <small>♪ Avec le son, c'est mieux</small>
     <small class="in-legal"><a href="#" data-lg="mentions">Mentions légales</a> · <a href="#" data-lg="vie">Confidentialité</a> · <a href="#" data-lg="cookies">Cookies</a></small>
   </div>
@@ -596,6 +694,23 @@ body #lbInv button.x{width:32px;font-size:16px}
 <button type="button" id="ctBtn">Contact</button>
 <button type="button" id="lbBtn" aria-label="Classement"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0V3zM7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10M12 12v4M8 21h8l-1-5H9l-1 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Classement</span></button>
 <div id="lbBack" hidden></div>
+<div id="recBack" hidden></div>
+<div id="recup" hidden role="dialog" aria-modal="true" aria-labelledby="recH">
+  <button type="button" class="x" id="recX" aria-label="Fermer">×</button>
+  <h3 id="recH">Récupère ton pseudo</h3>
+  <div id="recS1">
+    <p>Tu as validé ton score sur un autre appareil ? Donne l'e-mail utilisé, on t'envoie un code.</p>
+    <input id="recEmail" type="email" autocomplete="email" inputmode="email" placeholder="ton@e-mail.com" aria-label="Ton e-mail">
+    <button type="button" class="rec-go" id="recSend">Recevoir un code</button>
+  </div>
+  <div id="recS2" hidden>
+    <p id="recTx">Si cet e-mail correspond à un pseudo validé, tu viens de recevoir un code à 6 chiffres. Il marche 5 minutes.</p>
+    <input id="recCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-label="Code à 6 chiffres">
+    <button type="button" class="rec-go" id="recOk">C'est moi</button>
+    <button type="button" class="rec-alt" id="recAgain">Rien reçu ? Changer d'e-mail ou renvoyer</button>
+  </div>
+  <small id="recMsg" role="status"></small>
+</div>
 <div id="lgBack" hidden></div>
 <div id="legal" hidden role="dialog" aria-modal="true" aria-label="Informations légales"><button type="button" class="x" id="lgX" aria-label="Fermer">×</button><div class="lg-tabs" id="lgTabs"><button type="button" data-lg="reglement">Règlement</button><button type="button" data-lg="vie">Confidentialité</button><button type="button" data-lg="cookies">Cookies</button><button type="button" data-lg="mentions">Mentions légales</button></div><div class="lg-body" id="lgBody"></div></div>
 <a href="#" id="lgLink" data-lg="mentions">Mentions légales · Règlement · Confidentialité</a>
@@ -608,6 +723,7 @@ body #lbInv button.x{width:32px;font-size:16px}
     <p class="lb-local" id="lbLocal" hidden>Aperçu : le classement n'est pas encore en ligne. Seuls les scores enregistrés sur cet appareil s'affichent.</p>
     <p class="lb-line" id="lbLine"></p>
     <button type="button" class="lb-cta" id="lbCta">Gagne 1 journée<br>de freelance gratuite</button>
+    <button type="button" class="lb-cta lb-replay" id="lbReplay" hidden>Rejouer un chrono</button>
     <button type="button" class="lb-edit" id="lbEdit" hidden>Modifier mes infos</button>
   </div>
   <div id="lbP2" hidden>
@@ -615,24 +731,42 @@ body #lbInv button.x{width:32px;font-size:16px}
     <h3 id="lbH2" tabindex="-1">Gagne 1 journée de freelance gratuite</h3>
     <div class="lb-how">
       <ol>
-        <li><span><b>Briefe-moi.</b> Ici, chaque baffe est un brief. Baffes, lancers, saltos, compétences débloquées : tout rapporte du Briefing Power XP.</span></li>
-        <li><span><b>Enregistre ton score</b> avec ton prénom, ton agence et ton e-mail.</span></li>
-        <li><span><b>Sois premier le 31 décembre.</b> Le client qui a le plus de Briefing Power XP gagne la journée pour son agence.</span></li>
+        <li><span><b>90 secondes chrono.</b> Le chrono part à ta première baffe. Baffes, lancers, saltos, compétences débloquées : tout rapporte du Briefing Power XP. Rejoue autant que tu veux, seul ton meilleur chrono compte.</span></li>
+        <li><span><b>Valide ton score</b> avec ton prénom et ton e-mail (l'agence est facultative).</span></li>
+        <li><span><b>Sois premier le 31 décembre.</b> Le meilleur chrono gagne la journée pour son agence.</span></li>
       </ol>
     </div>
-    <div class="lb-me"><span>Ton Briefing Power XP</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
+    <div class="lb-me"><span>Ton meilleur chrono</span><b id="lbMeScore">0</b><em id="lbMeRank"></em><small id="lbMeMini"></small></div>
     <form id="lbForm" autocomplete="on" novalidate>
-      <label>Prénom<input id="lbName" name="given-name" autocomplete="given-name" maxlength="20"></label>
-      <label>Agence<input id="lbAgency" name="organization" autocomplete="organization" maxlength="32"></label>
+      <label class="full" id="lbPsL" hidden>Pseudo<input id="lbPseudo" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false"></label>
+      <label>Prénom<input id="lbName" name="given-name" autocomplete="given-name" maxlength="30"></label>
+      <label>Agence <em>facultatif</em><input id="lbAgency" name="organization" autocomplete="organization" maxlength="32"></label>
       <label class="full">E-mail<input id="lbEmail" type="email" inputmode="email" name="email" autocomplete="email" maxlength="80"><i>Uniquement pour te prévenir si tu gagnes. Jamais affiché.</i></label>
-      <button type="submit" id="lbSign">Enregistrer mon score</button>
+      <button type="submit" id="lbSign">Valider mon score</button>
       <small id="lbFormNote" role="status"></small>
-      <small class="lb-priv">Du 1er au 31 décembre 2026 · réservé aux agences · 18 ans et plus · journée de DA, d'IA ou de film, à prester en janvier 2027. <a href="#" data-lg="reglement">Règlement</a> · <a href="#" data-lg="vie">Confidentialité</a></small>
+      <small class="lb-priv">En validant, tu confirmes avoir 18 ans ou plus et accepter le règlement. Du 1er au 31 décembre 2026 · réservé aux agences · journée de DA, d'IA ou de film, à prester en janvier 2027. <a href="#" data-lg="reglement">Règlement</a> · <a href="#" data-lg="vie">Confidentialité</a></small>
     </form>
   </div>
 </div>
 <div id="rotate" aria-live="polite"><div class="ph"></div><b>Tournez votre téléphone</b><span>Le DA se secoue en portrait</span></div>
 <div id="disco" aria-hidden="true"><div class="string"></div><div class="ball"></div><div class="spots"></div><div class="spots s2"></div><div class="beams"></div></div>
+<div id="finBack" hidden></div>
+<div id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="finTag">
+  <span class="tag" id="finTag">Temps écoulé</span>
+  <div class="fin-score"><b id="finScore">0</b><span>Briefing<br>Power XP</span></div>
+  <p class="fin-line" id="finLine"></p>
+  <form id="finForm" novalidate>
+    <p class="fin-pitch">Valide ton score pour jouer la journée de freelance offerte.</p>
+    <label class="full" id="finPsL" hidden>Pseudo<input id="finPseudo" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false"></label>
+    <label>Prénom<input id="finPrenom" name="given-name" autocomplete="given-name" maxlength="30"></label>
+    <label>Agence <em>facultatif</em><input id="finAgency" name="organization" autocomplete="organization" maxlength="32"></label>
+    <label class="full">E-mail<input id="finEmail" type="email" inputmode="email" name="email" autocomplete="email" maxlength="80"><i>Seulement pour te prévenir si tu gagnes. Jamais affiché.</i></label>
+    <button type="submit" id="finOk">Valider mon score</button>
+    <small id="finNote" role="status"></small>
+    <small class="lb-priv">En validant, tu confirmes avoir 18 ans ou plus et accepter le <a href="#" data-lg="reglement">règlement</a>. <a href="#" data-lg="vie">Confidentialité</a></small>
+  </form>
+  <div class="fin-act"><button type="button" id="finReplay">Rejouer</button><button type="button" id="finFree">Continuer librement</button></div>
+</div>
 <div id="contact" hidden role="dialog" aria-label="Contact">
   <button type="button" class="x" id="ctX" aria-label="Fermer">×</button>
   <span class="tag" id="ctTag">Fin de la récré</span>
@@ -650,7 +784,8 @@ body #lbInv button.x{width:32px;font-size:16px}
 </header>
 
 <nav class="looks" id="looks" aria-label="Rendu de l'image"><b>Rendu</b></nav>
-<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>Briefing<br>Power XP</span></div><div class="rank" id="rank">Nouveau client</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div></div>
+<div id="hud" aria-live="polite"><div class="sc"><b id="score">0</b><span>Briefing<br>Power XP</span></div><div class="rank" id="rank">Nouveau client</div><div class="cnt" id="hudcnt">Compétences 0 / 14</div><button type="button" class="chr" id="hudch" aria-live="off">1:30</button></div>
+<div id="cdown" aria-live="assertive" hidden></div>
 <div id="fakeCur" hidden aria-hidden="true"><svg viewBox="0 0 24 34" width="26" height="36"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#131917" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
 <button type="button" id="sndBtn" aria-pressed="true">♪ Son</button>
 <div id="skills" aria-label="Compétences à débloquer"><div class="sk-head"><span>Compétences</span><b id="skn">0 / 14</b></div><div class="sk-row" id="skrow"></div><div class="sk-tip" id="sktip"><span class="sk-tip-m">Touche</span><span class="sk-tip-d">Clique sur</span> « ? » pour avoir des indices</div></div>
@@ -1806,8 +1941,14 @@ function showCard(k, isNew){
 $('card').addEventListener('click', () => { cardT = 0.01; });
 const ALL_BONUS = 50000;
 function unlockSkill(id){
-  if (SK[id] || !introDone) return;
+  if (!introDone) return;
   const k = SKILLS.find(s => s.id === id); if (!k) return;
+  if (SK[id]) {
+    // déjà débloquée : pendant un chrono, refaire le geste rapporte à nouveau 1 000 (une fois par chrono)
+    if (RUN.st === 'on' && !RUN.sk.has(id)) { RUN.sk.add(id); addPoints(1000); try { sfx.tada(); } catch(e) {} const [hx, hy] = toScreen(P[6], P[7] + 0.5, P[8]); pow(k.n + ' +1 000', hx, hy, 'combo'); }
+    return;
+  }
+  if (RUN.st === 'on') RUN.sk.add(id);
   SK[id] = true; saveGame(); renderSkills(id); sfx.tada(); addPoints(1000);
   sk('competence_debloquee', {competence: k.n, nombre: nSkills()}); if (nSkills() === SKILLS.length) sk('tout_debloque', {score: Math.round(score)});
   setTimeout(() => voice(nSkills() === SKILLS.length ? 'fin' : 'competence', 0.6, {gap: 1500}), 700);
@@ -1816,8 +1957,9 @@ function unlockSkill(id){
   { const row = $('skrow'), btn = row.querySelector('[data-id="' + id + '"]');
     if (btn && row.scrollWidth > row.clientWidth) row.scrollTo({left: btn.offsetLeft - row.clientWidth/2 + btn.offsetWidth/2, behavior: 'smooth'}); }
   lastUnlock = performance.now(); hintT = 16;
-  if (nSkills() === SKILLS.length) {
-    // le gros bonus : avoir tout débloqué pèse bien plus lourd que des baffes à la chaîne
+  if (nSkills() === SKILLS.length && (RUN.st === 'on' || RUN.st === 'cd' || RUN.st === 'done')) { RUN.finale = true; updateRank(true); }   // pendant un chrono : la fête attendra la fin
+  else if (nSkills() === SKILLS.length) {
+    // le gros bonus : avoir tout débloqué pèse bien plus lourd que des baffes à la chaîne (hors chrono, pour ne pas fausser le concours)
     addPoints(ALL_BONUS); updateRank(true);
     { const [hx, hy] = toScreen(P[6], P[7] + 0.5, P[8]); pow('Tout débloqué ! +' + ALL_BONUS.toLocaleString('fr-BE'), hx, hy, 'combo'); }
     setTimeout(() => window.openFinale && window.openFinale(), 2600);
@@ -1861,16 +2003,33 @@ function hitPoints(lvl, part){
   if (lvl >= 3) musDuck(600);
   if (air.on) {
     MUS.hype = 12;
-    air.jug++; mult *= 2; tag = air.jug >= 2 ? ' · JONGLE ×' + air.jug : ' · EN VOL';
+    air.jug++; const am = Math.min(AIR_MAX, 1 + air.jug); mult *= am; tag = air.jug >= 2 ? ' · COMBO ×' + am : ' · EN VOL ×2';
+    airComboShow(am);
     if (air.jug >= 3) unlockSkill('jongle');
   }
   if (rag && Math.hypot(bav[6], bav[8]) > 5) { mult *= 1.5; tag += ' · VRILLE'; }
   const pts = Math.round([0, 10, 50, 150][lvl]*mult);
-  addPoints(pts);
+  addPoints(pts); if (air.on && air.jug) air.pts += pts;
   return {pts, tag};
 }
 /* vol : temps en l'air, saltos (rotation du buste), réception */
-const air = {on:false, t:0, spin:0, saltos:0, jug:0, inv:false, ax:0, ay:1, az:0};
+const air = {on:false, t:0, spin:0, saltos:0, jug:0, inv:false, ax:0, ay:1, az:0, pts:0};
+// combo en l'air : tant qu'il ne touche pas le sol, chaque baffe fait monter le multiplicateur ; un badge le suit
+const AIR_MAX = 8;
+const airCb = document.createElement('div'); airCb.id = 'airCb'; airCb.hidden = true; airCb.innerHTML = '<small>Combo en l\'air</small><b>×2</b>'; document.body.appendChild(airCb);
+{ const st = document.createElement('style'); st.textContent = '#airCb{position:fixed;left:0;top:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;background:#ffd23a;color:#131917;border:3px solid #131917;box-shadow:4px 4px 0 #131917;padding:5px 12px 1px;will-change:transform}#airCb[hidden]{display:none}#airCb small{font:800 10px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}#airCb b{font:400 40px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}#airCb.hot{background:#ff3b30;color:#fff}#airCb.max{background:#0aef8d}#airCb.bump b{animation:cbBump .3s steps(3)}@keyframes cbBump{0%{transform:scale(1.7) rotate(-8deg)}100%{transform:none}}'; document.head.appendChild(st); }
+function airComboShow(m){
+  airCb.querySelector('b').textContent = '×' + m; airCb.hidden = false;
+  airCb.classList.toggle('hot', m >= 5 && m < AIR_MAX); airCb.classList.toggle('max', m >= AIR_MAX);
+  airCb.classList.remove('bump'); void airCb.offsetWidth; airCb.classList.add('bump');
+  if (m >= 3) { MUS.hype = 14; try { tone('square', 500 + m*90, 900 + m*120, 0.07, 0.04); } catch(e) {} }
+}
+function airComboPlace(){
+  if (airCb.hidden) return;
+  const [x, y] = toScreen(P[6], P[7] + 0.75, P[8]), w = airCb.offsetWidth || 90, h = airCb.offsetHeight || 60;
+  const cx = clamp(x - w/2, 8, innerWidth - w - 8), cy = clamp(y - h, 130, innerHeight - h - 90);
+  airCb.style.transform = `translate(${cx.toFixed(0)}px, ${cy.toFixed(0)}px) rotate(-4deg)`;
+}
 function awardSalto(){
   air.saltos++; ST.saltos++; MUS.hype = 14;
   const p = 400*air.saltos; addPoints(p);
@@ -1882,17 +2041,21 @@ function airUpdate(dt){
   let low = 9; for (const b of BODIES) low = Math.min(low, bc[b.i*3+1] - b.r);
   // en vol : aussi pendant sa figure de réception (le salto qu'il fait en se reprenant compte)
   const flying = (state === 'fall' && low > 0.06 && fallT > 0.05) || (acro && acro.ph === 'air' && low > 0.04);
-  if (state === 'held') { air.on = false; return; }
+  if (state === 'held') { air.on = false; airCb.hidden = true; return; }
   if (flying) {
     // rotation de l'axe du corps (bassin → tête) : un salto = au moins 3/4 de tour en passant la tête en bas
     let x = bp[9] - bp[0], y = bp[10] - bp[1], z = bp[11] - bp[2]; const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
-    if (!air.on) { air.on = true; air.said = false; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
+    if (!air.on) { air.on = true; air.said = false; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.pts = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
     air.t += dt; if (air.t > 1.0 && !air.said) { air.said = true; voice('sommet', 0.4, {gap: 2500}); }
     air.spin += Math.acos(clamp(x*air.ax + y*air.ay + z*air.az, -1, 1)); air.ax = x; air.ay = y; air.az = z;
     if (y < -0.25) air.inv = true;
     if (air.spin > 4.2 && air.inv) { air.spin = 0; air.inv = false; awardSalto(); }
+    airComboPlace();
   } else if (air.on) {
     air.on = false;
+    // retombé : le combo s'arrête ; à partir de 2 baffes en l'air, on affiche le total
+    if (air.jug >= 2) { const m = Math.min(AIR_MAX, 1 + air.jug), [sx, sy] = toScreen(P[6], P[7] + 0.5, P[8]); powLastT = 0; pow('Combo ×' + m + ' ! +' + fmt(air.pts), sx, sy, 'combo'); sk('combo_air', {x: m, points: air.pts}); }
+    airCb.hidden = true;
     ST.flight = Math.max(ST.flight, air.t);
     if (air.t > 0.7) { const p = Math.round(air.t*80); addPoints(p); const [sx, sy] = toScreen(P[9], P[10] + 0.6, P[11]); pow('Vol de ' + air.t.toFixed(1).replace('.', ',') + ' s +' + p, sx, sy, 'combo'); }
   }
@@ -2190,7 +2353,8 @@ function introGo(){
   i.classList.add('out'); setTimeout(() => i.remove(), 400); document.body.classList.remove('dark'); bgTint.set(0xffffff);
   setTimeout(() => { if (bubbleT <= 0) say(null, pick(['Allez-y, je ne sens rien.', 'Doucement, je viens de me coiffer.', 'Le premier qui me lance paie le café.'])); }, 900);
 }
-$('inGo').addEventListener('click', e => { e.stopPropagation(); introGo(); });
+$('inGo').addEventListener('click', e => { e.stopPropagation(); introStart(); });
+setTimeout(() => runHud(), 0);
 /* ===== contact ===== */
 const CONTACT = {email: 'ludovic@sayki.studio', phone: '+32 475 22 61 24', site: 'https://sayki.studio'};
 {
@@ -2255,121 +2419,294 @@ function lbTitle(r){
   if (r.hits >= 20) return 'Client exigeant';
   return 'Client curieux';
 }
-const LB = {sort: 'points', id: null, open: false, busy: false};
-try { localStorage.removeItem('ludo-lb-me'); } catch(e) {}
-try { const me = JSON.parse(sessionStorage.getItem('ludo-lb-me') || '{}'); LB.name = me.name || ''; LB.agency = me.agency || ''; LB.email = me.email || ''; LB.id = me.id || null; LB.pid = me.pid || null; LB.news = !!me.news; } catch(e) { LB.name = LB.agency = LB.email = ''; }
+const LB = {open: false, busy: false, cache: null};
+const pk = a => a[Math.floor(Math.random()*a.length)];
 const lbClean = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
-async function lbFetch(sort){
-  if (LB_API) {
-    const r = await fetch(LB_API + '/scores?sort=' + encodeURIComponent(sort) + '&limit=10'); if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }
-  let rows = []; try { rows = JSON.parse(localStorage.getItem('ludo-lb-local') || '[]'); } catch(e) {}
-  const totals = rows.reduce((a, r) => ({players: a.players + 1, hits: a.hits + (r.hits || 0), saltos: a.saltos + (r.saltos || 0), transfos: a.transfos + (r.transfos || 0)}), {players: 0, hits: 0, saltos: 0, transfos: 0});
-  rows.sort((a, b) => (b[sort] || 0) - (a[sort] || 0) || (b.points || 0) - (a.points || 0));
-  return {rows: rows.slice(0, 10), totals, local: true};
+const fmt = n => Math.round(n || 0).toLocaleString('fr-BE');
+const pos = r => r === 1 ? '1er' : r + 'e';
+/* ================= joueur (pseudo) et serveur v2 =================
+   Le pseudo et une clé secrète restent dans ce navigateur (localStorage) pour retrouver son score en revenant.
+   Base de production (la base de test, ?b=test, reste disponible pour les essais). */
+const V2_BASE = 'prod';
+const V2 = (() => { const a = new URLSearchParams(location.search).get('api'); return (a && /^http:\/\/localhost:\d+$/.test(a) ? a : '/api/jeu') + '/v2/'; })();
+const ME = {token: '', pid: '', pseudo: '', valide: false, prenom: '', agency: '', best: 0, rang: 0, off: false};
+try { const m = JSON.parse(localStorage.getItem('sayki-joueur-v2') || '{}'); if (m.token) { ME.token = m.token; ME.pid = m.pid || ''; ME.pseudo = m.pseudo || ''; } } catch(e) {}
+function meSave(){ try { if (ME.token) localStorage.setItem('sayki-joueur-v2', JSON.stringify({token: ME.token, pid: ME.pid, pseudo: ME.pseudo})); else localStorage.removeItem('sayki-joueur-v2'); } catch(e) {} }
+function meSet(r){ if (!r) return; for (const k of ['token', 'pid', 'pseudo', 'prenom', 'agency']) if (r[k] !== undefined) ME[k] = r[k]; if (r.valide !== undefined) ME.valide = !!r.valide; if (r.best !== undefined) ME.best = r.best; if (r.rang !== undefined) ME.rang = r.rang; meSave(); }
+async function v2(action, body){
+  const r = await fetch(V2 + action + '?b=' + V2_BASE, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {}), keepalive: action === 'score'});
+  let d = {}; try { d = await r.json(); } catch(e) {}
+  if (!r.ok) { const err = new Error(d.error || ('http ' + r.status)); err.status = r.status; err.data = d; throw err; }
+  return d;
 }
-async function lbSend(entry){
-  if (LB_API) {
-    const r = await fetch(LB_API + '/scores', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(entry)}); if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }
-  let rows = []; try { rows = JSON.parse(localStorage.getItem('ludo-lb-local') || '[]'); } catch(e) {}
-  const id = entry.id || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
-  rows = rows.filter(r => r.id !== id); rows.push({...entry, id, ts: Date.now()});
-  try { localStorage.setItem('ludo-lb-local', JSON.stringify(rows.slice(-200))); } catch(e) {}
-  return {id, pid: id};
+async function lbFetch(){ const r = await fetch(V2 + 'classement?b=' + V2_BASE); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function lbRefreshCache(){ try { const d = await lbFetch(); LB.cache = d.rows || []; } catch(e) {} }
+async function meRefresh(){ if (!ME.token) return; try { meSet(await v2('moi', {token: ME.token})); } catch(e) { if (e.status === 401) { ME.token = ''; ME.pid = ''; meSave(); } } }
+// pseudo proposé : drôle, et presque toujours libre grâce au numéro
+const PSEUDO_A = ['Client pressé', 'Brief urgent', 'DA fatigué', 'Créa en feu', 'Client du lundi', 'Brief flou', 'Pitch de 18h', 'Stagiaire zélé', 'Chef de pub', 'Brief en retard', 'Client zen', 'Idée géniale', 'Moodboard', 'V12 finale'];
+const pseudoAuHasard = () => pk(PSEUDO_A) + ' ' + (10 + Math.floor(Math.random()*890));
+const PSEUDO_OK = /^[\p{L}\p{N} ._'-]{3,20}$/u;
+function pseudoErr(e){
+  if (e.message === 'pris') return 'Ce pseudo est déjà pris. Choisis-en un autre.';
+  if (e.message === 'grossier') return 'Celui-là ne passera pas au classement. Un autre ?';
+  if (e.message === 'pseudo') return '3 à 20 caractères : lettres, chiffres, espaces, point, tiret.';
+  if (e.status === 429) return 'Trop de pseudos créés d\'ici. Réessaie dans un moment, ou joue sans classement.';
+  return '';
 }
+// crée le joueur (ou renomme celui de cet appareil) ; renvoie true si c'est bon
+async function pseudoOk(pseudo, msgEl){
+  pseudo = lbClean(pseudo, 20);
+  if (!PSEUDO_OK.test(pseudo)) { msgEl.textContent = '3 à 20 caractères : lettres, chiffres, espaces, point, tiret.'; msgEl.classList.add('err'); return false; }
+  if (ME.token && pseudo === ME.pseudo) return true;
+  try { meSet(await v2('joueur', {pseudo, token: ME.token || undefined})); return true; }
+  catch(e) { const t = pseudoErr(e); if (t) { msgEl.textContent = t; msgEl.classList.add('err'); if (e.message === 'pris' && e.data && e.data.valide && msgEl.append) recLink(msgEl, 'C\'est le tien ? Récupère-le', ''); return false; } throw e; }
+}
+/* ================= récupération du pseudo sur un autre appareil : code par e-mail ================= */
+function recLink(el, txt, email){ const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-link'; b.textContent = txt; b.addEventListener('click', ev => { ev.stopPropagation(); recOpen(email); }); el.append(' ', b); }
+const REC = {email: '', busy: false};
+function recMsg(t, err){ const m = $('recMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); }
+function recStep(n){ $('recS1').hidden = n !== 1; $('recS2').hidden = n !== 2; setTimeout(() => { try { $(n === 1 ? 'recEmail' : 'recCode').focus({preventScroll: true}); } catch(e) {} }, 60); }
+function recOpen(email){
+  $('recEmail').value = email || REC.email || ''; $('recCode').value = ''; recMsg(''); recStep(1);
+  $('recup').hidden = false; $('recBack').hidden = false; sk('recuperation_ouverte');
+}
+function recClose(){ $('recup').hidden = true; $('recBack').hidden = true; }
+async function recSend(){
+  if (REC.busy) return;
+  const email = lbClean($('recEmail').value, 80).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { recMsg('Cet e-mail a l\'air bizarre. Vérifie-le.', true); return; }
+  REC.busy = true; $('recSend').disabled = true; recMsg('Envoi…');
+  try { await v2('code', {email}); REC.email = email; recMsg(''); recStep(2); sk('recuperation_code'); }
+  catch(e) { recMsg(e.status === 429 ? 'Trop de demandes d\'ici. Réessaie dans un moment.' : 'Raté, le serveur a pris une baffe. Réessaie.', true); }
+  finally { REC.busy = false; $('recSend').disabled = false; }
+}
+async function recCheck(){
+  if (REC.busy) return;
+  const code = $('recCode').value.replace(/\D/g, '');
+  if (code.length !== 6) { recMsg('Le code fait 6 chiffres.', true); return; }
+  REC.busy = true; $('recOk').disabled = true; recMsg('Vérification…');
+  try {
+    const r = await v2('recuperer', {email: REC.email, code, token: ME.token || undefined});
+    meSet(r); ME.off = false; ME.prenom = r.prenom || ''; ME.agency = r.agency || '';
+    try { sfx.tada(); } catch(e) {}
+    sk('recuperation_ok');
+    recClose(); recDone();
+  } catch(e) {
+    recMsg(e.message === 'code-expire' ? 'Ce code a expiré. Demandes-en un nouveau.' : e.status === 429 ? 'Trop d\'essais. Attends une minute.' : e.message === 'code' ? 'Mauvais code. Vérifie le dernier e-mail reçu.' : 'Raté, le serveur a pris une baffe. Réessaie.', true);
+    if (e.message === 'code-expire') recStep(1);
+  } finally { REC.busy = false; $('recOk').disabled = false; }
+}
+// une fois retrouvé : on met à jour ce qui est à l'écran (intro, fenêtre de fin, classement)
+function recDone(){
+  const bravo = `C'est bien toi, ${ME.prenom || ME.pseudo} !` + (ME.best ? ` Ton record : ${fmt(ME.best)} Briefing Power XP${ME.rang ? ' (' + pos(ME.rang) + ')' : ''}.` : '');
+  $('inRec').hidden = true;
+  if (!introDone) { $('intro').classList.remove('solo'); $('inPseudo').value = ME.pseudo; const m = $('inMsg'); m.classList.remove('err'); m.textContent = bravo; }
+  if (!$('fin').hidden) { $('fin').classList.add('ok'); $('finForm').hidden = true; $('finTag').textContent = 'Pseudo retrouvé'; $('finLine').textContent = bravo + ' Tes prochains chronos s\'enregistrent tout seuls.'; }
+  if (LB.open) { try { lbRenderMine(); lbRenderList(); } catch(e) {} }
+  if (introDone && $('fin').hidden) say(null, bravo);
+}
+{
+  $('inRec').addEventListener('click', e => { e.stopPropagation(); recOpen(''); });
+  $('recX').addEventListener('click', recClose); $('recBack').addEventListener('click', recClose);
+  $('recSend').addEventListener('click', recSend); $('recOk').addEventListener('click', recCheck);
+  $('recAgain').addEventListener('click', () => { recMsg(''); recStep(1); });
+  $('recEmail').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); recSend(); } });
+  $('recCode').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; if (d.length === 6) recCheck(); });
+  $('recup').addEventListener('keydown', e => { if (e.key === 'Escape') recClose(); e.stopPropagation(); });
+  for (const ev of ['pointerdown', 'click', 'keyup']) $('recup').addEventListener(ev, e => e.stopPropagation());
+}
+
+/* ================= intro : pseudo ================= */
+{
+  const inp = $('inPseudo'), msg = $('inMsg');
+  inp.value = ME.pseudo || pseudoAuHasard();
+  if (ME.token) { msg.textContent = 'Content de te revoir.'; meRefresh().then(() => { if (!ME.token) { inp.value = pseudoAuHasard(); msg.textContent = ''; return; } inp.value = ME.pseudo; msg.textContent = ME.best ? `Content de te revoir. Ton record : ${fmt(ME.best)} Briefing Power XP${ME.rang ? ' (' + pos(ME.rang) + ')' : ''}.` : 'Content de te revoir.'; }); }
+  $('inDice').addEventListener('click', e => { e.stopPropagation(); inp.value = pseudoAuHasard(); msg.textContent = ''; msg.classList.remove('err'); inp.focus({preventScroll: true}); });
+  inp.addEventListener('input', () => { msg.classList.remove('err'); if (msg.classList.contains('err')) msg.textContent = ''; });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!$('inGo').disabled) $('inGo').click(); } });
+  $('inSolo').addEventListener('click', e => { e.stopPropagation(); ME.off = true; sk('jouer_sans_classement'); if (!$('inGo').disabled) introGo(); else { $('intro').classList.add('solo'); msg.classList.remove('err'); msg.textContent = 'Tu joueras sans classement. Le jeu se lance dès qu\'il est prêt.'; } });
+}
+async function introStart(){
+  if (introDone || LB.busy) return;
+  if (ME.off) { introGo(); return; }
+  const b = $('inGo'), msg = $('inMsg'); LB.busy = true; b.disabled = true; const t = b.textContent; b.textContent = 'Un instant…';
+  try { if (await pseudoOk($('inPseudo').value, msg)) { sk('pseudo_choisi'); introGo(); } }
+  catch(e) { ME.off = true; introGo(); setTimeout(() => say(null, 'Le classement fait la sieste : tu joues hors classement pour l\'instant.'), 1500); }
+  LB.busy = false; b.disabled = false; b.textContent = t;
+}
+
+/* ================= chrono de 90 secondes =================
+   prêt → (première baffe) → 3, 2, 1 → 90 s notées → fin (ralenti + fenêtre) → rejouer ou jeu libre */
+const CHRONO_S = (V2.startsWith('http://localhost') && +new URLSearchParams(location.search).get('chrono')) || 90;   // durée raccourcie seulement pour les tests en local
+const RUN = {st: 'ready', t0: 0, cd: 0, partie: null, h0: 0, s0: 0, sk: new Set(), lastSync: 0, final: 0, tick: -1, finale: false};
+const SIM = {k: 1, want: 1};   // vitesse du jeu (ralenti pendant la fenêtre de fin)
+const mmss = s => Math.floor(s/60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function runHud(){
+  const c = $('hudch'); if (!c) return;
+  c.classList.remove('on', 'hot', 'free', 'ask');
+  if ((RUN.st === 'on' || RUN.st === 'cd') && performance.now() - (RUN.ask || 0) < 2600) { c.textContent = '↻ Recommencer ?'; c.classList.add('ask'); c.title = 'Touche encore pour relancer un chrono de 90 secondes'; }
+  else if (RUN.st === 'ready' || RUN.st === 'cd') { c.textContent = (MOB() ? '' : 'Chrono ') + mmss(CHRONO_S); c.title = 'Le chrono part à ta première baffe'; }
+  else if (RUN.st === 'on') { const r = Math.max(0, CHRONO_S - (performance.now() - RUN.t0)/1000); c.textContent = mmss(Math.ceil(r)); const i = document.createElement('i'); i.textContent = '↻'; c.append(i); c.classList.add(r <= 10 ? 'hot' : 'on'); c.title = 'Recommencer le chrono'; }
+  else if (RUN.st === 'free') { c.textContent = '↻ Chrono'; c.classList.add('free'); c.title = 'Relancer un chrono de 90 secondes'; }
+  else { c.textContent = '0:00'; }
+}
+function runOnHit(){
+  if (RUN.st !== 'ready' || !introDone || showSk || LB.open || !$('contact').hidden) return;
+  RUN.st = 'cd'; RUN.cd = performance.now(); RUN.tick = -1; sk('chrono_decompte');
+}
+function cdShow(t, go){ const c = $('cdown'); c.hidden = false; c.textContent = t; c.classList.toggle('go', !!go); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+function runGo(){
+  RUN.st = 'on'; RUN.prevBest = ME.best || 0; RUN.t0 = performance.now(); RUN.h0 = jstat.hits; RUN.s0 = ST.saltos; RUN.b0 = ST.boules || 0; RUN.sk = new Set(); RUN.partie = null; RUN.lastSync = RUN.t0; RUN.tick = -1;
+  score = 0; rankI = -1; updateRank(); { const b = $('score'); b.textContent = '0'; }
+  sk('chrono_depart', {pseudo: !!ME.token && !ME.off});
+  if (ME.token && !ME.off) v2('partie', {token: ME.token}).then(r => { if (RUN.st === 'on' || RUN.st === 'done') RUN.partie = r.partie; }).catch(() => {});
+}
+function runStats(){ return {points: Math.round(score), hits: Math.max(0, jstat.hits - RUN.h0), skills: RUN.sk.size, saltos: Math.max(0, ST.saltos - RUN.s0), boules: Math.max(0, (ST.boules || 0) - (RUN.b0 || 0))}; }
+function runSync(fin){
+  if (!RUN.partie || !ME.token || ME.off) return Promise.resolve(null);
+  const st = fin ? {points: RUN.final, hits: RUN.fh, skills: RUN.fs, saltos: RUN.fsa, boules: RUN.fb} : runStats();
+  return v2('score', {token: ME.token, partie: RUN.partie, ...st, fin: !!fin});
+}
+setInterval(() => {
+  if (!introDone) return;
+  const now = performance.now();
+  if (RUN.st === 'cd') {
+    const n = Math.floor((now - RUN.cd)/800);
+    if (n !== RUN.tick) { RUN.tick = n; if (n < 3) { cdShow(String(3 - n)); try { tone('square', 660, 660, 0.09, 0.05); } catch(e) {} } else { cdShow('Go !', true); try { tone('square', 1320, 1320, 0.16, 0.06); } catch(e) {} runGo(); setTimeout(() => { if (RUN.st !== 'cd') $('cdown').hidden = true; }, 700); } }
+  } else if (RUN.st === 'on') {
+    const left = CHRONO_S - (now - RUN.t0)/1000, sec = Math.ceil(left);
+    if (left <= 10 && sec !== RUN.tick && sec > 0) { RUN.tick = sec; try { tone('square', 880, 880, 0.05, 0.035); } catch(e) {} }
+    if (now - RUN.lastSync > 6000) { RUN.lastSync = now; runSync(false).catch(() => {}); }
+    if (left <= 0) runEnd();
+  }
+  runHud();
+}, 100);
+function runEnd(){
+  RUN.st = 'done'; const st = runStats(); RUN.final = st.points; RUN.fh = st.hits; RUN.fs = st.skills; RUN.fsa = st.saltos; RUN.fb = st.boules;
+  sk('chrono_fin', {score: RUN.final, competences: st.skills, baffes: st.hits, pseudo: !!ME.token && !ME.off});
+  try { tone('sawtooth', 520, 130, 0.5, 0.06); } catch(e) {}
+  finOpen();
+}
+/* ----- fenêtre de fin ----- */
+function finOpen(){
+  const f = $('fin');
+  if (showSk) exitShow();
+  if (LB.open) lbClose();
+  $('finScore').textContent = fmt(RUN.final); $('finTag').textContent = 'Temps écoulé';
+  $('finNote').textContent = ''; f.classList.remove('ok');
+  const solo = ME.off || !ME.token;
+  $('finPsL').hidden = !solo; if (solo && !$('finPseudo').value) $('finPseudo').value = pseudoAuHasard();
+  $('finPrenom').value = ME.prenom || ''; $('finAgency').value = ME.agency || '';
+  $('finForm').hidden = ME.valide && !solo;
+  $('finLine').textContent = solo ? 'Tu as joué sans classement. Choisis un pseudo et valide : ton prochain chrono comptera.' : '…';
+  f.hidden = false; $('finBack').hidden = false; f.classList.remove('in'); void f.offsetWidth; f.classList.add('in');
+  document.body.classList.add('dark'); bgTint.set(0x15151a); SIM.want = 0.12; try { musSlow(true); } catch(e) {}
+  if (!solo) {
+    // on attend la réponse du serveur pour dire si c'est un record et le rang
+    const go = RUN.partie ? runSync(true) : new Promise(r => setTimeout(r, 1500)).then(() => runSync(true));
+    go.then(async r => {
+      const rec = !!r && RUN.final > (RUN.prevBest || 0); await meRefresh(); await lbRefreshCache();
+      if (!r) { $('finLine').textContent = 'Score non enregistré : le classement n\'a pas répondu à temps.'; return; }
+      const rg = ME.rang ? pos(ME.rang) + ' du classement' : '';
+      if (ME.valide) $('finLine').textContent = rec ? `Nouveau record, enregistré ! ${rg ? 'Tu es ' + rg + '.' : ''}` : `Ton record reste ${fmt(ME.best)}${rg ? ' (' + rg + ')' : ''}.`;
+      else $('finLine').textContent = (rec ? 'Nouveau record ! ' : `Ton record : ${fmt(ME.best)}. `) + (rg ? `Tu es ${rg}, mais ton score n'est pas encore validé.` : 'Ton score n\'est pas encore validé.');
+    }).catch(() => { $('finLine').textContent = 'Score non enregistré : le classement n\'a pas répondu.'; });
+  }
+  setTimeout(() => { const el = $('finForm').hidden ? $('finReplay') : (solo ? $('finPseudo') : $('finPrenom')); if (!MOB()) el.focus({preventScroll: true}); }, 450);
+}
+function finClose(){
+  const f = $('fin'); if (f.hidden) return;
+  f.hidden = true; $('finBack').hidden = true; document.body.classList.remove('dark'); bgTint.set(0xffffff); SIM.want = 1; try { musSlow(false); } catch(e) {}
+  if (RUN.finale) { RUN.finale = false; setTimeout(() => window.openFinale && window.openFinale(), 600); }
+}
+// relancer un chrono à tout moment, sans recharger la page (pendant un chrono : il faut toucher deux fois)
+function runRestart(){
+  if (RUN.st === 'on' && RUN.partie) runSync(false).catch(() => {});   // le chrono abandonné compte s'il était meilleur
+  if (RUN.finale) { RUN.finale = false; setTimeout(() => window.openFinale && window.openFinale(), 1200); }
+  RUN.partie = null; RUN.ask = 0; $('cdown').hidden = true;
+  sk('chrono_relance', {etat: RUN.st}); try { tone('square', 990, 495, 0.12, 0.05); } catch(e) {}
+  finClose(); runReady();
+}
+function runReady(){
+  RUN.st = 'ready'; RUN.ask = 0; score = 0; rankI = -1; updateRank(); $('score').textContent = '0'; runHud();
+  setTimeout(() => say(null, pk(['Première baffe, top départ.', 'Prêt ? La première baffe lance le chrono.', 'Nouveau chrono. Vas-y quand tu veux.'])), 500);
+}
+{
+  $('finReplay').addEventListener('click', e => { e.stopPropagation(); sk('rejouer'); finClose(); runReady(); });
+  $('finFree').addEventListener('click', e => { e.stopPropagation(); finClose(); RUN.st = 'free'; runHud(); });
+  $('hudch').addEventListener('click', e => {
+    e.stopPropagation();
+    if (RUN.st === 'free') { sk('rejouer'); runReady(); return; }
+    if (RUN.st === 'on' || RUN.st === 'cd') {
+      if (performance.now() - (RUN.ask || 0) < 2600) runRestart();
+      else { RUN.ask = performance.now(); try { tone('square', 660, 660, 0.05, 0.035); } catch(e) {} runHud(); }
+    }
+  });
+  $('finForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (LB.busy) return;
+    const note = $('finNote'); note.classList.remove('err');
+    const r = await validerForm({pseudo: $('finPsL').hidden ? null : $('finPseudo').value, prenom: $('finPrenom').value, email: $('finEmail').value, agency: $('finAgency').value}, note, $('finOk'));
+    if (!r) return;
+    $('fin').classList.add('ok'); $('finForm').hidden = true;
+    $('finLine').textContent = r.nouveau ? `C'est validé, ${ME.prenom} ! Ton prochain chrono comptera pour le concours.` : `Score validé, ${ME.prenom} !${ME.rang ? ' Tu es ' + pos(ME.rang) + ' du classement.' : ''} Les prochains s'enregistrent tout seuls.`;
+    $('finTag').textContent = 'Score validé';
+  });
+}
+// validation commune (fenêtre de fin et panneau du classement) : prénom + e-mail (+ pseudo si on jouait sans classement)
+async function validerForm(v, note, btn){
+  const prenom = lbClean(v.prenom, 30), agency = lbClean(v.agency, 32), email = lbClean(v.email, 80).toLowerCase();
+  const say_ = t => { note.textContent = t; };
+  if (!prenom) { say_('Il manque ton prénom.'); return null; }
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { say_('Il faut un e-mail valide pour te prévenir si tu gagnes.'); return null; }
+  LB.busy = true; btn.disabled = true; let nouveau = false;
+  try {
+    if (v.pseudo !== null && v.pseudo !== undefined) { const m = {set textContent(t){ say_(t); }, classList: {add(){}, remove(){}}}; if (!(await pseudoOk(v.pseudo, m))) return null; ME.off = false; nouveau = true; }
+    const r = await v2('valider', {token: ME.token, prenom, email, agency});
+    meSet(r); ME.prenom = prenom; ME.agency = agency; await lbRefreshCache();
+    try { sfx.tada(); } catch(e) {}
+    sk('score_valide', {score: ME.best, agence: !!agency});
+    return {nouveau};
+  } catch(e) {
+    if (e.message === 'email-pris') { say_('Cet e-mail est déjà lié à un autre pseudo.'); recLink(note, 'Récupère ce pseudo', email); return null; }
+    say_( e.message === 'grossier' ? 'Ce nom d\'agence ne passera pas au classement.' : e.message === 'e-mail' ? 'Cet e-mail a l\'air bizarre. Vérifie-le.' : (pseudoErr(e) || 'Raté, le serveur a pris une baffe. Réessaie.'));
+    return null;
+  } finally { LB.busy = false; btn.disabled = false; }
+}
+
+/* ================= panneau du classement ================= */
 function lbEl(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function lbRenderMine(){
-  const st = lbStats();
-  $('lbMeScore').textContent = st.points.toLocaleString('fr-BE'); $('lbMeRank').textContent = $('rank').textContent;
-  $('lbMeMini').textContent = `${st.skills} / 14 compétences · ${st.hits} baffe${st.hits > 1 ? 's' : ''} · ${st.saltos} salto${st.saltos > 1 ? 's' : ''}` + (st.transfos ? ` · ${st.transfos} pétage${st.transfos > 1 ? 's' : ''} de plomb` : '');
-  $('lbSign').textContent = LB.id ? 'Mettre à jour' : 'Enregistrer mon score';
-  // sous le classement : où j'en suis, puis le bouton pour enregistrer son score
-  { const pts = st.points.toLocaleString('fr-BE'), rk = LB.cache ? lbRankOf(st.points) : 0, pos = rk ? (rk === 1 ? '1er' : rk + 'e') : '', ok = LB.id && LB.email;
-    $('lbLine').textContent = ok ? `C'est enregistré : ${pts} Briefing Power XP${pos ? ', ' + pos : ''}. Ton score se met à jour tout seul.` : LB.id ? `Tes ${pts} Briefing Power XP sont affichés, mais il manque ton e-mail pour gagner.` : `Tu as ${pts} Briefing Power XP${pos && rk <= 10 ? ' : tu serais ' + pos : ''}.`;
-    $('lbCta').hidden = !!ok; $('lbEdit').hidden = !ok; }
-  $('lbFormNote').textContent = LB.id ? (LB.email ? 'Ton score est enregistré. Continue : il se met à jour tout seul.' : 'Ton score est affiché. Ajoute ton e-mail pour pouvoir gagner.') : '';
+  $('lbMeScore').textContent = fmt(ME.best); $('lbMeRank').textContent = ME.rang ? pos(ME.rang) : ''; $('lbMeMini').textContent = ME.pseudo ? 'Pseudo : ' + ME.pseudo : '';
+  const solo = ME.off || !ME.token;
+  $('lbPsL').hidden = !solo; if (solo && !$('lbPseudo').value) $('lbPseudo').value = pseudoAuHasard();
+  $('lbLine').textContent = solo ? 'Tu joues sans classement.' : ME.best ? `Ton meilleur chrono : ${fmt(ME.best)} Briefing Power XP${ME.rang ? ', ' + pos(ME.rang) : ''}${ME.valide ? '.' : ' (non validé).'}` : 'Pas encore de chrono enregistré : la première baffe lance les 90 secondes.';
+  $('lbCta').hidden = ME.valide && !solo; $('lbEdit').hidden = !ME.valide || solo;
+  $('lbReplay').hidden = RUN.st !== 'free';
+  $('lbSign').textContent = ME.valide ? 'Mettre à jour' : 'Valider mon score';
 }
 async function lbRenderList(){
   const list = $('lbList'), foot = $('lbFoot');
   list.classList.add('loading');
   let data;
-  try { data = await lbFetch(LB.sort); } catch(e) { list.classList.remove('loading'); list.textContent = ''; list.append(lbEl('p', 'lb-empty', 'Le classement fait la sieste. Réessaie dans un instant.')); return; }
+  try { data = await lbFetch(); LB.cache = data.rows || []; } catch(e) { list.classList.remove('loading'); list.textContent = ''; list.append(lbEl('p', 'lb-empty', 'Le classement fait la sieste. Réessaie dans un instant.')); return; }
   list.classList.remove('loading'); list.textContent = '';
-  const K = LB_KEYS.find(x => x.k === LB.sort);
   if (!data.rows.length) list.append(lbEl('p', 'lb-empty', 'Personne pour l\'instant. La première place est libre.'));
   data.rows.forEach((r, i) => {
-    const mine = (r.pid && r.pid === LB.pid) || (r.id && r.id === LB.id);
-    const row = lbEl('div', 'lb-row' + (mine ? ' me' : '')); row.style.setProperty('--d', (i*45) + 'ms');
-    const who = lbEl('div', 'lb-who');
-    who.append(lbEl('b', '', lbClean(r.name, 20) || 'Anonyme'), lbEl('span', '', lbClean(r.agency, 32)));
-    const tag = lbEl('em', '', lbTitle(r));
-    const val = lbEl('div', 'lb-val'); val.append(lbEl('b', '', K.f(r[K.k] || 0)), lbEl('span', '', K.s));
-    const mini = lbEl('div', 'lb-mini');
-    const pl = (n, one, many) => n + ' ' + (n > 1 ? many : one);
-    mini.append(lbEl('span', '', pl(r.hits || 0, 'baffe', 'baffes')), lbEl('span', '', (r.skills || 0) + ' / 14 comp.'), lbEl('span', '', pl(r.saltos || 0, 'salto', 'saltos')));
-    if (r.transfos) mini.append(lbEl('span', '', pl(r.transfos, 'pétage de plomb', 'pétages de plomb')));
-    who.append(tag);
-    row.append(lbEl('div', 'lb-pos', String(i + 1)), who, val, mini);
+    const row = lbEl('div', 'lb-row' + (r.pid === ME.pid ? ' me' : '')); row.style.setProperty('--d', (i*45) + 'ms');
+    const who = lbEl('div', 'lb-who'), name = lbEl('b', '', lbClean(r.pseudo, 20));
+    if (!r.valide) name.append(lbEl('span', 'lb-nv', 'non validé'));
+    who.append(name, lbEl('span', '', lbClean(r.agency, 32)));
+    const val = lbEl('div', 'lb-val'); val.append(lbEl('b', '', fmt(r.points)), lbEl('span', '', 'Briefing Power XP'));
+    row.append(lbEl('div', 'lb-pos', String(i + 1)), who, val);
     list.append(row);
   });
-  const T = data.totals || {};
-  foot.textContent = T.players ? `Ensemble : ${T.players.toLocaleString('fr-BE')} ${T.players > 1 ? 'inscrits' : 'inscrit'}, ${(T.hits || 0).toLocaleString('fr-BE')} baffes, ${(T.saltos || 0).toLocaleString('fr-BE')} saltos, ${(T.transfos || 0).toLocaleString('fr-BE')} pétages de plomb. Le DA tient bon.` : '';
-  $('lbLocal').hidden = !data.local;
+  if (foot) foot.textContent = '';
+  $('lbLocal').hidden = true;
 }
-// --- pendant le jeu : invitation à signer quand le score le mérite ; une fois signé, la trace se met à jour toute seule ---
-LB.cache = null; LB.invites = 0; LB.lastInv = -1e9; LB.miles = [1500, 5000, 12000, 25000]; LB.sent = ''; LB.lastSync = 0; LB.rank = 0;
-async function lbRefreshCache(){ try { const d = await lbFetch('points'); LB.cache = d.rows || []; } catch(e) {} }
-function lbRankOf(pts){ const rows = (LB.cache || []).filter(r => !((r.pid && r.pid === LB.pid) || (r.id && r.id === LB.id))); return 1 + rows.filter(r => (r.points || 0) > pts).length; }
-let lbInvT = 0;
-function lbNotice(tag, tx, invite){
-  if (MOB()) {   // téléphone : il l'annonce lui-même, et le trophée palpite
-    sayTip(invite ? tx.replace(/\s*Le n°1[^]*$/, '') + ' Touche le trophée !' : tx, 6);
-    const b = $('lbBtn'); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
-    clearTimeout(lbInvT); lbInvT = setTimeout(() => b.classList.remove('pulse'), invite ? 15000 : 4500);
-    try { sfx.tada(); } catch(e) {} return;
-  }
-  const c = $('lbInv'); $('lbInvTag').textContent = tag; $('lbInvTx').textContent = tx;
-  c.classList.toggle('info', !invite); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
-  clearTimeout(lbInvT); lbInvT = setTimeout(() => { c.hidden = true; }, invite ? 9000 : 4200);
-  try { sfx.tada(); } catch(e) {}
-}
-function lbTick(){
-  if (!introDone || LB.open || showSk || rage || document.body.classList.contains('dark')) return;
-  const now = performance.now(), st = lbStats();
-  if (!LB.id) {
-    // pas encore signé : on le propose quand on entre dans le top 10, ou à certains paliers (3 fois max, jamais à moins d'une minute d'écart)
-    if (LB.invites >= 3 || now - LB.lastInv < 60000 || !LB.cache) return;
-    const rows = LB.cache, tenth = rows.length >= 10 ? (rows[9].points || 0) : 0, rank = lbRankOf(st.points);
-    let msg = null;
-    if (st.points > 300 && st.points > tenth && rank <= 10) msg = ['Top 10', rank === 1 ? 'Tu es 1er du classement. Le n°1 de décembre gagne :' : `Tu entres ${rank}e du classement. Le n°1 de décembre gagne :`];
-    else { const m = LB.miles.find(v => st.points >= v); if (m) { LB.miles = LB.miles.filter(v => v > st.points); msg = ['Joli score', `Déjà ${st.points.toLocaleString('fr-BE')} Briefing Power XP. Le n°1 de décembre gagne :`]; } }
-    if (msg) { LB.invites++; LB.lastInv = now; lbNotice(msg[0], msg[1], true); }
-    return;
-  }
-  // signé : mise à jour discrète dès que le score bouge (toutes les 12 s au plus)
-  const key = JSON.stringify(st);
-  if (key !== LB.sent && now - LB.lastSync > 12000 && !LB.busy) {
-    LB.sent = key; LB.lastSync = now; LB.busy = true;
-    lbSend({id: LB.id, name: LB.name, agency: LB.agency, email: LB.email || undefined, ...st}).then(async () => {
-      await lbRefreshCache(); const rank = lbRankOf(st.points);
-      if (LB.rank && rank < LB.rank && rank <= 10) lbNotice('Ça grimpe', rank === 1 ? 'Tu passes 1er du classement !' : `Tu passes ${rank}e du classement !`, false);
-      LB.rank = rank;
-    }).catch(() => {}).finally(() => { LB.busy = false; });
-  }
-}
-setInterval(lbTick, 1000);
-// en quittant la page : dernière mise à jour (serveur seulement ; corps JSON envoyé en text/plain par sendBeacon)
-addEventListener('pagehide', () => { if (LB.id && LB_API && navigator.sendBeacon) try { navigator.sendBeacon(LB_API + '/scores', JSON.stringify({id: LB.id, name: LB.name, agency: LB.agency, email: LB.email || undefined, ...lbStats()})); } catch(e) {} });
-setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
-setTimeout(lbRefreshCache, 3000);
-// deux écrans : 1 = le classement, 2 = le formulaire (avec toute l'explication)
 function lbTab(n, focus){
   if (n === 2 && $('lbP2').hidden) sk('inscription_ouverte');
   $('lbP1').hidden = n !== 1; $('lbP2').hidden = n !== 2; $('lb').setAttribute('aria-labelledby', n === 2 ? 'lbH2' : 'lbH'); $('lb').scrollTop = 0;
-  if (focus) (n === 2 ? $('lbH2') : (LB.id && LB.email ? $('lbEdit') : $('lbCta'))).focus({preventScroll: true});
+  if (focus) (n === 2 ? $('lbH2') : (ME.valide ? $('lbEdit') : $('lbCta'))).focus({preventScroll: true});
 }
 function lbOpen(tab){
   sk('classement_ouvert');
@@ -2377,38 +2714,41 @@ function lbOpen(tab){
   const p = $('lb'); if (!p.hidden) return;
   if (showSk) exitShow();
   LB.open = true; p.hidden = false; $('lbBack').hidden = false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
-  $('lbName').value = LB.name; $('lbAgency').value = LB.agency; $('lbEmail').value = LB.email || '';
-  lbTab(tab === 2 ? 2 : 1); lbRenderMine(); lbRenderList(); try { woosh(0.5, 1); } catch(e) {}
+  $('lbName').value = ME.prenom || ''; $('lbAgency').value = ME.agency || ''; $('lbFormNote').textContent = '';
+  lbTab(tab === 2 ? 2 : 1); lbRenderMine(); lbRenderList(); meRefresh().then(lbRenderMine); try { woosh(0.5, 1); } catch(e) {}
 }
 function lbClose(){ if ($('lb').hidden) return; LB.open = false; $('lb').hidden = true; $('lbBack').hidden = true; }
+// gardé pour le reste du jeu (annonces discrètes) : sur téléphone, il le dit et le trophée palpite
+let lbInvT = 0;
+function lbNotice(tag, tx, invite){
+  if (MOB()) { sayTip(tx, 6); const b = $('lbBtn'); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); clearTimeout(lbInvT); lbInvT = setTimeout(() => b.classList.remove('pulse'), 4500); return; }
+  const c = $('lbInv'); $('lbInvTag').textContent = tag; $('lbInvTx').textContent = tx;
+  c.classList.toggle('info', !invite); c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+  clearTimeout(lbInvT); lbInvT = setTimeout(() => { c.hidden = true; }, 4200);
+}
+// en quittant pendant un chrono : dernier score envoyé (le serveur clôt la partie de toute façon après 90 s)
+addEventListener('pagehide', () => { if (RUN.st === 'on' && RUN.partie && ME.token && !ME.off && navigator.sendBeacon) try { navigator.sendBeacon(V2 + 'score?b=' + V2_BASE, JSON.stringify({token: ME.token, partie: RUN.partie, ...runStats()})); } catch(e) {} });
+setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
+setTimeout(lbRefreshCache, 3000);
+window.__v2 = {ME, RUN, SIM, bouleSwipe: (x, y) => bouleSwipe(x, y), air, airComboShow, get deb(){ return DEB.filter(d => d.on).map(d => toScreen(d.m.position.x, d.m.position.y, d.m.position.z)); }, runOnHit: () => runOnHit(), addPoints: n => addPoints(n)};   // pour les tests automatiques
 {
   $('lbBtn').addEventListener('click', e => { e.stopPropagation(); lbOpen(); });
   $('lbInvGo').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; lbOpen(2); });
   $('lbCta').addEventListener('click', () => lbTab(2, true)); $('lbEdit').addEventListener('click', () => lbTab(2, true)); $('lbBackBtn').addEventListener('click', () => lbTab(1, true));
+  $('lbReplay').addEventListener('click', () => { lbClose(); runReady(); });
   $('lbInvX').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; });
   $('lbX').addEventListener('click', lbClose); $('lbBack').addEventListener('click', lbClose);
   addEventListener('keydown', e => { if (e.key === 'Escape' && LB.open) lbClose(); });
   $('lbForm').addEventListener('submit', async e => {
     e.preventDefault(); if (LB.busy) return;
-    const name = lbClean($('lbName').value, 20), agency = lbClean($('lbAgency').value, 32);
-    if (!name) { $('lbName').focus(); $('lbFormNote').textContent = 'Il manque ton prénom.'; return; }
-    if (!agency) { $('lbAgency').focus(); $('lbFormNote').textContent = 'Et ton agence ? (« indé », ça marche aussi)'; return; }
-    const email = lbClean($('lbEmail').value, 80).toLowerCase();
-    if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { $('lbEmail').focus(); $('lbFormNote').textContent = 'Cet e-mail a l\'air bizarre. Vérifie-le (ou laisse-le vide).'; return; }
-    LB.busy = true; $('lbSign').disabled = true;
-    try {
-      const res = await lbSend({id: LB.id || undefined, name, agency, email: email || undefined, ...lbStats()});
-      LB.id = res.id || LB.id; LB.pid = res.pid || LB.pid || LB.id; LB.name = name; LB.agency = agency; LB.email = email; LB.sent = JSON.stringify(lbStats()); LB.lastSync = performance.now();
-      await lbRefreshCache(); LB.rank = lbRankOf(lbStats().points);
-      try { sessionStorage.setItem('ludo-lb-me', JSON.stringify({name, agency, email, id: LB.id, pid: LB.pid})); } catch(e) {}
-      try { sfx.tada(); } catch(e) {}
-      lbRenderMine(); await lbRenderList(); sk('score_enregistre', {avec_email: !!email, score: Math.round(score)}); if (email) lbTab(1, true);
-    } catch(err) { $('lbFormNote').textContent = 'Raté, le serveur a pris une baffe. Réessaie.'; }
-    LB.busy = false; $('lbSign').disabled = false;
+    const r = await validerForm({pseudo: $('lbPsL').hidden ? null : $('lbPseudo').value, prenom: $('lbName').value, email: $('lbEmail').value, agency: $('lbAgency').value}, $('lbFormNote'), $('lbSign'));
+    if (!r) return;
+    $('lbFormNote').textContent = r.nouveau ? 'C\'est validé ! Ton prochain chrono comptera.' : 'C\'est validé ! Tes chronos s\'enregistrent tout seuls.';
+    lbRenderMine(); await lbRenderList(); setTimeout(() => lbTab(1, true), 900);
   });
-  // depuis la fiche contact et la fin de partie : « laisser ma trace »
+  // depuis la fiche contact : la journée à gagner
   $('ctBack').insertAdjacentHTML('beforebegin', '<button type="button" id="ctLb">Gagnez 1 journée freelance gratuite</button>');
-  $('ctLb').addEventListener('click', () => { $('ctX').click(); setTimeout(() => lbOpen(2), 250); });
+  $('ctLb').addEventListener('click', () => { $('ctX').click(); setTimeout(() => lbOpen(ME.valide ? 1 : 2), 250); });
 }
 
 /* ================= infos légales : règlement du concours, confidentialité, cookies, mentions légales =================
@@ -2427,40 +2767,41 @@ const LEGAL = {
   host: 'Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis), via son réseau européen',
   storage: 'GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)',
   music: 'musique créée avec Suno',
-  updated: '4 décembre 2026'
+  updated: '6 décembre 2026'
 };
 function legalHTML(){
   const L = {}; for (const k in LEGAL) { const v = String(LEGAL[k]).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); L[k] = /^\[.*\]$/.test(LEGAL[k]) ? `<mark>${v}</mark>` : v; }
   const ORG = `${L.company}, ${L.address}, ${L.bce}`;
   return {
   reglement: `
-<h4>Règlement du concours « Le mur des clients »</h4>
+<h4>Règlement du concours « Secoue ton DA »</h4>
 <p class="lg-date">Version du ${L.updated}</p>
 <h5>1. Organisateur</h5>
 <p>Le concours est organisé par ${ORG} (ci-après « l'organisateur »). Contact : ${L.email}.</p>
 <h5>2. Nature du concours</h5>
-<p>Il s'agit d'un concours d'adresse gratuit, sans obligation d'achat. Le classement dépend des actions de chaque participant dans le jeu (gestes, lancers, figures, compétences débloquées). Ce n'est ni une loterie, ni un tirage au sort, ni un jeu de hasard au sens de la loi du 31 décembre 1851 sur les loteries et de la loi du 7 mai 1999 sur les jeux de hasard. Les rares éléments aléatoires du jeu (parades et esquives du personnage) sont accessoires et identiques pour tous les participants.</p>
+<p>Il s'agit d'un concours d'adresse gratuit, sans obligation d'achat. Le classement dépend des actions de chaque participant dans le jeu pendant une partie chronométrée de 90 secondes (gestes, lancers, figures, compétences débloquées). Ce n'est ni une loterie, ni un tirage au sort, ni un jeu de hasard au sens de la loi du 31 décembre 1851 sur les loteries et de la loi du 7 mai 1999 sur les jeux de hasard. Les rares éléments aléatoires du jeu (parades et esquives du personnage) sont accessoires et identiques pour tous les participants.</p>
 <p>La participation est entièrement gratuite. Seuls les frais habituels de connexion à Internet, propres à chaque participant, peuvent s'appliquer.</p>
 <h5>3. Qui peut participer ?</h5>
-<p>Le classement est ouvert à toute personne physique âgée d'au moins 18 ans. <b>Le prix est réservé aux agences</b> : seule une personne qui travaille pour une agence (communication, publicité, marketing, digital, design, événementiel ou production) et qui indique cette agence lors de son inscription peut être désignée gagnante. L'organisateur peut demander au gagnant de justifier qu'il travaille bien pour l'agence indiquée.</p>
+<p>Le classement est ouvert à toute personne physique âgée d'au moins 18 ans. <b>Le prix est réservé aux agences</b> : seule une personne qui travaille pour une agence (communication, publicité, marketing, digital, design, événementiel ou production) et qui indique cette agence lors de la validation de son score ou, au plus tard, à la demande de l'organisateur, peut être désignée gagnante. L'organisateur peut demander au gagnant de justifier qu'il travaille bien pour l'agence indiquée.</p>
 <p>Sont exclus : l'organisateur, ses collaborateurs et les membres de leur famille proche.</p>
-<p>Une même personne ne peut être désignée gagnante qu'une fois ; seul son meilleur score est pris en compte.</p>
+<p>Une même personne ne peut participer que sous un seul pseudo et ne peut être désignée gagnante qu'une fois ; seul son meilleur score est pris en compte.</p>
 <h5>4. Comment participer ?</h5>
-<p>Jouer sur le site ${L.site}, puis ouvrir le classement (bouton « Classement » ou « Gagnez 1 journée freelance gratuite ») et indiquer un prénom, le nom de son agence et une adresse e-mail. Les indépendants et les autres visiteurs peuvent s'inscrire au classement (en indiquant « indépendant », par exemple), mais ne concourent pas pour le prix. L'e-mail est facultatif pour apparaître au classement, mais nécessaire pour pouvoir être désigné gagnant, puisqu'il sert à le prévenir. Le score se met ensuite à jour automatiquement pendant la partie.</p>
+<p>Choisir un pseudo en arrivant sur le jeu (${L.site}). Une partie notée dure 90 secondes : le chrono démarre après un compte à rebours déclenché par la première baffe. Seuls les points marqués pendant ces 90 secondes comptent ; le jeu peut ensuite continuer librement, sans effet sur le classement. On peut rejouer autant de fois qu'on le souhaite : seul le meilleur score est retenu.</p>
+<p>Le pseudo et le meilleur score apparaissent au classement dès la première partie, avec la mention « non validé ». Pour pouvoir être désigné gagnant, le participant doit <b>valider son score</b> en indiquant son prénom et son adresse e-mail (l'agence est facultative à ce stade). Une fois le score validé, les parties suivantes s'enregistrent automatiquement. Une adresse e-mail ne peut être liée qu'à un seul pseudo. Les indépendants et les autres visiteurs peuvent participer au classement, mais ne concourent pas pour le prix. On peut aussi jouer sans classement.</p>
 <h5>5. Durée</h5>
-<p>Le concours se déroule ${L.period}. Les parties signées en dehors de cette période apparaissent au classement mais ne comptent pas pour le prix. Si l'organisateur décide d'organiser une nouvelle édition, ses dates seront annoncées sur le site et le présent règlement sera mis à jour.</p>
+<p>Le concours se déroule ${L.period}. Les parties jouées en dehors de cette période ne comptent pas pour le prix. Depuis le 6 décembre 2026, le classement porte sur des parties de 90 secondes : les scores enregistrés auparavant sans limite de temps ne sont pas repris, mais les participants déjà inscrits conservent leur inscription. Si l'organisateur décide d'organiser une nouvelle édition, ses dates seront annoncées sur le site et le présent règlement sera mis à jour.</p>
 <h5>6. Désignation du gagnant</h5>
-<p>Le gagnant est le participant éligible (article 3, e-mail renseigné) qui a enregistré le score le plus élevé pendant la durée du concours.</p>
-<p>En cas d'égalité, les participants sont départagés, dans l'ordre : par le plus grand nombre de compétences débloquées, puis par le plus grand nombre de saltos. Si l'égalité persiste, la journée est répartie à parts égales entre les ex æquo.</p>
+<p>Le gagnant est le participant éligible (article 3, score validé) qui a réalisé le meilleur score sur une partie de 90 secondes pendant la durée du concours.</p>
+<p>En cas d'égalité, la place revient au participant qui a atteint ce score le premier. Si l'égalité persiste, la journée est répartie à parts égales entre les ex æquo.</p>
 <p>L'organisateur vérifie la vraisemblance des scores (durée de jeu, cohérence des statistiques). Est exclu tout score obtenu de manière déloyale : script, robot, modification du code du site, manipulation des échanges avec le serveur, participations multiples sous des identités différentes ou toute autre fraude. Le prix revient alors au participant éligible suivant.</p>
 <h5>7. Le prix</h5>
 <p>Une (1) journée de prestation freelance (8 heures) réalisée par Ludovic, au choix du gagnant : direction artistique, accompagnement à l'intelligence artificielle (méthodes, formation) ou film (conception, pré-production). Valeur commerciale indicative : ${L.prizeValue}.</p>
 <p>La journée est réalisée à distance ou dans un lieu convenu en Belgique, à une date fixée d'un commun accord <b>entre le 1er et le 31 janvier 2027</b>. Si aucune date ne peut être trouvée dans cette période du fait du gagnant, le prix est perdu. La journée bénéficie à l'agence du gagnant. Le prix n'est ni échangeable, ni remboursable, ni convertible en argent. Ne sont pas compris : les frais de tiers (licences, crédits d'outils payants, achats de médias, déplacements à l'étranger).</p>
 <p>Le gagnant peut utiliser librement pour ses propres besoins les créations réalisées pendant la journée. L'organisateur peut les présenter dans son portfolio, sauf demande contraire du gagnant.</p>
 <h5>8. Annonce et contact</h5>
-<p>Le gagnant est prévenu par e-mail dans les 10 jours qui suivent la fin du concours. Sans réponse de sa part dans les 14 jours, le prix est attribué au participant éligible suivant. Avec son accord, son prénom et son agence peuvent être mentionnés sur le site comme gagnant du mois.</p>
+<p>Le gagnant est prévenu par e-mail dans les 10 jours qui suivent la fin du concours. Sans réponse de sa part dans les 14 jours, le prix est attribué au participant éligible suivant. Avec son accord, son pseudo, son prénom et son agence peuvent être mentionnés sur le site comme gagnant du mois.</p>
 <h5>9. Données personnelles</h5>
-<p>Les données des participants sont traitées conformément à la <a href="#" data-lg="vie">politique de confidentialité</a>. L'e-mail sert uniquement à prévenir le gagnant : il n'est jamais affiché, jamais revendu et n'est utilisé pour aucun autre envoi.</p>
+<p>Les données des participants sont traitées conformément à la <a href="#" data-lg="vie">politique de confidentialité</a>. L'e-mail sert uniquement à prévenir le gagnant et, si le participant le demande, à lui envoyer un code pour retrouver son pseudo sur un autre appareil : il n'est jamais affiché, jamais revendu et n'est utilisé pour aucun autre envoi.</p>
 <h5>10. Responsabilité</h5>
 <p>L'organisateur fait de son mieux pour assurer le bon fonctionnement du jeu et du classement, mais ne garantit pas l'absence d'interruptions, de bugs ou de pertes de données liées à Internet, au navigateur ou à l'appareil du participant. Sa responsabilité ne peut être engagée qu'en cas de faute grave ou intentionnelle de sa part.</p>
 <p>Pour un motif légitime (fraude, problème technique, cas de force majeure), l'organisateur peut modifier, suspendre ou arrêter le concours. Les modifications sont publiées sur le site et ne remettent pas en cause un prix déjà attribué.</p>
@@ -2476,26 +2817,27 @@ function legalHTML(){
 <p>${ORG}. Contact pour toute question sur vos données : ${L.email}.</p>
 <h5>Quelles données ?</h5>
 <ul>
-<li><b>Le jeu seul</b> : aucune donnée personnelle n'est collectée tant que vous ne vous inscrivez pas au classement. La progression de la partie reste dans votre navigateur, le temps de la visite (voir <a href="#" data-lg="cookies">cookies</a>).</li>
-<li><b>Le classement</b> : le prénom et l'agence que vous indiquez, vos statistiques de partie (score, baffes, compétences, saltos, plus long vol, « pétages de plomb », durée de jeu), un identifiant de partie aléatoire et la date.</li>
-<li><b>L'e-mail</b> (facultatif) : uniquement si vous voulez pouvoir être désigné gagnant.</li>
+<li><b>Le jeu sans classement</b> : aucune donnée personnelle n'est collectée. La progression de la partie reste dans votre navigateur, le temps de la visite (voir <a href="#" data-lg="cookies">cookies</a>).</li>
+<li><b>Le pseudo</b> : le pseudo que vous choisissez, vos scores de partie (points, baffes, compétences, saltos), un identifiant aléatoire et les dates. Le pseudo et le meilleur score sont affichés au classement. Choisissez un pseudo qui ne permet pas de vous identifier si vous ne le souhaitez pas.</li>
+<li><b>La validation du score</b> : votre prénom, votre adresse e-mail et, si vous l'indiquez, votre agence (affichée au classement). Le prénom et l'e-mail ne sont jamais affichés.</li>
 <li><b>Données techniques</b> : comme tout site, l'hébergeur traite votre adresse IP et des informations de connexion pour afficher le site et le protéger contre les abus.</li>
 <li><b>Mesure de fréquentation</b> : nombre de visites et actions de jeu (partie lancée, compétences débloquées ou ouvertes, ouverture du classement et du contact, score et durée de la partie), avec le type d'appareil, le navigateur et le pays. Ces mesures sont anonymes : aucun cookie, rien n'est stocké dans votre navigateur, vous n'êtes pas reconnu d'une visite à l'autre, et elles ne sont jamais reliées à votre inscription au classement. Outil : PostHog, serveurs dans l'Union européenne.</li>
 </ul>
 <h5>Pourquoi et sur quelle base ?</h5>
 <ul>
-<li>Afficher votre prénom, votre agence et votre score au classement : votre consentement (art. 6.1.a du RGPD), que vous donnez en vous inscrivant et que vous pouvez retirer à tout moment.</li>
-<li>Organiser le concours, vérifier les scores et prévenir le gagnant : l'exécution du <a href="#" data-lg="reglement">règlement</a> auquel vous participez (art. 6.1.b).</li>
+<li>Afficher votre pseudo, votre score et, si vous l'indiquez, votre agence au classement : votre consentement (art. 6.1.a du RGPD), que vous donnez en choisissant un pseudo plutôt que de jouer sans classement, et que vous pouvez retirer à tout moment.</li>
+<li>Organiser le concours, vérifier les scores, prévenir le gagnant et vous envoyer, à votre demande, un code pour retrouver votre pseudo sur un autre appareil : l'exécution du <a href="#" data-lg="reglement">règlement</a> auquel vous participez (art. 6.1.b).</li>
 <li>Sécuriser le site et empêcher la triche : notre intérêt légitime (art. 6.1.f).</li>
 <li>Savoir combien de personnes jouent et ce qui les intéresse, pour améliorer le site : notre intérêt légitime (art. 6.1.f).</li>
 </ul>
 <p>Pas de prospection, pas de newsletter, pas de profilage, pas de publicité, pas de revente. Votre e-mail n'est jamais affiché.</p>
 <h5>Qui y a accès ?</h5>
 <p>Les mesures de fréquentation anonymes sont traitées par PostHog (serveurs dans l'Union européenne), qui agit comme sous-traitant.</p>
-<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Les données du classement y sont stockées dans l'Union européenne. Les fichiers du site (pages, images, sons) sont stockés chez ${L.storage}, qui peut traiter à ce titre des données techniques de connexion, mais ne reçoit aucune donnée du classement. Cloudflare et GitHub peuvent traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
+<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Les données du classement y sont stockées dans l'Union européenne. Les codes de récupération sont envoyés par le même prestataire et ne sont gardés que 5 minutes. Les fichiers du site (pages, images, sons) sont stockés chez ${L.storage}, qui peut traiter à ce titre des données techniques de connexion, mais ne reçoit aucune donnée du classement. Cloudflare et GitHub peuvent traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
 <h5>Combien de temps ?</h5>
 <ul>
-<li>Classement (prénom, agence, statistiques) : 12 mois après la fin du concours, puis suppression.</li>
+<li>Pseudos jamais validés et leurs scores : 30 jours après la fin du concours, puis suppression.</li>
+<li>Classement (pseudo, prénom, agence, scores) : 12 mois après la fin du concours, puis suppression.</li>
 <li>E-mail des participants non gagnants : supprimé 30 jours après la désignation du gagnant.</li>
 <li>Données du gagnant : jusqu'à la réalisation du prix, puis 1 an comme preuve de l'attribution.</li>
 <li>Journaux techniques de l'hébergeur : quelques jours, selon ses durées standard.</li>
@@ -2512,10 +2854,10 @@ function legalHTML(){
 <p class="lg-date">Version du ${L.updated}</p>
 <p>Ce site n'utilise <b>aucun cookie publicitaire</b> et <b>aucun traceur de réseau social</b>. Il mesure sa fréquentation de façon anonyme, <b>sans cookie</b> et sans rien stocker dans votre navigateur (voir <a href="#" data-lg="vie">confidentialité</a>). C'est pourquoi il ne vous demande pas votre accord.</p>
 <h5>Ce qui est stocké dans votre navigateur</h5>
-<p>Pendant votre visite uniquement (stockage de session, effacé à la fermeture de l'onglet), et seulement ce qui est strictement nécessaire au jeu que vous avez lancé :</p>
+<p>Seulement ce qui est strictement nécessaire au jeu que vous avez lancé :</p>
 <ul>
-<li>la progression de la partie (score, compétences débloquées, étape du tutoriel) ;</li>
-<li>si vous vous inscrivez au classement : votre identifiant de partie, votre prénom, votre agence et votre e-mail, pour mettre votre score à jour pendant la partie.</li>
+<li>pendant votre visite (stockage de session, effacé à la fermeture de l'onglet) : la progression de la partie (score, compétences débloquées, étape du tutoriel) ;</li>
+<li>si vous choisissez un pseudo (stockage local, conservé jusqu'à ce que vous l'effaciez ou au plus tard 12 mois après la fin du concours) : votre pseudo, son identifiant et une clé secrète aléatoire, pour retrouver votre pseudo et votre meilleur score quand vous revenez sur cet appareil. Aucun e-mail ni prénom n'y est gardé.</li>
 </ul>
 <p>Ce stockage strictement nécessaire à un service que vous demandez est dispensé de consentement (article 129 de la loi du 13 juin 2005 relative aux communications électroniques).</p>
 <h5>Hébergement</h5>
@@ -4047,6 +4389,7 @@ function startRage(){
 }
 function endRage(){
   if (!rage) return;
+  if (rage.nb) sk('boules', {n: rage.nb});
   if (rage && AC && rage.t < RAGE_T.desc) { transfoStop(AC.currentTime, 0.5); musResume(AC.currentTime + 0.3); }
   rage = null; AURA.visible = false; rageGlow = 0; rageFx.style.opacity = 0; rageFxEnd();
   for (const m of bodyMats) m.emissive.setHex(0xfff2dd);
@@ -4197,6 +4540,38 @@ const DEB = [];
 {
   const geo = new THREE.IcosahedronGeometry(1, 0), mat = new THREE.MeshBasicMaterial({color: 0x1d1712});
   for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(geo, mat); m.visible = false; scene.add(m); DEB.push({m, v: V(), w: V(), s: 0.03 + Math.random()*0.06, on: false}); }
+}
+// les boules noires du mode énergie : on les explose au clic ou au doigt, chacune rapporte gros (et de plus en plus dans la même transformation)
+const BOULE_MAX = 40;
+ST.boules = 0;
+{ const st = document.createElement('style'); st.textContent = '.bpop{position:fixed;left:0;top:0;z-index:12;pointer-events:none;font:400 30px/1 Anton,Impact,sans-serif;color:#ffe27a;-webkit-text-stroke:2px #131917;paint-order:stroke fill;text-shadow:3px 3px 0 #131917;white-space:nowrap;animation:bpop .75s cubic-bezier(.2,.9,.3,1) forwards}@keyframes bpop{0%{transform:translate(-50%,-50%) scale(.4) rotate(-8deg);opacity:0}18%{transform:translate(-50%,-60%) scale(1.15) rotate(3deg);opacity:1}100%{transform:translate(-50%,-160%) scale(1) rotate(0);opacity:0}}'; document.head.appendChild(st); }
+// glisser : le segment parcouru depuis le dernier mouvement tranche toutes les boules qu'il frôle (il faut un geste vif)
+const BSW = {x: 0, y: 0, t: 0};
+function bouleSwipe(px, py){
+  const now = performance.now(), x0 = BSW.x, y0 = BSW.y, dt = now - BSW.t; BSW.x = px; BSW.y = py; BSW.t = now;
+  if (!rage || dt > 150 || dt <= 0) return 0;
+  const sx = px - x0, sy = py - y0, l2 = sx*sx + sy*sy, len = Math.sqrt(l2);
+  if (len < 4 || len/dt*1000 < 450) return 0;
+  const R = innerWidth < 700 ? 40 : 32; let n = 0;
+  for (const d of DEB) {
+    if (!d.on) continue;
+    const p = d.m.position, [bx, by] = toScreen(p.x, p.y, p.z), u = clamp(((bx - x0)*sx + (by - y0)*sy)/l2, 0, 1);
+    if (Math.hypot(x0 + sx*u - bx, y0 + sy*u - by) < R && boulePop(d, bx, by)) n++;
+  }
+  return n;
+}
+function boulePop(best, px, py){
+  if (!rage || (rage.nb || 0) >= BOULE_MAX) return false;
+  const p = best.m.position.clone(); best.on = false; best.m.visible = false;
+  const rg = rings[ringI++ % rings.length]; rg.s.position.copy(p); rg.s.visible = true; rg.t = 0; rg.max = 0.45;
+  for (let k = 0; k < 10; k++) { const sp = sparks[sparkI++ % sparks.length]; sp.s.position.copy(p); sp.s.visible = true; sp.t = 0; sp.life = 0.25 + Math.random()*0.25; sp.v.set(Math.random() - 0.5, Math.random() - 0.3, Math.random() - 0.5).normalize().multiplyScalar(2.5 + Math.random()*3); sp.len = 0.08; sp.s.material.color.setHex(k % 3 ? 0xffd24a : 0x2a211a); sp.s.material.opacity = 1; }
+  rage.nb = (rage.nb || 0) + 1; ST.boules++;
+  const pts = Math.min(800, 250 + 50*(rage.nb - 1)); addPoints(pts);
+  try { tone('square', 700 + rage.nb*40, 1900, 0.09, 0.05); noise(0.14, 0.3, 2600); } catch(e) {}
+  shakeCam = Math.max(shakeCam, 0.018); hitStop = Math.max(hitStop, 0.03); MUS.hype = 14;
+  const el = document.createElement('div'); el.className = 'bpop'; el.textContent = '+' + pts + (rage.nb >= 3 ? ' ×' + rage.nb : '');
+  el.style.left = px + 'px'; el.style.top = py + 'px'; document.body.appendChild(el); setTimeout(() => el.remove(), 800);
+  return true;
 }
 // onde de choc au sol
 const SHOCK = [];
@@ -4836,7 +5211,7 @@ function hitAt(point, dir, speed, part, lvl){
     if (hitTs.length >= 9 && spamT < now && state === 'anim') { spamT = now + 1500; if (bubbleT <= 0) say(null, pick(['Trop vite. Je lis tout.', 'La rafale, je connais.'])); } }
   if (tryBlock(point, speed, part, dir)) return;
   if (acro) endAcro();
-  jstat.hits++;
+  jstat.hits++; runOnHit();
   const region = regionOf(PART_IDX[part]);
   juice(point, dir, lvl, part);
   hitsTaken++;
@@ -4970,6 +5345,7 @@ function startEvade(type, dir, quiet){
 canvas.addEventListener('pointermove', e => {
   lastPtr.x = e.clientX; lastPtr.y = e.clientY; lastPtr.mouse = e.pointerType === 'mouse'; ptrIn = true;
   if (ready && !showSk) { setNdc(e); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(lookPlane, hit)) lookPt.copy(hit); }
+  if (ready && rage && !steal) bouleSwipe(e.clientX + (vcur.on ? vcur.ox : 0), e.clientY + (vcur.on ? vcur.oy : 0));
   if (!ready || steal || knock) return;   // souris confisquée ou repoussée : elle ne frappe plus tant qu'elle n'est pas revenue
   setNdc(e); ray.setFromCamera(ndc, camera);
   const prevT = mouse.t; mouse.t = performance.now();
@@ -5341,6 +5717,8 @@ addEventListener('pointermove', () => { lastInput = performance.now(); }, {passi
 addEventListener('pointerdown', () => { lastInput = performance.now(); if (tipBub && bubbleT > 0) { if ($('bubble').textContent === PRES && performance.now() - presAt < 2500) presAt = 0; presQ = false; bubbleT = 0; tipBub = false; $('bubble').classList.remove('on'); } }, {passive:true});
 /* une image : animation (cible) → physique → rendu des os */
 function tick(fdt){
+  SIM.k += (SIM.want - SIM.k)*Math.min(1, fdt*3); if (Math.abs(SIM.want - SIM.k) < 0.01) SIM.k = SIM.want;
+  fdt *= SIM.k;
   time += fdt;
   tiltUpdate(fdt);
   frameLogic(fdt);

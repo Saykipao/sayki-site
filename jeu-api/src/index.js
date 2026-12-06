@@ -191,6 +191,24 @@ export class Classement extends DurableObject {
       // Pour refaire une remise à zéro un jour, changer cette étiquette ; sinon ce bloc ne fait plus rien.
       const RAZ = "2026-12-04-lancement";
       if ((await ctx.storage.get("raz")) !== RAZ) { this.sql.exec("DELETE FROM scores"); this.sql.exec("DELETE FROM limites"); await ctx.storage.put("raz", RAZ); }
+      // passage au classement v2 (6 déc. 2026), une seule fois : les joueurs inscrits avec un e-mail dans l'ancien classement
+      // deviennent des joueurs validés, avec leur score, leur prénom comme pseudo (ils le retrouvent sur leur appareil par code e-mail)
+      const MIG = "2026-12-06-v2";
+      if ((await ctx.storage.get("migration-v2")) !== MIG) {
+        const vus = new Set(), maintenant = Date.now();
+        for (const r of this.sql.exec("SELECT * FROM scores WHERE email IS NOT NULL ORDER BY points DESC, updated_at ASC").toArray()) {
+          const email = String(r.email).trim().toLowerCase();
+          if (vus.has(email) || this.sql.exec("SELECT 1 FROM joueurs WHERE email = ?", email).toArray().length) continue;
+          vus.add(email);
+          let base = propre(r.name, 20).replace(/[^\p{L}\p{N} ._'-]/gu, "").trim(); if (base.length < 3) base = (base + " DA").trim().slice(0, 20);
+          let pseudo = base, k = 2;
+          while (!PSEUDO_OK.test(pseudo) || this.sql.exec("SELECT 1 FROM joueurs WHERE pnorm = ?", normePseudo(pseudo)).toArray().length) pseudo = (base.slice(0, 16) + " " + k++).trim();
+          this.sql.exec(`INSERT INTO joueurs (pid, pseudo, pnorm, prenom, agency, email, best, best_hits, best_skills, best_saltos, best_at, parties, ip_hash, hidden, excluded, winner, winner_at, valide_at, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?)`, alea(8), pseudo, normePseudo(pseudo), propre(r.name, 30), r.agency || null, email,
+            r.points, r.hits, r.skills, r.saltos, r.updated_at, r.ip_hash, r.hidden, r.excluded, r.winner, r.winner_at, r.created_at, r.created_at, maintenant);
+        }
+        await ctx.storage.put("migration-v2", MIG);
+      }
     });
   }
   async hashIp(ip) {
