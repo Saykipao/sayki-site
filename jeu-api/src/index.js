@@ -11,8 +11,7 @@
 //   POST /v2/score   {token, partie, points, hits, skills, saltos, boules?, fin?} → {best, record}
 //   POST /v2/valider {token, prenom, email, agency?} → {valide:true}  (409 {error:"email-pris"})
 //   POST /v2/code    {email}                       → {ok:true}   (toujours la même réponse : on ne dit pas si l'e-mail existe)
-//   POST /v2/recuperer {email, code, token?}       → {token, ...profil}  (400 {error:"code"|"code-expire"}) ; le joueur de cet appareil
-//        (non validé) est fusionné : seul le meilleur score est gardé
+//   POST /v2/recuperer {email, code}              → {token, ...profil}  (400 {error:"code"|"code-expire"})
 // Jamais renvoyés : token (secret de l'appareil), e-mail, prénom des autres joueurs, adresse IP.
 import { DurableObject } from "cloudflare:workers";
 
@@ -348,17 +347,9 @@ export class Classement extends DurableObject {
       if (c.exp < maintenant || c.essais >= 5) { this.sql.exec("DELETE FROM codes WHERE pid = ?", j.pid); return { status: 400, corps: { error: "code-expire" } }; }
       if (c.ch !== (await sha(j.pid + ":" + code))) { this.sql.exec("UPDATE codes SET essais = essais + 1 WHERE pid = ?", j.pid); return { status: 400, corps: { error: "code" } }; }
       this.sql.exec("DELETE FROM codes WHERE pid = ?", j.pid);
-      // le joueur provisoire de cet appareil (jamais validé) rejoint le pseudo retrouvé : on garde le meilleur score des deux
-      let moi = this.sql.exec("SELECT * FROM joueurs WHERE pid = ?", j.pid).one();
-      const avant = d.token ? await this.session(d.token) : null;
-      if (avant && avant.pid !== j.pid && !avant.email) {
-        if (avant.best > moi.best) this.sql.exec("UPDATE joueurs SET best = ?, best_hits = ?, best_skills = ?, best_saltos = ?, best_at = ? WHERE pid = ?", avant.best, avant.best_hits, avant.best_skills, avant.best_saltos, avant.best_at, j.pid);
-        this.sql.exec("UPDATE joueurs SET parties = parties + ? WHERE pid = ?", avant.parties || 0, j.pid);
-        this.sql.exec("UPDATE parties SET pid = ? WHERE pid = ?", j.pid, avant.pid);
-        this.sql.exec("DELETE FROM sessions WHERE pid = ?", avant.pid);
-        this.sql.exec("DELETE FROM joueurs WHERE pid = ?", avant.pid);
-        moi = this.sql.exec("SELECT * FROM joueurs WHERE pid = ?", j.pid).one();
-      }
+      // pas de fusion avec le joueur provisoire de cet appareil : sur un ordinateur partagé, on ne doit jamais pouvoir
+      // reprendre le score non validé de quelqu'un d'autre (ce joueur provisoire est effacé avec les autres non validés)
+      const moi = this.sql.exec("SELECT * FROM joueurs WHERE pid = ?", j.pid).one();
       const token = alea(32);
       this.sql.exec("INSERT INTO sessions (th, pid, created_at, used_at) VALUES (?, ?, ?, ?)", await sha(token), j.pid, maintenant, maintenant);
       this.sql.exec("UPDATE joueurs SET updated_at = ? WHERE pid = ?", maintenant, j.pid);

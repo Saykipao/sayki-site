@@ -57,6 +57,9 @@ body.paper .top h1,body.paper .top p{color:#121216;text-shadow:0 0 14px rgba(255
 #hud .sc{display:flex;align-items:baseline;gap:8px;padding:8px 16px 7px;background:linear-gradient(#fff 0 56%,transparent 56%),var(--dots),#fff;border:3px solid var(--k);box-shadow:5px 5px 0 var(--k)}
 #hud .sc b{font:400 clamp(34px,4.4vw,52px)/.9 Anton,Impact,sans-serif;color:var(--k);font-variant-numeric:tabular-nums;letter-spacing:.01em;display:inline-block}
 #hud .sc b.bump{animation:bump .3s steps(3)}
+#hud .sc{position:relative}
+#hud.fige .sc b{color:#55524c}
+#hud.fige .sc::after{content:'Chrono terminé';position:absolute;right:-10px;top:-12px;background:#ff3b30;color:#fff;border:2px solid var(--k);padding:3px 7px 2px;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(4deg)}
 #hud .sc span{font:800 13px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;color:var(--k)}
 #hud .rank{display:inline-block;margin:8px 0 0 10px;padding:5px 10px 4px;background:var(--k);color:#fff;font:400 15px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;transform:rotate(-2deg)}
 #hud .rank.up{animation:rankUp .5s steps(4)}
@@ -1972,7 +1975,9 @@ function updateRank(force){
   if (i !== rankI || force) { const up = rankI >= 0; rankI = i; $('rank').textContent = name; if (up) { $('rank').classList.remove('up'); void $('rank').offsetWidth; $('rank').classList.add('up'); } }
 }
 let shownScore = score;
-function addPoints(n){ if (n <= 0) return; score += Math.round(n); saveGame(); updateRank(); const b = $('score'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+// après les 90 s (fenêtre de fin, jeu libre) : le score du chrono reste affiché, figé ; il repart de 0 au chrono suivant
+var SCORE_FIGE = false;
+function addPoints(n){ if (n <= 0 || SCORE_FIGE) return; score += Math.round(n); saveGame(); updateRank(); const b = $('score'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
 function hudTick(dt){
   if (shownScore !== score) { shownScore += Math.max(1, Math.ceil((score - shownScore)*Math.min(1, dt*8))); if (shownScore > score) shownScore = score; $('score').textContent = shownScore.toLocaleString('fr-FR'); }
   if (cardT > 0) { cardT -= dt; if (cardT <= 0) { $('card').classList.remove('on'); $('card').classList.add('off'); } }
@@ -2486,7 +2491,7 @@ async function recCheck(){
   if (code.length !== 6) { recMsg('Le code fait 6 chiffres.', true); return; }
   REC.busy = true; $('recOk').disabled = true; recMsg('Vérification…');
   try {
-    const r = await v2('recuperer', {email: REC.email, code, token: ME.token || undefined});
+    const r = await v2('recuperer', {email: REC.email, code});
     meSet(r); ME.off = false; ME.prenom = r.prenom || ''; ME.agency = r.agency || '';
     try { sfx.tada(); } catch(e) {}
     sk('recuperation_ok');
@@ -2501,7 +2506,7 @@ function recDone(){
   const bravo = `C'est bien toi, ${ME.prenom || ME.pseudo} !` + (ME.best ? ` Ton record : ${fmt(ME.best)} Briefing Power XP${ME.rang ? ' (' + pos(ME.rang) + ')' : ''}.` : '');
   $('inRec').hidden = true;
   if (!introDone) { $('intro').classList.remove('solo'); $('inPseudo').value = ME.pseudo; const m = $('inMsg'); m.classList.remove('err'); m.textContent = bravo; }
-  if (!$('fin').hidden) { $('fin').classList.add('ok'); $('finForm').hidden = true; $('finTag').textContent = 'Pseudo retrouvé'; $('finLine').textContent = bravo + ' Tes prochains chronos s\'enregistrent tout seuls.'; }
+  if (!$('fin').hidden) { $('fin').classList.add('ok'); $('finForm').hidden = true; $('finTag').textContent = 'Pseudo retrouvé'; $('finLine').textContent = bravo + ' Ce chrono-ci était joué sous un autre pseudo, il ne compte pas. Les prochains s\'enregistrent tout seuls.'; }
   if (LB.open) { try { lbRenderMine(); lbRenderList(); } catch(e) {} }
   if (introDone && $('fin').hidden) say(null, bravo);
 }
@@ -2582,6 +2587,7 @@ setInterval(() => {
   runHud();
 }, 100);
 function runEnd(){
+  SCORE_FIGE = true; $('hud').classList.add('fige');
   RUN.st = 'done'; const st = runStats(); RUN.final = st.points; RUN.fh = st.hits; RUN.fs = st.skills; RUN.fsa = st.saltos; RUN.fb = st.boules;
   sk('chrono_fin', {score: RUN.final, competences: st.skills, baffes: st.hits, pseudo: !!ME.token && !ME.off});
   try { tone('sawtooth', 520, 130, 0.5, 0.06); } catch(e) {}
@@ -2628,6 +2634,7 @@ function runRestart(){
   finClose(); runReady();
 }
 function runReady(){
+  SCORE_FIGE = false; $('hud').classList.remove('fige');
   RUN.st = 'ready'; RUN.ask = 0; score = 0; rankI = -1; updateRank(); $('score').textContent = '0'; runHud();
   setTimeout(() => say(null, pk(['Première baffe, top départ.', 'Prêt ? La première baffe lance le chrono.', 'Nouveau chrono. Vas-y quand tu veux.'])), 500);
 }
