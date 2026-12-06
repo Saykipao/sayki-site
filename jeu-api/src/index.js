@@ -353,9 +353,9 @@ export class Classement extends DurableObject {
     if (action === "moi") return { status: 200, corps: this.profil(j) };
 
     if (action === "partie") {
-      // une partie toutes les 20 s au plus par joueur (un chrono dure 90 s)
+      // une partie toutes les 5 s au plus par joueur (on peut relancer un chrono à tout moment, le décompte dure 2,4 s)
       const der = this.sql.exec("SELECT MAX(started_at) AS t FROM parties WHERE pid = ?", j.pid).one().t || 0;
-      if (maintenant - der < 20000) return { status: 429, corps: { error: "trop tôt" } };
+      if (maintenant - der < 5000) return { status: 429, corps: { error: "trop tôt" } };
       const id = alea(24);
       this.sql.exec("INSERT INTO parties (id, pid, started_at) VALUES (?, ?, ?)", id, j.pid, maintenant);
       this.sql.exec("UPDATE joueurs SET parties = parties + 1, updated_at = ? WHERE pid = ?", maintenant, j.pid);

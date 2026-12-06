@@ -610,10 +610,13 @@ body #lbInv button.x{width:32px;font-size:16px}
 #recMsg{display:block;margin:10px 0 0;font:600 13px/1.4 Inter,sans-serif;color:#55524c}
 #recMsg:empty{display:none}
 #recMsg.err{color:#b3261e}
-#hud .chr{cursor:default;border:2.5px solid var(--k);background:#fff;color:var(--k);box-shadow:3px 3px 0 var(--k);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;padding:6px 10px 4px;transform:skewX(-7deg);font-variant-numeric:tabular-nums;margin-left:8px}
+#hud .chr{pointer-events:auto;cursor:default;border:2.5px solid var(--k);background:#fff;color:var(--k);box-shadow:3px 3px 0 var(--k);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;padding:6px 10px 4px;transform:skewX(-7deg);font-variant-numeric:tabular-nums;margin-left:8px}
 #hud .chr.on{background:#0aef8d}
 #hud .chr.hot{background:#ff3b30;color:#fff;animation:chrHot .5s steps(2) infinite}
 #hud .chr.free{cursor:pointer;background:#ffd23a;font-size:14px}
+#hud .chr.on,#hud .chr.hot{cursor:pointer}
+#hud .chr i{font-style:normal;margin-left:6px;opacity:.75}
+#hud .chr.ask{cursor:pointer;background:#ffd23a;color:var(--k);animation:chrHot .4s steps(2) infinite}
 #hud .chr[hidden]{display:none}
 @keyframes chrHot{50%{transform:skewX(-7deg) scale(1.08)}}
 #cdown{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 17vh);z-index:9;transform:translateX(-50%);pointer-events:none;font:400 92px/1 Anton,Impact,sans-serif;color:var(--k);text-transform:uppercase;background:#fff;border:4px solid var(--k);box-shadow:7px 7px 0 var(--k);padding:12px 26px 4px;transform-origin:50% 50%}
@@ -2541,9 +2544,10 @@ const SIM = {k: 1, want: 1};   // vitesse du jeu (ralenti pendant la fenêtre de
 const mmss = s => Math.floor(s/60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 function runHud(){
   const c = $('hudch'); if (!c) return;
-  c.classList.remove('on', 'hot', 'free');
-  if (RUN.st === 'ready' || RUN.st === 'cd') { c.textContent = (MOB() ? '' : 'Chrono ') + mmss(CHRONO_S); c.title = 'Le chrono part à ta première baffe'; }
-  else if (RUN.st === 'on') { const r = Math.max(0, CHRONO_S - (performance.now() - RUN.t0)/1000); c.textContent = mmss(Math.ceil(r)); c.classList.add(r <= 10 ? 'hot' : 'on'); }
+  c.classList.remove('on', 'hot', 'free', 'ask');
+  if ((RUN.st === 'on' || RUN.st === 'cd') && performance.now() - (RUN.ask || 0) < 2600) { c.textContent = '↻ Recommencer ?'; c.classList.add('ask'); c.title = 'Touche encore pour relancer un chrono de 90 secondes'; }
+  else if (RUN.st === 'ready' || RUN.st === 'cd') { c.textContent = (MOB() ? '' : 'Chrono ') + mmss(CHRONO_S); c.title = 'Le chrono part à ta première baffe'; }
+  else if (RUN.st === 'on') { const r = Math.max(0, CHRONO_S - (performance.now() - RUN.t0)/1000); c.textContent = mmss(Math.ceil(r)); const i = document.createElement('i'); i.textContent = '↻'; c.append(i); c.classList.add(r <= 10 ? 'hot' : 'on'); c.title = 'Recommencer le chrono'; }
   else if (RUN.st === 'free') { c.textContent = '↻ Chrono'; c.classList.add('free'); c.title = 'Relancer un chrono de 90 secondes'; }
   else { c.textContent = '0:00'; }
 }
@@ -2616,14 +2620,29 @@ function finClose(){
   f.hidden = true; $('finBack').hidden = true; document.body.classList.remove('dark'); bgTint.set(0xffffff); SIM.want = 1; try { musSlow(false); } catch(e) {}
   if (RUN.finale) { RUN.finale = false; setTimeout(() => window.openFinale && window.openFinale(), 600); }
 }
+// relancer un chrono à tout moment, sans recharger la page (pendant un chrono : il faut toucher deux fois)
+function runRestart(){
+  if (RUN.st === 'on' && RUN.partie) runSync(false).catch(() => {});   // le chrono abandonné compte s'il était meilleur
+  if (RUN.finale) { RUN.finale = false; setTimeout(() => window.openFinale && window.openFinale(), 1200); }
+  RUN.partie = null; RUN.ask = 0; $('cdown').hidden = true;
+  sk('chrono_relance', {etat: RUN.st}); try { tone('square', 990, 495, 0.12, 0.05); } catch(e) {}
+  finClose(); runReady();
+}
 function runReady(){
-  RUN.st = 'ready'; score = 0; rankI = -1; updateRank(); $('score').textContent = '0'; runHud();
+  RUN.st = 'ready'; RUN.ask = 0; score = 0; rankI = -1; updateRank(); $('score').textContent = '0'; runHud();
   setTimeout(() => say(null, pk(['Première baffe, top départ.', 'Prêt ? La première baffe lance le chrono.', 'Nouveau chrono. Vas-y quand tu veux.'])), 500);
 }
 {
   $('finReplay').addEventListener('click', e => { e.stopPropagation(); sk('rejouer'); finClose(); runReady(); });
   $('finFree').addEventListener('click', e => { e.stopPropagation(); finClose(); RUN.st = 'free'; runHud(); });
-  $('hudch').addEventListener('click', e => { e.stopPropagation(); if (RUN.st === 'free') { sk('rejouer'); runReady(); } });
+  $('hudch').addEventListener('click', e => {
+    e.stopPropagation();
+    if (RUN.st === 'free') { sk('rejouer'); runReady(); return; }
+    if (RUN.st === 'on' || RUN.st === 'cd') {
+      if (performance.now() - (RUN.ask || 0) < 2600) runRestart();
+      else { RUN.ask = performance.now(); try { tone('square', 660, 660, 0.05, 0.035); } catch(e) {} runHud(); }
+    }
+  });
   $('finForm').addEventListener('submit', async e => {
     e.preventDefault(); if (LB.busy) return;
     const note = $('finNote'); note.classList.remove('err');
