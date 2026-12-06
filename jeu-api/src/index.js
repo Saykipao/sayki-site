@@ -2,6 +2,15 @@
 //   GET  /scores?sort=points&limit=10 → {rows:[{pid,name,agency,points,hits,skills,saltos,flight,transfos}], totals:{players,hits,saltos,transfos}}
 //   POST /scores {id?, name, agency, email?, dur, points, hits, skills, saltos, flight, transfos} → {id, pid}
 // Jamais renvoyés : id (secret de la partie), email, dur, adresse IP.
+//
+// Version 2 (pseudo + chrono de 90 s), routes /v2/… ; ?b=test pour la base de test séparée :
+//   GET  /v2/classement → {rows:[{pid, pseudo, agency, points, valide}], totals:{players}}
+//   POST /v2/joueur  {pseudo, token?}            → {token, pid, pseudo, valide, agency, best}  (409 {error:"pris"} / 400 {error:"pseudo"|"grossier"})
+//   POST /v2/moi     {token}                      → {pid, pseudo, valide, prenom, agency, best, rang}
+//   POST /v2/partie  {token}                      → {partie}   (top départ du chrono, l'heure du serveur fait foi)
+//   POST /v2/score   {token, partie, points, hits, skills, saltos, fin?} → {best, record}
+//   POST /v2/valider {token, prenom, email, agency?} → {valide:true}  (409 {error:"email-pris"})
+// Jamais renvoyés : token (secret de l'appareil), e-mail, prénom des autres joueurs, adresse IP.
 import { DurableObject } from "cloudflare:workers";
 
 const ORIGINES = ["https://sayki.studio", "https://www.sayki.studio"];
@@ -10,6 +19,8 @@ const TRIS = ["points", "hits", "skills", "saltos", "flight", "transfos"];
 const DEBUT_CONCOURS = Date.parse("2026-11-30T23:00:00Z");    // 1er décembre 2026, 00:00 à Bruxelles
 const FIN_CONCOURS = Date.parse("2026-12-31T23:00:00Z");      // 1er janvier 2027, 00:00 à Bruxelles
 const JOUR = 86400000;
+const CHRONO = 90;                 // durée d'une partie notée, en secondes
+const GRACE = 25;                  // délai accordé au dernier envoi après la fin du chrono (réseau lent)
 // mots refusés au classement (FR / NL / EN) : la ligne est enregistrée mais masquée
 const INTERDITS = ["connard", "connasse", "salope", "pute", "putain", "encule", "enculé", "nique", "niquer", "pd", "tapette", "bite", "couille", "merde", "batard", "bâtard", "negre", "nègre", "bougnoule", "youpin", "nazi", "hitler",
   "kut", "klootzak", "hoer", "lul", "kanker", "tering", "flikker", "neuken",
@@ -21,6 +32,10 @@ const grossier = (s) => { const mots = sansAccent(s).split(/[^a-z0-9]+/); return
 const b64url = (octets) => btoa(String.fromCharCode(...octets)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const alea = (n) => b64url(crypto.getRandomValues(new Uint8Array(n)));
 const entier = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : null);
+// pseudo comparé sans majuscules, accents, espaces ni chiffres déguisés (Ludo = LUDO = Lud0 = l.u.d.o)
+const normePseudo = (s) => sansAccent(s).replace(/[0134578@$]/g, (c) => ({ "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s" })[c]).replace(/[^a-z0-9]/g, "");
+const PSEUDO_OK = /^[\p{L}\p{N} ._'-]{3,20}$/u;
+async function sha(t) { return b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))); }
 
 function entetes(req) {
   const o = req.headers.get("Origin") || "";
@@ -33,10 +48,11 @@ function entetes(req) {
   }
   return h;
 }
-function objet(env) {
+function objet(env, base) {
   let ns = env.CLASSEMENT;
   try { ns = env.CLASSEMENT.jurisdiction("eu"); } catch (e) {}   // données gardées dans l'Union européenne (indisponible en test local)
-  return ns.get(ns.idFromName("mur-des-clients"));
+  // base de test : même service, données complètement séparées (page sayki.studio/secoue-ton-da/test.html)
+  return ns.get(ns.idFromName(base === "test" ? "mur-des-clients-test" : "mur-des-clients"));
 }
 
 export default {
@@ -63,6 +79,22 @@ export default {
         const r = await objet(env).envoyer(d, req.headers.get("CF-Connecting-IP") || "?");
         return rep(r.corps, r.status);
       }
+      if (chemin.startsWith("/v2/")) {
+        const base = url.searchParams.get("b") === "test" ? "test" : "prod";
+        if (chemin === "/v2/classement" && req.method === "GET")
+          return rep(await objet(env, base).classement(), 200, { "Cache-Control": "public, max-age=10" });
+        if (req.method !== "POST") return rep({ error: "méthode" }, 405);
+        const o = req.headers.get("Origin") || "";
+        if (!ORIGINES.includes(o) && !LOCAL.test(o)) return rep({ error: "origine" }, 403);
+        const texte = await req.text();
+        if (texte.length > 2048) return rep({ error: "trop long" }, 413);
+        let d; try { d = JSON.parse(texte); } catch (e) { return rep({ error: "format" }, 400); }
+        if (!d || typeof d !== "object" || Array.isArray(d)) return rep({ error: "format" }, 400);
+        const action = chemin.slice(4);
+        if (!["joueur", "moi", "partie", "score", "valider"].includes(action)) return rep({ error: "inconnu" }, 404);
+        const r = await objet(env, base).v2(action, d, req.headers.get("CF-Connecting-IP") || "?");
+        return rep(r.corps, r.status);
+      }
       if (chemin === "/admin" && req.method === "POST") {
         // gestion réservée à Ludovic : inactive tant que le secret ADMIN_TOKEN n'est pas défini chez Cloudflare
         const jeton = env.ADMIN_TOKEN || "";
@@ -73,14 +105,14 @@ export default {
         // au plus 10 essais par minute et par adresse, pour décourager la recherche du mot de passe
         if (!(await objet(env).essaiAdmin(req.headers.get("CF-Connecting-IP") || "?"))) return rep({ error: "trop d'essais" }, 429);
         if (!ok || diff !== 0) return rep({ error: "refusé" }, 403);
-        return rep(await objet(env).admin(d));
+        return rep(await objet(env, d.base === "test" ? "test" : "prod").admin(d));
       }
       return rep({ error: "inconnu" }, 404);
     } catch (e) {
       return rep({ error: "erreur" }, 500);
     }
   },
-  async scheduled(ctrl, env, ctx) { ctx.waitUntil(objet(env).purger()); },
+  async scheduled(ctrl, env, ctx) { ctx.waitUntil(objet(env).purger()); ctx.waitUntil(objet(env, "test").purger()); },
 };
 
 export class Classement extends DurableObject {
@@ -112,6 +144,27 @@ export class Classement extends DurableObject {
       last_post INTEGER NOT NULL DEFAULT 0)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS idx_scores_points ON scores (hidden, points DESC, skills DESC, saltos DESC)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, minute INTEGER NOT NULL)`);
+    // --- version 2 : un joueur (pseudo) a plusieurs parties de 90 s ; le classement garde sa meilleure ---
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS joueurs (
+      pid TEXT PRIMARY KEY,           -- identifiant public
+      pseudo TEXT NOT NULL,
+      pnorm TEXT UNIQUE NOT NULL,     -- pseudo normalisé (unicité)
+      prenom TEXT,                    -- privé, rempli à la validation
+      agency TEXT,                    -- facultatif, affiché
+      email TEXT,                     -- privé, rempli à la validation ; jamais renvoyé
+      best INTEGER NOT NULL DEFAULT 0,
+      best_hits INTEGER NOT NULL DEFAULT 0, best_skills INTEGER NOT NULL DEFAULT 0, best_saltos INTEGER NOT NULL DEFAULT 0,
+      best_at INTEGER, parties INTEGER NOT NULL DEFAULT 0,
+      ip_hash TEXT, hidden INTEGER NOT NULL DEFAULT 0, excluded INTEGER NOT NULL DEFAULT 0,
+      winner INTEGER NOT NULL DEFAULT 0, winner_at INTEGER, valide_at INTEGER,
+      created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)`);
+    this.sql.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_joueurs_email ON joueurs (email) WHERE email IS NOT NULL`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS idx_joueurs_best ON joueurs (hidden, best DESC, best_at ASC)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS sessions (th TEXT PRIMARY KEY, pid TEXT NOT NULL, created_at INTEGER NOT NULL, used_at INTEGER NOT NULL)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS parties (
+      id TEXT PRIMARY KEY, pid TEXT NOT NULL, started_at INTEGER NOT NULL,
+      points INTEGER NOT NULL DEFAULT 0, hits INTEGER NOT NULL DEFAULT 0, skills INTEGER NOT NULL DEFAULT 0, saltos INTEGER NOT NULL DEFAULT 0,
+      last_post INTEGER NOT NULL DEFAULT 0, fin INTEGER NOT NULL DEFAULT 0)`);
     ctx.blockConcurrencyWhile(async () => {
       this.sel = await ctx.storage.get("sel-ip");
       if (!this.sel) { this.sel = alea(24); await ctx.storage.put("sel-ip", this.sel); }
@@ -126,12 +179,12 @@ export class Classement extends DurableObject {
     return b64url(new Uint8Array(h).slice(0, 12));
   }
   // au plus 30 envois par minute et par adresse
-  limite(ipHash, max) {
-    const minute = Math.floor(Date.now() / 60000);
+  limite(ipHash, max, fenetre = 60000) {
+    const minute = Math.floor(Date.now() / fenetre);
     const l = this.sql.exec("SELECT n, minute FROM limites WHERE cle = ?", ipHash).toArray()[0];
     const n = l && l.minute === minute ? l.n + 1 : 1;
     this.sql.exec("INSERT INTO limites (cle, n, minute) VALUES (?, ?, ?) ON CONFLICT(cle) DO UPDATE SET n = excluded.n, minute = excluded.minute", ipHash, n, minute);
-    if (Math.random() < 0.02) this.sql.exec("DELETE FROM limites WHERE minute < ?", minute - 2);
+    if (Math.random() < 0.02 && fenetre === 60000) this.sql.exec("DELETE FROM limites WHERE minute < ? AND cle NOT LIKE 'h:%'", minute - 2);
     return n <= max;
   }
 
@@ -185,6 +238,103 @@ export class Classement extends DurableObject {
     return rep;
   }
 
+  // ================= version 2 =================
+  classement() {
+    const rows = this.sql.exec(`SELECT pid, pseudo, agency, best AS points, (email IS NOT NULL) AS valide FROM joueurs
+      WHERE hidden = 0 AND best > 0 ORDER BY best DESC, best_at ASC LIMIT 10`).toArray().map((r) => ({ ...r, valide: !!r.valide, agency: r.agency || "" }));
+    const t = this.sql.exec("SELECT COUNT(*) AS players FROM joueurs WHERE hidden = 0 AND best > 0").one();
+    return { rows, totals: { players: t.players } };
+  }
+  async session(token) {
+    const t = String(token || "");
+    if (t.length < 20 || t.length > 80) return null;
+    const s = this.sql.exec("SELECT pid FROM sessions WHERE th = ?", await sha(t)).toArray()[0];
+    if (!s) return null;
+    return this.sql.exec("SELECT * FROM joueurs WHERE pid = ?", s.pid).toArray()[0] || null;
+  }
+  profil(j) {
+    const rang = j.best > 0 && !j.hidden ? 1 + this.sql.exec("SELECT COUNT(*) AS n FROM joueurs WHERE hidden = 0 AND (best > ? OR (best = ? AND best_at < ?))", j.best, j.best, j.best_at || 0).one().n : 0;
+    return { pid: j.pid, pseudo: j.pseudo, valide: !!j.email, prenom: j.prenom || "", agency: j.agency || "", best: j.best, rang };
+  }
+  async v2(action, d, ip) {
+    const ipHash = await this.hashIp(ip), maintenant = Date.now();
+    if (!this.limite("v2:" + ipHash, 60)) return { status: 429, corps: { error: "trop de requêtes" } };
+
+    if (action === "joueur") {
+      const pseudo = propre(d.pseudo, 20), pnorm = normePseudo(pseudo);
+      if (!PSEUDO_OK.test(pseudo) || pnorm.length < 3) return { status: 400, corps: { error: "pseudo" } };
+      if (grossier(pseudo) || INTERDITS.some((m) => pnorm.includes(normePseudo(m)) && normePseudo(m).length >= 4)) return { status: 400, corps: { error: "grossier" } };
+      const moi = d.token ? await this.session(d.token) : null;
+      const autre = this.sql.exec("SELECT pid, email FROM joueurs WHERE pnorm = ?", pnorm).toArray()[0];
+      if (autre && (!moi || autre.pid !== moi.pid)) return { status: 409, corps: { error: "pris", valide: !!autre.email } };
+      if (moi) {
+        // même appareil : on garde le joueur (et ses scores), on change seulement le pseudo
+        this.sql.exec("UPDATE joueurs SET pseudo = ?, pnorm = ?, updated_at = ? WHERE pid = ?", pseudo, pnorm, maintenant, moi.pid);
+        return { status: 200, corps: { token: String(d.token), ...this.profil({ ...moi, pseudo }) } };
+      }
+      // au plus 12 nouveaux pseudos par heure et par adresse (contre ceux qui réservent des pseudos en masse)
+      if (!this.limite("h:j:" + ipHash, 12, 3600000)) return { status: 429, corps: { error: "trop de pseudos" } };
+      const pid = alea(8), token = alea(32);
+      this.sql.exec(`INSERT INTO joueurs (pid, pseudo, pnorm, ip_hash, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`, pid, pseudo, pnorm, ipHash, maintenant, maintenant);
+      this.sql.exec("INSERT INTO sessions (th, pid, created_at, used_at) VALUES (?, ?, ?, ?)", await sha(token), pid, maintenant, maintenant);
+      return { status: 200, corps: { token, ...this.profil({ pid, pseudo, best: 0, hidden: 0 }) } };
+    }
+
+    const j = await this.session(d.token);
+    if (!j) return { status: 401, corps: { error: "session" } };
+
+    if (action === "moi") return { status: 200, corps: this.profil(j) };
+
+    if (action === "partie") {
+      // une partie toutes les 20 s au plus par joueur (un chrono dure 90 s)
+      const der = this.sql.exec("SELECT MAX(started_at) AS t FROM parties WHERE pid = ?", j.pid).one().t || 0;
+      if (maintenant - der < 20000) return { status: 429, corps: { error: "trop tôt" } };
+      const id = alea(24);
+      this.sql.exec("INSERT INTO parties (id, pid, started_at) VALUES (?, ?, ?)", id, j.pid, maintenant);
+      this.sql.exec("UPDATE joueurs SET parties = parties + 1, updated_at = ? WHERE pid = ?", maintenant, j.pid);
+      if (Math.random() < 0.05) this.sql.exec("DELETE FROM parties WHERE started_at < ? AND fin = 1", maintenant - 2 * JOUR);
+      return { status: 200, corps: { partie: id } };
+    }
+
+    if (action === "score") {
+      const p = this.sql.exec("SELECT * FROM parties WHERE id = ? AND pid = ?", String(d.partie || "").slice(0, 60), j.pid).toArray()[0];
+      if (!p) return { status: 404, corps: { error: "partie inconnue" } };
+      const ok = { status: 200, corps: { best: j.best, record: false } };
+      if (p.fin) return ok;
+      const ecoule = (maintenant - p.started_at) / 1000;
+      if (ecoule > CHRONO + GRACE) { this.sql.exec("UPDATE parties SET fin = 1 WHERE id = ?", p.id); return ok; }   // trop tard : la partie est close telle quelle
+      const fin = !!d.fin;
+      if (!fin && maintenant - p.last_post < 4000) return ok;
+      const points = entier(d.points), hits = entier(d.hits), skills = entier(d.skills), saltos = entier(d.saltos);
+      if ([points, hits, skills, saltos].includes(null) || skills > 14) return { status: 400, corps: { error: "nombres" } };
+      // vraisemblance : le score d'une partie ne peut pas dépasser ce qu'on peut faire dans le temps réellement écoulé (serveur)
+      const t = Math.min(CHRONO, ecoule + 3);
+      if (points > 1000 * skills + (skills === 14 ? 50000 : 0) + 160 * t + 3000 || hits > 12 * t + 20 || saltos > t)
+        return { status: 400, corps: { error: "score invraisemblable" } };
+      if (points < p.points || hits < p.hits || skills < p.skills || saltos < p.saltos) return ok;   // rien ne diminue dans une partie
+      this.sql.exec("UPDATE parties SET points = ?, hits = ?, skills = ?, saltos = ?, last_post = ?, fin = ? WHERE id = ?", points, hits, skills, saltos, maintenant, fin ? 1 : 0, p.id);
+      let record = false;
+      if (points > j.best) {
+        record = true;
+        this.sql.exec("UPDATE joueurs SET best = ?, best_hits = ?, best_skills = ?, best_saltos = ?, best_at = ?, updated_at = ? WHERE pid = ?", points, hits, skills, saltos, maintenant, maintenant, j.pid);
+      }
+      return { status: 200, corps: { best: Math.max(points, j.best), record } };
+    }
+
+    if (action === "valider") {
+      const prenom = propre(d.prenom, 30), agency = propre(d.agency, 32);
+      const email = String(d.email || "").trim().toLowerCase();
+      if (prenom.length < 1) return { status: 400, corps: { error: "prénom" } };
+      if (email.length > 80 || !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(email)) return { status: 400, corps: { error: "e-mail" } };
+      if (agency && grossier(agency)) return { status: 400, corps: { error: "grossier" } };
+      const autre = this.sql.exec("SELECT pid FROM joueurs WHERE email = ?", email).toArray()[0];
+      if (autre && autre.pid !== j.pid) return { status: 409, corps: { error: "email-pris" } };
+      this.sql.exec("UPDATE joueurs SET prenom = ?, email = ?, agency = ?, valide_at = COALESCE(valide_at, ?), updated_at = ? WHERE pid = ?", prenom, email, agency || null, maintenant, maintenant, j.pid);
+      return { status: 200, corps: { valide: true, ...this.profil({ ...j, email, prenom, agency }) } };
+    }
+    return { status: 404, corps: { error: "inconnu" } };
+  }
+
   // Durées de conservation (politique de confidentialité) :
   //  - e-mails des non-gagnants : effacés 30 jours après la désignation du gagnant (au plus tard 90 jours après la fin du concours) ;
   //  - lignes du classement : supprimées 12 mois après la fin du concours ;
@@ -196,11 +346,34 @@ export class Classement extends DurableObject {
       emails = this.sql.exec("UPDATE scores SET email = NULL WHERE winner = 0 AND email IS NOT NULL").rowsWritten;
     if (maintenant > FIN_CONCOURS + 365 * JOUR) lignes += this.sql.exec("DELETE FROM scores WHERE winner = 0").rowsWritten;
     if (maintenant > FIN_CONCOURS + 730 * JOUR) lignes += this.sql.exec("DELETE FROM scores").rowsWritten;
+    // version 2 : mêmes règles pour les joueurs ; les pseudos jamais validés sont effacés 30 jours après la fin du concours
+    const g2 = this.sql.exec("SELECT MAX(winner_at) AS t FROM joueurs WHERE winner = 1").one().t;
+    if ((g2 && maintenant > g2 + 30 * JOUR) || maintenant > FIN_CONCOURS + 90 * JOUR)
+      emails += this.sql.exec("UPDATE joueurs SET email = NULL, prenom = NULL WHERE winner = 0 AND email IS NOT NULL").rowsWritten;
+    if (maintenant > FIN_CONCOURS + 30 * JOUR) {
+      lignes += this.sql.exec("DELETE FROM joueurs WHERE email IS NULL AND valide_at IS NULL AND winner = 0").rowsWritten;
+      this.sql.exec("DELETE FROM sessions WHERE pid NOT IN (SELECT pid FROM joueurs)");
+      this.sql.exec("DELETE FROM parties");
+    }
+    if (maintenant > FIN_CONCOURS + 365 * JOUR) { lignes += this.sql.exec("DELETE FROM joueurs WHERE winner = 0").rowsWritten; this.sql.exec("DELETE FROM sessions WHERE pid NOT IN (SELECT pid FROM joueurs)"); }
+    if (maintenant > FIN_CONCOURS + 730 * JOUR) { lignes += this.sql.exec("DELETE FROM joueurs").rowsWritten; this.sql.exec("DELETE FROM sessions"); }
     return { emails, lignes };
   }
 
   admin(d) {
     const pid = String(d.pid || "");
+    if (d.v === 2) switch (d.action) {
+      case "liste": return { debut: DEBUT_CONCOURS, fin: FIN_CONCOURS, rows: this.sql.exec("SELECT pid, pseudo, prenom, agency, email, best AS points, best_skills AS skills, best_hits AS hits, parties, hidden, excluded, winner, ip_hash, created_at, updated_at, valide_at FROM joueurs ORDER BY best DESC, best_at ASC LIMIT 300").toArray() };
+      case "masquer": return { n: this.sql.exec("UPDATE joueurs SET hidden = 1 WHERE pid = ?", pid).rowsWritten };
+      case "afficher": return { n: this.sql.exec("UPDATE joueurs SET hidden = 0 WHERE pid = ?", pid).rowsWritten };
+      case "exclure": return { n: this.sql.exec("UPDATE joueurs SET excluded = 1 WHERE pid = ?", pid).rowsWritten };
+      case "reintegrer": return { n: this.sql.exec("UPDATE joueurs SET excluded = 0 WHERE pid = ?", pid).rowsWritten };
+      case "pas-gagnant": return { n: this.sql.exec("UPDATE joueurs SET winner = 0, winner_at = NULL WHERE pid = ?", pid).rowsWritten };
+      case "gagnant": return { n: this.sql.exec("UPDATE joueurs SET winner = 1, winner_at = ? WHERE pid = ?", Date.now(), pid).rowsWritten };
+      case "supprimer": this.sql.exec("DELETE FROM sessions WHERE pid = ?", pid); this.sql.exec("DELETE FROM parties WHERE pid = ?", pid); return { n: this.sql.exec("DELETE FROM joueurs WHERE pid = ?", pid).rowsWritten };
+      case "purger": return this.purger(typeof d.date === "number" ? d.date : Date.now());
+      default: return { error: "action inconnue" };
+    }
     switch (d.action) {
       case "liste": return { debut: DEBUT_CONCOURS, fin: FIN_CONCOURS, rows: this.sql.exec("SELECT pid, name, agency, email, points, skills, saltos, hits, dur, updates, hidden, excluded, winner, ip_hash, created_at, updated_at FROM scores ORDER BY points DESC, skills DESC, saltos DESC LIMIT 200").toArray() };
       case "masquer": return { n: this.sql.exec("UPDATE scores SET hidden = 1 WHERE pid = ?", pid).rowsWritten };
