@@ -591,6 +591,25 @@ body #lbInv button.x{width:32px;font-size:16px}
 #intro small#inMsg.err{color:#b3261e}
 #inSolo{display:block;margin:10px auto 0;padding:4px 6px;cursor:pointer;border:0;background:none;color:#55524c;font:600 12.5px/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #intro.solo .in-ps{opacity:.45}
+#inRec[hidden]{display:none}
+#inRec{display:inline;margin:6px 0 0;padding:0;cursor:pointer;border:0;background:none;color:#131917;font:700 12px/1.3 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.rec-link{display:inline;margin:0 0 0 4px;padding:0;cursor:pointer;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#recBack{position:fixed;inset:0;z-index:30;background:rgba(19,25,23,.5)}
+#recBack[hidden],#recup[hidden],#recup [hidden]{display:none}
+#recup{position:fixed;left:50%;top:50%;z-index:31;width:min(400px,calc(100vw - 32px));transform:translate(-50%,-50%) rotate(-1deg);background:#fff;border:3px solid var(--k);box-shadow:8px 8px 0 var(--k);padding:24px 22px 18px;color:var(--k);animation:ctIn .4s steps(4)}
+#recup .x{position:absolute;right:10px;top:10px;width:34px;height:34px;padding:0;cursor:pointer;border:2.5px solid var(--k);background:#fff;color:var(--k);font:700 22px/26px Inter,Arial,sans-serif;box-shadow:2px 2px 0 var(--k)}
+#recup h3{margin:0 40px 8px 0;font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+#recup p{margin:0 0 12px;font:500 14px/1.45 Inter,sans-serif}
+#recup input{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;border:2.5px solid var(--k);background:#fff;padding:11px 12px 10px;font:600 16px/1 Inter,sans-serif;color:var(--k);border-radius:0;outline:none;color-scheme:light}
+#recup input:focus{box-shadow:3px 3px 0 #9540ff}
+#recCode{font:400 30px/1 Anton,Impact,sans-serif!important;letter-spacing:.18em;text-align:center}
+#recup .rec-go{display:block;width:100%;cursor:pointer;border:2.5px solid var(--k);background:#0aef8d;color:var(--k);padding:12px 12px 10px;font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:4px 4px 0 var(--k)}
+#recup .rec-go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--k)}
+#recup .rec-go:disabled{opacity:.55;cursor:default}
+#recup .rec-alt{display:block;margin:10px auto 0;padding:2px 4px;cursor:pointer;border:0;background:none;color:#55524c;font:600 12.5px/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#recMsg{display:block;margin:10px 0 0;font:600 13px/1.4 Inter,sans-serif;color:#55524c}
+#recMsg:empty{display:none}
+#recMsg.err{color:#b3261e}
 #hud .chr{cursor:default;border:2.5px solid var(--k);background:#fff;color:var(--k);box-shadow:3px 3px 0 var(--k);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;padding:6px 10px 4px;transform:skewX(-7deg);font-variant-numeric:tabular-nums;margin-left:8px}
 #hud .chr.on{background:#0aef8d}
 #hud .chr.hot{background:#ff3b30;color:#fff;animation:chrHot .5s steps(2) infinite}
@@ -660,6 +679,7 @@ body #lbInv button.x{width:32px;font-size:16px}
       <label for="inPseudo">Ton pseudo, affiché au classement</label>
       <div class="in-pr"><input id="inPseudo" maxlength="20" autocomplete="nickname" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" id="inDice" aria-label="Proposer un autre pseudo" title="Un autre pseudo">↻</button></div>
       <small id="inMsg" role="status"></small>
+      <button type="button" id="inRec">Déjà un pseudo validé ailleurs ? Récupère-le</button>
     </div>
     <div class="in-bar"><i id="inBar"></i><span id="pct">0 %</span></div>
     <button type="button" id="inGo" disabled>Échauffement du DA…</button>
@@ -672,6 +692,23 @@ body #lbInv button.x{width:32px;font-size:16px}
 <button type="button" id="ctBtn">Contact</button>
 <button type="button" id="lbBtn" aria-label="Classement"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0V3zM7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10M12 12v4M8 21h8l-1-5H9l-1 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Classement</span></button>
 <div id="lbBack" hidden></div>
+<div id="recBack" hidden></div>
+<div id="recup" hidden role="dialog" aria-modal="true" aria-labelledby="recH">
+  <button type="button" class="x" id="recX" aria-label="Fermer">×</button>
+  <h3 id="recH">Récupère ton pseudo</h3>
+  <div id="recS1">
+    <p>Tu as validé ton score sur un autre appareil ? Donne l'e-mail utilisé, on t'envoie un code.</p>
+    <input id="recEmail" type="email" autocomplete="email" inputmode="email" placeholder="ton@e-mail.com" aria-label="Ton e-mail">
+    <button type="button" class="rec-go" id="recSend">Recevoir un code</button>
+  </div>
+  <div id="recS2" hidden>
+    <p id="recTx">Si cet e-mail correspond à un pseudo validé, tu viens de recevoir un code à 6 chiffres. Il marche 5 minutes.</p>
+    <input id="recCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-label="Code à 6 chiffres">
+    <button type="button" class="rec-go" id="recOk">C'est moi</button>
+    <button type="button" class="rec-alt" id="recAgain">Rien reçu ? Changer d'e-mail ou renvoyer</button>
+  </div>
+  <small id="recMsg" role="status"></small>
+</div>
 <div id="lgBack" hidden></div>
 <div id="legal" hidden role="dialog" aria-modal="true" aria-label="Informations légales"><button type="button" class="x" id="lgX" aria-label="Fermer">×</button><div class="lg-tabs" id="lgTabs"><button type="button" data-lg="reglement">Règlement</button><button type="button" data-lg="vie">Confidentialité</button><button type="button" data-lg="cookies">Cookies</button><button type="button" data-lg="mentions">Mentions légales</button></div><div class="lg-body" id="lgBody"></div></div>
 <a href="#" id="lgLink" data-lg="mentions">Mentions légales · Règlement · Confidentialité</a>
@@ -2399,7 +2436,61 @@ async function pseudoOk(pseudo, msgEl){
   if (!PSEUDO_OK.test(pseudo)) { msgEl.textContent = '3 à 20 caractères : lettres, chiffres, espaces, point, tiret.'; msgEl.classList.add('err'); return false; }
   if (ME.token && pseudo === ME.pseudo) return true;
   try { meSet(await v2('joueur', {pseudo, token: ME.token || undefined})); return true; }
-  catch(e) { const t = pseudoErr(e); if (t) { msgEl.textContent = t; msgEl.classList.add('err'); return false; } throw e; }
+  catch(e) { const t = pseudoErr(e); if (t) { msgEl.textContent = t; msgEl.classList.add('err'); if (e.message === 'pris' && e.data && e.data.valide && msgEl.append) recLink(msgEl, 'C\'est le tien ? Récupère-le', ''); return false; } throw e; }
+}
+/* ================= récupération du pseudo sur un autre appareil : code par e-mail ================= */
+function recLink(el, txt, email){ const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-link'; b.textContent = txt; b.addEventListener('click', ev => { ev.stopPropagation(); recOpen(email); }); el.append(' ', b); }
+const REC = {email: '', busy: false};
+function recMsg(t, err){ const m = $('recMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); }
+function recStep(n){ $('recS1').hidden = n !== 1; $('recS2').hidden = n !== 2; setTimeout(() => { try { $(n === 1 ? 'recEmail' : 'recCode').focus({preventScroll: true}); } catch(e) {} }, 60); }
+function recOpen(email){
+  $('recEmail').value = email || REC.email || ''; $('recCode').value = ''; recMsg(''); recStep(1);
+  $('recup').hidden = false; $('recBack').hidden = false; sk('recuperation_ouverte');
+}
+function recClose(){ $('recup').hidden = true; $('recBack').hidden = true; }
+async function recSend(){
+  if (REC.busy) return;
+  const email = lbClean($('recEmail').value, 80).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { recMsg('Cet e-mail a l\'air bizarre. Vérifie-le.', true); return; }
+  REC.busy = true; $('recSend').disabled = true; recMsg('Envoi…');
+  try { await v2('code', {email}); REC.email = email; recMsg(''); recStep(2); sk('recuperation_code'); }
+  catch(e) { recMsg(e.status === 429 ? 'Trop de demandes d\'ici. Réessaie dans un moment.' : 'Raté, le serveur a pris une baffe. Réessaie.', true); }
+  finally { REC.busy = false; $('recSend').disabled = false; }
+}
+async function recCheck(){
+  if (REC.busy) return;
+  const code = $('recCode').value.replace(/\D/g, '');
+  if (code.length !== 6) { recMsg('Le code fait 6 chiffres.', true); return; }
+  REC.busy = true; $('recOk').disabled = true; recMsg('Vérification…');
+  try {
+    const r = await v2('recuperer', {email: REC.email, code, token: ME.token || undefined});
+    meSet(r); ME.off = false; ME.prenom = r.prenom || ''; ME.agency = r.agency || '';
+    try { sfx.tada(); } catch(e) {}
+    sk('recuperation_ok');
+    recClose(); recDone();
+  } catch(e) {
+    recMsg(e.message === 'code-expire' ? 'Ce code a expiré. Demandes-en un nouveau.' : e.status === 429 ? 'Trop d\'essais. Attends une minute.' : e.message === 'code' ? 'Mauvais code. Vérifie le dernier e-mail reçu.' : 'Raté, le serveur a pris une baffe. Réessaie.', true);
+    if (e.message === 'code-expire') recStep(1);
+  } finally { REC.busy = false; $('recOk').disabled = false; }
+}
+// une fois retrouvé : on met à jour ce qui est à l'écran (intro, fenêtre de fin, classement)
+function recDone(){
+  const bravo = `C'est bien toi, ${ME.prenom || ME.pseudo} !` + (ME.best ? ` Ton record : ${fmt(ME.best)} Briefing Power XP${ME.rang ? ' (' + pos(ME.rang) + ')' : ''}.` : '');
+  $('inRec').hidden = true;
+  if (!introDone) { $('intro').classList.remove('solo'); $('inPseudo').value = ME.pseudo; const m = $('inMsg'); m.classList.remove('err'); m.textContent = bravo; }
+  if (!$('fin').hidden) { $('fin').classList.add('ok'); $('finForm').hidden = true; $('finTag').textContent = 'Pseudo retrouvé'; $('finLine').textContent = bravo + ' Tes prochains chronos s\'enregistrent tout seuls.'; }
+  if (LB.open) { try { lbRenderMine(); lbRenderList(); } catch(e) {} }
+  if (introDone && $('fin').hidden) say(null, bravo);
+}
+{
+  $('inRec').addEventListener('click', e => { e.stopPropagation(); recOpen(''); });
+  $('recX').addEventListener('click', recClose); $('recBack').addEventListener('click', recClose);
+  $('recSend').addEventListener('click', recSend); $('recOk').addEventListener('click', recCheck);
+  $('recAgain').addEventListener('click', () => { recMsg(''); recStep(1); });
+  $('recEmail').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); recSend(); } });
+  $('recCode').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; if (d.length === 6) recCheck(); });
+  $('recup').addEventListener('keydown', e => { if (e.key === 'Escape') recClose(); e.stopPropagation(); });
+  for (const ev of ['pointerdown', 'click', 'keyup']) $('recup').addEventListener(ev, e => e.stopPropagation());
 }
 
 /* ================= intro : pseudo ================= */
@@ -2537,7 +2628,8 @@ async function validerForm(v, note, btn){
     sk('score_valide', {score: ME.best, agence: !!agency});
     return {nouveau};
   } catch(e) {
-    say_(e.message === 'email-pris' ? 'Cet e-mail est déjà lié à un autre pseudo. La récupération par code arrive bientôt ; en attendant, écris-moi.' : e.message === 'grossier' ? 'Ce nom d\'agence ne passera pas au classement.' : e.message === 'e-mail' ? 'Cet e-mail a l\'air bizarre. Vérifie-le.' : (pseudoErr(e) || 'Raté, le serveur a pris une baffe. Réessaie.'));
+    if (e.message === 'email-pris') { say_('Cet e-mail est déjà lié à un autre pseudo.'); recLink(note, 'Récupère ce pseudo', email); return null; }
+    say_( e.message === 'grossier' ? 'Ce nom d\'agence ne passera pas au classement.' : e.message === 'e-mail' ? 'Cet e-mail a l\'air bizarre. Vérifie-le.' : (pseudoErr(e) || 'Raté, le serveur a pris une baffe. Réessaie.'));
     return null;
   } finally { LB.busy = false; btn.disabled = false; }
 }
@@ -2670,7 +2762,7 @@ function legalHTML(){
 <h5>8. Annonce et contact</h5>
 <p>Le gagnant est prévenu par e-mail dans les 10 jours qui suivent la fin du concours. Sans réponse de sa part dans les 14 jours, le prix est attribué au participant éligible suivant. Avec son accord, son pseudo, son prénom et son agence peuvent être mentionnés sur le site comme gagnant du mois.</p>
 <h5>9. Données personnelles</h5>
-<p>Les données des participants sont traitées conformément à la <a href="#" data-lg="vie">politique de confidentialité</a>. L'e-mail sert uniquement à prévenir le gagnant : il n'est jamais affiché, jamais revendu et n'est utilisé pour aucun autre envoi.</p>
+<p>Les données des participants sont traitées conformément à la <a href="#" data-lg="vie">politique de confidentialité</a>. L'e-mail sert uniquement à prévenir le gagnant et, si le participant le demande, à lui envoyer un code pour retrouver son pseudo sur un autre appareil : il n'est jamais affiché, jamais revendu et n'est utilisé pour aucun autre envoi.</p>
 <h5>10. Responsabilité</h5>
 <p>L'organisateur fait de son mieux pour assurer le bon fonctionnement du jeu et du classement, mais ne garantit pas l'absence d'interruptions, de bugs ou de pertes de données liées à Internet, au navigateur ou à l'appareil du participant. Sa responsabilité ne peut être engagée qu'en cas de faute grave ou intentionnelle de sa part.</p>
 <p>Pour un motif légitime (fraude, problème technique, cas de force majeure), l'organisateur peut modifier, suspendre ou arrêter le concours. Les modifications sont publiées sur le site et ne remettent pas en cause un prix déjà attribué.</p>
@@ -2695,14 +2787,14 @@ function legalHTML(){
 <h5>Pourquoi et sur quelle base ?</h5>
 <ul>
 <li>Afficher votre pseudo, votre score et, si vous l'indiquez, votre agence au classement : votre consentement (art. 6.1.a du RGPD), que vous donnez en choisissant un pseudo plutôt que de jouer sans classement, et que vous pouvez retirer à tout moment.</li>
-<li>Organiser le concours, vérifier les scores et prévenir le gagnant : l'exécution du <a href="#" data-lg="reglement">règlement</a> auquel vous participez (art. 6.1.b).</li>
+<li>Organiser le concours, vérifier les scores, prévenir le gagnant et vous envoyer, à votre demande, un code pour retrouver votre pseudo sur un autre appareil : l'exécution du <a href="#" data-lg="reglement">règlement</a> auquel vous participez (art. 6.1.b).</li>
 <li>Sécuriser le site et empêcher la triche : notre intérêt légitime (art. 6.1.f).</li>
 <li>Savoir combien de personnes jouent et ce qui les intéresse, pour améliorer le site : notre intérêt légitime (art. 6.1.f).</li>
 </ul>
 <p>Pas de prospection, pas de newsletter, pas de profilage, pas de publicité, pas de revente. Votre e-mail n'est jamais affiché.</p>
 <h5>Qui y a accès ?</h5>
 <p>Les mesures de fréquentation anonymes sont traitées par PostHog (serveurs dans l'Union européenne), qui agit comme sous-traitant.</p>
-<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Les données du classement y sont stockées dans l'Union européenne. Les fichiers du site (pages, images, sons) sont stockés chez ${L.storage}, qui peut traiter à ce titre des données techniques de connexion, mais ne reçoit aucune donnée du classement. Cloudflare et GitHub peuvent traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
+<p>Uniquement l'organisateur et son hébergeur technique, ${L.host}, qui agit comme sous-traitant. Les données du classement y sont stockées dans l'Union européenne. Les codes de récupération sont envoyés par le même prestataire et ne sont gardés que 5 minutes. Les fichiers du site (pages, images, sons) sont stockés chez ${L.storage}, qui peut traiter à ce titre des données techniques de connexion, mais ne reçoit aucune donnée du classement. Cloudflare et GitHub peuvent traiter des données aux États-Unis ; ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et des clauses contractuelles types de la Commission européenne.</p>
 <h5>Combien de temps ?</h5>
 <ul>
 <li>Pseudos jamais validés et leurs scores : 30 jours après la fin du concours, puis suppression.</li>

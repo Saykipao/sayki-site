@@ -10,6 +10,9 @@
 //   POST /v2/partie  {token}                      → {partie}   (top départ du chrono, l'heure du serveur fait foi)
 //   POST /v2/score   {token, partie, points, hits, skills, saltos, boules?, fin?} → {best, record}
 //   POST /v2/valider {token, prenom, email, agency?} → {valide:true}  (409 {error:"email-pris"})
+//   POST /v2/code    {email}                       → {ok:true}   (toujours la même réponse : on ne dit pas si l'e-mail existe)
+//   POST /v2/recuperer {email, code, token?}       → {token, ...profil}  (400 {error:"code"|"code-expire"}) ; le joueur de cet appareil
+//        (non validé) est fusionné : seul le meilleur score est gardé
 // Jamais renvoyés : token (secret de l'appareil), e-mail, prénom des autres joueurs, adresse IP.
 import { DurableObject } from "cloudflare:workers";
 
@@ -35,6 +38,20 @@ const entier = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? M
 // pseudo comparé sans majuscules, accents, espaces ni chiffres déguisés (Ludo = LUDO = Lud0 = l.u.d.o)
 const normePseudo = (s) => sansAccent(s).replace(/[0134578@$]/g, (c) => ({ "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s" })[c]).replace(/[^a-z0-9]/g, "");
 const PSEUDO_OK = /^[\p{L}\p{N} ._'-]{3,20}$/u;
+const EXPEDITEUR = { email: "jeu@sayki.studio", name: "Secoue ton DA · Sayki" };
+const CODE_MIN = 5;                // durée de validité d'un code de récupération, en minutes
+// e-mail du code : même univers que le jeu (noir et blanc, trait d'encre, ombre franche), lisible partout
+const echap = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function courriel(nom, pseudo, code) {
+  return `<!doctype html><html lang="fr"><body style="margin:0;padding:24px 12px;background:#f3f1ec;font-family:Arial,Helvetica,sans-serif;color:#131917">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#ffffff;border:3px solid #131917;box-shadow:6px 6px 0 #131917">
+<tr><td style="padding:26px 26px 8px;font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#55524c">Secoue ton DA · Sayki</td></tr>
+<tr><td style="padding:0 26px;font-size:16px;line-height:1.5">Salut ${echap(nom)},<br>voici ton code pour retrouver ton pseudo <b>« ${echap(pseudo)} »</b>&nbsp;:</td></tr>
+<tr><td style="padding:18px 26px"><div style="display:inline-block;padding:12px 18px 10px;background:#0aef8d;border:3px solid #131917;font-size:34px;font-weight:bold;letter-spacing:.12em;font-family:'Courier New',monospace">${echap(code)}</div></td></tr>
+<tr><td style="padding:0 26px 24px;font-size:14px;line-height:1.5;color:#3a3833">Il marche pendant ${CODE_MIN} minutes, une seule fois.<br>Si tu n'as rien demandé, ignore ce message&nbsp;: ton pseudo ne bouge pas.<br><br>Ludovic<br><a href="https://sayki.studio/secoue-ton-da/" style="color:#131917">sayki.studio/secoue-ton-da</a></td></tr>
+</table></td></tr></table></body></html>`;
+}
 async function sha(t) { return b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))); }
 
 function entetes(req) {
@@ -91,7 +108,7 @@ export default {
         let d; try { d = JSON.parse(texte); } catch (e) { return rep({ error: "format" }, 400); }
         if (!d || typeof d !== "object" || Array.isArray(d)) return rep({ error: "format" }, 400);
         const action = chemin.slice(4);
-        if (!["joueur", "moi", "partie", "score", "valider"].includes(action)) return rep({ error: "inconnu" }, 404);
+        if (!["joueur", "moi", "partie", "score", "valider", "code", "recuperer"].includes(action)) return rep({ error: "inconnu" }, 404);
         const r = await objet(env, base).v2(action, d, req.headers.get("CF-Connecting-IP") || "?");
         return rep(r.corps, r.status);
       }
@@ -165,6 +182,8 @@ export class Classement extends DurableObject {
       id TEXT PRIMARY KEY, pid TEXT NOT NULL, started_at INTEGER NOT NULL,
       points INTEGER NOT NULL DEFAULT 0, hits INTEGER NOT NULL DEFAULT 0, skills INTEGER NOT NULL DEFAULT 0, saltos INTEGER NOT NULL DEFAULT 0,
       last_post INTEGER NOT NULL DEFAULT 0, fin INTEGER NOT NULL DEFAULT 0)`);
+    // codes de récupération : un seul en cours par joueur, gardé haché, 5 minutes, usage unique, 5 essais
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS codes (pid TEXT PRIMARY KEY, ch TEXT NOT NULL, exp INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 0)`);
     ctx.blockConcurrencyWhile(async () => {
       this.sel = await ctx.storage.get("sel-ip");
       if (!this.sel) { this.sel = alea(24); await ctx.storage.put("sel-ip", this.sel); }
@@ -280,6 +299,54 @@ export class Classement extends DurableObject {
       return { status: 200, corps: { token, ...this.profil({ pid, pseudo, best: 0, hidden: 0 }) } };
     }
 
+    // --- récupération du pseudo sur un autre appareil (code par e-mail) ---
+    if (action === "code") {
+      const email = String(d.email || "").trim().toLowerCase().slice(0, 80), ok = { status: 200, corps: { ok: true } };
+      if (!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(email)) return { status: 400, corps: { error: "e-mail" } };
+      // au plus 10 demandes par heure et par adresse IP, 3 par heure et par e-mail
+      if (!this.limite("h:c:" + ipHash, 10, 3600000)) return { status: 429, corps: { error: "trop de codes" } };
+      if (!this.limite("h:e:" + (await sha(email)), 3, 3600000)) return ok;
+      const j = this.sql.exec("SELECT * FROM joueurs WHERE email = ?", email).toArray()[0];
+      if (!j || j.excluded) return ok;
+      const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1000000, code = String(n).padStart(6, "0");
+      this.sql.exec("INSERT INTO codes (pid, ch, exp, essais) VALUES (?, ?, ?, 0) ON CONFLICT(pid) DO UPDATE SET ch = excluded.ch, exp = excluded.exp, essais = 0",
+        j.pid, await sha(j.pid + ":" + code), maintenant + CODE_MIN * 60000);
+      const lisible = code.slice(0, 3) + " " + code.slice(3);
+      try {
+        await this.env.EMAIL.send({
+          from: EXPEDITEUR, to: email, subject: `Ton code : ${lisible}`,
+          text: `Salut ${j.prenom || j.pseudo},\n\nVoici ton code pour retrouver ton pseudo « ${j.pseudo} » sur Secoue ton DA :\n\n${lisible}\n\nIl marche pendant ${CODE_MIN} minutes, une seule fois.\nSi tu n'as rien demandé, ignore ce message : ton pseudo ne bouge pas.\n\nLudovic\nhttps://sayki.studio/secoue-ton-da/`,
+          html: courriel(j.prenom || j.pseudo, j.pseudo, lisible),
+        });
+      } catch (e) { console.error("envoi du code", e && e.code, e && e.message); }
+      return ok;
+    }
+    if (action === "recuperer") {
+      const email = String(d.email || "").trim().toLowerCase().slice(0, 80), code = String(d.code || "").replace(/\D/g, "");
+      if (!this.limite("rc:" + ipHash, 10)) return { status: 429, corps: { error: "trop d'essais" } };
+      const j = this.sql.exec("SELECT * FROM joueurs WHERE email = ?", email).toArray()[0];
+      const c = j && this.sql.exec("SELECT * FROM codes WHERE pid = ?", j.pid).toArray()[0];
+      if (!c || code.length !== 6) return { status: 400, corps: { error: "code" } };
+      if (c.exp < maintenant || c.essais >= 5) { this.sql.exec("DELETE FROM codes WHERE pid = ?", j.pid); return { status: 400, corps: { error: "code-expire" } }; }
+      if (c.ch !== (await sha(j.pid + ":" + code))) { this.sql.exec("UPDATE codes SET essais = essais + 1 WHERE pid = ?", j.pid); return { status: 400, corps: { error: "code" } }; }
+      this.sql.exec("DELETE FROM codes WHERE pid = ?", j.pid);
+      // le joueur provisoire de cet appareil (jamais validé) rejoint le pseudo retrouvé : on garde le meilleur score des deux
+      let moi = this.sql.exec("SELECT * FROM joueurs WHERE pid = ?", j.pid).one();
+      const avant = d.token ? await this.session(d.token) : null;
+      if (avant && avant.pid !== j.pid && !avant.email) {
+        if (avant.best > moi.best) this.sql.exec("UPDATE joueurs SET best = ?, best_hits = ?, best_skills = ?, best_saltos = ?, best_at = ? WHERE pid = ?", avant.best, avant.best_hits, avant.best_skills, avant.best_saltos, avant.best_at, j.pid);
+        this.sql.exec("UPDATE joueurs SET parties = parties + ? WHERE pid = ?", avant.parties || 0, j.pid);
+        this.sql.exec("UPDATE parties SET pid = ? WHERE pid = ?", j.pid, avant.pid);
+        this.sql.exec("DELETE FROM sessions WHERE pid = ?", avant.pid);
+        this.sql.exec("DELETE FROM joueurs WHERE pid = ?", avant.pid);
+        moi = this.sql.exec("SELECT * FROM joueurs WHERE pid = ?", j.pid).one();
+      }
+      const token = alea(32);
+      this.sql.exec("INSERT INTO sessions (th, pid, created_at, used_at) VALUES (?, ?, ?, ?)", await sha(token), j.pid, maintenant, maintenant);
+      this.sql.exec("UPDATE joueurs SET updated_at = ? WHERE pid = ?", maintenant, j.pid);
+      return { status: 200, corps: { token, ...this.profil(moi) } };
+    }
+
     const j = await this.session(d.token);
     if (!j) return { status: 401, corps: { error: "session" } };
 
@@ -352,6 +419,7 @@ export class Classement extends DurableObject {
     const g2 = this.sql.exec("SELECT MAX(winner_at) AS t FROM joueurs WHERE winner = 1").one().t;
     if ((g2 && maintenant > g2 + 30 * JOUR) || maintenant > FIN_CONCOURS + 90 * JOUR)
       emails += this.sql.exec("UPDATE joueurs SET email = NULL, prenom = NULL WHERE winner = 0 AND email IS NOT NULL").rowsWritten;
+    this.sql.exec("DELETE FROM codes WHERE exp < ?", maintenant);
     if (maintenant > FIN_CONCOURS + 30 * JOUR) {
       lignes += this.sql.exec("DELETE FROM joueurs WHERE email IS NULL AND valide_at IS NULL AND winner = 0").rowsWritten;
       this.sql.exec("DELETE FROM sessions WHERE pid NOT IN (SELECT pid FROM joueurs)");

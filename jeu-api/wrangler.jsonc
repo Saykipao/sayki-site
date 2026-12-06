@@ -13,6 +13,8 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Classement"] }],
   // purge quotidienne (durées de conservation annoncées dans la politique de confidentialité)
+  // envoi des codes de récupération du pseudo (Cloudflare Email Service, domaine sayki.studio activé le 6 déc. 2026)
+  "send_email": [{ "name": "EMAIL" }],
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }
 }
