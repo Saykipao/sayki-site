@@ -8,7 +8,7 @@
 //   POST /v2/joueur  {pseudo, token?}            → {token, pid, pseudo, valide, agency, best}  (409 {error:"pris"} / 400 {error:"pseudo"|"grossier"})
 //   POST /v2/moi     {token}                      → {pid, pseudo, valide, prenom, agency, best, rang}
 //   POST /v2/partie  {token}                      → {partie}   (top départ du chrono, l'heure du serveur fait foi)
-//   POST /v2/score   {token, partie, points, hits, skills, saltos, fin?} → {best, record}
+//   POST /v2/score   {token, partie, points, hits, skills, saltos, boules?, fin?} → {best, record}
 //   POST /v2/valider {token, prenom, email, agency?} → {valide:true}  (409 {error:"email-pris"})
 // Jamais renvoyés : token (secret de l'appareil), e-mail, prénom des autres joueurs, adresse IP.
 import { DurableObject } from "cloudflare:workers";
@@ -305,12 +305,13 @@ export class Classement extends DurableObject {
       if (ecoule > CHRONO + GRACE) { this.sql.exec("UPDATE parties SET fin = 1 WHERE id = ?", p.id); return ok; }   // trop tard : la partie est close telle quelle
       const fin = !!d.fin;
       if (!fin && maintenant - p.last_post < 4000) return ok;
-      const points = entier(d.points), hits = entier(d.hits), skills = entier(d.skills), saltos = entier(d.saltos);
-      if ([points, hits, skills, saltos].includes(null) || skills > 14) return { status: 400, corps: { error: "nombres" } };
+      const points = entier(d.points), hits = entier(d.hits), skills = entier(d.skills), saltos = entier(d.saltos), boules = d.boules === undefined ? 0 : entier(d.boules);
+      if ([points, hits, skills, saltos, boules].includes(null) || skills > 14) return { status: 400, corps: { error: "nombres" } };
       // vraisemblance : le score d'une partie ne peut pas dépasser ce qu'on peut faire dans le temps réellement écoulé (serveur)
       const t = Math.min(CHRONO, ecoule + 3);
       // (large : une baffe en vol rapporte jusqu'à ~450, une chaîne de saltos 400 × n ; on ne veut jamais refuser un vrai joueur)
-      if (points > 1000 * skills + 800 * t + 300 * saltos * saltos + 5000 || hits > 15 * t + 20 || saltos > t)
+      // boules noires du mode énergie : 40 au plus par transformation, une transformation toutes les 26 s au mieux, 800 au plus chacune
+      if (boules > 40 * Math.min(4, 1 + Math.floor(t / 26)) || points > 1000 * skills + 800 * t + 300 * saltos * saltos + 800 * boules + 5000 || hits > 15 * t + 20 || saltos > t)
         return { status: 400, corps: { error: "score invraisemblable" } };
       if (points < p.points || hits < p.hits || skills < p.skills || saltos < p.saltos) return ok;   // rien ne diminue dans une partie
       this.sql.exec("UPDATE parties SET points = ?, hits = ?, skills = ?, saltos = ?, last_post = ?, fin = ? WHERE id = ?", points, hits, skills, saltos, maintenant, fin ? 1 : 0, p.id);

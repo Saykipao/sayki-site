@@ -2441,15 +2441,15 @@ function runOnHit(){
 }
 function cdShow(t, go){ const c = $('cdown'); c.hidden = false; c.textContent = t; c.classList.toggle('go', !!go); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
 function runGo(){
-  RUN.st = 'on'; RUN.prevBest = ME.best || 0; RUN.t0 = performance.now(); RUN.h0 = jstat.hits; RUN.s0 = ST.saltos; RUN.sk = new Set(); RUN.partie = null; RUN.lastSync = RUN.t0; RUN.tick = -1;
+  RUN.st = 'on'; RUN.prevBest = ME.best || 0; RUN.t0 = performance.now(); RUN.h0 = jstat.hits; RUN.s0 = ST.saltos; RUN.b0 = ST.boules || 0; RUN.sk = new Set(); RUN.partie = null; RUN.lastSync = RUN.t0; RUN.tick = -1;
   score = 0; rankI = -1; updateRank(); { const b = $('score'); b.textContent = '0'; }
   sk('chrono_depart', {pseudo: !!ME.token && !ME.off});
   if (ME.token && !ME.off) v2('partie', {token: ME.token}).then(r => { if (RUN.st === 'on' || RUN.st === 'done') RUN.partie = r.partie; }).catch(() => {});
 }
-function runStats(){ return {points: Math.round(score), hits: Math.max(0, jstat.hits - RUN.h0), skills: RUN.sk.size, saltos: Math.max(0, ST.saltos - RUN.s0)}; }
+function runStats(){ return {points: Math.round(score), hits: Math.max(0, jstat.hits - RUN.h0), skills: RUN.sk.size, saltos: Math.max(0, ST.saltos - RUN.s0), boules: Math.max(0, (ST.boules || 0) - (RUN.b0 || 0))}; }
 function runSync(fin){
   if (!RUN.partie || !ME.token || ME.off) return Promise.resolve(null);
-  const st = fin ? {points: RUN.final, hits: RUN.fh, skills: RUN.fs, saltos: RUN.fsa} : runStats();
+  const st = fin ? {points: RUN.final, hits: RUN.fh, skills: RUN.fs, saltos: RUN.fsa, boules: RUN.fb} : runStats();
   return v2('score', {token: ME.token, partie: RUN.partie, ...st, fin: !!fin});
 }
 setInterval(() => {
@@ -2467,7 +2467,7 @@ setInterval(() => {
   runHud();
 }, 100);
 function runEnd(){
-  RUN.st = 'done'; const st = runStats(); RUN.final = st.points; RUN.fh = st.hits; RUN.fs = st.skills; RUN.fsa = st.saltos;
+  RUN.st = 'done'; const st = runStats(); RUN.final = st.points; RUN.fh = st.hits; RUN.fs = st.skills; RUN.fsa = st.saltos; RUN.fb = st.boules;
   sk('chrono_fin', {score: RUN.final, competences: st.skills, baffes: st.hits, pseudo: !!ME.token && !ME.off});
   try { tone('sawtooth', 520, 130, 0.5, 0.06); } catch(e) {}
   finOpen();
@@ -2599,7 +2599,7 @@ function lbNotice(tag, tx, invite){
 addEventListener('pagehide', () => { if (RUN.st === 'on' && RUN.partie && ME.token && !ME.off && navigator.sendBeacon) try { navigator.sendBeacon(V2 + 'score?b=' + V2_BASE, JSON.stringify({token: ME.token, partie: RUN.partie, ...runStats()})); } catch(e) {} });
 setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
 setTimeout(lbRefreshCache, 3000);
-window.__v2 = {ME, RUN, SIM, runOnHit: () => runOnHit(), addPoints: n => addPoints(n)};   // pour les tests automatiques
+window.__v2 = {ME, RUN, SIM, boulePop: (x, y) => boulePop(x, y), get deb(){ return DEB.filter(d => d.on).map(d => toScreen(d.m.position.x, d.m.position.y, d.m.position.z)); }, runOnHit: () => runOnHit(), addPoints: n => addPoints(n)};   // pour les tests automatiques
 {
   $('lbBtn').addEventListener('click', e => { e.stopPropagation(); lbOpen(); });
   $('lbInvGo').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; lbOpen(2); });
@@ -4258,6 +4258,7 @@ function startRage(){
 }
 function endRage(){
   if (!rage) return;
+  if (rage.nb) sk('boules', {n: rage.nb});
   if (rage && AC && rage.t < RAGE_T.desc) { transfoStop(AC.currentTime, 0.5); musResume(AC.currentTime + 0.3); }
   rage = null; AURA.visible = false; rageGlow = 0; rageFx.style.opacity = 0; rageFxEnd();
   for (const m of bodyMats) m.emissive.setHex(0xfff2dd);
@@ -4408,6 +4409,26 @@ const DEB = [];
 {
   const geo = new THREE.IcosahedronGeometry(1, 0), mat = new THREE.MeshBasicMaterial({color: 0x1d1712});
   for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(geo, mat); m.visible = false; scene.add(m); DEB.push({m, v: V(), w: V(), s: 0.03 + Math.random()*0.06, on: false}); }
+}
+// les boules noires du mode énergie : on les explose au clic ou au doigt, chacune rapporte gros (et de plus en plus dans la même transformation)
+const BOULE_MAX = 40;
+ST.boules = 0;
+{ const st = document.createElement('style'); st.textContent = '.bpop{position:fixed;left:0;top:0;z-index:12;pointer-events:none;font:400 30px/1 Anton,Impact,sans-serif;color:#ffe27a;-webkit-text-stroke:2px #131917;paint-order:stroke fill;text-shadow:3px 3px 0 #131917;white-space:nowrap;animation:bpop .75s cubic-bezier(.2,.9,.3,1) forwards}@keyframes bpop{0%{transform:translate(-50%,-50%) scale(.4) rotate(-8deg);opacity:0}18%{transform:translate(-50%,-60%) scale(1.15) rotate(3deg);opacity:1}100%{transform:translate(-50%,-160%) scale(1) rotate(0);opacity:0}}'; document.head.appendChild(st); }
+function boulePop(px, py){
+  if (!rage || (rage.nb || 0) >= BOULE_MAX) return false;
+  let best = null, bd = 1e9;
+  for (const d of DEB) { if (!d.on) continue; const p = d.m.position, [x, y] = toScreen(p.x, p.y, p.z), dd = Math.hypot(x - px, y - py); if (dd < bd) { bd = dd; best = d; } }
+  if (!best || bd > (innerWidth < 700 ? 54 : 42)) return false;
+  const p = best.m.position.clone(); best.on = false; best.m.visible = false;
+  const rg = rings[ringI++ % rings.length]; rg.s.position.copy(p); rg.s.visible = true; rg.t = 0; rg.max = 0.45;
+  for (let k = 0; k < 10; k++) { const sp = sparks[sparkI++ % sparks.length]; sp.s.position.copy(p); sp.s.visible = true; sp.t = 0; sp.life = 0.25 + Math.random()*0.25; sp.v.set(Math.random() - 0.5, Math.random() - 0.3, Math.random() - 0.5).normalize().multiplyScalar(2.5 + Math.random()*3); sp.len = 0.08; sp.s.material.color.setHex(k % 3 ? 0xffd24a : 0x2a211a); sp.s.material.opacity = 1; }
+  rage.nb = (rage.nb || 0) + 1; ST.boules++;
+  const pts = Math.min(800, 250 + 50*(rage.nb - 1)); addPoints(pts);
+  try { tone('square', 700 + rage.nb*40, 1900, 0.09, 0.05); noise(0.14, 0.3, 2600); } catch(e) {}
+  shakeCam = Math.max(shakeCam, 0.018); hitStop = Math.max(hitStop, 0.03); MUS.hype = 14;
+  const el = document.createElement('div'); el.className = 'bpop'; el.textContent = '+' + pts + (rage.nb >= 3 ? ' ×' + rage.nb : '');
+  el.style.left = px + 'px'; el.style.top = py + 'px'; document.body.appendChild(el); setTimeout(() => el.remove(), 800);
+  return true;
 }
 // onde de choc au sol
 const SHOCK = [];
@@ -4979,6 +5000,7 @@ canvas.addEventListener('pointerdown', e => {
   lastPtr.mouse = e.pointerType === 'mouse';
   if (!ready || steal) return;
   ac(); musicStart(); setNdc(e);
+  if (rage && boulePop(e.clientX + (vcur.on ? vcur.ox : 0), e.clientY + (vcur.on ? vcur.oy : 0))) return;
   { ray.setFromCamera(ndc, camera); const hw = ray.intersectObjects(WALL, false)[0]; if (hw) { wallClick(hw.object); return; } }
   const h = pickBody();
   if (h) { pend = {idx: nearestIdx(h), part: h.object.userData.i, point: h.point.clone(), x:e.clientX, y:e.clientY, t:performance.now()}; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} return; }
