@@ -378,7 +378,8 @@ export class Classement extends DurableObject {
       const t = Math.min(CHRONO, ecoule + 3);
       // (large : une baffe en vol rapporte jusqu'à ~450, une chaîne de saltos 400 × n ; on ne veut jamais refuser un vrai joueur)
       // boules noires du mode énergie : 40 au plus par transformation, une transformation toutes les 26 s au mieux, 800 au plus chacune
-      if (boules > 40 * Math.min(4, 1 + Math.floor(t / 26)) || points > 1000 * skills + 800 * t + 300 * saltos * saltos + 800 * boules + 5000 || hits > 15 * t + 20 || saltos > t)
+      // combo en l'air : une baffe peut valoir jusqu'à 150 × 2,5 (enchaînement) × 8 (combo en l'air) × 1,5 (vrille) = 4 500
+      if (boules > 40 * Math.min(4, 1 + Math.floor(t / 26)) || points > 1000 * skills + 800 * t + 4500 * hits + 300 * saltos * saltos + 800 * boules + 5000 || hits > 15 * t + 20 || saltos > t)
         return { status: 400, corps: { error: "score invraisemblable" } };
       if (points < p.points || hits < p.hits || skills < p.skills || saltos < p.saltos) return ok;   // rien ne diminue dans une partie
       this.sql.exec("UPDATE parties SET points = ?, hits = ?, skills = ?, saltos = ?, last_post = ?, fin = ? WHERE id = ?", points, hits, skills, saltos, maintenant, fin ? 1 : 0, p.id);

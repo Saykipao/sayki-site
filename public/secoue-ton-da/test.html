@@ -2001,16 +2001,33 @@ function hitPoints(lvl, part){
   if (lvl >= 3) musDuck(600);
   if (air.on) {
     MUS.hype = 12;
-    air.jug++; mult *= 2; tag = air.jug >= 2 ? ' · JONGLE ×' + air.jug : ' · EN VOL';
+    air.jug++; const am = Math.min(AIR_MAX, 1 + air.jug); mult *= am; tag = air.jug >= 2 ? ' · COMBO ×' + am : ' · EN VOL ×2';
+    airComboShow(am);
     if (air.jug >= 3) unlockSkill('jongle');
   }
   if (rag && Math.hypot(bav[6], bav[8]) > 5) { mult *= 1.5; tag += ' · VRILLE'; }
   const pts = Math.round([0, 10, 50, 150][lvl]*mult);
-  addPoints(pts);
+  addPoints(pts); if (air.on && air.jug) air.pts += pts;
   return {pts, tag};
 }
 /* vol : temps en l'air, saltos (rotation du buste), réception */
-const air = {on:false, t:0, spin:0, saltos:0, jug:0, inv:false, ax:0, ay:1, az:0};
+const air = {on:false, t:0, spin:0, saltos:0, jug:0, inv:false, ax:0, ay:1, az:0, pts:0};
+// combo en l'air : tant qu'il ne touche pas le sol, chaque baffe fait monter le multiplicateur ; un badge le suit
+const AIR_MAX = 8;
+const airCb = document.createElement('div'); airCb.id = 'airCb'; airCb.hidden = true; airCb.innerHTML = '<small>Combo en l\'air</small><b>×2</b>'; document.body.appendChild(airCb);
+{ const st = document.createElement('style'); st.textContent = '#airCb{position:fixed;left:0;top:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;background:#ffd23a;color:#131917;border:3px solid #131917;box-shadow:4px 4px 0 #131917;padding:5px 12px 1px;will-change:transform}#airCb[hidden]{display:none}#airCb small{font:800 10px/1 "Shantell Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}#airCb b{font:400 40px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}#airCb.hot{background:#ff3b30;color:#fff}#airCb.max{background:#0aef8d}#airCb.bump b{animation:cbBump .3s steps(3)}@keyframes cbBump{0%{transform:scale(1.7) rotate(-8deg)}100%{transform:none}}'; document.head.appendChild(st); }
+function airComboShow(m){
+  airCb.querySelector('b').textContent = '×' + m; airCb.hidden = false;
+  airCb.classList.toggle('hot', m >= 5 && m < AIR_MAX); airCb.classList.toggle('max', m >= AIR_MAX);
+  airCb.classList.remove('bump'); void airCb.offsetWidth; airCb.classList.add('bump');
+  if (m >= 3) { MUS.hype = 14; try { tone('square', 500 + m*90, 900 + m*120, 0.07, 0.04); } catch(e) {} }
+}
+function airComboPlace(){
+  if (airCb.hidden) return;
+  const [x, y] = toScreen(P[6], P[7] + 0.75, P[8]), w = airCb.offsetWidth || 90, h = airCb.offsetHeight || 60;
+  const cx = clamp(x - w/2, 8, innerWidth - w - 8), cy = clamp(y - h, 130, innerHeight - h - 90);
+  airCb.style.transform = `translate(${cx.toFixed(0)}px, ${cy.toFixed(0)}px) rotate(-4deg)`;
+}
 function awardSalto(){
   air.saltos++; ST.saltos++; MUS.hype = 14;
   const p = 400*air.saltos; addPoints(p);
@@ -2022,17 +2039,21 @@ function airUpdate(dt){
   let low = 9; for (const b of BODIES) low = Math.min(low, bc[b.i*3+1] - b.r);
   // en vol : aussi pendant sa figure de réception (le salto qu'il fait en se reprenant compte)
   const flying = (state === 'fall' && low > 0.06 && fallT > 0.05) || (acro && acro.ph === 'air' && low > 0.04);
-  if (state === 'held') { air.on = false; return; }
+  if (state === 'held') { air.on = false; airCb.hidden = true; return; }
   if (flying) {
     // rotation de l'axe du corps (bassin → tête) : un salto = au moins 3/4 de tour en passant la tête en bas
     let x = bp[9] - bp[0], y = bp[10] - bp[1], z = bp[11] - bp[2]; const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
-    if (!air.on) { air.on = true; air.said = false; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
+    if (!air.on) { air.on = true; air.said = false; air.t = 0; air.spin = 0; air.saltos = 0; air.jug = 0; air.pts = 0; air.inv = false; air.ax = x; air.ay = y; air.az = z; }
     air.t += dt; if (air.t > 1.0 && !air.said) { air.said = true; voice('sommet', 0.4, {gap: 2500}); }
     air.spin += Math.acos(clamp(x*air.ax + y*air.ay + z*air.az, -1, 1)); air.ax = x; air.ay = y; air.az = z;
     if (y < -0.25) air.inv = true;
     if (air.spin > 4.2 && air.inv) { air.spin = 0; air.inv = false; awardSalto(); }
+    airComboPlace();
   } else if (air.on) {
     air.on = false;
+    // retombé : le combo s'arrête ; à partir de 2 baffes en l'air, on affiche le total
+    if (air.jug >= 2) { const m = Math.min(AIR_MAX, 1 + air.jug), [sx, sy] = toScreen(P[6], P[7] + 0.5, P[8]); powLastT = 0; pow('Combo ×' + m + ' ! +' + fmt(air.pts), sx, sy, 'combo'); sk('combo_air', {x: m, points: air.pts}); }
+    airCb.hidden = true;
     ST.flight = Math.max(ST.flight, air.t);
     if (air.t > 0.7) { const p = Math.round(air.t*80); addPoints(p); const [sx, sy] = toScreen(P[9], P[10] + 0.6, P[11]); pow('Vol de ' + air.t.toFixed(1).replace('.', ',') + ' s +' + p, sx, sy, 'combo'); }
   }
@@ -2691,7 +2712,7 @@ function lbNotice(tag, tx, invite){
 addEventListener('pagehide', () => { if (RUN.st === 'on' && RUN.partie && ME.token && !ME.off && navigator.sendBeacon) try { navigator.sendBeacon(V2 + 'score?b=' + V2_BASE, JSON.stringify({token: ME.token, partie: RUN.partie, ...runStats()})); } catch(e) {} });
 setInterval(() => { if (!document.hidden && introDone) lbRefreshCache(); }, 60000);
 setTimeout(lbRefreshCache, 3000);
-window.__v2 = {ME, RUN, SIM, boulePop: (x, y) => boulePop(x, y), get deb(){ return DEB.filter(d => d.on).map(d => toScreen(d.m.position.x, d.m.position.y, d.m.position.z)); }, runOnHit: () => runOnHit(), addPoints: n => addPoints(n)};   // pour les tests automatiques
+window.__v2 = {ME, RUN, SIM, bouleSwipe: (x, y) => bouleSwipe(x, y), air, airComboShow, get deb(){ return DEB.filter(d => d.on).map(d => toScreen(d.m.position.x, d.m.position.y, d.m.position.z)); }, runOnHit: () => runOnHit(), addPoints: n => addPoints(n)};   // pour les tests automatiques
 {
   $('lbBtn').addEventListener('click', e => { e.stopPropagation(); lbOpen(); });
   $('lbInvGo').addEventListener('click', e => { e.stopPropagation(); $('lbInv').hidden = true; lbOpen(2); });
@@ -4506,11 +4527,23 @@ const DEB = [];
 const BOULE_MAX = 40;
 ST.boules = 0;
 { const st = document.createElement('style'); st.textContent = '.bpop{position:fixed;left:0;top:0;z-index:12;pointer-events:none;font:400 30px/1 Anton,Impact,sans-serif;color:#ffe27a;-webkit-text-stroke:2px #131917;paint-order:stroke fill;text-shadow:3px 3px 0 #131917;white-space:nowrap;animation:bpop .75s cubic-bezier(.2,.9,.3,1) forwards}@keyframes bpop{0%{transform:translate(-50%,-50%) scale(.4) rotate(-8deg);opacity:0}18%{transform:translate(-50%,-60%) scale(1.15) rotate(3deg);opacity:1}100%{transform:translate(-50%,-160%) scale(1) rotate(0);opacity:0}}'; document.head.appendChild(st); }
-function boulePop(px, py){
+// glisser : le segment parcouru depuis le dernier mouvement tranche toutes les boules qu'il frôle (il faut un geste vif)
+const BSW = {x: 0, y: 0, t: 0};
+function bouleSwipe(px, py){
+  const now = performance.now(), x0 = BSW.x, y0 = BSW.y, dt = now - BSW.t; BSW.x = px; BSW.y = py; BSW.t = now;
+  if (!rage || dt > 150 || dt <= 0) return 0;
+  const sx = px - x0, sy = py - y0, l2 = sx*sx + sy*sy, len = Math.sqrt(l2);
+  if (len < 4 || len/dt*1000 < 450) return 0;
+  const R = innerWidth < 700 ? 40 : 32; let n = 0;
+  for (const d of DEB) {
+    if (!d.on) continue;
+    const p = d.m.position, [bx, by] = toScreen(p.x, p.y, p.z), u = clamp(((bx - x0)*sx + (by - y0)*sy)/l2, 0, 1);
+    if (Math.hypot(x0 + sx*u - bx, y0 + sy*u - by) < R && boulePop(d, bx, by)) n++;
+  }
+  return n;
+}
+function boulePop(best, px, py){
   if (!rage || (rage.nb || 0) >= BOULE_MAX) return false;
-  let best = null, bd = 1e9;
-  for (const d of DEB) { if (!d.on) continue; const p = d.m.position, [x, y] = toScreen(p.x, p.y, p.z), dd = Math.hypot(x - px, y - py); if (dd < bd) { bd = dd; best = d; } }
-  if (!best || bd > (innerWidth < 700 ? 54 : 42)) return false;
   const p = best.m.position.clone(); best.on = false; best.m.visible = false;
   const rg = rings[ringI++ % rings.length]; rg.s.position.copy(p); rg.s.visible = true; rg.t = 0; rg.max = 0.45;
   for (let k = 0; k < 10; k++) { const sp = sparks[sparkI++ % sparks.length]; sp.s.position.copy(p); sp.s.visible = true; sp.t = 0; sp.life = 0.25 + Math.random()*0.25; sp.v.set(Math.random() - 0.5, Math.random() - 0.3, Math.random() - 0.5).normalize().multiplyScalar(2.5 + Math.random()*3); sp.len = 0.08; sp.s.material.color.setHex(k % 3 ? 0xffd24a : 0x2a211a); sp.s.material.opacity = 1; }
@@ -5092,7 +5125,6 @@ canvas.addEventListener('pointerdown', e => {
   lastPtr.mouse = e.pointerType === 'mouse';
   if (!ready || steal) return;
   ac(); musicStart(); setNdc(e);
-  if (rage && boulePop(e.clientX + (vcur.on ? vcur.ox : 0), e.clientY + (vcur.on ? vcur.oy : 0))) return;
   { ray.setFromCamera(ndc, camera); const hw = ray.intersectObjects(WALL, false)[0]; if (hw) { wallClick(hw.object); return; } }
   const h = pickBody();
   if (h) { pend = {idx: nearestIdx(h), part: h.object.userData.i, point: h.point.clone(), x:e.clientX, y:e.clientY, t:performance.now()}; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} return; }
@@ -5295,6 +5327,7 @@ function startEvade(type, dir, quiet){
 canvas.addEventListener('pointermove', e => {
   lastPtr.x = e.clientX; lastPtr.y = e.clientY; lastPtr.mouse = e.pointerType === 'mouse'; ptrIn = true;
   if (ready && !showSk) { setNdc(e); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(lookPlane, hit)) lookPt.copy(hit); }
+  if (ready && rage && !steal) bouleSwipe(e.clientX + (vcur.on ? vcur.ox : 0), e.clientY + (vcur.on ? vcur.oy : 0));
   if (!ready || steal || knock) return;   // souris confisquée ou repoussée : elle ne frappe plus tant qu'elle n'est pas revenue
   setNdc(e); ray.setFromCamera(ndc, camera);
   const prevT = mouse.t; mouse.t = performance.now();
