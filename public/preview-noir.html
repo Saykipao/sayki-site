@@ -781,15 +781,11 @@ html.is-locked .wa-btn{opacity:0;pointer-events:none}
 <style id="noir">
 /* Preview « noir premium » v3 : un noir assumé, une loupe de verre, le violet réservé à l'interaction */
 html,body{background:var(--nuit)}
-/* grain de pellicule sur toute la page */
-.grain{position:fixed;inset:-120px;z-index:9;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainMove 1.2s steps(5) infinite}
-@keyframes grainMove{0%{transform:translate(0,0)}20%{transform:translate(-40px,30px)}40%{transform:translate(30px,-50px)}60%{transform:translate(-60px,-20px)}80%{transform:translate(50px,40px)}100%{transform:translate(0,0)}}
-@media (prefers-reduced-motion:reduce){.grain{animation:none}}
 .aura i{opacity:.05}
 .aura i:nth-child(2){opacity:.035}
 .aura i:nth-child(3){opacity:.03}
 /* la loupe sur les grands textes : le texte se révèle en pleine lumière sous la loupe */
-html.lens .lt{-webkit-mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .5),rgba(0,0,0,var(--lo,.34)) var(--lr,360px));mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .5),rgba(0,0,0,var(--lo,.34)) var(--lr,360px))}
+html.lens .lt{-webkit-mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .42),rgba(0,0,0,var(--lo,.34)) var(--lr,360px));mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .42),rgba(0,0,0,var(--lo,.34)) var(--lr,360px))}
 /* accents : neutres au repos */
 .display em,.h1 em,.st-lede em,.st-sec em{color:var(--ecran)}
 .h1 em{text-shadow:none}
@@ -811,7 +807,6 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 /* chargement : lumière blanche */
 .ld-glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--lum) 10%,transparent),transparent)}
 .ld-logo svg{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--lum) 25%,transparent))}
-.ld-shine{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%,transparent 70%) 0 0/250% 100%}
 /* boutons : rectangles nets, clairs sur le noir, noirs sur le papier ; mauve au survol */
 .btn{border-radius:0;padding:16px 24px;letter-spacing:.01em;background:var(--lum);color:var(--nuit);transition:background .35s var(--ease-out),color .35s var(--ease-out),border-color .35s var(--ease-out)}
 .btn:hover{background:var(--violet);color:#fff}
@@ -1707,7 +1702,7 @@ vec2 cover(vec2 uv,vec2 res,vec2 ir){
 }
 vec3 irid(float t){return 0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+t));}
 const vec3 NBG=vec3(0.047,0.047,0.047); const vec3 NTONE=vec3(0.94,0.935,0.92); const vec3 NLIGHT=vec3(1.0,0.99,0.97);
-const float HALO_R=0.44;
+const float HALO_R=0.46;
 vec3 satur(vec3 c,float s){float l=dot(c,vec3(0.299,0.587,0.114)); return clamp(mix(vec3(l),c,s),0.0,1.0);}
 /* la couleur sous la loupe : plus dense, plus contrastée, un peu plus lumineuse */
 vec3 sublime(vec3 c){c=satur(c,1.3); c=(c-0.5)*1.1+0.5+0.025; return clamp(c,0.0,1.0);}
@@ -1721,8 +1716,12 @@ float pgrid(){float p=max(uPx,1.0); vec2 m=mod(floor(gl_FragCoord.xy),3.0*p); re
 const FS_CARD=COMMON+`
 uniform sampler2D uTex; uniform sampler2D uVid; uniform float uUseVid;
 uniform vec2 uRes; uniform vec2 uTexRes; uniform vec2 uVidRes;
-uniform float uHover; uniform vec2 uMouse; uniform float uTime; uniform float uVel; uniform float uAlpha; uniform float uProg; uniform float uPar; uniform float uVH;
-vec3 gmap(float l){return mono(vec3(l));}
+uniform float uHover; uniform vec2 uMouse; uniform float uTime; uniform float uVel; uniform float uAlpha; uniform float uProg; uniform float uPar;
+const vec3 c1=vec3(0.03,0.03,0.03); const vec3 c2=vec3(0.20,0.20,0.20); const vec3 c3=vec3(0.56,0.555,0.54); const vec3 c4=vec3(0.94,0.935,0.92);
+vec3 gmap(float l){l=clamp(l,0.0,1.0);
+  if(l<0.33) return mix(c1,c2,l/0.33);
+  if(l<0.66) return mix(c2,c3,(l-0.33)/0.33);
+  return mix(c3,c4,(l-0.66)/0.34);}
 vec3 src(vec2 uv){
   vec3 a=texture2D(uTex,cover(uv,uRes,uTexRes)).rgb;
   if(uUseVid>0.001){vec3 b=texture2D(uVid,cover(uv,uRes,uVidRes)).rgb; a=mix(a,b,uUseVid);}
@@ -1731,24 +1730,21 @@ void main(){
   vec2 uv=vUv;
   vec2 su=(uv-0.5)*0.9+0.5+vec2(0.0,uPar*0.045);
   float asp=uRes.x/uRes.y;
-  float k=uRes.y/max(uVH,1.0);
-  vec2 q=(uv-uMouse)*vec2(asp,1.0)*k; float d=length(q);
-  float R=HALO_R;
-  float inL=softL(q,d,R,uTime)*uHover;
-  float t=clamp(d/R,0.0,1.0);
-  vec2 sm=(uMouse-0.5)*0.9+0.5+vec2(0.0,uPar*0.045);
-  vec2 lu=mix(su,sm+(su-sm)*mix(0.74,1.0,smoothstep(0.0,1.0,t)),inL);
-  vec2 dirU=normalize((uv-uMouse)*vec2(asp,1.0)+1e-5)/vec2(asp,1.0);
-  float ring=inL*(1.0-inL)*4.0;
-  float ab=ring*0.007;
-  vec2 vv=vec2(0.0,uVel*0.0009);
-  vec3 real=vec3(src(lu+dirU*ab+vv).r,src(lu).g,src(lu-dirU*ab-vv).b);
+  vec2 p=(uv-uMouse)*vec2(asp,1.0);
+  float d=length(p);
+  float R=uHover*(0.25+1.6*max(asp,1.0));
+  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22;
+  float m=smoothstep(R,R-0.22,d+n);
+  float edge=smoothstep(0.0,0.5,m)*smoothstep(1.0,0.5,m);
+  vec2 dir=normalize(p+1e-5)/vec2(asp,1.0);
+  vec2 off=dir*edge*0.03+vec2(0.0,uVel*0.0009);
   vec3 cc=src(su);
-  vec3 duo=mono(cc)+(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
-  vec3 col=mix(duo,sublime(real)*(1.0-0.16*pow(t,3.0)),inL);
-  vec3 cs=satur(src(sm),1.6);
-  col+=cs*smoothstep(R*1.55,R,d)*(1.0-inL)*0.2*uHover;
-  col+=satur(real,1.6)*ring*0.14*uHover;
+  vec3 real=vec3(src(su+off).r,cc.g,src(su-off).b);
+  float lum=dot(cc,vec3(0.299,0.587,0.114));
+  vec3 duo=gmap(lum*1.08);
+  duo+=(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.035;
+  vec3 col=mix(duo,real,m);
+  col+=irid(d*2.5-uTime*0.35)*edge*0.55;
   gl_FragColor=vec4(col,uAlpha);
 }`;
 const FS_HERO=COMMON+`
@@ -1763,57 +1759,52 @@ void main(){
     if(px.y>uRes.y-rr){vec2 c1=vec2(ix+rr,uRes.y-rr), c2=vec2(uRes.x-ix-rr,uRes.y-rr);
       if(px.x<ix+rr&&distance(px,c1)>rr) discard; if(px.x>uRes.x-ix-rr&&distance(px,c2)>rr) discard;}
   }
-  float k=uRes.y/max(uVH,1.0);
-  vec2 q=(uv-uMouse)*vec2(asp,1.0)*k; float d=length(q);
-  float R=HALO_R*(1.0+uMV*0.2);
-  float inL=softL(q,d,R,uTime)*uAct;
-  float t=clamp(d/R,0.0,1.0);
-  vec2 lu=uMouse+(uv-uMouse)*mix(0.74,1.0,smoothstep(0.0,1.0,t));
-  vec2 duv=mix(uv,lu,inL);
+  float kv=uRes.y/max(uVH,1.0);
+  vec2 p=(uv-uMouse)*vec2(asp,1.0)*kv; float d=length(p);
+  float R=0.27+uMV*0.6;
+  float lens=smoothstep(R,R*0.55,d)*uAct;
+  float ring=smoothstep(R*0.55,R,d)*smoothstep(R*1.35,R,d)*uAct;
+  vec2 duv=uv-(uv-uMouse)*lens*0.10;
   duv.y-=uScroll*0.08;
-  vec2 dirU=normalize((uv-uMouse)*vec2(asp,1.0)+1e-5)/vec2(asp,1.0);
-  float ring=inL*(1.0-inL)*4.0;
-  float ab=ring*0.007+uMV*0.004;
-  vec3 real=vec3(texture2D(uVid,cover(duv+dirU*ab,uRes,uVidRes)).r, texture2D(uVid,cover(duv,uRes,uVidRes)).g, texture2D(uVid,cover(duv-dirU*ab,uRes,uVidRes)).b);
-  vec3 bw=mono(real)+(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
-  vec3 col=mix(bw,sublime(real)*(1.0-0.16*pow(t,3.0)),inL);
-  vec3 cs=satur(texture2D(uVid,cover(uMouse,uRes,uVidRes)).rgb,1.6);
-  col+=cs*smoothstep(R*1.55,R,d)*(1.0-inL)*0.2*uAct;
-  col+=satur(real,1.6)*ring*0.16;
-  col=mix(col,bw*0.8,uTint*(1.0-inL));
-  float vis=1.0;
-  vis*=mix(mix(1.0,0.2,uFade),1.0,smoothstep(0.0,0.62,uv.y));
-  vis*=mix(mix(1.0,0.5,uFade),1.0,smoothstep(1.0,0.82,uv.y));
-  float v=length((uv-0.5)*vec2(asp*0.7,1.0)); vis*=smoothstep(1.15,0.35,v)*0.35*uFade+(1.0-0.35*uFade);
-  vis*=1.0-uScroll*0.85;
+  vec2 dir=normalize(p+1e-5)/vec2(asp,1.0);
+  vec2 off=dir*(ring*0.018+lens*0.006)+vec2(uMV*0.03+uScroll*0.01,0.0);
+  vec2 cu=cover(duv,uRes,uVidRes);
+  vec3 col=vec3(texture2D(uVid,cover(duv+off,uRes,uVidRes)).r, texture2D(uVid,cu).g, texture2D(uVid,cover(duv-off,uRes,uVidRes)).b);
+  float Lm=dot(col,vec3(0.299,0.587,0.114));
+  vec3 tduo=mix(vec3(0.03,0.03,0.03),vec3(0.80,0.795,0.78),smoothstep(0.02,0.9,Lm));
+  float nR=noise(uv*vec2(asp,1.0)*3.2+uTime*0.22)*0.16;
+  float Rr=0.46+uMV*0.6;
+  float rev=smoothstep(Rr,Rr*0.42,d+nR-0.08)*uAct;
+  float edR=smoothstep(0.0,0.5,rev)*smoothstep(1.0,0.5,rev);
+  float gL=pow(clamp(Lm*1.12,0.0,1.0),1.12); gL=gL*gL*(3.0-2.0*gL);
+  vec3 bw=vec3(gL)*vec3(1.0,0.99,0.97);
+  bw+=(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
+  col=mix(bw,col,rev);
+  col=mix(col,tduo,uTint*(1.0-rev*0.95));
+  col+=irid(d*2.5-uTime*0.35)*edR*0.42*(0.5+0.7*Lm);
+  vec3 bg=vec3(0.047,0.047,0.047);
+  col=mix(bg,col,mix(mix(1.0,0.2,uFade),1.0,smoothstep(0.0,0.62,uv.y)));
+  col=mix(bg,col,mix(mix(1.0,0.5,uFade),1.0,smoothstep(1.0,0.82,uv.y)));
+  float v=length((uv-0.5)*vec2(asp*0.7,1.0)); col=mix(bg,col,smoothstep(1.15,0.35,v)*0.35*uFade+(1.0-0.35*uFade));
+  col=mix(col,bg,uScroll*0.85);
   float n=noise(vec2(uv.x*6.0,uTime*0.5))*0.12;
   float w=smoothstep(uIntro*1.3-0.15,uIntro*1.3-0.15+0.08,1.0-uv.y+n);
   float e=smoothstep(0.0,0.5,1.0-w)*smoothstep(1.0,0.5,1.0-w);
-  vis*=1.0-w;
-  col+=NLIGHT*e*0.45*(1.0-uIntro*0.2);
-  col+=(hash(uv*uRes+fract(uTime))-0.5)*0.03;
-  col=mix(col,NBG,clamp(uDim*(1.0-inL*0.9)*(0.62+0.25*smoothstep(0.75,0.0,uv.x)+0.3*smoothstep(0.55,0.1,uv.y)),0.0,0.93));
+  col=mix(col,bg,w);
+  col+=irid(uv.x*2.0+uTime*0.3)*e*0.6*(1.0-uIntro*0.2);
+  col+=(hash(uv*uRes+fract(uTime))-0.5)*0.035;
+  col=mix(col,vec3(0.047,0.047,0.047),clamp(uDim*(1.0-rev*0.6)*(0.62+0.25*smoothstep(0.75,0.0,uv.x)+0.3*smoothstep(0.55,0.1,uv.y)),0.0,0.93));
   float ea=uEdge>0.0?smoothstep(0.0,uEdge,uv.y)*smoothstep(1.0,1.0-uEdge,uv.y):1.0;
-  gl_FragColor=vec4(col,uAlpha*ea*clamp(vis+e*0.5,0.0,1.0));
+  gl_FragColor=vec4(col,uAlpha*ea);
 }`;
 const FS_BG=COMMON+`
 uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform vec2 uFocus; uniform float uFocusAmt; uniform float uScroll; uniform float uAlpha;
-float blob(vec2 p,vec2 c,float r){vec2 d=p-c;return exp(-dot(d,d)/(r*r));}
 void main(){
-  vec2 uv=vUv; float asp=uRes.x/uRes.y; vec2 p0=vec2(uv.x*asp,uv.y); vec2 p=p0;
-  float t=uTime*0.06, s=uScroll;
-  vec2 w=vec2(noise(uv*1.8+t*2.0),noise(uv*1.8-t*2.0+7.0))-0.5; p+=w*0.4;
-  vec2 c1=vec2((0.22+0.22*sin(t*1.3+s*1.7))*asp,0.32+0.28*sin(t*0.9+s*2.3));
-  vec2 c2=vec2((0.78+0.18*cos(t*1.1-s*1.3))*asp,0.68+0.22*cos(t*1.4+s*1.1));
-  vec2 c3=vec2((0.5+0.38*sin(t*0.7+s*0.8+2.0))*asp,0.5+0.32*cos(t*0.6-s*1.5));
-  float amb=blob(p,c1,0.46)*0.55+blob(p,c2,0.4)*0.42+blob(p,c3,0.32)*0.3;
+  vec2 uv=vUv; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp,uv.y);
   float fa=clamp(uFocusAmt,0.0,1.0);
-  vec2 cm=vec2(uMouse.x*asp,uMouse.y), cf=vec2(uFocus.x*asp,uFocus.y);
-  float core=smoothstep(HALO_R*1.1,0.0,length(p0-cm));
-  float df=length(p0-cf), ph=fract(uTime*0.22);
-  float pulse=smoothstep(0.03,0.0,abs(df-(0.12+ph*0.55)))*(1.0-ph)*fa;
-  float a=(amb*0.05+core*0.05+blob(p0,cf,0.38)*fa*0.13+pulse*0.09)*uAlpha;
-  gl_FragColor=vec4(NLIGHT,clamp(a,0.0,1.0));
+  vec2 cf=vec2(uFocus.x*asp,uFocus.y); vec2 dd=p-cf;
+  float glow=exp(-dot(dd,dd)/(0.42*0.42));
+  gl_FragColor=vec4(NLIGHT,clamp(glow*fa*0.09*uAlpha,0.0,1.0));
 }`;
 const FS_ZAP=COMMON+`
 uniform sampler2D uA; uniform sampler2D uB; uniform vec2 uResA; uniform vec2 uResB;
@@ -1883,18 +1874,11 @@ function initGL(){
   const bgMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bgMat); const bgScene=new THREE.Scene(); bgScene.add(bgMesh);
   bgRT=new THREE.WebGLRenderTarget(Math.ceil(W/4),Math.ceil(H/4),{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false});
   const bgOut=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,
-    uniforms:{uTex:{value:bgRT.texture},uM:{value:new THREE.Vector2(0.5,0.5)},uR:{value:new THREE.Vector2(1,1)},uT:{value:0}},
+    uniforms:{uTex:{value:bgRT.texture}},
     vertexShader:`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
     fragmentShader:`precision highp float; varying vec2 vUv; uniform sampler2D uTex;
       float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-uniform vec2 uM; uniform vec2 uR; uniform float uT;
-      void main(){vec4 c=texture2D(uTex,vUv);
-        float asp=uR.x/uR.y; vec2 q=(vUv-uM)*vec2(asp,1.0); float d=length(q); float R=0.44; float px=1.0/uR.y;
-        float inL=smoothstep(R,R*0.5,d);
-        vec2 g=mod(gl_FragCoord.xy,5.0)-2.5; float dt=smoothstep(0.95,0.45,length(g));
-        float a=c.a+inL*(0.03+dt*0.05);
-        a=clamp(a+(hash(gl_FragCoord.xy+fract(uT))-0.5)*0.014,0.0,1.0);
-        gl_FragColor=vec4(vec3(1.0,0.99,0.97),a);}`}));
+      void main(){vec4 c=texture2D(uTex,vUv); c.a=max(c.a+(hash(gl_FragCoord.xy)-0.5)*0.006,0.0); gl_FragColor=c;}`}));
   bgOut.renderOrder=-1; scene.add(bgOut);
   const glow={m:new THREE.Vector2(0.5,0.5),f:new THREE.Vector2(0.5,0.5),amt:0};
 
@@ -1964,7 +1948,7 @@ uniform vec2 uM; uniform vec2 uR; uniform float uT;
     const id=el.dataset.film, media=$('.media',el);
     const mat=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS_CARD,transparent:true,uniforms:{uPx:PXU,
       uTex:{value:null},uVid:{value:null},uUseVid:{value:0},uRes:{value:new THREE.Vector2(1,1)},uTexRes:{value:new THREE.Vector2(16,9)},uVidRes:{value:new THREE.Vector2(16,9)},
-      uHover:{value:0},uMouse:{value:new THREE.Vector2(0.5,0.5)},uTime:{value:0},uVel:{value:0},uAlpha:{value:0},uProg:{value:0},uPar:{value:0},uVH:{value:900}}});
+      uHover:{value:0},uMouse:{value:new THREE.Vector2(0.5,0.5)},uTime:{value:0},uVel:{value:0},uAlpha:{value:0},uProg:{value:0},uPar:{value:0}}});
     const mesh=new THREE.Mesh(geo,mat); mesh.visible=false; scene.add(mesh);
     const it={id,el,media,mat,mesh,ready:false,h:0,ht:0,uv:0,alphaT:1,a:0,trans:null,parked:false,vid:null,vidOn:false,mt:new THREE.Vector2(0.5,0.5)};
     it.load=()=>{ if(it.req) return; it.req=true; loader.load('assets/'+th(id)+'.jpg',tex=>{tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;mat.uniforms.uTex.value=tex;mat.uniforms.uTexRes.value.set(tex.image.width,tex.image.height);it.ready=true;}); };
@@ -2024,11 +2008,10 @@ uniform vec2 uM; uniform vec2 uR; uniform float uT;
     bgMesh.scale.set(W,H,1); bgMesh.position.set(0,0,0); bgOut.scale.set(W,H,1);
     const bgu=bgMat.uniforms;
     bgu.uRes.value.set(W,H); bgu.uTime.value=time;
-    glow.m.x+=(mx/W-glow.m.x)*0.075; glow.m.y+=((1-my/H)-glow.m.y)*0.075; bgu.uMouse.value.copy(glow.m);
+    glow.m.x+=(mx/W-glow.m.x)*0.04; glow.m.y+=((1-my/H)-glow.m.y)*0.04; bgu.uMouse.value.copy(glow.m);
     if(focus){const fk=zap.glow>0.3?0.25:0.08; glow.f.x+=(focus.x-glow.f.x)*fk; glow.f.y+=(focus.y-glow.f.y)*fk;}
     glow.amt+=((focus?focus.a:0)-glow.amt)*(zap.glow>0.3?0.2:0.05);
     bgu.uFocus.value.copy(glow.f); bgu.uFocusAmt.value=glow.amt;
-    {const ou=bgOut.material.uniforms; ou.uM.value.copy(glow.m); ou.uR.value.set(W,H); ou.uT.value=time;}
     bgu.uScroll.value=(SMOOTH?cur:scrollY)/H*0.35;
     bgu.uAlpha.value+=((open?0.25:Math.min(1.1,0.62+zap.glow*0.2+TVM.heat*0.32))-bgu.uAlpha.value)*(zap.glow>0.3?0.25:0.06);
     /* hero */
@@ -2074,10 +2057,10 @@ uniform vec2 uM; uniform vec2 uR; uniform float uT;
       it.mesh.visible=vis&&it.ready;
       if(!it.mesh.visible) continue;
       place(it.mesh,r);
-      u.uRes.value.set(r.width,r.height); u.uVH.value=H;
+      u.uRes.value.set(r.width,r.height);
       it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);
       u.uHover.value=it.h;
-      u.uMouse.value.lerp(it.mt,0.075);
+      u.uMouse.value.lerp(it.mt,0.12);
       const vt=(it.vidOn&&it.ht>0)?1:0; it.uv+=(vt-it.uv)*0.08; u.uUseVid.value=it.uv;
       if(it.vid&&it.ht===0&&it.h<0.02&&!it.vid.paused) it.vid.pause();
       u.uVel.value=it.trans?0:vS; u.uTime.value=time;
@@ -2184,7 +2167,7 @@ const GLOW=(function(){
     float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     vec3 irid(float t){return 0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+t));}
 const vec3 NBG=vec3(0.047,0.047,0.047); const vec3 NTONE=vec3(0.94,0.935,0.92); const vec3 NLIGHT=vec3(1.0,0.99,0.97);
-const float HALO_R=0.44;
+const float HALO_R=0.46;
 vec3 satur(vec3 c,float s){float l=dot(c,vec3(0.299,0.587,0.114)); return clamp(mix(vec3(l),c,s),0.0,1.0);}
 /* la couleur sous la loupe : plus dense, plus contrastée, un peu plus lumineuse */
 vec3 sublime(vec3 c){c=satur(c,1.3); c=(c-0.5)*1.1+0.5+0.025; return clamp(c,0.0,1.0);}
@@ -2200,7 +2183,7 @@ float softL(vec2 q,float d,float R,float t){vec2 dr=q/max(d,1e-4); float wob=(no
       float w=0.13+0.06*uSpd;
       float m=clamp(0.5-d/(2.0*w),0.0,1.0);
       float edge=smoothstep(0.0,0.5,m)*smoothstep(1.0,0.5,m);
-      vec3 col=vec3(1.0,0.99,0.97)*edge*0.26;
+      vec3 col=irid(d/w*0.22-uT*0.35+x*0.12)*edge*0.3;
       float ds=d*uSide;
       float haze=smoothstep(-0.18,0.32,ds)*(1.0-smoothstep(0.3,0.75,ds))*0.24;
       col+=vec3(0.047,0.047,0.047)*haze;
@@ -2687,7 +2670,6 @@ requestAnimationFrame(frame);
 </script>
 
 
-<div class="grain" aria-hidden="true"></div>
 <script>
 /* la loupe sur les grands textes : suit le curseur au même rythme que la loupe WebGL */
 (function(){
@@ -2699,7 +2681,7 @@ requestAnimationFrame(frame);
   var tx=innerWidth*.5,ty=innerHeight*.45,x=tx,y=ty;
   addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
   function f(){x+=(tx-x)*0.075; y+=(ty-y)*0.075;
-    root.style.setProperty('--lr',(0.44*innerHeight).toFixed(1)+'px');
+    root.style.setProperty('--lr',(0.46*innerHeight).toFixed(1)+'px');
     for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect(); if(r.bottom<-80||r.top>innerHeight+80) continue;
       els[i].style.setProperty('--lx',(x-r.left).toFixed(1)+'px'); els[i].style.setProperty('--ly',(y-r.top).toFixed(1)+'px');}
     requestAnimationFrame(f);}

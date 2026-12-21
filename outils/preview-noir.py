@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Preview « noir premium » de sayki.studio — version 3, « la loupe » (21 déc. 2026).
+"""Preview « noir premium » de sayki.studio — version 5 (21 déc. 2026).
 
 Fabrique public/preview-noir.html à partir de public/index.html, sans toucher à index.html.
 La preview vit seulement sur la version de travail (branche staging) :
 https://sayki-site.ludovic-afd.workers.dev/preview-noir
 Elle ne doit jamais être copiée sur main.
 
-Direction artistique de la v3 :
-- un noir assumé (#0C0C0C), riche par les micro-détails : grain, filets, coins droits ;
-- une loupe de verre qui suit le curseur sur tout le site, de la même taille partout :
-  · sur les vidéos (hero, studio, cartes films) elle grossit l'image, révèle et sublime ses couleurs,
-    son bord réfracte la vidéo (aberration chromatique) avec un liseré de verre éclairé en haut à gauche,
-    et la couleur de ce qu'elle regarde déborde en halo sur le noir et blanc autour ;
-  · sur le noir, elle révèle une trame de points et un filet de verre ;
-  · sur les grands textes, elle révèle le texte en pleine lumière (le reste reste en retrait) ;
-- les sections claires restent claires (papier) ;
-- le violet ne sert qu'à l'interaction (survol des boutons et des liens).
+Direction artistique (après les retours de Ludovic sur les v2 à v4) :
+- un noir assumé (#0C0C0C), net : plus d'effets WebGL sur le fond (ni nappes, ni trame, ni grain) ;
+  seule une lumière douce et lisse se pose derrière le texte des manifestes ;
+- l'effet de révélation de la v1, celui qu'il préférait : loupe, décalage RGB, couleur révélée au bord
+  irisé (arc-en-ciel) ; mesuré en hauteur d'écran pour que le halo du hero soit aussi grand que celui du studio ;
+- les cartes films comme en v1 (noir et blanc, couleur au survol avec liseré irisé) ;
+- les grands textes se révèlent en pleine lumière sous le halo ;
+- coins droits, sections claires sur papier, violet réservé à l'interaction.
 
 Usage : python3 outils/preview-noir.py   (depuis la racine du dépôt)
 Le fichier n'est écrit qu'à la fin, quand toutes les transformations ont réussi.
@@ -49,7 +47,7 @@ def between(start, end):
 # ---------- Palette ----------
 P = dict(nuit='#0C0C0C', nuit2='#161616', lum='#EEEDEA', cendre='#8C8B87', papier='#F4F3F0', encre2='#6B6A66')
 GL = dict(bg='vec3(0.047,0.047,0.047)', tone='vec3(0.94,0.935,0.92)', light='vec3(1.0,0.99,0.97)')
-LOUPE = '0.44'   # rayon de la loupe, en hauteur d'écran
+LOUPE = '0.46'   # rayon du halo de révélation, en hauteur d'écran
 
 # ---------- 0. Page de preview ----------
 sub('<meta name="robots" content="noindex, nofollow">',
@@ -112,131 +110,61 @@ sub('vec3 irid(float t){return 0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+t));}\n'
     'float softL(vec2 q,float d,float R,float t){vec2 dr=q/max(d,1e-4); float wob=(noise(dr*1.7+vec2(t*0.21,-t*0.17))-0.5)*0.22+(noise(dr*4.1+vec2(-t*0.31,t*0.27)+5.0)-0.5)*0.08; return smoothstep(R,R*0.5,d+wob*R-0.04);}\n',
     n=None)
 
-# cartes films : la loupe (même taille qu'ailleurs) grossit, révèle et sublime le film
+# cartes films : comme la v1 — noir et blanc au repos, la couleur se révèle au survol avec le liseré irisé
 END_G = 'return mix(c3,c4,(l-0.66)/0.34);}'
-i, j = between('const vec3 c1=vec3(0.165,0.078,0.314);', END_G)
-s = s[:i] + 'vec3 gmap(float l){return mono(vec3(l));}' + s[j + len(END_G):]
-i, j = between('const FS_CARD=COMMON+`', '`;\nconst FS_HERO')
-card_old = s[i:j]
-k = card_old.find('void main(){')
-card_new = card_old[:k].replace('uniform float uPar;', 'uniform float uPar; uniform float uVH;') + '''void main(){
-  vec2 uv=vUv;
-  vec2 su=(uv-0.5)*0.9+0.5+vec2(0.0,uPar*0.045);
-  float asp=uRes.x/uRes.y;
-  float k=uRes.y/max(uVH,1.0);
-  vec2 q=(uv-uMouse)*vec2(asp,1.0)*k; float d=length(q);
-  float R=HALO_R;
-  float inL=softL(q,d,R,uTime)*uHover;
-  float t=clamp(d/R,0.0,1.0);
-  vec2 sm=(uMouse-0.5)*0.9+0.5+vec2(0.0,uPar*0.045);
-  vec2 lu=mix(su,sm+(su-sm)*mix(0.74,1.0,smoothstep(0.0,1.0,t)),inL);
-  vec2 dirU=normalize((uv-uMouse)*vec2(asp,1.0)+1e-5)/vec2(asp,1.0);
-  float ring=inL*(1.0-inL)*4.0;
-  float ab=ring*0.007;
-  vec2 vv=vec2(0.0,uVel*0.0009);
-  vec3 real=vec3(src(lu+dirU*ab+vv).r,src(lu).g,src(lu-dirU*ab-vv).b);
-  vec3 cc=src(su);
-  vec3 duo=mono(cc)+(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
-  vec3 col=mix(duo,sublime(real)*(1.0-0.16*pow(t,3.0)),inL);
-  vec3 cs=satur(src(sm),1.6);
-  col+=cs*smoothstep(R*1.55,R,d)*(1.0-inL)*0.2*uHover;
-  col+=satur(real,1.6)*ring*0.14*uHover;
-  gl_FragColor=vec4(col,uAlpha);
-}'''
-s = s[:i] + card_new + s[j:]
-sub('uHover:{value:0},uMouse:{value:new THREE.Vector2(0.5,0.5)},uTime:{value:0},uVel:{value:0},uAlpha:{value:0},uProg:{value:0},uPar:{value:0}}});',
-    'uHover:{value:0},uMouse:{value:new THREE.Vector2(0.5,0.5)},uTime:{value:0},uVel:{value:0},uAlpha:{value:0},uProg:{value:0},uPar:{value:0},uVH:{value:900}}});')
-sub('      u.uRes.value.set(r.width,r.height);\n      it.h+=', '      u.uRes.value.set(r.width,r.height); u.uVH.value=H;\n      it.h+=')
-sub('u.uMouse.value.lerp(it.mt,0.12);', 'u.uMouse.value.lerp(it.mt,0.075);')
+sub('const vec3 c1=vec3(0.165,0.078,0.314); const vec3 c2=vec3(0.294,0.118,0.58); const vec3 c3=vec3(0.541,0.239,0.941); const vec3 c4=vec3(0.706,0.486,1.0);',
+    'const vec3 c1=vec3(0.03,0.03,0.03); const vec3 c2=vec3(0.20,0.20,0.20); const vec3 c3=vec3(0.56,0.555,0.54); const vec3 c4=vec3(0.94,0.935,0.92);')
+sub('  vec3 duo=gmap(lum*1.08);\n', '  vec3 duo=gmap(lum*1.08);\n  duo+=(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.035;\n')
 
-# hero et studio : la même loupe ; les fondus passent par la transparence (le noir continue sous l'image)
+# hero et studio : l'effet de la v1 (loupe, décalage RGB, révélation de la couleur au bord irisé),
+# mesuré en hauteur d'écran pour que le hero ait la même taille de halo que le studio
 i, j = between('const FS_HERO=COMMON+`', '`;\nconst FS_BG')
-hero_old = s[i:j]
-k = hero_old.find('  vec2 p=(uv-uMouse)*vec2(asp,1.0); float d=length(p);')
-head = hero_old[:k]
-if k < 0 or 'uniform float uDim;' not in head:
-    sys.exit('ÉCHEC : shader hero')
-hero_new = head.replace('uniform float uDim;', 'uniform float uDim; uniform float uVH;') + '''  float k=uRes.y/max(uVH,1.0);
-  vec2 q=(uv-uMouse)*vec2(asp,1.0)*k; float d=length(q);
-  float R=HALO_R*(1.0+uMV*0.2);
-  float inL=softL(q,d,R,uTime)*uAct;
-  float t=clamp(d/R,0.0,1.0);
-  vec2 lu=uMouse+(uv-uMouse)*mix(0.74,1.0,smoothstep(0.0,1.0,t));
-  vec2 duv=mix(uv,lu,inL);
-  duv.y-=uScroll*0.08;
-  vec2 dirU=normalize((uv-uMouse)*vec2(asp,1.0)+1e-5)/vec2(asp,1.0);
-  float ring=inL*(1.0-inL)*4.0;
-  float ab=ring*0.007+uMV*0.004;
-  vec3 real=vec3(texture2D(uVid,cover(duv+dirU*ab,uRes,uVidRes)).r, texture2D(uVid,cover(duv,uRes,uVidRes)).g, texture2D(uVid,cover(duv-dirU*ab,uRes,uVidRes)).b);
-  vec3 bw=mono(real)+(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
-  vec3 col=mix(bw,sublime(real)*(1.0-0.16*pow(t,3.0)),inL);
-  vec3 cs=satur(texture2D(uVid,cover(uMouse,uRes,uVidRes)).rgb,1.6);
-  col+=cs*smoothstep(R*1.55,R,d)*(1.0-inL)*0.2*uAct;
-  col+=satur(real,1.6)*ring*0.16;
-  col=mix(col,bw*0.8,uTint*(1.0-inL));
-  float vis=1.0;
-  vis*=mix(mix(1.0,0.2,uFade),1.0,smoothstep(0.0,0.62,uv.y));
-  vis*=mix(mix(1.0,0.5,uFade),1.0,smoothstep(1.0,0.82,uv.y));
-  float v=length((uv-0.5)*vec2(asp*0.7,1.0)); vis*=smoothstep(1.15,0.35,v)*0.35*uFade+(1.0-0.35*uFade);
-  vis*=1.0-uScroll*0.85;
-  float n=noise(vec2(uv.x*6.0,uTime*0.5))*0.12;
-  float w=smoothstep(uIntro*1.3-0.15,uIntro*1.3-0.15+0.08,1.0-uv.y+n);
-  float e=smoothstep(0.0,0.5,1.0-w)*smoothstep(1.0,0.5,1.0-w);
-  vis*=1.0-w;
-  col+=NLIGHT*e*0.45*(1.0-uIntro*0.2);
-  col+=(hash(uv*uRes+fract(uTime))-0.5)*0.03;
-  col=mix(col,NBG,clamp(uDim*(1.0-inL*0.9)*(0.62+0.25*smoothstep(0.75,0.0,uv.x)+0.3*smoothstep(0.55,0.1,uv.y)),0.0,0.93));
-  float ea=uEdge>0.0?smoothstep(0.0,uEdge,uv.y)*smoothstep(1.0,1.0-uEdge,uv.y):1.0;
-  gl_FragColor=vec4(col,uAlpha*ea*clamp(vis+e*0.5,0.0,1.0));
-}'''
-s = s[:i] + hero_new + s[j:]
-
-# fond : un noir avec à peine de profondeur, une lumière douce derrière le texte des manifestes
-i, j = between('const FS_BG=COMMON+`', '`;\nconst FS_ZAP')
-bg_old = s[i:j]
-k1 = bg_old.find('  vec2 c1='); k2 = bg_old.find('  vec2 cm=')
-if k1 < 0 or k2 < 0:
-    sys.exit('ÉCHEC : shader de fond')
-bg_new = '''const FS_BG=COMMON+`
-uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform vec2 uFocus; uniform float uFocusAmt; uniform float uScroll; uniform float uAlpha;
-float blob(vec2 p,vec2 c,float r){vec2 d=p-c;return exp(-dot(d,d)/(r*r));}
-void main(){
-  vec2 uv=vUv; float asp=uRes.x/uRes.y; vec2 p0=vec2(uv.x*asp,uv.y); vec2 p=p0;
-  float t=uTime*0.06, s=uScroll;
-  vec2 w=vec2(noise(uv*1.8+t*2.0),noise(uv*1.8-t*2.0+7.0))-0.5; p+=w*0.4;
-''' + bg_old[k1:k2] + '''  float amb=blob(p,c1,0.46)*0.55+blob(p,c2,0.4)*0.42+blob(p,c3,0.32)*0.3;
-  float fa=clamp(uFocusAmt,0.0,1.0);
-  vec2 cm=vec2(uMouse.x*asp,uMouse.y), cf=vec2(uFocus.x*asp,uFocus.y);
-  float core=smoothstep(HALO_R*1.1,0.0,length(p0-cm));
-  float df=length(p0-cf), ph=fract(uTime*0.22);
-  float pulse=smoothstep(0.03,0.0,abs(df-(0.12+ph*0.55)))*(1.0-ph)*fa;
-  float a=(amb*0.05+core*0.05+blob(p0,cf,0.38)*fa*0.13+pulse*0.09)*uAlpha;
-  gl_FragColor=vec4(NLIGHT,clamp(a,0.0,1.0));
-}'''
-s = s[:i] + bg_new + s[j:]
-# sortie du fond, en pleine résolution : la loupe sur le noir (trame de points, bord flou)
-sub('    uniforms:{uTex:{value:bgRT.texture}},',
-    '    uniforms:{uTex:{value:bgRT.texture},uM:{value:new THREE.Vector2(0.5,0.5)},uR:{value:new THREE.Vector2(1,1)},uT:{value:0}},')
-sub('''      void main(){vec4 c=texture2D(uTex,vUv); c.a=clamp(c.a+(hash(gl_FragCoord.xy)-0.5)*0.012,0.0,1.0); gl_FragColor=c;}`}));''',
-    '''uniform vec2 uM; uniform vec2 uR; uniform float uT;
-      void main(){vec4 c=texture2D(uTex,vUv);
-        float asp=uR.x/uR.y; vec2 q=(vUv-uM)*vec2(asp,1.0); float d=length(q); float R=''' + LOUPE + '''; float px=1.0/uR.y;
-        float inL=smoothstep(R,R*0.5,d);
-        vec2 g=mod(gl_FragCoord.xy,5.0)-2.5; float dt=smoothstep(0.95,0.45,length(g));
-        float a=c.a+inL*(0.03+dt*0.05);
-        a=clamp(a+(hash(gl_FragCoord.xy+fract(uT))-0.5)*0.014,0.0,1.0);
-        gl_FragColor=vec4(''' + GL['light'] + ''',a);}`}));''')
-sub('glow.m.x+=(mx/W-glow.m.x)*0.04; glow.m.y+=((1-my/H)-glow.m.y)*0.04;',
-    'glow.m.x+=(mx/W-glow.m.x)*0.075; glow.m.y+=((1-my/H)-glow.m.y)*0.075;')
-sub('    bgu.uFocus.value.copy(glow.f); bgu.uFocusAmt.value=glow.amt;',
-    '    bgu.uFocus.value.copy(glow.f); bgu.uFocusAmt.value=glow.amt;\n    {const ou=bgOut.material.uniforms; ou.uM.value.copy(glow.m); ou.uR.value.set(W,H); ou.uT.value=time;}')
-# hauteur d'écran transmise au hero et au studio
+h = s[i:j]
+def hs(a, b):
+    global h
+    if h.count(a) != 1:
+        sys.exit(f'ÉCHEC hero : {a[:60]!r} trouvé {h.count(a)} fois')
+    h = h.replace(a, b)
+hs('uniform float uDim;', 'uniform float uDim; uniform float uVH;')
+hs('  vec2 p=(uv-uMouse)*vec2(asp,1.0); float d=length(p);\n  float R=0.20+uMV*0.6;',
+   '  float kv=uRes.y/max(uVH,1.0);\n  vec2 p=(uv-uMouse)*vec2(asp,1.0)*kv; float d=length(p);\n  float R=0.27+uMV*0.6;')
+hs('vec3 tduo=mix(vec3(0.10,0.05,0.20),vec3(0.68,0.38,1.0),smoothstep(0.02,0.9,Lm));',
+   'vec3 tduo=mix(vec3(0.03,0.03,0.03),vec3(0.80,0.795,0.78),smoothstep(0.02,0.9,Lm));')
+hs('  col=mix(col,tduo,uTint*(1.0-lens*0.95));\n  col+=irid(d*3.0-uTime*0.4)*ring*0.45;',
+   '''  float nR=noise(uv*vec2(asp,1.0)*3.2+uTime*0.22)*0.16;
+  float Rr=0.46+uMV*0.6;
+  float rev=smoothstep(Rr,Rr*0.42,d+nR-0.08)*uAct;
+  float edR=smoothstep(0.0,0.5,rev)*smoothstep(1.0,0.5,rev);
+  float gL=pow(clamp(Lm*1.12,0.0,1.0),1.12); gL=gL*gL*(3.0-2.0*gL);
+  vec3 bw=vec3(gL)*vec3(1.0,0.99,0.97);
+  bw+=(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
+  col=mix(bw,col,rev);
+  col=mix(col,tduo,uTint*(1.0-rev*0.95));
+  col+=irid(d*2.5-uTime*0.35)*edR*0.42*(0.5+0.7*Lm);''')
+hs('vec3 bg=vec3(0.082,0.039,0.149);', f'vec3 bg={GL["bg"]};')
+hs('col=mix(col,vec3(0.082,0.039,0.149),clamp(uDim', f'col=mix(col,{GL["bg"]},clamp(uDim*(1.0-rev*0.6)')
+s = s[:i] + h + s[j:]
 sub('uTint:{value:0},uFade:{value:1},uEdge:{value:0},uDim:{value:0},uClip', 'uTint:{value:0},uFade:{value:1},uEdge:{value:0},uDim:{value:0},uVH:{value:900},uClip')
 sub('uTint:{value:0},uFade:{value:0.2},uEdge:{value:0.3},uDim:{value:0.66},uClip', 'uTint:{value:0},uFade:{value:0.2},uEdge:{value:0.3},uDim:{value:0.66},uVH:{value:900},uClip')
 sub('u.uRes.value.set(hr.width,hr.height);', 'u.uRes.value.set(hr.width,hr.height); u.uVH.value=H;')
 sub('u.uRes.value.set(sr2.width,sr2.height);', 'u.uRes.value.set(sr2.width,sr2.height); u.uVH.value=H;')
-# volet de transition (#wipe) : lumière blanche, voile noir
-sub('vec3 col=irid(d/w*0.22-uT*0.35+x*0.12)*edge*0.3;', f'vec3 col={GL["light"]}*edge*0.26;')
+
+# fond : un noir net. Plus de nappes, de trame ni de grain ; seulement une lumière douce et lisse
+# derrière le texte des manifestes (avec un tramage invisible pour éviter les paliers dans le dégradé)
+i, j = between('const FS_BG=COMMON+`', '`;\nconst FS_ZAP')
+s = s[:i] + '''const FS_BG=COMMON+`
+uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform vec2 uFocus; uniform float uFocusAmt; uniform float uScroll; uniform float uAlpha;
+void main(){
+  vec2 uv=vUv; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp,uv.y);
+  float fa=clamp(uFocusAmt,0.0,1.0);
+  vec2 cf=vec2(uFocus.x*asp,uFocus.y); vec2 dd=p-cf;
+  float glow=exp(-dot(dd,dd)/(0.42*0.42));
+  gl_FragColor=vec4(NLIGHT,clamp(glow*fa*0.09*uAlpha,0.0,1.0));
+}''' + s[j:]
+sub('''      void main(){vec4 c=texture2D(uTex,vUv); c.a=clamp(c.a+(hash(gl_FragCoord.xy)-0.5)*0.012,0.0,1.0); gl_FragColor=c;}`}));''',
+    '''      void main(){vec4 c=texture2D(uTex,vUv); c.a=max(c.a+(hash(gl_FragCoord.xy)-0.5)*0.006,0.0); gl_FragColor=c;}`}));''')
+
+# volet de transition (#wipe) : bord irisé gardé, voile noir
 sub('col+=vec3(0.294,0.118,0.58)*haze;', f'col+={GL["bg"]}*haze;')
 
 # ---------- 3. Contact : la télé à zapper disparaît, un bloc sobre reste ----------
@@ -259,15 +187,11 @@ CSS = '''
 <style id="noir">
 /* Preview « noir premium » v3 : un noir assumé, une loupe de verre, le violet réservé à l'interaction */
 html,body{background:var(--nuit)}
-/* grain de pellicule sur toute la page */
-.grain{position:fixed;inset:-120px;z-index:9;pointer-events:none;opacity:.05;background:''' + GRAIN + ''';animation:grainMove 1.2s steps(5) infinite}
-@keyframes grainMove{0%{transform:translate(0,0)}20%{transform:translate(-40px,30px)}40%{transform:translate(30px,-50px)}60%{transform:translate(-60px,-20px)}80%{transform:translate(50px,40px)}100%{transform:translate(0,0)}}
-@media (prefers-reduced-motion:reduce){.grain{animation:none}}
 .aura i{opacity:.05}
 .aura i:nth-child(2){opacity:.035}
 .aura i:nth-child(3){opacity:.03}
 /* la loupe sur les grands textes : le texte se révèle en pleine lumière sous la loupe */
-html.lens .lt{-webkit-mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .5),rgba(0,0,0,var(--lo,.34)) var(--lr,360px));mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .5),rgba(0,0,0,var(--lo,.34)) var(--lr,360px))}
+html.lens .lt{-webkit-mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .42),rgba(0,0,0,var(--lo,.34)) var(--lr,360px));mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .42),rgba(0,0,0,var(--lo,.34)) var(--lr,360px))}
 /* accents : neutres au repos */
 .display em,.h1 em,.st-lede em,.st-sec em{color:var(--ecran)}
 .h1 em{text-shadow:none}
@@ -289,7 +213,6 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 /* chargement : lumière blanche */
 .ld-glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--lum) 10%,transparent),transparent)}
 .ld-logo svg{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--lum) 25%,transparent))}
-.ld-shine{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%,transparent 70%) 0 0/250% 100%}
 /* boutons : rectangles nets, clairs sur le noir, noirs sur le papier ; mauve au survol */
 .btn{border-radius:0;padding:16px 24px;letter-spacing:.01em;background:var(--lum);color:var(--nuit);transition:background .35s var(--ease-out),color .35s var(--ease-out),border-color .35s var(--ease-out)}
 .btn:hover{background:var(--violet);color:#fff}
@@ -327,7 +250,6 @@ sub('</head>', CSS + '</head>')
 
 # ---------- 6. Scripts de la preview ----------
 JS = '''
-<div class="grain" aria-hidden="true"></div>
 <script>
 /* la loupe sur les grands textes : suit le curseur au même rythme que la loupe WebGL */
 (function(){
