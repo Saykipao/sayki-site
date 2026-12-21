@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sayki · Ludovic Pahaut — version organique (test)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C0C0C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Pathway+Extreme:wght@800;900&display=swap">
+<style>
+:root{
+  --nuit:#0C0C0C;--papier:#F4F3F0;--lum:#EEEDEA;--cendre:#8C8B87;
+  --f-display:"Instrument Serif","Iowan Old Style","Times New Roman",serif;
+  --f-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --pad:clamp(20px,4.4vw,84px);
+  --ink:var(--lum);--ink-2:color-mix(in srgb,var(--lum) 72%,transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{background:var(--nuit);-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--nuit);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:color 1.2s var(--ease)}
+a{color:inherit;text-decoration:none}
+::selection{background:#9E29FA;color:#fff}
+
+/* ---- la toile de lumière : un seul système derrière toute la page ---- */
+/* les vidéos sources restent « visibles » (2 px) pour que le navigateur les laisse jouer */
+.plate-src{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:0}
+.no-gl .plate-src{display:none}
+#flux{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
+.no-gl #flux{display:none}
+
+/* ---- tête ---- */
+.hd{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,2vw,28px) var(--pad);color:#EEEDEA;mix-blend-mode:difference;pointer-events:none}
+.hd a{pointer-events:auto}
+.hd-logo{display:block;width:clamp(74px,6.6vw,104px)}
+.hd-logo svg{display:block;width:100%;height:auto}
+.hd nav{display:flex;gap:clamp(18px,2.4vw,40px);font-size:14px;letter-spacing:.01em}
+.hd nav a{position:relative;opacity:.86;transition:opacity .4s}
+.hd nav a:hover{opacity:1}
+@media (max-width:760px){.hd nav a:not(.hd-ct){display:none}}
+.crumb{position:fixed;z-index:20;left:clamp(10px,1vw,18px);bottom:clamp(26px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#EEEDEA;mix-blend-mode:difference;opacity:.7;pointer-events:none}
+.crumb span{display:inline-block;transition:opacity .5s,filter .5s}
+.crumb.swap span{opacity:0;filter:blur(4px)}
+@media (max-width:760px){.crumb{display:none}}
+
+/* ---- matière : pas de blocs, du texte qui flotte dans la lumière ---- */
+main{position:relative}
+/* le texte s'inverse tout seul : clair sur l'encre, sombre sur le papier */
+.o,.clients,.fin-in,.ft{mix-blend-mode:difference;color:#EEEDEA;--ink:#EEEDEA;--ink-2:color-mix(in srgb,#EEEDEA 70%,transparent)}
+.o{position:relative;padding-inline:var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,32px)}
+.k{margin:0 0 clamp(14px,2.2vh,26px);font:400 11px/1.4 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{margin:0;font-family:var(--f-display);font-weight:400;letter-spacing:-.012em;line-height:1.02;font-size:clamp(38px,5.4vw,96px)}
+.disp em{font-style:italic}
+.p{margin:0;font-size:clamp(16px,1.12vw,18px);line-height:1.62;color:var(--ink-2);max-width:38ch}
+.p+.p{margin-top:1.1em}
+.p.b{font-weight:600;color:var(--ink);font-size:clamp(18px,1.32vw,22px);line-height:1.45}
+/* profondeur de champ : net au centre de l'écran, flou vers les bords (piloté en JS) */
+.dof{filter:blur(var(--bl,0px));opacity:var(--op,1);will-change:filter,opacity}
+/* entrée mot à mot : chaque mot sort du flou */
+.w{display:inline-block;filter:blur(14px);opacity:0;transform:translateY(.18em);transition:filter 1.4s var(--ease),opacity 1.4s var(--ease),transform 1.4s var(--ease);transition-delay:calc(var(--i) * 45ms)}
+.in .w{filter:blur(0);opacity:1;transform:none}
+
+/* ---- 1. ouverture ---- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:20vh;padding-left:calc(clamp(16px,2.9vw,54px) + clamp(30px,5vw,96px));padding-right:calc(clamp(16px,2.9vw,54px) + clamp(30px,5vw,96px));padding-bottom:calc(clamp(16px,2.9vw,54px) + clamp(36px,5.4vw,96px))}
+.hero .k{color:var(--ink)}
+.big{margin:0;font-family:var(--f-body);font-weight:500;letter-spacing:-.05em;line-height:.94;font-size:clamp(30px,min(7.2vw, calc((100svh - 380px) / 3.8)),140px);white-space:nowrap}
+.big span.l{display:block}
+.hero-sub{margin-top:clamp(26px,4vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.hero-sub .p{color:var(--ink);font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:44ch}
+.hero-sub ul{list-style:none;margin:14px 0 0;padding:0;font:400 11px/1.9 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.hero-sub li{display:inline}
+.hero-sub li+li::before{content:" / "}
+.down{flex:none;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:4px}
+@media (max-width:760px){.big{font-size:clamp(24px,7.6vw,40px)}.hero-sub{flex-direction:column;align-items:stretch}.down{align-self:flex-end}}
+
+/* ---- 2. conviction ---- */
+.lede{padding-top:clamp(140px,34vh,360px);padding-bottom:clamp(120px,24vh,280px)}
+.lede .disp{grid-column:1/span 9;max-width:17ch}
+.lede .side{grid-column:8/span 4;margin-top:clamp(60px,12vh,140px)}
+@media (max-width:899px){.lede .disp,.lede .side{grid-column:1/-1}.lede .side{padding-left:12vw}}
+
+/* ---- 3. films : des images qui sortent de l'ombre ---- */
+.films{padding-top:clamp(160px,30vh,320px);padding-bottom:clamp(160px,30vh,320px)}
+.films-hd{grid-column:1/span 8;margin-bottom:clamp(80px,16vh,200px)}
+.film{position:relative;display:block;grid-column:var(--c,1)/span var(--s,6);margin-bottom:clamp(120px,26vh,320px)}
+.film:nth-child(odd){--c:1}
+.film:nth-child(even){--c:6}
+.film.v{--s:3}
+.film.v:nth-child(even){--c:8}
+.media{position:relative;width:100%;aspect-ratio:16/9}
+.film.v .media{aspect-ratio:9/16}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.no-gl .media img{opacity:.9}
+.cap{margin-top:22px;display:grid;gap:8px}
+.cap .meta{font:400 11px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.cap .t{font-family:var(--f-display);font-size:clamp(28px,2.7vw,46px);line-height:1.04;letter-spacing:-.01em}
+.film:hover .cap .t{font-style:italic}
+.more-films{grid-column:1/span 6;font-size:16px;border-bottom:1px solid currentColor;justify-self:start;padding-bottom:4px}
+@media (max-width:899px){.film,.film:nth-child(even),.film.v,.film.v:nth-child(even){grid-column:1/-1}.film.v .media{width:62%}.film:nth-child(even){padding-left:10vw}.films-hd,.more-films{grid-column:1/-1}}
+
+/* ---- 4. vision ---- */
+.vision{padding-top:clamp(140px,30vh,340px);padding-bottom:clamp(140px,30vh,340px)}
+.vision .k,.vision .disp{grid-column:4/span 9}
+.vision .disp{max-width:18ch}
+@media (max-width:899px){.vision .k,.vision .disp{grid-column:1/-1}}
+
+/* ---- 5. clients : des noms qui passent dans la lumière ---- */
+.clients{padding-block:clamp(80px,16vh,180px);overflow:hidden}
+.clients .k{padding-inline:var(--pad)}
+.rows{display:grid;gap:clamp(2px,.5vw,10px)}
+.row{display:flex;gap:clamp(28px,3vw,60px);white-space:nowrap;width:max-content;will-change:transform}
+.row span{font-family:var(--f-display);font-size:clamp(44px,5.6vw,108px);line-height:1.04;letter-spacing:-.02em;opacity:.16;transition:opacity 1.6s,filter 1.6s;filter:blur(1.5px)}
+.row span:nth-child(even){font-style:italic}
+.row span.on{opacity:1;filter:none}
+
+/* ---- 6. services ---- */
+.svc{padding-top:clamp(120px,24vh,280px);padding-bottom:clamp(60px,10vh,120px)}
+.svc-hd{grid-column:1/span 8;margin-bottom:clamp(100px,20vh,240px)}
+.sv{grid-column:var(--c)/span 6;margin-bottom:clamp(120px,24vh,280px)}
+.sv:nth-of-type(1){--c:1}.sv:nth-of-type(2){--c:6}.sv:nth-of-type(3){--c:2}
+.sv .n{font:400 11px/1 var(--f-mono);letter-spacing:.16em;color:var(--ink-2);margin:0 0 18px}
+.sv h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,4.6vw,84px);line-height:1;letter-spacing:-.015em}
+.sv .tag{margin:16px 0 26px;font-family:var(--f-display);font-style:italic;font-size:clamp(20px,1.7vw,28px);line-height:1.2;color:var(--ink-2);max-width:26ch}
+.sv .tags{margin-top:22px;font:400 11px/1.9 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+@media (max-width:899px){.svc-hd,.sv,.sv:nth-of-type(2),.sv:nth-of-type(3){grid-column:1/-1}.sv:nth-of-type(2){padding-left:10vw}}
+
+/* ---- 7. studio ---- */
+.studio{padding-top:clamp(140px,30vh,340px);padding-bottom:clamp(140px,30vh,340px)}
+.st{grid-column:1/span 7}
+.st+.st{margin-top:clamp(160px,36vh,400px)}
+.st .disp{max-width:16ch}
+.st .txt{margin-top:clamp(36px,6vh,64px);max-width:40ch}
+@media (max-width:899px){.st{grid-column:1/-1}.st .txt{padding-right:6vw}}
+
+/* ---- 8. fin : la lumière envahit tout ---- */
+.fin{height:240vh;height:240svh}
+.fin-in{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center;padding-inline:var(--pad)}
+.fin-q{grid-area:1/1;transition:filter 1.1s var(--ease),opacity 1.1s var(--ease)}
+.fin-q .disp{font-size:clamp(46px,7vw,128px);line-height:.98}
+.fin-c{grid-area:1/1;display:grid;justify-items:center;gap:16px;opacity:0;filter:blur(16px);transition:filter 1.4s var(--ease),opacity 1.4s var(--ease);pointer-events:none}
+.is-paper .fin-q{opacity:0;filter:blur(18px)}
+.is-paper .fin-c{opacity:1;filter:none;pointer-events:auto}
+.fin-c .m{font-weight:300;font-size:clamp(26px,3vw,48px);letter-spacing:-.01em;white-space:nowrap}
+.fin-c .t{font:400 12px/1 var(--f-mono);letter-spacing:.16em}
+.fin-c .s{margin-top:12px;font:400 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px}
+@media (max-width:760px){.fin-c .m{font-size:min(6vw,28px)}}
+.ft{position:relative;z-index:1;padding:clamp(40px,8vh,80px) var(--pad) clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;font:400 11px/1.7 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+
+/* sans mouvement : tout est net, rien ne bouge */
+@media (prefers-reduced-motion:reduce){.dof{filter:none!important;opacity:1!important}.w{filter:none;opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="flux" aria-hidden="true"></canvas>
+
+<header class="hd">
+  <a class="hd-logo" href="#top" aria-label="Sayki Studio, accueil">{{LOGO}}</a>
+  <nav aria-label="Navigation"><a href="#films">Films</a><a href="#services">Services</a><a href="#studio">Studio</a><a class="hd-ct" href="#contact">Contact</a></nav>
+</header>
+<p class="crumb mono" aria-hidden="true"><b>Sayki</b> / <span id="crumb">Accueil</span></p>
+
+<main>
+  <!-- 1. ouverture : le showreel n'apparaît que là où la lumière passe -->
+  <section class="o hero" id="top" data-label="Accueil">
+    <video id="vHero" class="plate-src" muted loop playsinline autoplay preload="auto" crossorigin="anonymous" poster="assets/intro.jpg" aria-hidden="true">
+      <source src="https://vz-4410841f-776.b-cdn.net/2305e705-3fba-45d7-90b7-1fc385a8e65a/play_720p.mp4" type="video/mp4"><source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <p class="k dof">Ludovic Pahaut</p>
+    <h1 class="big dof split-l"><span class="l">Art &amp; Creative director</span><span class="l">Multidisciplinary designer</span><span class="l">Creative technologist</span><span class="l">AI Filmmaker</span></h1>
+    <div class="hero-sub dof">
+      <div>
+        <p class="p">Je fais vivre les univers de marques à travers le design, l’animation et la narration.</p>
+        <ul aria-label="Services"><li>Concepts créatifs</li><li>Films et publicités narratives</li><li>Personnages et univers de marque</li><li>Branding et communication</li><li>MVP, apps et sites web</li></ul>
+      </div>
+      <a class="down" href="#films">Voir les films ↓</a>
+    </div>
+  </section>
+
+  <!-- 2. conviction -->
+  <section class="o lede grid" data-label="Conviction" data-giant="CONVICTION">
+    <p class="disp dof split">L’IA a rendu la création visuelle facile. Pas l’excellence. C’est notre devoir de créatifs d’utiliser ces outils pour apporter aux marques plus de goût, de meilleures idées <em>et surtout des histoires qui touchent.</em></p>
+    <div class="side dof"><p class="k">Ma mission</p><p class="p">Aider les métiers créatifs et les marques à sublimer une simple idée en une création de qualité publicitaire, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p></div>
+  </section>
+
+  <!-- 3. films -->
+  <section class="o films" id="films" data-label="Films" data-paper>
+    <div class="grid">
+      <div class="films-hd dof"><p class="k">Films</p><h2 class="disp split">Des histoires qui sortent <em>de l’ombre.</em></h2></div>
+    </div>
+    <div class="grid" id="filmList"></div>
+    <div class="grid"><a class="more-films dof" href="/#films">Tous les films →</a></div>
+  </section>
+
+  <!-- 4. vision -->
+  <section class="o vision grid" id="vision" data-label="Vision" data-giant="MA|VISION">
+    <p class="k dof">Ma vision</p>
+    <p class="disp dof split">Je crois à une hybridation des métiers, où l’IA libère les artistes au lieu de les remplacer, pour donner vie à des idées <em>qui n’auraient jamais pu voir le jour autrement.</em></p>
+  </section>
+
+  <!-- 5. clients -->
+  <section class="clients" data-label="Clients" aria-label="Clients et partenaires">
+    <p class="k dof">Clients et partenaires</p>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <!-- 6. services -->
+  <section class="o svc grid" id="services" data-label="Services" data-giant="SERVICES">
+    <div class="svc-hd dof"><p class="k">Services</p><h2 class="disp split">Ce que je <em>fais vivre.</em></h2></div>
+    <article class="sv dof"><p class="n">01</p><h3>Publicité narrative</h3><p class="tag">Raconter une histoire plutôt qu’aligner des arguments.</p><p class="p">Des spots de 15 à 90 secondes pour la TV, le digital et les réseaux. Je pars de votre concept ou je l’écris avec vous, j’en signe la direction artistique, puis je réalise le film jusqu’à la livraison.</p><p class="tags">TV / Digital / Réseaux sociaux</p></article>
+    <article class="sv dof"><p class="n">02</p><h3>Personnages et univers</h3><p class="tag">Un personnage et un monde qui restent les mêmes d’une campagne à l’autre.</p><p class="p">Une mascotte, une mini-série animée qui fait vivre votre personnage d’épisode en épisode sur Instagram, un univers propre à votre marque. Une fois créé, le personnage vit partout : sur vos réseaux, dans un film, dans un jeu. Je conçois aussi des concepts de jeux et d’activations : l’univers, les personnages et la mécanique, prêts à être développés par vos équipes ou vos partenaires.</p><p class="tags">Mascottes / Mini-séries / Univers de marque / Concepts de jeux</p></article>
+    <article class="sv dof"><p class="n">03</p><h3>Films de marque</h3><p class="tag">Faire comprendre ce que vous faites, et donner envie de vous choisir.</p><p class="p">Explicatif, notoriété, film d’entreprise ou d’événement. Le plus souvent 60 à 90 secondes, pour présenter une offre, un métier ou un produit.</p><p class="tags">Explicatifs / Notoriété / Films d’entreprise</p></article>
+  </section>
+
+  <!-- 7. studio : la vidéo du studio, révélée par la lumière -->
+  <section class="o studio grid" id="studio" data-label="Studio">
+    <video id="vStudio" class="plate-src" muted loop playsinline autoplay preload="auto" src="assets/studio.mp4" poster="assets/studio.jpg" aria-hidden="true"></video>
+    <div class="st" data-giant="LE|STUDIO">
+      <p class="k dof">Le studio</p>
+      <h2 class="disp dof split">Je fais vivre les univers de marques à travers <em>le design, l’animation et la narration.</em></h2>
+      <div class="txt dof">
+        <p class="p b">Directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et la création d’univers de marques.</p>
+        <p class="p">J’utilise l’IA pour apporter aux marques et aux entreprises mon œil d’expert en apportant ma sensibilité, de bonnes idées et surtout une combinaison entre technicité et direction artistique qui me permette de livrer des projets design, animés et narratifs de qualité publicitaire dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
+      </div>
+    </div>
+    <div class="st" id="agences">
+      <h2 class="disp dof split">La manière de produire change, <em>pas les bonnes idées.</em></h2>
+      <div class="txt dof">
+        <p class="p b">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>
+        <p class="p">Mon parcours de plus de 20 ans dans la communication digitale, la gamification et la création d’univers variés pour des centaines de clients me permet aujourd’hui d’avoir une vision précise et pertinente des différents métiers de la communication.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. fin : la lumière monte jusqu'à tout recouvrir -->
+  <section class="fin" id="contact" data-label="Contact">
+    <div class="fin-in">
+      <div class="fin-q"><h2 class="disp">Un univers<br>à faire <em>vivre&nbsp;?</em></h2></div>
+      <div class="fin-c">
+        <a class="m" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
+        <a class="t" href="tel:+32475226124">+32 475 22 61 24</a>
+        <a class="s" href="mailto:ludovic@sayki.studio">Envoyer un e-mail →</a>
+      </div>
+    </div>
+  </section>
+  <footer class="ft"><span>© 2026 Sayki Studio · Route de Perwez 149, 5310 Aische-en-Refail · TVA BE0776985836</span><span><a href="/mentions-legales/">Mentions légales</a></span></footer>
+</main>
+
+<script>
+/* ===== Données (reprises du site) ===== */
+const FILMS=[
+ ['nikita','nikita-concept','Nikita Concept','Une agence, pour quoi faire ?','Film d’animation explicatif',false],
+ ['supercan','supercan','Supercan','La canette qui rêvait d’être plus grande','Publicité narrative · démo',false],
+ ['elba','elba','Elba','Ce qui brille contient un monde','Film de notoriété',false],
+ ['delforge','guy-delforge','Guy Delforge','Faire sentir un parfum à travers un écran','Publicité narrative · démo',true],
+ ['vocli','mint-dentistes','Mint Dentistes','Le dentiste noyé sous la paperasse','Film d’animation explicatif',false],
+ ['fid','fid-manager','FID-Manager','La comptabilité, version blockbuster','Film pour événement',false],
+ ['loophole','the-loop-hole-project','The Loop Hole Project','Une créature venue des abysses','IP originale',false],
+ ['smits','pharmacie-smits','Pharmacie Smits','L’ours qui tient la pharmacie','Personnage de marque',true],
+ ['arkopharma','arkopharma-le-pharmacien','Arkopharma','Réveiller l’âme des pharmaciens','Film pour séminaire',false],
+ ['rall','rall','RALL','La mascotte entre sur le terrain','Personnage de marque',true]
+];
+const CLIENTS=['Guerlain','Proximus','Bioderma','Arkopharma','Aurobindo','Elba','BW+','Hilarious','Nikita Concept','Mona Studio','Flying Fish','TreeOsk','La Forge','Sorcery Systems','Rayon Belge','Tante Riche'];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB=matchMedia('(max-width:899px)').matches||matchMedia('(hover:none)').matches;
+
+/* films */
+const fl=$('#filmList');
+FILMS.forEach(([id,slug,t,hook,type,v])=>{
+  const a=document.createElement('a'); a.className='film dof'+(v?' v':''); a.href='/films/'+slug+'/'; a.dataset.film=id;
+  a.innerHTML=`<div class="media" data-reveal><img src="assets/${id}.jpg" alt="${t} · ${hook}" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="assets/${id}.mp4"></video></div>
+  <div class="cap"><span class="meta">${t} · ${type}</span><span class="t">${hook}</span></div>`;
+  fl.appendChild(a);
+});
+/* clients : quatre lignes qui glissent en sens inverse */
+const rowsEl=$('#rows'), ROWS=[];
+for(let r=0;r<4;r++){ const names=CLIENTS.filter((c,i)=>i%4===r); const row=document.createElement('div'); row.className='row';
+  row.innerHTML=[...names,...names,...names].map(c=>`<span>${c}</span>`).join(''); rowsEl.appendChild(row); ROWS.push(row); }
+
+/* mots : chacun sort du flou */
+$$('.split').forEach(el=>{ let i=0; const proc=(n,p)=>{ if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){p.appendChild(document.createTextNode(' '));return;} const w=document.createElement('span'); w.className='w'; w.style.setProperty('--i',i++); w.textContent=t; p.appendChild(w); }); } else if(n.nodeType===1){ const c=n.cloneNode(false); p.appendChild(c); [...n.childNodes].forEach(x=>proc(x,c)); } };
+  const f=document.createDocumentFragment(); [...el.childNodes].forEach(n=>proc(n,f)); el.textContent=''; el.appendChild(f); });
+$$('.split-l .l').forEach((l,i)=>{ l.classList.add('w'); l.style.setProperty('--i',i*2); });
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -12% 0px'});
+$$('.split,.split-l').forEach(el=>io.observe(el));
+</script>
+
+<script>
+/* =====================================================================
+   FLUX — l'eau de Sayki (moteur écrit pour ce site, méthode « stable fluids »).
+   Une seule eau pour toute la page. Trois choses y sont dissoutes :
+   - les pigments d'aurore (rose, prune, bleu, violet) qui se mélangent au noir comme une aquarelle ;
+   - les images (showreel, films, studio) : posées dans l'eau, leurs bords se délitent quand on défile ;
+   - l'eau claire : là où elle passe, le noir se retire et laisse voir le papier, et les grands mots
+     écrits dessous ; puis l'encre revient doucement tout recouvrir.
+   Le défilement entraîne l'eau, avec un léger retard : c'est ce retard qui dessine les traînées.
+   ===================================================================== */
+(function(){
+const canvas=document.getElementById('flux'), root=document.documentElement;
+if(RM){ root.classList.add('no-gl'); return; }
+const params={alpha:false,depth:false,stencil:false,antialias:false,preserveDrawingBuffer:false};
+let gl=canvas.getContext('webgl2',params), isGL2=!!gl;
+if(!gl) gl=canvas.getContext('webgl',params)||canvas.getContext('experimental-webgl',params);
+if(!gl){ root.classList.add('no-gl'); return; }
+let halfFloat, linear=true;
+if(isGL2){ gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float'); halfFloat=gl.HALF_FLOAT; }
+else { const hf=gl.getExtension('OES_texture_half_float'); linear=!!gl.getExtension('OES_texture_half_float_linear'); halfFloat=hf&&hf.HALF_FLOAT_OES; }
+function fmtOK(internal,format,type){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D,0,internal,4,4,0,format,type,null); const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE; gl.deleteFramebuffer(f); gl.deleteTexture(t); gl.bindFramebuffer(gl.FRAMEBUFFER,null); return ok; }
+let RGBA={internal:isGL2?gl.RGBA16F:gl.RGBA, format:gl.RGBA, type:halfFloat};
+if(!halfFloat||!fmtOK(RGBA.internal,RGBA.format,RGBA.type)){ RGBA={internal:isGL2?gl.RGBA8:gl.RGBA,format:gl.RGBA,type:gl.UNSIGNED_BYTE}; linear=true; }
+const FILTER=linear?gl.LINEAR:gl.NEAREST;
+
+/* --- le caractère de l'eau --- */
+const Q=MOB?{sim:80,dye:448,iters:12}:{sim:128,dye:900,iters:18};
+const S={pigment:0.38, image:1.8, vitesse:0.55, tourbillons:24, pression:0.8, rayon:0.0022, suivi:0.84, remous:1.0};
+
+const P='precision highp float;precision highp sampler2D;';
+const VS=`${P}attribute vec2 aPos;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 texel;void main(){vUv=aPos*.5+.5;vL=vUv-vec2(texel.x,0.);vR=vUv+vec2(texel.x,0.);vT=vUv+vec2(0.,texel.y);vB=vUv-vec2(0.,texel.y);gl_Position=vec4(aPos,0.,1.);}`;
+const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return vn(p)*.55+vn(p*2.1+3.1)*.28+vn(p*4.3+7.7)*.17;}`;
+const FS={
+ copy:`${P}varying vec2 vUv;uniform sampler2D uT;uniform float k;void main(){gl_FragColor=k*texture2D(uT,vUv);}`,
+ splat:`${P}varying vec2 vUv;uniform sampler2D uT;uniform float asp;uniform vec4 col;uniform vec2 pt;uniform float r;
+  void main(){vec2 p=vUv-pt;p.x*=asp;float s=exp(-dot(p,p)/r);gl_FragColor=texture2D(uT,vUv)+col*s;}`,
+ /* les images entrent dans l'eau : là où elles sont posées, elles remplacent l'eau ; ailleurs, l'eau les emporte */
+ imgIn:`${P}varying vec2 vUv;uniform sampler2D uT,uPl;void main(){vec4 pl=texture2D(uPl,vUv);vec4 o=texture2D(uT,vUv);gl_FragColor=o*(1.-pl.a)+pl;}`,
+ advect:`${P}varying vec2 vUv;uniform sampler2D uV,uS;uniform vec2 texel;uniform float dt,diss;uniform vec2 shift;
+  void main(){vec2 c=vUv-dt*texture2D(uV,vUv).xy*texel-shift;vec4 r=texture2D(uS,c);float e=step(0.,c.y)*step(c.y,1.);gl_FragColor=e*r/(1.+diss*dt);}`,
+ div:`${P}varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uV;void main(){float L=texture2D(uV,vL).x,R=texture2D(uV,vR).x,T=texture2D(uV,vT).y,B=texture2D(uV,vB).y;vec2 C=texture2D(uV,vUv).xy;
+  if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}`,
+ curl:`${P}varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uV;void main(){float L=texture2D(uV,vL).y,R=texture2D(uV,vR).y,T=texture2D(uV,vT).x,B=texture2D(uV,vB).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}`,
+ vort:`${P}varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uV,uC;uniform float curl,dt;void main(){float L=texture2D(uC,vL).x,R=texture2D(uC,vR).x,T=texture2D(uC,vT).x,B=texture2D(uC,vB).x,C=texture2D(uC,vUv).x;
+  vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;vec2 v=texture2D(uV,vUv).xy+f*dt;v=clamp(v,-1000.,1000.);gl_FragColor=vec4(v,0.,1.);}`,
+ pres:`${P}varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uP,uD;void main(){float L=texture2D(uP,vL).x,R=texture2D(uP,vR).x,T=texture2D(uP,vT).x,B=texture2D(uP,vB).x,d=texture2D(uD,vUv).x;gl_FragColor=vec4((L+R+B+T-d)*.25,0.,0.,1.);}`,
+ grad:`${P}varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uP,uV;void main(){float L=texture2D(uP,vL).x,R=texture2D(uP,vR).x,T=texture2D(uP,vT).x,B=texture2D(uP,vB).x;vec2 v=texture2D(uV,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}`,
+ plate:`${P}varying vec2 vUv;uniform sampler2D uImg;uniform vec2 box,img;uniform float a,mono,fe;
+  void main(){vec2 uv=vUv;float rs=box.x/box.y,ri=img.x/img.y;vec2 s=rs<ri?vec2(rs/ri,1.):vec2(1.,ri/rs);vec2 tuv=(uv-.5)*s+.5;tuv.y=1.-tuv.y;
+   vec3 c=texture2D(uImg,tuv).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(c,vec3(l),mono);
+   vec2 e=smoothstep(vec2(0.),vec2(fe),uv)*smoothstep(vec2(1.),vec2(1.-fe),uv);float m=a*e.x*e.y;gl_FragColor=vec4(c*m,m);}`,
+ /* l'image finale : de l'encre noire, des pigments, des images dissoutes, et le papier dessous */
+ show:`${P}varying vec2 vUv;uniform sampler2D uDye,uImg,uPl,uGiant;uniform float t,flood;uniform vec2 res,dtx;${NOISE}
+  void main(){
+   vec4 d=texture2D(uDye,vUv);vec3 pg=max(d.rgb,0.);float L=max(pg.r,max(pg.g,pg.b));
+   /* aquarelle : le pigment fonce sur ses bords, comme une goutte qui sèche */
+   float Ln=(max(texture2D(uDye,vUv+vec2(dtx.x,0.)).r,texture2D(uDye,vUv+vec2(dtx.x,0.)).b)+max(texture2D(uDye,vUv-vec2(dtx.x,0.)).r,texture2D(uDye,vUv-vec2(dtx.x,0.)).b)
+            +max(texture2D(uDye,vUv+vec2(0.,dtx.y)).r,texture2D(uDye,vUv+vec2(0.,dtx.y)).b)+max(texture2D(uDye,vUv-vec2(0.,dtx.y)).r,texture2D(uDye,vUv-vec2(0.,dtx.y)).b))*.25;
+   float rim=clamp(abs(max(pg.r,pg.b)-Ln)*6.,0.,1.);
+   float gr=fbm(vUv*res/vec2(220.)+.3);
+   vec3 ink=vec3(.047);
+   vec3 c=ink+(1.-exp(-pg*1.15))*(.78+.3*gr)*(1.-.45*rim);
+   /* l'eau claire : le noir se retire, le papier apparaît, avec ses grands mots */
+   float n=fbm(vUv*vec2(res.x/res.y,1.)*2.6+t*.04);
+   float wsh=clamp(d.a+flood*1.15,0.,2.);
+   float wm=smoothstep(.34,.6,wsh+(n-.5)*.32);
+   vec3 pap=vec3(.957,.953,.941)*(.97+.03*gr);
+   float gi=texture2D(uGiant,vec2(vUv.x,1.-vUv.y)).a;
+   pap=mix(pap,vec3(.07,.065,.075),gi*.96);
+   vec3 tint=pg/max(L,1e-3);pap*=mix(vec3(1.),.35+.65*tint,smoothstep(.02,.6,L)*.55);
+   float edge=wm*(1.-wm)*4.;pap*=1.-edge*.35;
+   c=mix(c,pap,wm);
+   /* les images dissoutes, par-dessus l'encre comme le papier */
+   vec4 im=texture2D(uImg,vUv);float ia=smoothstep(.06,.75,im.a+(fbm(vUv*9.+t*.08)-.5)*.18*(1.-im.a));
+   vec3 ic=im.rgb/max(im.a,.001);c=mix(c,ic,ia);
+   vec4 pl=texture2D(uPl,vUv);c=mix(c,pl.rgb/max(pl.a,.001),smoothstep(.55,1.,pl.a));
+   c=mix(c,c*(.75+.5*tint),smoothstep(.05,.7,L)*ia*.3);
+   vec2 q=vUv-.5;c*=1.-.25*dot(q,q)*(1.-wm);
+   c+=(h21(vUv*res+fract(t)*91.)-.5)*.03;
+   gl_FragColor=vec4(c,1.);}`
+};
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null;}return s;}
+const vs=sh(gl.VERTEX_SHADER,VS);
+function prog(fs){const f=sh(gl.FRAGMENT_SHADER,fs);if(!vs||!f)return null;const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,f);gl.bindAttribLocation(p,0,'aPos');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;
+  const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}return{p,u};}
+const G={};for(const k in FS){G[k]=prog(FS[k]);if(!G[k]){root.classList.add('no-gl');return;}}
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+
+function fbo(w,h,filter,fmt){fmt=fmt||RGBA;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,fmt.internal,w,h,0,fmt.format,fmt.type,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f,w,h,tx:[1/w,1/h]};}
+function dbl(w,h,filter){let a=fbo(w,h,filter),b=fbo(w,h,filter);return{get r(){return a},get w(){return b},swap(){const x=a;a=b;b=x;}};}
+let W=0,H=0,CW=1,CH=1,vel,dye,img,div,curlF,pres,plate;
+const giantTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,giantTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));
+const gcv=document.createElement('canvas'),gx=gcv.getContext('2d');let giantDirty=true;
+function res(n){const a=W/H;return a>1?[Math.round(n*a),n]:[n,Math.round(n/a)];}
+function resize(){const dpr=Math.min(devicePixelRatio||1,MOB?1.5:1.6);CW=canvas.clientWidth||innerWidth;CH=canvas.clientHeight||innerHeight;const w=Math.round(CW*dpr),h=Math.round(CH*dpr);
+  if(w===W&&h===H)return;W=w;H=h;canvas.width=W;canvas.height=H;
+  const[sw,shh]=res(Q.sim),[dw,dh]=res(Q.dye);vel=dbl(sw,shh,FILTER);dye=dbl(dw,dh,FILTER);img=dbl(dw,dh,FILTER);div=fbo(sw,shh,gl.NEAREST);curlF=fbo(sw,shh,gl.NEAREST);pres=dbl(sw,shh,gl.NEAREST);
+  plate=fbo(dw,dh,gl.LINEAR,{internal:isGL2?gl.RGBA8:gl.RGBA,format:gl.RGBA,type:gl.UNSIGNED_BYTE});
+  gcv.width=Math.round(CW*(MOB?1:.75));gcv.height=Math.round(CH*(MOB?1:.75));giantDirty=true;}
+resize();addEventListener('resize',resize);
+function use(g){gl.useProgram(g.p);return g.u;}
+function blit(target){if(target){gl.viewport(0,0,target.w,target.h);gl.bindFramebuffer(gl.FRAMEBUFFER,target.f);}else{gl.viewport(0,0,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,null);}gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+function tex(unit,t){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);return unit;}
+
+const PAL=[[1.0,0.24,0.62],[0.62,0.16,0.98],[0.24,0.30,0.86],[1.0,0.5,0.4],[0.8,0.55,1.0]];
+function splatTo(field,x,y,c,r){const u=use(G.splat);gl.uniform1i(u.uT,tex(0,field.r.t));gl.uniform1f(u.asp,W/H);gl.uniform2f(u.pt,x,y);gl.uniform4f(u.col,c[0],c[1],c[2],c[3]||0);gl.uniform1f(u.r,r);blit(field.w);field.swap();}
+function push(x,y,dx,dy,r){splatTo(vel,x,y,[dx,dy,0,0],r||S.rayon);}
+function pigment(x,y,c,k,r){splatTo(dye,x,y,[c[0]*k,c[1]*k,c[2]*k,0],r);}
+function wash(x,y,k,r){splatTo(dye,x,y,[0,0,0,k],r);}
+
+let pm={x:.5,y:.5,dx:0,dy:0,moved:false,ci:0};
+addEventListener('pointermove',e=>{const x=e.clientX/CW,y=1-e.clientY/CH;pm.dx=(x-pm.x);pm.dy=(y-pm.y);pm.x=x;pm.y=y;pm.moved=true;},{passive:true});
+
+/* les « koï » de Sayki : des courants de pigment qui nagent dans le noir */
+const N=MOB?3:5, swim=[];
+for(let i=0;i<N;i++)swim.push({x:Math.random(),y:.15+Math.random()*.7,a:Math.random()*6.28,s:.0016+Math.random()*.0012,c:PAL[i%PAL.length],ph:Math.random()*100,w:.5+Math.random()*.5});
+
+const texCache=new Map();
+function texOf(el){let o=texCache.get(el);if(!o){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,12,12,255]));o={t,ok:false,w:16,h:9};texCache.set(el,o);}return o;}
+function upload(el){const o=texOf(el);const v=el.tagName==='VIDEO';
+  if(v){if(el.readyState<2||!el.videoWidth)return o.ok?o:null;}else{if(!el.complete||!el.naturalWidth)return null;if(o.ok)return o;}
+  gl.bindTexture(gl.TEXTURE_2D,o.t);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,el);}catch(e){return null;}
+  o.ok=true;o.w=v?el.videoWidth:el.naturalWidth;o.h=v?el.videoHeight:el.naturalHeight;return o;}
+function drawPlate(o,r,a,mono,fe){const x0=r.left/CW,x1=r.right/CW,y0=1-r.bottom/CH,y1=1-r.top/CH;
+  const X=Math.round(x0*plate.w),Y=Math.round(y0*plate.h),Wd=Math.round((x1-x0)*plate.w),Ht=Math.round((y1-y0)*plate.h);if(Wd<2||Ht<2)return;
+  const u=use(G.plate);gl.uniform1i(u.uImg,tex(0,o.t));gl.uniform2f(u.box,r.width,r.height);gl.uniform2f(u.img,o.w,o.h);gl.uniform1f(u.a,a);gl.uniform1f(u.mono,mono);gl.uniform1f(u.fe,fe);
+  gl.viewport(X,Y,Wd,Ht);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+
+document.querySelectorAll('video.plate-src').forEach(v=>v.play&&v.play().catch(()=>{}));
+const heroSec=document.getElementById('top'),heroV=document.getElementById('vHero'),studioSec=document.getElementById('studio'),studioV=document.getElementById('vStudio');
+const films=[...document.querySelectorAll('.film')].map(f=>({el:f,m:f.querySelector('.media'),img:f.querySelector('img'),vid:f.querySelector('video'),ht:0,live:false}));
+films.forEach(f=>{f.el.addEventListener('pointerenter',()=>f.ht=1);f.el.addEventListener('pointerleave',()=>f.ht=0);});
+const giants=[...document.querySelectorAll('[data-giant]')].map(el=>({el,lines:el.dataset.giant.split('|'),ph:Math.random()*6.28,seen:0}));
+const fin=document.getElementById('contact');
+const zones=[...document.querySelectorAll('[data-paper]')];
+function frameRect(r,top){const hm=Math.max(16,Math.min(54,CW*.029)),ht=top?Math.max(84,Math.min(124,CW*.05+44)):hm;return{left:hm,right:CW-hm,top:r.top+ht,bottom:r.bottom-hm,width:CW-2*hm,height:r.height-ht-hm};}
+
+/* les grands mots, écrits sur le papier, sous l'encre */
+function drawGiants(){const k=gcv.width/CW;gx.clearRect(0,0,gcv.width,gcv.height);gx.fillStyle='#000';gx.textBaseline='alphabetic';
+  for(const g of giants){const r=g.el.getBoundingClientRect();if(r.bottom<-CH||r.top>CH*2)continue;
+    const pad=Math.max(20,CW*.044);let fs=200;gx.font=`900 ${fs*k}px "Pathway Extreme","Arial Black",sans-serif`;
+    let wmax=0;for(const l of g.lines)wmax=Math.max(wmax,gx.measureText(l).width/k);fs=Math.min(fs*(CW-2*pad)/wmax,CH*.9/(g.lines.length*.86));
+    gx.font=`900 ${fs*k}px "Pathway Extreme","Arial Black",sans-serif`;
+    const blockH=g.lines.length*fs*.86, y0=r.top+r.height/2-blockH/2;
+    g.lines.forEach((l,i)=>gx.fillText(l,pad*k,(y0+(i+.84)*fs*.86)*k));}
+  gl.bindTexture(gl.TEXTURE_2D,giantTex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gcv);}
+if(document.fonts)document.fonts.load('900 100px "Pathway Extreme"').then(()=>giantDirty=true).catch(()=>{});
+
+let lastY=scrollY,sv=0,flood=0,lastGY=-1;
+function step(now){
+  const t=now/1000;resize();
+  const dt=Math.min((now-(step.p||now))/1000,1/30)||1/60;step.p=now;
+  const y=scrollY,dy=y-lastY;lastY=y;sv+=(dy-sv)*.25;
+  const shift=dy/CH*S.suivi;
+  gl.disable(gl.BLEND);
+
+  /* 1. gestes : le pointeur, les courants, le défilement */
+  if(pm.moved){pm.moved=false;push(pm.x,pm.y,pm.dx*5200,pm.dy*5200,S.rayon*.8);const c=PAL[((pm.ci=(pm.ci+1)%(PAL.length*50))/50)|0];pigment(pm.x,pm.y,c,.05,S.rayon*1.4);}
+  for(const f of swim){f.ph+=dt;f.a+=(Math.sin(f.ph*.7)*.9+Math.sin(f.ph*.23+f.x*4)*.6)*dt*.9;
+    const sp=f.s*(1+Math.min(Math.abs(sv),40)*.06);const vx=Math.cos(f.a)*sp,vy=Math.sin(f.a)*sp+(-sv/CH)*.35;
+    f.x+=vx;f.y+=vy;if(f.x<.04||f.x>.96){f.a=Math.PI-f.a;f.x=Math.min(.96,Math.max(.04,f.x));}if(f.y<.06||f.y>.94){f.a=-f.a;f.y=Math.min(.94,Math.max(.06,f.y));}
+    const br=(.5+.5*Math.sin(f.ph*1.3))*f.w;push(f.x,f.y,vx*900,vy*900);pigment(f.x,f.y,f.c,.045*br,S.rayon*(1.3+br));}
+  if(Math.abs(sv)>1.2){for(let i=0;i<(MOB?1:2);i++)push(Math.random(),.15+Math.random()*.7,(Math.random()-.5)*sv*16,-sv*24*S.remous,S.rayon*3);}
+
+  /* 2. les images posées dans l'eau (cadre du hero, films, studio) */
+  gl.bindFramebuffer(gl.FRAMEBUFFER,plate.f);gl.viewport(0,0,plate.w,plate.h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  let r=heroSec.getBoundingClientRect();if(r.bottom>0){const o=upload(heroV);if(o)drawPlate(o,frameRect(r,true),1,.25,.006);}
+  r=studioSec.getBoundingClientRect();if(r.bottom>0&&r.top<CH){const o=upload(studioV);const vis=Math.min(1,Math.min(r.bottom,CH-r.top)/(CH*.5));
+    if(o&&vis>0)drawPlate(o,frameRect({top:0,bottom:CH,height:CH},true),vis*.85,.5,.02);}
+  for(const f of films){const q=f.m.getBoundingClientRect();if(q.bottom<-50||q.top>CH+50){if(f.live){f.vid.pause();f.live=false;}continue;}
+    const c=(q.top+q.height/2)/CH-.5,focus=Math.max(0,1-Math.abs(c)/.55);
+    const want=focus>.7||f.ht;if(want&&!f.live){if(!f.vid.src)f.vid.src=f.vid.dataset.src;f.vid.play().catch(()=>{});f.live=true;}else if(!want&&f.live&&focus<.4&&!f.ht){f.vid.pause();f.live=false;}
+    const o=(f.live&&upload(f.vid))||upload(f.img);if(o)drawPlate(o,q,1,.1,.004);}
+  gl.disable(gl.BLEND);
+  let u=use(G.imgIn);gl.uniform1i(u.uT,tex(0,img.r.t));gl.uniform1i(u.uPl,tex(1,plate.t));blit(img.w);img.swap();
+
+  /* 3. l'eau claire : dans les sections sombres, le noir se retire par vagues, puis revient */
+  for(const g of giants){const q=g.el.getBoundingClientRect();if(q.bottom<0||q.top>CH){g.seen=0;continue;}
+    const cy=1-(q.top+q.height/2)/CH;if(!g.seen){g.seen=1;g.ph=-1.2;}
+    g.ph+=dt*.32;const e=Math.pow(Math.max(0,Math.sin(g.ph)),2);
+    if(e>.01){for(let i=0;i<2;i++){const a=g.ph*1.7+i*2.4;const x=.28+.44*(.5+.5*Math.sin(a*.8+i)),yy=cy+.18*Math.sin(a*1.1+i*1.3);
+      wash(x,yy,.05*e,S.rayon*(16+10*e));push(x,yy,Math.cos(a)*90*e,Math.sin(a)*90*e,S.rayon*6);}}}
+  for(const z of zones){const q=z.getBoundingClientRect();const a=Math.max(q.top,-CH*.1),b=Math.min(q.bottom,CH*1.1);if(b<=a)continue;
+    const y0=1-b/CH,y1=1-a/CH;const n=MOB?5:8;for(let i=0;i<n;i++){const x=Math.random(),yy=y0+Math.random()*(y1-y0);wash(x,yy,.09,S.rayon*22);}
+    if(Math.random()<.5){const x=Math.random();push(x,y1,(Math.random()-.5)*160,(Math.random()-.5)*160,S.rayon*8);}}
+  if(giantDirty||Math.abs(y-lastGY)>.5){drawGiants();giantDirty=false;lastGY=y;}
+
+  /* 4. la fin : l'eau claire monte jusqu'à tout laver */
+  const fr=fin.getBoundingClientRect();const fT=Math.min(1,Math.max(0,(-fr.top)/(fr.height-CH)*1.25));flood+=(fT-flood)*.05;
+  if(flood>.02){for(let i=0;i<3;i++){const c=PAL[(Math.random()*PAL.length)|0];const x=Math.random(),yy=Math.random()*.5;wash(x,yy,.06*flood,S.rayon*14);pigment(x,yy,c,.04*flood,S.rayon*8);push(x,yy,0,90*flood,S.rayon*8);}}
+  root.classList.toggle('is-paper',flood>.62);
+
+  /* 5. physique */
+  u=use(G.curl);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));blit(curlF);
+  u=use(G.vort);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));gl.uniform1i(u.uC,tex(1,curlF.t));gl.uniform1f(u.curl,S.tourbillons);gl.uniform1f(u.dt,dt);blit(vel.w);vel.swap();
+  u=use(G.div);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));blit(div);
+  u=use(G.copy);gl.uniform1i(u.uT,tex(0,pres.r.t));gl.uniform1f(u.k,S.pression);blit(pres.w);pres.swap();
+  u=use(G.pres);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uD,tex(0,div.t));for(let i=0;i<Q.iters;i++){gl.uniform1i(u.uP,tex(1,pres.r.t));blit(pres.w);pres.swap();}
+  u=use(G.grad);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uP,tex(0,pres.r.t));gl.uniform1i(u.uV,tex(1,vel.r.t));blit(vel.w);vel.swap();
+  const adv=(src,diss)=>{u=use(G.advect);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));gl.uniform1i(u.uS,tex(1,src.r.t));gl.uniform1f(u.dt,dt);gl.uniform1f(u.diss,diss);gl.uniform2f(u.shift,0,shift);blit(src.w);src.swap();};
+  adv(vel,S.vitesse);adv(dye,S.pigment);adv(img,S.image);
+
+  /* 6. image finale */
+  u=use(G.show);gl.uniform1i(u.uDye,tex(0,dye.r.t));gl.uniform1i(u.uImg,tex(1,img.r.t));gl.uniform1i(u.uPl,tex(2,plate.t));gl.uniform1i(u.uGiant,tex(3,giantTex));
+  gl.uniform1f(u.t,t);gl.uniform1f(u.flood,flood);gl.uniform2f(u.res,W,H);gl.uniform2f(u.dtx,dye.r.tx[0]*2.,dye.r.tx[1]*2.);blit(null);
+  requestAnimationFrame(step);}
+for(let i=0;i<8;i++){const c=PAL[i%PAL.length];const x=Math.random(),yy=.2+Math.random()*.6;push(x,yy,(Math.random()-.5)*400,(Math.random()-.5)*400,S.rayon*4);pigment(x,yy,c,.25,S.rayon*6);}
+requestAnimationFrame(step);
+window.__flux={S,Q};
+})();
+</script>
+
+<script>
+/* ===== texte : profondeur de champ, clients, repère ===== */
+(function(){
+  const dofs=$$('.dof'), crumb=$('#crumb'), secs=$$('[data-label]');
+  let cur='Accueil', ly=scrollY;
+  function f(){const H=innerHeight;
+    if(!RM)for(const el of dofs){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>H+200)continue;
+      /* net dans la bande centrale, de plus en plus flou en s'approchant des bords */
+      const top=r.top/H, bot=r.bottom/H;let d=0;if(bot<.28)d=(.28-bot)/.28;else if(top>.9)d=(top-.9)/.1;d=Math.min(1,Math.max(0,d));
+      const bl=(d*d*14).toFixed(1),op=(1-d*.85).toFixed(2);if(el._bl!==bl){el.style.setProperty('--bl',bl+'px');el._bl=bl;}if(el._op!==op){el.style.setProperty('--op',op);el._op=op;}}
+    /* clients : les lignes glissent, les noms s'allument au centre */
+    const y=scrollY;ROWS.forEach((row,i)=>{const r=row.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const p=(H-r.top)/(H+r.height);const sp=row.scrollWidth-innerWidth;
+      row.style.transform=`translate3d(${(-sp*.5+(i%2?1:-1)*(p-.5)*sp*.35).toFixed(1)}px,0,0)`;
+      for(const s of row.children){const q=s.getBoundingClientRect();const c=Math.abs((q.left+q.width/2)/innerWidth-.5)+Math.abs((q.top/H)-.5)*.6;s.classList.toggle('on',c<.28);}});
+    let name=secs[0].dataset.label;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=H*.5&&r.bottom>0)name=s.dataset.label;}
+    if(name!==cur){cur=name;const p=crumb.parentElement;p.classList.add('swap');setTimeout(()=>{crumb.textContent=cur;p.classList.remove('swap');},300);}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+})();
+</script>
+</body>
+</html>
