@@ -826,6 +826,7 @@ html,body{background:var(--nuit)}
 .crumb-fix.is-swap span{opacity:0;translate:0 -6px}
 .fin-crumb{display:none !important}
 .hd-sec{display:none !important}   /* la section est déjà indiquée à la verticale */
+#methode{display:none !important}   /* méthode retirée de l'aperçu (ton « page de vente ») ; le contenu reste dans le code */
 /* studio : une grande phrase comme le premier manifeste, puis trois paragraphes courts */
 .st-man{display:grid;gap:0}
 .st-k{margin:0 0 clamp(16px,2.4vh,28px)}
@@ -2891,7 +2892,7 @@ function sayAuroraOv(cv,o){ o=o||{};
     requestAnimationFrame(g); })(); })();
 /* le repère vertical « Sayki / section » */
 (function(){ if(innerWidth<900) return;
-  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Films'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#methode','Méthode'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
+  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Films'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
     .map(function(x){return [document.querySelector(x[0]),x[1]];}).filter(function(x){return x[0];});
   var el=document.createElement('p'); el.className='crumb-fix mono'; el.setAttribute('aria-hidden','true'); el.innerHTML='<b>Sayki</b> / <span></span>'; document.body.appendChild(el);
   var sp=el.querySelector('span'), cur='', tm=0;
