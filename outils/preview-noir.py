@@ -233,9 +233,7 @@ CSS = '''
 <style id="noir">
 /* Preview « noir premium » v3 : un noir assumé, une loupe de verre, le violet réservé à l'interaction */
 html,body{background:var(--nuit)}
-.aura i{opacity:.05}
-.aura i:nth-child(2){opacity:.035}
-.aura i:nth-child(3){opacity:.03}
+.aura{display:none}   /* fond noir assumé : plus de halos gris derrière (ils s'arrêtaient net sur la fin) */
 /* les grands titres : liseré spectral — la lettre reste nette, sa tranche se décompose à l'opposé de la lumière (le curseur) */
 html.lens .lt,html.lens-t .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
 /* accents : neutres au repos */
@@ -409,7 +407,7 @@ function sayAurora(cv,paper){
     'float paper=smoothstep(uE+.0012,uE-.0012,uv.y);'+
     'float d=uv.y+.06;'+
     'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
-    'float band=exp(-d*2.7)*(.8+.2*sin(uT*.35));'+
+    'float band=exp(-d*2.7)*(.8+.2*sin(uT*.35))*(1.-smoothstep(.38,.85,uv.y));'+
     'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);'+
     'vec3 a=irid(f*1.3+uv.x*.4+uT*.04);float k=band*curt*(.35+.6*f);'+
     'vec3 dk=N+a*k*.95;'+
@@ -440,7 +438,7 @@ function sayAuroraOv(cv){
     'float paper=smoothstep(uE+.002,uE-.002,uv.y);float d=uv.y+.06;'+
     'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
     'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);vec3 a=irid(f*1.3+uv.x*.4+uT*.04);'+
-    'float kd=clamp(exp(-d*2.7)*(.8+.2*sin(uT*.35))*curt*(.35+.6*f)*.95,0.,1.);'+
+    'float kd=clamp(exp(-d*2.7)*(1.-smoothstep(.38,.85,uv.y))*(.8+.2*sin(uT*.35))*curt*(.35+.6*f)*.95,0.,1.);'+
     'vec3 ac=clamp(mix(vec3(dot(a,vec3(.333))),a,1.5),0.,1.);float kl=clamp(exp(-d*1.7)*curt*(.4+.75*f)*1.25,0.,.9);'+
     'vec3 c=mix(a,ac*.93,paper);float al=mix(kd,kl,paper);gl_FragColor=vec4(c*al,al);}';
   function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
