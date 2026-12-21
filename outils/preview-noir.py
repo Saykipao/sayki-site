@@ -80,6 +80,8 @@ sub("""      <span class="ln"><span style="--d:0">Vos clients oublient les pubs.
       <span class="ln"><span style="--d:3">AI <em>Filmmaker</em></span></span>""")
 sub('<p class="hero-sub"><span><span class="nw">Directeur artistique, partenaire des agences et des marques,</span> <span class="nw">je réinjecte de la narration dans la communication, de l’idée à la version finale.</span></span>',
     '<p class="hero-sub"><span>Partenaire des agences et des marques, je réinjecte du goût et de la narration dans la communication.</span>')
+sub('<span class="mono"><i>Concepts créatifs</i> / <i>Films et publicités IA</i> / <i>Branding et communication</i> / <i>Personnages et univers de marque</i></span></p>\n      <a class="down"',
+    '<span class="mono"><i>Concepts créatifs</i> / <i>Films et publicités narratives</i> / <i>Personnages et univers de marque</i> / <i>Branding et communication</i> / <i>MVP, apps et sites web</i></span></p>\n      <a class="down"')
 for _n in ('Publicité narrative','Personnages et univers','Films de marque'):
     sub('<span class="roll-src" aria-hidden="true">'+_n+'</span>', '<span aria-hidden="true">'+_n+'</span>')
 sub("if(!routing&&location.pathname!=='/') history.pushState({},'','/');",
