@@ -791,6 +791,34 @@ html.is-locked .wa-btn{opacity:0;pointer-events:none}
 /* Preview « noir premium » v3 : un noir assumé, une loupe de verre, le violet réservé à l'interaction */
 html,body{background:var(--nuit)}
 .aura{display:none}   /* fond noir assumé : plus de halos gris derrière (ils s'arrêtaient net sur la fin) */
+/* ---- hero : la vidéo dans un cadre, l'aurore qui passe derrière, dans la marge ---- */
+#top.hero{--hm:clamp(12px,2.2vw,40px);align-items:flex-start;justify-content:center;text-align:left;
+  padding-left:calc(max(var(--pad), calc((100% - 1560px) / 2)) + var(--hm));padding-right:calc(max(var(--pad), calc((100% - 1560px) / 2)) + var(--hm));
+  padding-top:calc(86px + var(--hm));padding-bottom:calc(200px + var(--hm))}
+#top .hero-media{inset:var(--hm);overflow:hidden}
+#top.hero::before{inset:var(--hm);background:linear-gradient(to right,color-mix(in srgb,var(--nuit) 62%,transparent) 0%,color-mix(in srgb,var(--nuit) 34%,transparent) 42%,transparent 74%),linear-gradient(to top,color-mix(in srgb,var(--nuit) 72%,transparent) 0%,transparent 38%)}
+.hero-aur{position:absolute;inset:0;z-index:0;pointer-events:none;padding:var(--hm);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hero-aur canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top .hero-k{margin:0 0 clamp(16px,2.4vh,30px);font-size:12px;letter-spacing:.2em;color:color-mix(in srgb,var(--lum) 78%,transparent)}
+#top .h1{font-family:var(--f-display);font-weight:400;text-transform:none;letter-spacing:-.028em;line-height:.9;
+  font-size:clamp(34px,min(9.2vw, calc((100svh - 360px) / 3.7)),176px);align-items:flex-start;text-align:left;text-wrap:nowrap;white-space:nowrap;text-shadow:0 2px 60px color-mix(in srgb,var(--nuit) 55%,transparent)}
+#top .h1 em{font-family:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit;color:inherit;padding-left:0;text-shadow:inherit}
+#top .hero-bot{left:0;right:0;bottom:calc(var(--hm) + clamp(22px,3.2vw,48px));padding-inline:inherit}
+#top .hero-sub{gap:14px;max-width:min(52ch,62vw)}
+#top .hero-sub span:first-child{font-size:clamp(16px,1.35vw,21px);line-height:1.45}
+/* repères verticaux, comme sur la fin : le showreel à droite, dans le cadre */
+#top .hero-tc{display:flex;gap:22px;top:50%;bottom:auto;right:calc(var(--hm) + clamp(10px,1.1vw,18px));translate:0 -50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--lum) 70%,transparent);z-index:2}
+#top .hero-tc b{color:var(--lum);font-weight:400}
+@media (max-width:640px){#top.hero{padding-bottom:calc(230px + var(--hm))}#top .h1{font-size:clamp(28px,10vw,48px);line-height:.92}#top .hero-sub{max-width:none}#top .hero-tc{right:calc(var(--hm) + 6px)}}
+/* le nom de la section, à la verticale, sur toutes les sections (ordinateur et tablette) */
+.crumb-fix{position:fixed;z-index:15;left:clamp(12px,1.05vw,18px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#EEEDEA;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .5s}
+.crumb-fix.is-on{opacity:.72}
+.crumb-fix b{font-weight:400;opacity:1}
+.crumb-fix span{display:inline-block;transition:opacity .35s,translate .35s}
+.crumb-fix.is-swap span{opacity:0;translate:0 -6px}
+.fin-crumb{display:none !important}
+@media (max-width:899px){.crumb-fix{display:none}}
 /* les grands titres : liseré spectral — la lettre reste nette, sa tranche se décompose à l'opposé de la lumière (le curseur) */
 html.lens .lt,html.lens-t .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
 /* accents : neutres au repos */
@@ -962,13 +990,16 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
       <video id="heroVid" poster="assets/intro.jpg" autoplay muted loop playsinline preload="auto" crossorigin="anonymous"><source src="https://vz-4410841f-776.b-cdn.net/2305e705-3fba-45d7-90b7-1fc385a8e65a/play_1080p.mp4" type="video/mp4" media="(min-width: 900px)"><source src="https://vz-4410841f-776.b-cdn.net/2305e705-3fba-45d7-90b7-1fc385a8e65a/play_720p.mp4" type="video/mp4"><source src="assets/intro.mp4" type="video/mp4"></video>
     </div>
     <div class="hero-tc mono" aria-hidden="true"><span>Showreel 2026 · 16:9 · 24 i/s</span><span>TC <b id="heroTc">00:00:00:00</b></span></div>
-    <p class="hero-k mono"><span class="ln"><span style="--d:0">Studio multidisciplinaire<b class="hk-s"> · </b><br class="hk-br">Direction artistique et créative</span></span></p>
+    <div class="hero-aur" aria-hidden="true"><canvas></canvas></div>
+    <p class="hero-k mono"><span class="ln"><span style="--d:0">Ludovic Pahaut</span></span></p>
     <h1 class="h1">
-      <span class="ln"><span style="--d:0">Vos clients oublient les pubs.</span></span>
-      <span class="ln ln-h"><span style="--d:1">Ils retiennent les <em>histoires.</em></span></span>
+      <span class="ln"><span style="--d:0">Art <em>&amp;</em> Creative director</span></span>
+      <span class="ln"><span style="--d:1">Multidisciplinary designer</span></span>
+      <span class="ln"><span style="--d:2">Creative technologist</span></span>
+      <span class="ln"><span style="--d:3">AI <em>Filmmaker</em></span></span>
     </h1>
     <div class="hero-bot">
-      <p class="hero-sub"><span><span class="nw">Directeur artistique, partenaire des agences et des marques,</span> <span class="nw">je réinjecte de la narration dans la communication, de l’idée à la version finale.</span></span><span class="mono"><i>Concepts créatifs</i> / <i>Films et publicités IA</i> / <i>Branding et communication</i> / <i>Personnages et univers de marque</i></span></p>
+      <p class="hero-sub"><span>Partenaire des agences et des marques, je réinjecte du goût et de la narration dans la communication.</span><span class="mono"><i>Concepts créatifs</i> / <i>Films et publicités IA</i> / <i>Branding et communication</i> / <i>Personnages et univers de marque</i></span></p>
       <a class="down" href="#films">Voir les films <span aria-hidden="true">↓</span></a>
     </div>
   </section>
@@ -2805,10 +2836,10 @@ function sayAurora(cv,paper){
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
     gl.viewport(0,0,w,h); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
 }
-function sayAuroraOv(cv){
+function sayAuroraOv(cv,o){ o=o||{};
   var gl=cv&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false}); if(!gl) return null;
   var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  var FS='precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uT;uniform float uE;'+
+  var FS='precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uT;uniform float uE;uniform float uDec;uniform float uFt;uniform float uG;'+
     'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
     'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
@@ -2817,7 +2848,7 @@ function sayAuroraOv(cv){
     'float paper=smoothstep(uE+.002,uE-.002,uv.y);float d=uv.y+.06;'+
     'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
     'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);vec3 a=irid(f*1.3+uv.x*.4+uT*.04);'+
-    'float kd=clamp(exp(-d*2.7)*(1.-smoothstep(.38,.85,uv.y))*(.8+.2*sin(uT*.35))*curt*(.35+.6*f)*.95,0.,1.);'+
+    'float kd=clamp(exp(-d*uDec)*mix(1.,1.-smoothstep(.38,.85,uv.y),uFt)*(.8+.2*sin(uT*.35))*curt*(.35+.6*f)*.95*uG,0.,1.);'+
     'vec3 ac=clamp(mix(vec3(dot(a,vec3(.333))),a,1.5),0.,1.);float kl=clamp(exp(-d*1.7)*curt*(.4+.75*f)*1.25,0.,.9);'+
     'vec3 c=mix(a,ac*.93,paper);float al=mix(kd,kl,paper);gl_FragColor=vec4(c*al,al);}';
   function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
@@ -2827,10 +2858,29 @@ function sayAuroraOv(cv){
   var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   gl.useProgram(pr);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   var U={r:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT'),e:gl.getUniformLocation(pr,'uE')};
+  gl.uniform1f(gl.getUniformLocation(pr,'uDec'),o.dec||2.7); gl.uniform1f(gl.getUniformLocation(pr,'uFt'),o.ft==null?1:o.ft); gl.uniform1f(gl.getUniformLocation(pr,'uG'),o.g||1);
   return function(t,e){var dpr=Math.min(devicePixelRatio||1,1.5), w=Math.round(cv.clientWidth*dpr*.7), h=Math.round(cv.clientHeight*dpr*.7); if(!w||!h) return;
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
     gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
 }
+/* hero : l'aurore passe derrière la vidéo, on la voit dans la marge du cadre */
+(function(){ var w=document.querySelector('.hero-aur'), cv=w&&w.querySelector('canvas'); if(!cv) return;
+  var ov=sayAuroraOv(cv,{dec:1.25,ft:0,g:1.5}); if(!ov){w.remove(); return;}
+  var top=document.getElementById('top');
+  (function g(t){ var r=top.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) ov(t||0,-1); requestAnimationFrame(g); })(); })();
+/* le repère vertical « Sayki / section » */
+(function(){ if(innerWidth<900) return;
+  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Films'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#methode','Méthode'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
+    .map(function(x){return [document.querySelector(x[0]),x[1]];}).filter(function(x){return x[0];});
+  var el=document.createElement('p'); el.className='crumb-fix mono'; el.setAttribute('aria-hidden','true'); el.innerHTML='<b>Sayki</b> / <span></span>'; document.body.appendChild(el);
+  var sp=el.querySelector('span'), cur='', tm=0;
+  function tick(){ var H=innerHeight, name=L[0][1];
+    for(var i=0;i<L.length;i++){ var r=L[i][0].getBoundingClientRect(); if(r.top<=H*0.5&&r.bottom>0) name=L[i][1]; }
+    if(name!==cur){ var first=!cur; cur=name; clearTimeout(tm);
+      if(first){ sp.textContent=name; el.classList.add('is-on'); }
+      else { el.classList.add('is-swap'); tm=setTimeout(function(){ sp.textContent=cur; el.classList.remove('is-swap'); },300); } }
+    setTimeout(function(){requestAnimationFrame(tick);},120); }
+  setTimeout(tick,600); })();
 /* Safari teinte sa barre d'adresse et le rebond de fin de page avec la couleur de la page : on la suit (noir ou papier) */
 var sayChromeState=null;
 function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState) return; sayChromeState=k;
