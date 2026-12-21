@@ -30,11 +30,22 @@ css='''<style>
 .is-washed{--ecran:#141414;--lum:#141414;--cendre:#55534f;color:#141414}
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
+/* la fin : plus de volet à bord droit, c'est l'eau qui monte (le papier vient du fluide) */
+.has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
+.has-flux #contact .fin-gl,.has-flux #contact .fin-gl2{display:none !important}
+.has-flux #contact .fin-w{clip-path:none !important;background:transparent !important}
+.has-flux #contact .fin-c{opacity:0;filter:blur(14px);transition:opacity 1.3s cubic-bezier(.22,1,.36,1),filter 1.3s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.has-flux #contact.fx-show .fin-c{opacity:1;filter:none;pointer-events:auto}
+.has-flux #contact .fin-q{transition:opacity 1s,filter 1s}
+.has-flux #contact.fx-show .fin-q{opacity:0;filter:blur(12px)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pathway+Extreme:wght@900&display=swap">
 </head>'''
 sub('</head>',css)
 sub('</body>','<script>\n'+js+'\n</script>\n</body>')
 sub('<title>','<title>[eau] ')
+# plus de halo (lentille arc-en-ciel) sur les vidéos du hero et du studio : un effet de trop avec l'eau
+sub("hero.actT=1;","hero.actT=0;")
+sub("studio.actT=1;","studio.actT=0;")
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))

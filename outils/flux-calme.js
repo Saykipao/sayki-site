@@ -97,6 +97,7 @@ for(var i=0;i<N;i++)swim.push({x:Math.random(),y:.15+Math.random()*.7,a:Math.ran
 
 /* sections : papier (films, services) et sections sombres où l'eau claire passe par vagues */
 var zones=[].slice.call(document.querySelectorAll('[data-flux-paper]'));
+var fin=document.getElementById('contact');
 var giants=[].slice.call(document.querySelectorAll('[data-giant]')).map(function(el){return{el:el,sec:el.closest('section')||el,lines:el.dataset.giant.split('|'),ph:-1.4,seen:0,washed:false};});
 function drawGiants(){var k=gcv.width/CW;gx.clearRect(0,0,gcv.width,gcv.height);gx.fillStyle='#000';
   giants.forEach(function(g){var r=g.el.getBoundingClientRect();if(r.bottom<-CH||r.top>CH*2)return;
@@ -131,6 +132,13 @@ function step(now){
     if(e>.02){for(var i=0;i<(MOB?3:4);i++){var a=g.ph*1.3+i*2.1;var x=.1+.8*(.5+.5*Math.sin(a*.7+i*1.7)),yy=.5+.38*Math.sin(a*.9+i*1.9);wash(x,yy,.07*e,S.rayon*(40+40*e));push(x,yy,Math.cos(a)*40*e,Math.sin(a)*40*e,S.rayon*12);}}
     var w=e>.62;if(w!==g.washed){g.washed=w;g.sec.classList.toggle('is-washed',w);}});
   if(giantDirty||Math.abs(y-lastGY)>.5){drawGiants();giantDirty=false;lastGY=y;}
+  /* la fin : le papier monte depuis le bas par l'eau, sans ligne droite ; le contact apparaît quand il a tout recouvert */
+  if(fin){var cv2=0,fq=fin.getBoundingClientRect();
+    if(fin.classList.contains('fin-flow')){var fw=fin.querySelector('.fin-w');if(fw){var wr=fw.getBoundingClientRect();cv2=Math.min(1.2,Math.max(0,1-wr.top/CH));if(wr.bottom<0)cv2=0;}}
+    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;}
+    if(cv2>.01){var u0=use(G.band);gl.uniform1i(u0.uT,tex(0,dye.r.t));gl.uniform2f(u0.yb,-.2,cv2*1.08);gl.uniform1f(u0.k,.35);gl.uniform1f(u0.t,t);blit(dye.w);dye.swap();
+      if(Math.random()<.35){var xx=Math.random();push(xx,Math.min(1,cv2),(Math.random()-.5)*80,40,S.rayon*10);}}
+    var show=fin.classList.contains('fx-show')?cv2>.7:cv2>.85;fin.classList.toggle('fx-show',show);}
   var u;
   u=use(G.curl);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));blit(curlF);
   u=use(G.vort);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));gl.uniform1i(u.uC,tex(1,curlF.t));gl.uniform1f(u.curl,S.tourbillons);gl.uniform1f(u.dt,dt);blit(vel.w);vel.swap();
