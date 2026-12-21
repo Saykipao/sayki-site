@@ -864,7 +864,9 @@ html.cur-dark #cursor.big .c{background:var(--nuit);border-color:var(--nuit)}
 html.cur-dark #cursor.big .l{color:var(--lum)}
 #films .media .m-bw{filter:grayscale(1) contrast(.82) brightness(1.12)}
 /* mobile : une toile WebGL par-dessus la page, qui ne dessine que les traces des vignettes (jamais les vignettes elles-mêmes) */
-.mob-gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
+.mob-gl{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#films .media.gl-on{background:transparent}
+#films .media.gl-on img,#films .media.gl-on video{opacity:.001 !important}
 /* curseur « Voir le film » : blanc */
 #cursor.big .c{background:var(--lum);border-color:var(--lum)}
 #cursor.big .l{color:var(--nuit)}
@@ -2793,90 +2795,84 @@ function sayAurora(cv,paper){
   function f(t){var r=sec.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) draw(t||0,-1); requestAnimationFrame(f);}
   requestAnimationFrame(f);
 });
-/* mobile (sans WebGL pour le reste du site) : les vraies vignettes restent dans la page et défilent nativement
-   (aucun décalage) ; une seule toile WebGL dessine derrière elles les traces de leur passage, qui s'estompent :
-   les échos se séparent légèrement en rouge, vert et bleu, comme le liseré irisé du site. Quand une vidéo joue,
-   ce sont ses images qui laissent la trace. */
+/* mobile et tablette (sans WebGL pour le reste du site) : les vignettes des films deviennent des toiles WebGL
+   qui ondulent comme un drapeau au gré du défilement — vagues qui traversent l'image, centre qui traîne derrière
+   les bords, lumière qui glisse sur les plis — puis se reposent à plat, nettes, avec un léger ressort.
+   Quand une vidéo joue, c'est elle qui ondule. Légendes, boutons et défilement restent ceux de la page. */
 (function(){ var root=document.documentElement;
   function go(){ if(root.classList.contains('is-gl')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var medias=[].slice.call(document.querySelectorAll('#films .film .media')); if(!medias.length) return;
-    var cv=document.createElement('canvas'); cv.className='mob-gl'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
-    var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false});
+    var films=document.getElementById('films'); var medias=[].slice.call(document.querySelectorAll('#films .film .media')); if(!films||!medias.length) return;
+    var cv=document.createElement('canvas'); cv.className='mob-gl'; cv.setAttribute('aria-hidden','true'); films.insertBefore(cv,films.firstChild);
+    var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,depth:false,stencil:false});
     if(!gl){cv.remove(); return;}
-    var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-    /* 1. une vignette, au cadrage et à l'étalonnage de la page */
-    var FS_IMG='precision mediump float;varying vec2 vUv;uniform sampler2D uTex;uniform vec2 uSz;uniform vec2 uTexRes;uniform float uLive;'+
-      'vec2 cov(vec2 uv){float rs=uSz.x/uSz.y,ri=uTexRes.x/uTexRes.y;vec2 s=rs<ri?vec2(ri/rs,1.):vec2(1.,rs/ri);return (uv-.5)/s+.5;}'+
-      'void main(){vec3 c=texture2D(uTex,cov(vUv)).rgb;float l=dot(c,vec3(.299,.587,.114));l=clamp(((l-.5)*.82+.5)*1.12,0.,1.);'+
-      'c=mix(vec3(l),c,.35+.65*max(uLive,.6));gl_FragColor=vec4(c,1.);}';
-    /* 2. la mémoire : l'image précédente s'efface, ses canaux glissent un peu dans le sens du mouvement */
-    var FS_FB='precision mediump float;varying vec2 vUv;uniform sampler2D uPrev;uniform sampler2D uCur;uniform float uDecay;uniform float uGain;uniform vec2 uShift;'+
-      'void main(){vec4 pr=texture2D(uPrev,vUv-uShift*.6);vec4 pg=texture2D(uPrev,vUv);vec4 pb=texture2D(uPrev,vUv+uShift*.6);'+
-      'vec4 p=vec4(pr.r,pg.g,pb.b,max(pr.a,max(pg.a,pb.a)))*uDecay;vec4 c=texture2D(uCur,vUv);'+
-      'gl_FragColor=vec4(mix(p.rgb,c.rgb,c.a*uGain),max(p.a,c.a*uGain));}';
-    /* 3. à l'écran : seulement la trace, jamais par-dessus les vignettes actuelles */
-    var FS_OUT='precision mediump float;varying vec2 vUv;uniform sampler2D uTrail;uniform sampler2D uCur;uniform vec2 uPx;'+
-      'void main(){vec4 t=texture2D(uTrail,vUv);float m=texture2D(uCur,vUv).a;'+
-      'm=max(m,max(texture2D(uCur,vUv+vec2(0.,uPx.y*2.)).a,texture2D(uCur,vUv-vec2(0.,uPx.y*2.)).a));'+
-      'float a=t.a*(1.-m);a=a*a*(3.-2.*a)*.55;gl_FragColor=vec4(t.rgb*a,a);}';
+    var VS='precision highp float;attribute vec2 a;uniform vec4 uR;uniform vec2 uV;uniform float uAmp;uniform float uT;uniform float uSeed;'+
+      'varying vec2 vUv;varying float vSh;'+
+      'float wv(vec2 q){return sin(q.x*3.3+q.y*1.5-uT*2.6+uSeed)*.58+sin(q.x*1.6-q.y*2.7-uT*1.9+uSeed*1.7)*.42;}'+
+      'void main(){vec2 q=a;float A=uAmp;float bow=sin(3.14159*q.x);'+
+      'vec2 P=uR.xy+q*uR.zw;'+
+      'P.y+=A*.42*bow*(.6+.4*sin(3.14159*q.y));'+                       /* le centre traîne derrière les bords */
+      'float w=wv(q);float Z=w*abs(A)*1.7+abs(A)*bow*.9;'+              /* les plis du drapeau */
+      'float D=uV.y*1.5;vec2 C=uV*.5;vec2 S=C+(P-C)*D/(D-Z);'+
+      'float sl=(wv(q+vec2(.02,0.))-w)/.02;'+
+      'vSh=sl*clamp(abs(A)/40.,0.,1.);vUv=q;'+
+      'gl_Position=vec4(S.x/uV.x*2.-1.,1.-S.y/uV.y*2.,0.,1.);}';
+    var FS='precision mediump float;varying vec2 vUv;varying float vSh;uniform sampler2D uTex;uniform vec2 uSz;uniform vec2 uTexRes;uniform float uPosY;uniform float uLive;uniform float uAl;uniform float uRad;'+
+      'void main(){float rs=uSz.x/uSz.y,ri=uTexRes.x/uTexRes.y;vec2 s=rs<ri?vec2(ri/rs,1.):vec2(1.,rs/ri);vec2 pos=vec2(.5,1.-uPosY);'+
+      'vec2 uv=vec2(vUv.x,1.-vUv.y);uv=uv/s+(1.-1./s)*pos;'+
+      'vec3 c=texture2D(uTex,uv).rgb;float l=dot(c,vec3(.299,.587,.114));vec3 bw=vec3(clamp(((l-.5)*.82+.5)*1.12,0.,1.));'+
+      'vec3 col=mix(c,vec3(l),-.2);c=mix(bw,col,uLive);'+
+      'c*=1.+vSh*.16;c+=max(vSh,0.)*.05;'+                               /* la lumière glisse sur les plis */
+      'vec2 p=vUv*uSz;vec2 d=abs(p-uSz*.5)-(uSz*.5-uRad);float m=length(max(d,0.))+min(max(d.x,d.y),0.)-uRad;float al=clamp(.5-m,0.,1.)*uAl;'+
+      'gl_FragColor=vec4(c*al,al);}';
     function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
-    var vs=sh(gl.VERTEX_SHADER,VS);
-    function prog(fs,names){var f=sh(gl.FRAGMENT_SHADER,fs); if(!vs||!f) return null; var p=gl.createProgram(); gl.attachShader(p,vs); gl.attachShader(p,f); gl.bindAttribLocation(p,0,'p'); gl.linkProgram(p);
-      if(!gl.getProgramParameter(p,gl.LINK_STATUS)) return null; var u={}; names.forEach(function(n){u[n]=gl.getUniformLocation(p,n);}); return {p:p,u:u};}
-    var P1=prog(FS_IMG,['uTex','uSz','uTexRes','uLive']), P2=prog(FS_FB,['uPrev','uCur','uDecay','uGain','uShift']), P3=prog(FS_OUT,['uTrail','uCur','uPx']);
-    if(!P1||!P2||!P3){cv.remove(); return;}
-    var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    var v=sh(gl.VERTEX_SHADER,VS), fr=sh(gl.FRAGMENT_SHADER,FS); if(!v||!fr){cv.remove(); return;}
+    var pr=gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,fr); gl.bindAttribLocation(pr,0,'a'); gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove(); return;}
+    var U={}; ['uR','uV','uAmp','uT','uSeed','uTex','uSz','uTexRes','uPosY','uLive','uAl','uRad'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+    /* une grille fine : la toile */
+    var NX=36, NY=22, vt=[], ix=[];
+    for(var j=0;j<=NY;j++) for(var i=0;i<=NX;i++) vt.push(i/NX,j/NY);
+    for(j=0;j<NY;j++) for(i=0;i<NX;i++){ var k=j*(NX+1)+i; ix.push(k,k+1,k+NX+1, k+1,k+NX+2,k+NX+1); }
+    var vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vt),gl.STATIC_DRAW);
+    var ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+    gl.useProgram(pr); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     function texParams(){[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x,gl.CLAMP_TO_EDGE);}); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);}
-    function target(w,h){var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); texParams(); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-      var f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t:t,f:f};}
-    var RW=0,RH=0,cur,ta,tb;
-    function size(){var s=Math.min(devicePixelRatio||1,1.5); var w=Math.round(innerWidth*s), h=Math.round(innerHeight*s); if(w===cv.width&&h===cv.height&&cur) return;
-      cv.width=w; cv.height=h; RW=Math.round(w*.5); RH=Math.round(h*.5); cur=target(RW,RH); ta=target(RW,RH); tb=target(RW,RH);
-      [cur,ta,tb].forEach(function(o){gl.bindFramebuffer(gl.FRAMEBUFFER,o.f); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);});}
-    medias.forEach(function(m){ var im=m.querySelector('img'); m._src=im?(im.currentSrc||im.src):null; m._vid=m.querySelector('video'); m._tex=null; m._w=16; m._h=10; m._live=0; });
-    function load(m){ if(m._tex||!m._src) return; var t=gl.createTexture(); m._tex=t; gl.bindTexture(gl.TEXTURE_2D,t); texParams();
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([200,200,200,255]));
-      var im=new Image(); im.onload=function(){gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im); m._w=im.width; m._h=im.height; m._ok=1;}; im.src=m._src; }
-    var last=scrollY, vel=0, quiet=0;
-    function f(){
-      var y=scrollY, dv=y-last; last=y; vel+=(dv-vel)*0.25;
-      var sp=Math.abs(vel); quiet=sp<0.3?quiet+1:0;
-      if(quiet>90){ if(quiet===91&&cv.width){gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);} requestAnimationFrame(f); return; }   /* au repos, plus rien à dessiner */
-      size(); var H=innerHeight, W=innerWidth, sx=RW/W, sy=RH/H;
-      /* 1. les vignettes visibles, à leur place actuelle */
-      gl.bindFramebuffer(gl.FRAMEBUFFER,cur.f); gl.viewport(0,0,RW,RH); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(P1.p); gl.enable(gl.SCISSOR_TEST);
-      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue; var r=m.getBoundingClientRect(); if(r.bottom<-40||r.top>H+40) continue; load(m); if(!m._ok) continue;
-        var live=m.closest('.film').classList.contains('is-live')&&m._vid&&m._vid.readyState>=2;
-        gl.activeTexture(gl.TEXTURE0);
-        if(live){ if(!m._vt){m._vt=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,m._vt); texParams();} gl.bindTexture(gl.TEXTURE_2D,m._vt); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-          try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m._vid);}catch(e){live=false;} }
-        if(!live) gl.bindTexture(gl.TEXTURE_2D,m._tex);
-        m._live+=((live?1:0)-m._live)*0.2;
-        var x=Math.round(r.left*sx), yb=Math.round((H-r.bottom)*sy), w=Math.round(r.width*sx), h=Math.round(r.height*sy);
-        gl.viewport(x,yb,w,h); gl.scissor(x,yb,w,h);
-        gl.uniform1i(P1.u.uTex,0); gl.uniform2f(P1.u.uSz,r.width,r.height);
-        gl.uniform2f(P1.u.uTexRes,live?(m._vid.videoWidth||16):m._w,live?(m._vid.videoHeight||9):m._h); gl.uniform1f(P1.u.uLive,m._live);
-        gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
-      gl.disable(gl.SCISSOR_TEST);
-      /* 2. la trace : mémoire qui s'efface, plus longue quand on défile vite */
-      gl.bindFramebuffer(gl.FRAMEBUFFER,tb.f); gl.viewport(0,0,RW,RH); gl.useProgram(P2.p);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,ta.t); gl.uniform1i(P2.u.uPrev,0);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,cur.t); gl.uniform1i(P2.u.uCur,1);
-      var g=Math.min(1,Math.max(0,(sp-0.6)/10));
-      gl.uniform1f(P2.u.uDecay,0.74+0.15*g); gl.uniform1f(P2.u.uGain,0.14+0.42*g);
-      gl.uniform2f(P2.u.uShift,0,Math.max(-0.03,Math.min(0.03,-vel/H*0.9)));
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      /* 3. à l'écran */
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(P3.p);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tb.t); gl.uniform1i(P3.u.uTrail,0);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,cur.t); gl.uniform1i(P3.u.uCur,1);
-      gl.uniform2f(P3.u.uPx,1/RW,1/RH);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      var sw=ta; ta=tb; tb=sw;
+    medias.forEach(function(m,n){ var im=m.querySelector('img'); m._src=im?(im.currentSrc||im.src):null; m._vid=m.querySelector('video'); m._film=m.closest('.film'); m._seed=n*1.37; m._live=0;
+      m._py=m.classList.contains('v')?0.34:0.5; });
+    var dirty=true;
+    function load(m){ if(m._tex||!m._src) return; var t=gl.createTexture(); m._tex=t;
+      var im=new Image(); im.decoding='async'; im.onload=function(){ gl.bindTexture(gl.TEXTURE_2D,t); texParams(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im); m._w=im.naturalWidth; m._h=im.naturalHeight; m._ok=1; dirty=true; }; im.src=m._src; }
+    var W=0,H=0,dpr=1;
+    function size(){ var w=innerWidth, h=innerHeight; if(w===W&&h===H) return; W=w; H=h; dpr=Math.min(devicePixelRatio||1,2);
+      cv.style.height=h+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); dirty=true; }
+    var last=scrollY, vel=0, amp=0, av=0, T=0;
+    function f(){ size();
+      var y=scrollY, dv=y-last; last=y; vel+=(dv-vel)*0.3;
+      var tgt=Math.max(-46,Math.min(46,vel*1.15)); av+=(tgt-amp)*0.11; av*=0.8; amp+=av;   /* un ressort : le drapeau se repose avec un dernier pli */
+      T+=0.016*(1+Math.min(Math.abs(vel),40)*0.07);
+      var moving=dv!==0||Math.abs(amp)>0.04||Math.abs(av)>0.04, anyLive=false, vis=[];
+      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue; var r=m.getBoundingClientRect(); if(r.bottom<-120||r.top>H+120||!r.width) continue;
+        load(m); if(!m._ok) continue; if(!m._on){ m._on=1; m.classList.add('gl-on'); m._rad=parseFloat(getComputedStyle(m).borderTopLeftRadius)||0; }
+        var live=m._film.classList.contains('is-live')&&m._vid&&m._vid.readyState>=2&&m._vid.videoWidth>0;
+        m._live+=((live?1:0)-m._live)*0.12; if(live||m._live>0.01&&m._live<0.99) anyLive=true;
+        vis.push([m,r,live]); }
+      if(moving||anyLive||dirty){ dirty=false;
+        gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.uV,W,H); gl.uniform1f(U.uAmp,amp); gl.uniform1f(U.uT,T); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U.uTex,0);
+        vis.forEach(function(o){ var m=o[0], r=o[1], live=o[2];
+          if(live){ if(!m._vt){m._vt=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,m._vt); texParams();} gl.bindTexture(gl.TEXTURE_2D,m._vt); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+            try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m._vid);}catch(e){live=false;} }
+          if(!live) gl.bindTexture(gl.TEXTURE_2D,m._tex);
+          gl.uniform4f(U.uR,r.left,r.top,r.width,r.height); gl.uniform2f(U.uSz,r.width,r.height); gl.uniform1f(U.uSeed,m._seed);
+          gl.uniform2f(U.uTexRes,live?m._vid.videoWidth:m._w,live?m._vid.videoHeight:m._h); gl.uniform1f(U.uPosY,m._py);
+          gl.uniform1f(U.uLive,live?Math.max(m._live,.0001):0); gl.uniform1f(U.uRad,m._rad||0);
+          gl.uniform1f(U.uAl,parseFloat(getComputedStyle(m._film).opacity)||0);
+          gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0); });
+      }
       requestAnimationFrame(f);}
+    addEventListener('resize',function(){dirty=true;});
     requestAnimationFrame(f);
   }
   if(document.readyState==='complete') setTimeout(go,300); else addEventListener('load',function(){setTimeout(go,300);});
