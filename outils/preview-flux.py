@@ -24,6 +24,8 @@ css='''<style>
 #flux{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
 .has-flux .light,.has-flux #films,.has-flux html:not(.is-gl) #films{background:transparent !important;clip-path:none !important}
 .has-flux .lede-gl{display:none}
+.flux-hero #heroMedia{opacity:.001 !important}
+.flux-hero #top.hero::before{display:none}
 /* quand l'eau claire passe, le texte des sections sombres passe à l'encre */
 #lede,#manifeste,#studio{transition:color 1.6s cubic-bezier(.22,1,.36,1)}
 #lede .mani,#manifeste .mani,#studio .st2,#lede .mv-under,#lede .kicker,#manifeste .kicker{transition:color 1.6s cubic-bezier(.22,1,.36,1),text-shadow 1.6s}
@@ -47,5 +49,7 @@ sub('<title>','<title>[eau] ')
 # plus de halo (lentille arc-en-ciel) sur les vidéos du hero et du studio : un effet de trop avec l'eau
 sub("hero.actT=1;","hero.actT=0;")
 sub("studio.actT=1;","studio.actT=0;")
+# la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
+sub("hero.mesh.visible=hr.bottom>0&&hr.width>0;","hero.mesh.visible=hr.bottom>0&&hr.width>0&&!document.documentElement.classList.contains('flux-hero');")
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))
