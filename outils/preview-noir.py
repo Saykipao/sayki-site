@@ -79,7 +79,7 @@ sub("""      <span class="ln"><span style="--d:0">Vos clients oublient les pubs.
       <span class="ln"><span style="--d:2">Creative technologist</span></span>
       <span class="ln"><span style="--d:3">AI <em>Filmmaker</em></span></span>""")
 sub('<p class="hero-sub"><span><span class="nw">Directeur artistique, partenaire des agences et des marques,</span> <span class="nw">je réinjecte de la narration dans la communication, de l’idée à la version finale.</span></span>',
-    '<p class="hero-sub"><span>Partenaire des agences et des marques, je réinjecte du goût et de la narration dans la communication.</span>')
+    '<p class="hero-sub"><span>Je fais vivre les univers de marques à travers le design, l’animation et la narration.</span>')
 sub('<span class="mono"><i>Concepts créatifs</i> / <i>Films et publicités IA</i> / <i>Branding et communication</i> / <i>Personnages et univers de marque</i></span></p>\n      <a class="down"',
     '<span class="mono"><i>Concepts créatifs</i> / <i>Films et publicités narratives</i> / <i>Personnages et univers de marque</i> / <i>Branding et communication</i> / <i>MVP, apps et sites web</i></span></p>\n      <a class="down"')
 # studio + agences : une seule section, la vidéo fixe et le texte qui défile par-dessus, tout à gauche (textes de Ludovic)
