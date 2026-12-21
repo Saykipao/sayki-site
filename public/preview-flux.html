@@ -3205,7 +3205,7 @@ var FS={
   'vec3 c=vec3(.047)+(1.-exp(-pg*1.1))*(.7+.3*gr)*(1.-.4*rim);'+
   /* le papier : l'eau claire retire le noir */
   'float n=fbm(vUv*vec2(res.x/res.y,1.)*2.4+t*.02);float wm=smoothstep(.36,.62,d.a+(n-.5)*.3);'+
-  'vec3 pap=vec3(.957,.953,.941)*(.975+.025*gr);float gi=texture2D(uGiant,vec2(vUv.x,1.-vUv.y)).a;pap=mix(pap,vec3(.075,.07,.08),gi*.95);'+
+  'vec3 pap=vec3(.957,.953,.941)*(.975+.025*gr);float gi=texture2D(uGiant,vec2(vUv.x,1.-vUv.y)).a;pap=mix(pap,vec3(.075,.07,.08),gi*.13);'+
   'vec3 tint=pg/max(L,1e-3);pap*=mix(vec3(1.),.4+.6*tint,smoothstep(.02,.6,L)*.4);float edge=wm*(1.-wm)*4.;pap*=1.-edge*.28;'+
   'c=mix(c,pap,wm);c+=(h21(vUv*res+fract(t)*91.)-.5)*.026;gl_FragColor=vec4(c,1.);}'
 };
