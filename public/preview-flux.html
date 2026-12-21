@@ -1878,7 +1878,7 @@ void main(){
   float d=length(p);
   float R=uHover*(0.25+1.6*max(asp,1.0));
   float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22;
-  float m=smoothstep(0.1,1.0,uHover);
+  float m=smoothstep(R,R-0.22,d+n);
   float edge=0.0;
   vec2 off=vec2(0.0,uVel*0.0009);
   vec3 cc=src(su);

@@ -51,9 +51,9 @@ sub('<title>','<title>[eau] ')
 # plus de halo (lentille arc-en-ciel) sur les vidéos du hero et du studio : un effet de trop avec l'eau
 sub("hero.actT=1;","hero.actT=0;")
 sub("studio.actT=1;","studio.actT=0;")
-# vignettes du portfolio : plus de halo ni de dédoublement au survol, la couleur arrive en fondu
+# vignettes du portfolio : la couleur se révèle depuis le curseur (bord doux et irrégulier), sans halo ni dédoublement
 sub("  float m=smoothstep(R,R-0.22,d+n);\n  float edge=smoothstep(0.0,0.5,m)*smoothstep(1.0,0.5,m);\n  vec2 dir=normalize(p+1e-5)/vec2(asp,1.0);\n  vec2 off=dir*edge*0.03+vec2(0.0,uVel*0.0009);",
-    "  float m=smoothstep(0.1,1.0,uHover);\n  float edge=0.0;\n  vec2 off=vec2(0.0,uVel*0.0009);")
+    "  float m=smoothstep(R,R-0.22,d+n);\n  float edge=0.0;\n  vec2 off=vec2(0.0,uVel*0.0009);")
 sub("it.uv+=(vt-it.uv)*0.08;","it.uv+=(vt-it.uv)*0.03;")
 sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  vec3 col=mix(duo,real,m);")
 # la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
