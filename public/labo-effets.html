@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sayki · Laboratoire · 20 effets</title>
+<meta name="theme-color" content="#0C0C0C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- Laboratoire d'effets WebGL pour la preview « noir premium » (staging uniquement, ne pas publier sur sayki.studio) -->
+<style>
+:root{--bg:#0C0C0C;--fg:#EEEDEA;--mute:#8C8B87;--line:rgba(238,237,234,.12);--violet:#9E37FF;--f-d:"Instrument Serif",Georgia,serif;--f-b:"Geist",system-ui,sans-serif;--f-m:"Geist Mono",ui-monospace,monospace}
+body.is-light{--bg:#F4F3F0;--fg:#111110;--mute:#6B6A66;--line:rgba(17,17,16,.12)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);-webkit-font-smoothing:antialiased;transition:background .9s cubic-bezier(.2,.7,.2,1),color .9s cubic-bezier(.2,.7,.2,1)}
+a{color:inherit}
+.mono{font-family:var(--f-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.hd{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:28px clamp(20px,3vw,48px);mix-blend-mode:difference;color:#fff}
+.hd-l{display:flex;align-items:baseline;gap:18px;text-decoration:none}
+.hd-l b{font-family:var(--f-d);font-style:italic;font-weight:400;font-size:26px;letter-spacing:-.01em}
+.hd-sw{display:flex;gap:22px}
+.hd-sw button{all:unset;cursor:pointer;font-size:13px;padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s,opacity .3s;opacity:.6}
+.hd-sw button[aria-pressed="true"]{opacity:1;border-color:currentColor}
+.hd-sw button:hover{opacity:1}
+.crumb{position:fixed;left:clamp(14px,1.6vw,28px);bottom:clamp(28px,5vh,48px);z-index:20;margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;color:var(--mute)}
+.crumb b{font-weight:400;color:var(--fg)}
+.hint{position:fixed;left:clamp(14px,1.6vw,28px);top:50%;translate:0 -50%;z-index:20;margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;color:var(--mute)}
+.intro{padding:26vh 0 18vh clamp(24px,20vw,420px);max-width:none}
+.intro .mono{color:var(--mute);margin:0 0 28px}
+.intro h1{font-family:var(--f-d);font-weight:400;font-size:clamp(48px,7vw,124px);line-height:.95;letter-spacing:-.02em;margin:0 0 40px}
+.intro h1 em{font-style:italic}
+.intro p{max-width:40ch;font-size:16px;line-height:1.75;font-weight:300;margin:0;color:var(--fg)}
+.intro p+p{margin-top:16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,32vw));column-gap:12vw;row-gap:14vh;padding:0 0 22vh clamp(24px,20vw,420px)}
+.t:nth-child(even){margin-top:18vh}
+.t-c{position:relative;aspect-ratio:16/10;background:transparent;outline:1px solid var(--line);outline-offset:-1px;cursor:crosshair;touch-action:pan-y}
+.t-cap{display:grid;grid-template-columns:auto 1fr;column-gap:14px;margin-top:18px}
+.t-cap .n{color:var(--mute);padding-top:5px}
+.t-cap h2{margin:0;font-weight:400;font-size:18px;letter-spacing:-.005em}
+.t-cap .tag{grid-column:2;margin:4px 0 0;font-size:13px;color:var(--mute)}
+.t-cap .d{grid-column:2;margin:12px 0 0;font-size:14px;line-height:1.65;font-weight:300;max-width:46ch}
+.fin{padding:0 0 18vh clamp(24px,20vw,420px)}
+.fin p{font-family:var(--f-d);font-size:clamp(28px,3vw,48px);line-height:1.1;margin:0;max-width:22ch}
+.fin p em{font-style:italic}
+.fin .mono{display:block;margin-top:28px;color:var(--mute)}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}
+.err{position:absolute;inset:0;display:grid;place-items:center;font:11px var(--f-m);color:var(--mute);padding:20px;text-align:center}
+@media (max-width:900px){
+  .intro{padding:20vh 24px 12vh}
+  .grid{grid-template-columns:minmax(0,1fr);padding:0 24px 16vh;row-gap:10vh}
+  .t:nth-child(even){margin-top:0}
+  .fin{padding:0 24px 14vh}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="hd-l" href="/preview-noir"><b>Sayki</b><span class="mono">Laboratoire</span></a>
+  <div class="hd-sw" role="group" aria-label="Fond"><button type="button" data-l="0" aria-pressed="true">Noir</button><button type="button" data-l="1" aria-pressed="false">Blanc</button></div>
+</header>
+<p class="crumb mono"><b>Sayki</b> / Laboratoire</p>
+<p class="hint mono">Survolez chaque effet</p>
+
+<section class="intro">
+  <p class="mono">Preview · 20 effets WebGL</p>
+  <h1>Vingt façons<br>de <em>révéler.</em></h1>
+  <p>Un même langage que le hero : l’image dort en noir et blanc, la lumière la réveille, l’arc-en-ciel n’apparaît qu’au bord, là où la lumière se plie.</p>
+  <p>Chaque effet fonctionne sur le noir et sur le blanc (bouton en haut à droite). Sans survol, la lumière se promène seule. Notez les numéros qui vous parlent.</p>
+</section>
+
+<main class="grid" id="grid"></main>
+
+<section class="fin">
+  <p>Ce qui compte n’est pas l’effet,<br>c’est <em>ce qu’il révèle.</em></p>
+  <span class="mono">Sayki · Laboratoire · décembre 2026</span>
+</section>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+/* ---------- les vingt effets ---------- */
+const FX=[
+ {n:'Prisme',tag:'Révélation · image',img:'elba',d:'La signature du hero : loupe, décalage RGB et couleur révélée au bord irisé.',s:`
+  vec2 uv=vUv; float d=dM(uv); float R=.30; vec2 m=M();
+  float lens=smoothstep(R,R*.55,d); float ring=smoothstep(R*.55,R,d)*smoothstep(R*1.35,R,d);
+  vec2 duv=uv-(uv-m)*lens*.12; vec2 dir=normalize((uv-m)*vec2(AS,1.)+1e-5)/vec2(AS,1.);
+  vec2 off=dir*(ring*.018+lens*.006);
+  vec3 c=vec3(img(duv+off).r,img(duv).g,img(duv-off).b);
+  float nR=noise(uv*vec2(AS,1.)*3.2+uTime*.22)*.16; float rev=smoothstep(R*1.3,R*.5,d+nR-.06);
+  float e=smoothstep(0.,.5,rev)*smoothstep(1.,.5,rev);
+  vec3 col=mix(bw(c),c,rev)+irid(d*2.5-uTime*.35)*e*.42;`},
+ {n:'Film irisé',tag:'Texte',txt:'Histoires',d:'Une pellicule de savon glisse sur les lettres là où passe la lumière.',s:`
+  vec2 uv=vUv; float t=txt(uv); float d=dM(uv);
+  float f=fbm(uv*vec2(AS,1.)*2.5+uTime*.08);
+  float g=smoothstep(.55,0.,d);
+  vec3 film=irid(f*1.6+d*1.2-uTime*.12);
+  vec3 base=mix(BG(),INK(),.9);
+  vec3 col=mix(BG(),mix(base,mix(base,film*(1.-uLight*.25),.85),g),t);`},
+ {n:'Liseré spectral',tag:'Texte',txt:'Lumière',d:'La lettre reste nette ; seule sa tranche se décompose, à l’opposé de la source.',s:`
+  vec2 uv=vUv; vec2 m=M(); vec2 L=normalize((uv-m)*vec2(AS,1.)+1e-4)/vec2(AS,1.);
+  float k=.004+.012*smoothstep(.7,0.,dM(uv));
+  vec3 tt=vec3(txt(uv+L*k),txt(uv),txt(uv-L*k));
+  vec3 add=BG()+tt*INK(); vec3 sb=BG()*(1.-tt*(1.-INK()));
+  vec3 col=mix(add,sb,uLight);`},
+ {n:'Dispersion',tag:'Image · vitesse',img:'disney',d:'L’image se dédouble en rouge, vert et bleu seulement quand on bouge vite.',s:`
+  vec2 uv=vUv; float v=clamp(uVel*7.+(.25+.25*sin(uTime*1.7))*(1.-uAct),0.,1.);
+  float w=smoothstep(.65,0.,dM(uv)); vec2 o=vec2(.022*v*w,.004*v*w);
+  vec3 c=vec3(img(uv+o).r,img(uv).g,img(uv-o).b);
+  vec3 col=mix(bw(img(uv)),c,w);`},
+ {n:'Aurore',tag:'Fond',d:'Un voile lumineux qui respire très lentement ; le curseur l’attire à peine.',s:`
+  vec2 uv=vUv; vec2 p=uv*vec2(AS,1.);
+  float f=fbm(vec2(p.x*1.1+uTime*.03,p.y*2.6-uTime*.04)+fbm(p*1.4+uTime*.02));
+  float band=smoothstep(.32,0.,abs(uv.y-.5-(f-.5)*.7));
+  float m=.45+.55*smoothstep(.9,0.,dM(uv));
+  vec3 col=glowOn(BG(),irid(f*1.3+uv.x*.4+uTime*.04),band*m*.3);`},
+ {n:'Caustiques',tag:'Fond',d:'La lumière d’un fond de piscine, réfractée en couleurs autour du curseur.',s:`
+  vec2 uv=vUv; vec2 p=mod(uv*vec2(AS,1.)*6.2831,6.2831)-250.; vec2 i=p; float c=1.; float t=uTime*.35+23.;
+  for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1))); i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x)); c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}
+  c/=4.; c=1.17-pow(c,1.4); c=pow(abs(c),8.);
+  float w=smoothstep(.6,0.,dM(uv));
+  vec3 col=glowOn(BG(),irid(c*.6+uTime*.05+uv.x*.3),clamp(c*w*.55,0.,1.));`},
+ {n:'Balayage',tag:'Révélation · image',img:'ascension',d:'Un volet révèle l’image ; sa lisière est un fil de lumière irisée.',s:`
+  vec2 uv=vUv; float x=mix(fract(uTime*.11)*1.6-.3,M().x,uAct);
+  float n=noise(vec2(uv.y*6.,uTime*.4))*.05;
+  float e=uv.x+(uv.y-.5)*.22+n-x;
+  float rev=smoothstep(.015,-.015,e); float band=exp(-pow(e/.022,2.));
+  vec3 col=mix(mix(BG(),bw(img(uv)),.08),img(uv),rev);
+  col=glowOn(col,irid(uv.y*1.4+uTime*.2),band*.75);`},
+ {n:'Encre',tag:'Révélation · image',img:'loophole',d:'La couleur se répand comme une encre dans l’eau, frangée d’arc-en-ciel.',s:`
+  vec2 uv=vUv; float d=dM(uv); float f=fbm(uv*vec2(AS,1.)*3.+uTime*.05);
+  float th=smoothstep(.55,.05,d)+(f-.5)*.7;
+  float rev=smoothstep(.46,.54,th); float e=smoothstep(.36,.5,th)*smoothstep(.64,.5,th);
+  vec3 c=img(uv); vec3 col=mix(mix(BG(),bw(c),.22),c,rev);
+  col=glowOn(col,irid(f*2.+uTime*.1),e*.7);`},
+ {n:'Trame',tag:'Fond',d:'Une trame de points discrète ; sous la lumière, les points grossissent et s’irisent.',s:`
+  vec2 uv=vUv; float S=14.; vec2 p=uv*uRes/S; vec2 g=fract(p)-.5; vec2 cid=floor(p);
+  vec2 cuv=(cid+.5)*S/uRes; float d=dM(cuv); float w=smoothstep(.45,0.,d);
+  float r=.07+.28*w+.02*noise(cid*.3+uTime*.3);
+  float dt=smoothstep(r,r-.08,length(g));
+  vec3 dc=mix(mix(BG(),INK(),.35),irid(d*2.2-uTime*.2+hash(cid)*.15),w);
+  vec3 col=mix(BG(),dc,dt*(.45+.55*w));`},
+ {n:'Isolignes',tag:'Fond',d:'Des courbes de niveau très fines, comme une carte ; elles prennent la lumière au passage.',s:`
+  vec2 uv=vUv; vec2 p=uv*vec2(AS,1.); float f=fbm(p*1.5+vec2(0.,uTime*.025));
+  float k=f*20.; float line=1.-smoothstep(0.,1.3,abs(fract(k)-.5)/fwidth(k));
+  float w=smoothstep(.5,0.,dM(uv));
+  vec3 lc=mix(mix(BG(),INK(),.22),irid(f*3.+uTime*.08),w);
+  vec3 col=mix(BG(),lc,line*(.55+.45*w));`},
+ {n:'Verre cannelé',tag:'Image',img:'studio',d:'L’image derrière un verre strié ; chaque cannelure plie la lumière en couleurs.',s:`
+  vec2 uv=vUv; float N=24.; float fx=fract(uv.x*N)-.5; float d=dM(uv);
+  float w=.35+.65*smoothstep(.75,0.,d); vec2 o=vec2(fx*.07*w,0.);
+  vec3 c=vec3(img(uv+o*1.18).r,img(uv+o).g,img(uv+o*.82).b);
+  float sh=.9+.1*cos(fx*6.2831);
+  vec3 col=mix(bw(c),c,smoothstep(.6,.1,d))*sh;`},
+ {n:'Prisme de verre',tag:'Image · objet',img:'ikari',d:'Un prisme suit le curseur : il grossit, réfracte et disperse ce qu’il traverse.',s:`
+  vec2 uv=vUv; vec2 m=M(); vec2 q=(uv-m)*vec2(AS,1.); float a=uTime*.15+.3; q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;
+  float sd=sdTri(q,.17);
+  float inside=smoothstep(.004,-.004,sd); vec2 o=normalize(q+1e-5)/vec2(AS,1.)*.014*inside;
+  vec2 duv=uv-(uv-m)*.22*inside;
+  vec3 c=vec3(img(duv+o).r,img(duv).g,img(duv-o).b);
+  float edge=exp(-pow(sd/.005,2.));
+  vec3 col=mix(bw(img(uv))*.92,c,inside);
+  col=glowOn(col,irid(atan(q.y,q.x)*.32+uTime*.2),edge*.8);`},
+ {n:'Holographique',tag:'Texte',txt:'Sayki',d:'Les lettres comme une feuille holographique : la couleur suit l’angle du regard.',s:`
+  vec2 uv=vUv; float t=txt(uv); vec2 m=M();
+  float ang=dot(uv-m,vec2(.8,.5))*2.2;
+  vec3 holo=irid(ang+fbm(uv*3.)*.8+uTime*.05)*.85+.15;
+  float sp=pow(noise(uv*uRes/2.5+uTime*2.),24.)*1.5;
+  holo=mix(holo,vec3(1.),.2)+sp;
+  float g=.55+.45*smoothstep(.8,0.,dM(uv));
+  vec3 col=mix(BG(),mix(mix(BG(),INK(),.85),holo*(1.-uLight*.2),g),t);`},
+ {n:'Onde',tag:'Image · clic',img:'intro',d:'Un clic, et une onde traverse l’image en la pliant ; sa crête est irisée.',s:`
+  vec2 uv=vUv; bool cl=(uTime-uClick.z)<4.; float ct=cl?uTime-uClick.z:mod(uTime,3.4); vec2 c=cl?uClick.xy:vec2(.5);
+  float d=length((uv-c)*vec2(AS,1.)); float r=ct*.42; float wv=exp(-pow((d-r)/.045,2.))*exp(-ct*.65);
+  vec2 o=normalize((uv-c)*vec2(AS,1.)+1e-5)/vec2(AS,1.)*wv*.035;
+  vec3 col=mix(bw(img(uv+o)),img(uv+o),wv*.8);
+  col=glowOn(col,irid(d*4.-ct),wv*.55);`},
+ {n:'Mosaïque',tag:'Révélation · image',img:'delforge',d:'Les pixels se résolvent sous la lumière ; leurs bords brillent pendant la mise au point.',s:`
+  vec2 uv=vUv; float d=dM(uv); float w=smoothstep(.5,.06,d);
+  float bs=floor(mix(44.,1.,w)); vec2 cell=bs/uRes; vec2 gq=(floor(uv/cell)+.5)*cell;
+  vec3 pix=img(gq); vec3 col=mix(bw(pix),img(uv),smoothstep(.85,1.,w));
+  vec2 fq=abs(fract(uv/cell)-.5); float gr=smoothstep(.44,.5,max(fq.x,fq.y))*step(2.,bs);
+  col=glowOn(col,irid(d*3.+uTime*.2),gr*w*(1.-w)*3.);`},
+ {n:'Lumière rasante',tag:'Texte',txt:'Révéler',d:'Un trait de lumière passe sur les lettres comme sur du métal brossé.',s:`
+  vec2 uv=vUv; float t=txt(uv); float x=mix(fract(uTime*.14)*1.8-.4,M().x,uAct);
+  float b=exp(-pow((uv.x+uv.y*.35-x)/.06,2.));
+  vec3 base=mix(BG(),INK(),.5);
+  vec3 lc=mix(mix(vec3(1.),irid(uv.y*2.+uTime*.1),.4),mix(vec3(0.),irid(uv.y*2.+uTime*.1)*.6,.55),uLight);
+  vec3 col=mix(BG(),mix(base,lc,b),t);`},
+ {n:'Brume',tag:'Révélation · image',img:'iam',d:'Une brume couvre l’image ; la lumière la dissipe, et sa lisière s’irise.',s:`
+  vec2 uv=vUv; float f=fbm(uv*vec2(AS,1.)*2.2+vec2(uTime*.04,0.));
+  float clr=smoothstep(.42,.05,dM(uv)+(f-.5)*.28);
+  vec3 fog=mix(BG(),mix(vec3(.42),vec3(.88),uLight),.2+.3*f);
+  vec3 col=mix(fog,img(uv),clr);
+  col=glowOn(col,irid(f*2.+uTime*.06),clr*(1.-clr)*4.*.32);`},
+ {n:'Diffraction',tag:'Fond · objet',d:'Un disque gravé ; quand la lumière tourne, l’arc-en-ciel glisse sur ses sillons.',s:`
+  vec2 uv=vUv; vec2 p=(uv-.5)*vec2(AS,1.); float r=length(p); float a=atan(p.y,p.x);
+  vec2 mm=(M()-.5)*vec2(AS,1.); float la=atan(mm.y,mm.x);
+  float disc=smoothstep(.42,.416,r)*smoothstep(.07,.074,r);
+  float spec=pow(max(cos((a-la)*2.),0.),5.);
+  float gro=.8+.2*sin(r*700.);
+  vec3 base=mix(BG(),mix(BG(),INK(),.07),disc);
+  vec3 col=glowOn(base,irid(r*5.-la*.4+uTime*.03)*gro,spec*disc*.55);`},
+ {n:'Comète',tag:'Fond · curseur',d:'Le curseur laisse un fil de lumière irisée qui s’éteint derrière lui.',s:`
+  vec2 uv=vUv; vec3 acc=vec3(0.);
+  for(int i=0;i<15;i++){vec2 a=uTrail[i]; vec2 b=uTrail[i+1]; vec2 pa=(uv-a)*vec2(AS,1.); vec2 ba=(b-a)*vec2(AS,1.);
+    float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.); float dd=length(pa-ba*h); float fi=1.-(float(i)+h)/15.;
+    acc+=irid(float(i)*.06-uTime*.25)*exp(-pow(dd/(.004+.014*fi),2.))*fi;}
+  vec3 col=glowV(BG(),acc*.9);`},
+ {n:'Grain révélateur',tag:'Révélation · image',img:'fe-ludo',d:'L’image n’existe qu’en grains ; sous la lumière ils se densifient et prennent couleur.',s:`
+  vec2 uv=vUv; float d=dM(uv); float w=smoothstep(.45,0.,d);
+  vec3 c=img(uv); float l=lum(c); float dens=mix(l,1.-l,uLight);
+  float h=hash(floor(uv*uRes/1.5)+floor(uTime*12.)*7.13);
+  float on=step(h,dens*mix(.05,1.05,w));
+  vec3 dc=mix(mix(BG(),INK(),.55),c*1.15,w);
+  vec3 col=mix(BG(),dc,on);
+  float sp=step(.996,hash(floor(uv*uRes/2.)+floor(uTime*8.)))*w;
+  col=glowOn(col,irid(hash(floor(uv*uRes/2.))+uTime),sp);`}
+];
+
+/* ---------- la grille ---------- */
+const grid=document.getElementById('grid');
+FX.forEach((f,i)=>{const a=document.createElement('article'); a.className='t';
+  a.innerHTML=`<div class="t-c" data-i="${i}"></div><div class="t-cap"><span class="mono n">${String(i+1).padStart(2,'0')}</span><h2>${f.n}</h2><p class="tag">${f.tag}</p><p class="d">${f.d}</p></div>`;
+  grid.appendChild(a); f.el=a.querySelector('.t-c');
+  f.m=[.5,.5]; f.mt=[.5,.5]; f.act=0; f.actT=0; f.vel=0; f.click=[.5,.5,-99]; f.trail=new Array(16).fill(0).map(()=>[.5,.5]);
+  const set=(x,y)=>{const r=f.el.getBoundingClientRect(); f.mt=[(x-r.left)/r.width,1-(y-r.top)/r.height]; f.actT=1;};
+  f.el.addEventListener('pointermove',e=>set(e.clientX,e.clientY));
+  f.el.addEventListener('pointerleave',()=>{f.actT=0;});
+  f.el.addEventListener('pointerdown',e=>{const r=f.el.getBoundingClientRect(); f.click=[(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,performance.now()/1000];});
+});
+
+/* ---------- noir / blanc ---------- */
+let L=0, LT=0;
+document.querySelectorAll('.hd-sw button').forEach(b=>b.addEventListener('click',()=>{LT=+b.dataset.l; document.body.classList.toggle('is-light',LT===1);
+  document.querySelectorAll('.hd-sw button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelector('meta[name=theme-color]').content=LT?'#F4F3F0':'#0C0C0C';}));
+
+/* ---------- WebGL : un seul contexte, chaque vignette dessinée dans son rectangle ---------- */
+const cv=document.getElementById('gl'); const gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:false});
+if(!gl){FX.forEach(f=>{f.el.innerHTML='<div class="err">WebGL indisponible</div>';}); return;}
+gl.getExtension('OES_standard_derivatives');
+const PRE=`#extension GL_OES_standard_derivatives : enable
+precision highp float;
+varying vec2 vUv;
+uniform vec2 uRes; uniform vec2 uMouse; uniform float uAct; uniform float uTime; uniform float uLight; uniform float uVel;
+uniform sampler2D uTex; uniform vec2 uTexRes; uniform sampler2D uTxt; uniform vec3 uClick; uniform vec2 uTrail[16];
+#define AS (uRes.x/uRes.y)
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}
+vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}
+vec2 cov(vec2 uv){float rs=uRes.x/uRes.y, ri=uTexRes.x/uTexRes.y; vec2 s=rs<ri?vec2(ri/rs,1.):vec2(1.,rs/ri); return (uv-.5)/s+.5;}
+vec3 img(vec2 uv){return texture2D(uTex,cov(uv)).rgb;}
+float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+vec3 bw(vec3 c){float l=lum(c); l=pow(clamp(l*1.1,0.,1.),1.1); l=l*l*(3.-2.*l); return vec3(l)*vec3(1.,.99,.97);}
+float txt(vec2 uv){return texture2D(uTxt,uv).a;}
+vec3 BG(){return mix(vec3(.047),vec3(.957,.953,.941),uLight);}
+vec3 INK(){return mix(vec3(.93,.925,.91),vec3(.07),uLight);}
+vec2 M(){vec2 a=vec2(.5+.3*sin(uTime*.45),.5+.22*sin(uTime*.71+1.3)); return mix(a,uMouse,uAct);}
+float dM(vec2 uv){return length((uv-M())*vec2(AS,1.));}
+vec3 glowOn(vec3 b,vec3 g,float a){return mix(b+g*a,mix(b,g*.92,a),uLight);}
+vec3 glowV(vec3 b,vec3 g){float a=clamp(max(g.r,max(g.g,g.b)),0.,1.); vec3 c=g/max(a,1e-3); return mix(b+g,mix(b,c*.85,a),uLight);}
+float sdTri(vec2 p,float r){const float k=1.7320508; p.x=abs(p.x)-r; p.y=p.y+r/k; if(p.x+k*p.y>0.) p=vec2(p.x-k*p.y,-k*p.x-p.y)/2.; p.x-=clamp(p.x,-2.*r,0.); return -length(p)*sign(p.y);}
+void main(){
+`;
+const VS='attribute vec2 p; varying vec2 vUv; void main(){vUv=p*.5+.5; gl_Position=vec4(p,0.,1.);}';
+function sh(t,src){const s=gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s)); return null;} return s;}
+const vs=sh(gl.VERTEX_SHADER,VS);
+const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const U=['uRes','uMouse','uAct','uTime','uLight','uVel','uTex','uTexRes','uTxt','uClick','uTrail'];
+FX.forEach((f,i)=>{const fs=sh(gl.FRAGMENT_SHADER,PRE+f.s+'\n  gl_FragColor=vec4(col,1.);\n}');
+  if(!fs){f.el.innerHTML='<div class="err">Effet '+(i+1)+' : erreur de compilation</div>'; return;}
+  const pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.bindAttribLocation(pr,0,'p'); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr)); return;}
+  f.pr=pr; f.u={}; U.forEach(n=>f.u[n]=gl.getUniformLocation(pr,n));});
+
+/* textures : images du site et mots dessinés en Instrument Serif */
+function tex(src){const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([20,20,20,255]));
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  const o={t,w:16,h:10};
+  if(src){const im=new Image(); im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im); o.w=im.width; o.h=im.height;}; im.src=src;}
+  return o;}
+function textTex(word,o){const c=document.createElement('canvas'); c.width=1600; c.height=1000; const x=c.getContext('2d');
+  x.clearRect(0,0,c.width,c.height); x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle';
+  let size=430; x.font=`italic 400 ${size}px "Instrument Serif"`; while(x.measureText(word).width>c.width*.82&&size>80){size-=10; x.font=`italic 400 ${size}px "Instrument Serif"`;}
+  x.fillText(word,c.width/2,c.height*.53);
+  gl.bindTexture(gl.TEXTURE_2D,o.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);}
+const blank=tex(null);
+FX.forEach(f=>{f.tex=f.img?tex('assets/'+f.img+'.jpg'):blank; f.txt=f.txt?tex(null):blank;});
+(document.fonts&&document.fonts.load?document.fonts.load('italic 400 100px "Instrument Serif"'):Promise.resolve()).catch(()=>{}).then(()=>{
+  FX.forEach((f,i)=>{const w=['','Histoires','Lumière','','','','','','','','','','Sayki','','','Révéler'][i]; if(w) textTex(w,f.txt);});});
+
+/* ---------- boucle ---------- */
+let W=0,H=0,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=innerHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);}
+addEventListener('resize',resize); resize();
+gl.enable(gl.SCISSOR_TEST);
+const t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000; L+=(LT-L)*0.06;
+  gl.viewport(0,0,cv.width,cv.height); gl.scissor(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  for(const f of FX){ if(!f.pr) continue;
+    const r=f.el.getBoundingClientRect(); if(r.bottom<0||r.top>H||r.width<2) continue;
+    const px=f.m[0],py=f.m[1]; f.m[0]+=(f.mt[0]-f.m[0])*0.1; f.m[1]+=(f.mt[1]-f.m[1])*0.1;
+    f.vel+=(Math.hypot(f.m[0]-px,f.m[1]-py)-f.vel)*0.15; f.act+=(f.actT-f.act)*0.06;
+    const em=[f.m[0]*f.act+(.5+.3*Math.sin(t*.45))*(1-f.act), f.m[1]*f.act+(.5+.22*Math.sin(t*.71+1.3))*(1-f.act)];
+    if(t-(f.tt||0)>0.045){f.tt=t; f.trail.pop(); f.trail.unshift(em);} else f.trail[0]=em;
+    const x=Math.round(r.left*dpr), y=Math.round((H-r.bottom)*dpr), w=Math.round(r.width*dpr), h=Math.round(r.height*dpr);
+    gl.viewport(x,y,w,h); gl.scissor(x,y,w,h); gl.useProgram(f.pr); const u=f.u;
+    gl.uniform2f(u.uRes,r.width,r.height); gl.uniform2f(u.uMouse,f.m[0],f.m[1]); gl.uniform1f(u.uAct,f.act); gl.uniform1f(u.uTime,t);
+    gl.uniform1f(u.uLight,L); gl.uniform1f(u.uVel,f.vel); gl.uniform3f(u.uClick,f.click[0],f.click[1],f.click[2]-t0/1000);
+    gl.uniform2f(u.uTexRes,f.tex.w,f.tex.h);
+    if(u.uTrail) gl.uniform2fv(u.uTrail,new Float32Array(f.trail.flat()));
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,f.tex.t); gl.uniform1i(u.uTex,0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,f.txt.t); gl.uniform1i(u.uTxt,1);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
