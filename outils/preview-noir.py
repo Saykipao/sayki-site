@@ -262,25 +262,27 @@ CSS = '''
 html,body{background:var(--nuit)}
 .aura{display:none}   /* fond noir assumé : plus de halos gris derrière (ils s'arrêtaient net sur la fin) */
 /* ---- hero : la vidéo dans un cadre, l'aurore qui passe derrière, dans la marge ---- */
-#top.hero{--hm:clamp(12px,2.2vw,40px);align-items:flex-start;justify-content:center;text-align:left;
+#top.hero{--hm:clamp(16px,2.9vw,54px);--ht:clamp(84px,calc(5vw + 44px),124px);align-items:flex-start;justify-content:flex-end;text-align:left;
   padding-left:calc(max(var(--pad), calc((100% - 1560px) / 2)) + var(--hm));padding-right:calc(max(var(--pad), calc((100% - 1560px) / 2)) + var(--hm));
-  padding-top:calc(86px + var(--hm));padding-bottom:calc(200px + var(--hm))}
-#top .hero-media{inset:var(--hm);overflow:hidden}
-#top.hero::before{inset:var(--hm);background:linear-gradient(to right,color-mix(in srgb,var(--nuit) 62%,transparent) 0%,color-mix(in srgb,var(--nuit) 34%,transparent) 42%,transparent 74%),linear-gradient(to top,color-mix(in srgb,var(--nuit) 72%,transparent) 0%,transparent 38%)}
-.hero-aur{position:absolute;inset:0;z-index:0;pointer-events:none;padding:var(--hm);
+  padding-top:calc(var(--ht) + 40px);padding-bottom:calc(var(--hm) + clamp(24px,3.4vw,52px))}
+#top .hero-media{inset:var(--ht) var(--hm) var(--hm);overflow:hidden}
+#top.hero::before{inset:var(--ht) var(--hm) var(--hm);background:linear-gradient(to right,color-mix(in srgb,var(--nuit) 60%,transparent) 0%,color-mix(in srgb,var(--nuit) 30%,transparent) 45%,transparent 75%),linear-gradient(to top,color-mix(in srgb,var(--nuit) 80%,transparent) 0%,color-mix(in srgb,var(--nuit) 30%,transparent) 45%,transparent 70%)}
+.hero-aur{position:absolute;inset:0;z-index:0;pointer-events:none;padding:var(--ht) var(--hm) var(--hm);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .hero-aur canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#top .hero-k{margin:0 0 clamp(16px,2.4vh,30px);font-size:12px;letter-spacing:.2em;color:color-mix(in srgb,var(--lum) 78%,transparent)}
-#top .h1{font-family:var(--f-display);font-weight:400;text-transform:none;letter-spacing:-.028em;line-height:.9;
-  font-size:clamp(34px,min(9.2vw, calc((100svh - 360px) / 3.7)),176px);align-items:flex-start;text-align:left;text-wrap:nowrap;white-space:nowrap;text-shadow:0 2px 60px color-mix(in srgb,var(--nuit) 55%,transparent)}
-#top .h1 em{font-family:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit;color:inherit;padding-left:0;text-shadow:inherit}
-#top .hero-bot{left:0;right:0;bottom:calc(var(--hm) + clamp(22px,3.2vw,48px));padding-inline:inherit}
+#top .hero-k{margin:0 0 clamp(14px,2vh,24px);font-size:12px;letter-spacing:.2em;color:color-mix(in srgb,var(--lum) 78%,transparent)}
+/* le très gros texte : Geist serrée, juste au-dessus de la phrase */
+#top .h1{font-family:var(--f-body);font-weight:500;font-style:normal;text-transform:none;letter-spacing:-.05em;line-height:.94;
+  font-size:clamp(30px,min(6.9vw, calc((100svh - 470px) / 3.7)),132px);align-items:flex-start;text-align:left;text-wrap:nowrap;white-space:nowrap;text-shadow:0 2px 60px color-mix(in srgb,var(--nuit) 50%,transparent)}
+#top .h1 em{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit;color:inherit;padding-left:0;text-shadow:inherit}
+#top .h1 .ln{padding:.1em .12em .12em;margin:-.1em -.12em -.12em}
+#top .hero-bot{position:relative;left:auto;right:auto;bottom:auto;width:100%;padding-inline:0;margin-top:clamp(22px,3.4vh,40px)}
 #top .hero-sub{gap:14px;max-width:min(52ch,62vw)}
 #top .hero-sub span:first-child{font-size:clamp(16px,1.35vw,21px);line-height:1.45}
 /* repères verticaux, comme sur la fin : le showreel à droite, dans le cadre */
 #top .hero-tc{display:flex;gap:22px;top:50%;bottom:auto;right:calc(var(--hm) + clamp(10px,1.1vw,18px));translate:0 -50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--lum) 70%,transparent);z-index:2}
 #top .hero-tc b{color:var(--lum);font-weight:400}
-@media (max-width:640px){#top.hero{padding-bottom:calc(230px + var(--hm))}#top .h1{font-size:clamp(28px,10vw,48px);line-height:.92}#top .hero-sub{max-width:none}#top .hero-tc{right:calc(var(--hm) + 6px)}}
+@media (max-width:640px){#top .h1{font-size:clamp(24px,7.4vw,40px);line-height:.96}#top .hero-sub{max-width:none}#top .hero-tc{right:calc(var(--hm) + 6px)}}
 /* le nom de la section, à la verticale, sur toutes les sections (ordinateur et tablette) */
 .crumb-fix{position:fixed;z-index:15;left:clamp(12px,1.05vw,18px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#EEEDEA;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .5s}
 .crumb-fix.is-on{opacity:.72}
@@ -510,7 +512,7 @@ function sayAuroraOv(cv,o){ o=o||{};
 }
 /* hero : l'aurore passe derrière la vidéo, on la voit dans la marge du cadre */
 (function(){ var w=document.querySelector('.hero-aur'), cv=w&&w.querySelector('canvas'); if(!cv) return;
-  var ov=sayAuroraOv(cv,{dec:1.25,ft:0,g:1.5}); if(!ov){w.remove(); return;}
+  var ov=sayAuroraOv(cv); if(!ov){w.remove(); return;}   /* la même vague que sous « L'IA a rendu la création visuelle facile » */
   var top=document.getElementById('top');
   (function g(t){ var r=top.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) ov(t||0,-1); requestAnimationFrame(g); })(); })();
 /* le repère vertical « Sayki / section » */
