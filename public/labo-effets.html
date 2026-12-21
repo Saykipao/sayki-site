@@ -69,7 +69,7 @@ a{color:inherit}
   <p class="mono">Preview · 20 effets WebGL</p>
   <h1>Vingt façons<br>de <em>révéler.</em></h1>
   <p>Un même langage que le hero : l’image dort en noir et blanc, la lumière la réveille, l’arc-en-ciel n’apparaît qu’au bord, là où la lumière se plie.</p>
-  <p>Les sept premiers sont ceux que vous avez retenus ; les suivants sont des pistes, tirées de vrais phénomènes optiques. Chaque effet fonctionne sur le noir et sur le blanc (bouton en haut à droite). Sans survol, la lumière se promène seule. Notez les numéros qui vous parlent.</p>
+  <p>Les huit premiers sont ceux que vous avez retenus (la Goutte, sur fond blanc) ; les suivants sont des pistes, tirées de vrais phénomènes optiques. Chaque effet fonctionne sur le noir et sur le blanc (bouton en haut à droite). Sans survol, la lumière se promène seule. Notez les numéros qui vous parlent.</p>
 </section>
 
 <main class="grid" id="grid"></main>
@@ -132,6 +132,15 @@ const FX=[
   vec3 dk=BG()+s3*vec3(.9,.35,1.)*.0+vec3(s3.x,s3.y*.5+s3.z*.2,s3.z)*.32;
   vec3 lt=BG()*(1.-.42*vec3(s3.y+s3.z,s3.x+s3.z,s3.x+s3.y)*.5);
   vec3 col=mix(mix(dk,lt,uLight),INK(),t);`},
+ {n:'Goutte',keep:2,tag:'Texte',word:'Regard',d:'Une goutte d’eau passe sur le texte : elle le grossit et en sépare les couleurs.',s:`
+  vec2 uv=vUv; vec2 m=M(); vec2 q=(uv-m)*vec2(AS,1.); float d=length(q); float R=.17;
+  float inD=smoothstep(R,R-.004,d); float z=sqrt(max(R*R-d*d,0.))/R;
+  vec2 duv=m+(uv-m)*mix(1.,.55,inD*z);
+  vec2 dir=normalize(q+1e-5)/vec2(AS,1.); float ab=(1.-z)*.014*inD;
+  vec3 tt=vec3(txt(duv+dir*ab),txt(duv),txt(duv-dir*ab));
+  vec3 col=mix(BG()+tt*INK(),BG()*(1.-tt*(1.-INK())),uLight);
+  col=glowOn(col,vec3(1.),exp(-pow((d-R)/.003,2.))*.35);
+  vec2 hl=q-vec2(-.4,.45)*R; col=glowOn(col,vec3(1.),exp(-dot(hl,hl)/(R*R*.012))*.5*inD);`},
  {n:'Bulle',tag:'Révélation · image',img:'ascension',d:'Une bulle de savon glisse sur l’image : elle la grossit, la colore, et sa paroi chatoie.',s:`
   vec2 uv=vUv; vec2 m=M(); vec2 q=(uv-m)*vec2(AS,1.); float d=length(q); float R=.24;
   float inb=smoothstep(R,R-.006,d); float z=sqrt(max(R*R-d*d,0.))/R;
@@ -207,15 +216,6 @@ const FX=[
     float rim=smoothstep(r*.7,r*.95,d)*disc.y;
     acc+=(disc*.5+rim*.8)*mix(vec3(1.),irid(hash(vec2(fi,9.))*.7),.45)*.09;}
   vec3 col=glowV(BG(),acc);`},
- {n:'Goutte',tag:'Texte',word:'Regard',d:'Une goutte d’eau passe sur le texte : elle le grossit et en sépare les couleurs.',s:`
-  vec2 uv=vUv; vec2 m=M(); vec2 q=(uv-m)*vec2(AS,1.); float d=length(q); float R=.17;
-  float inD=smoothstep(R,R-.004,d); float z=sqrt(max(R*R-d*d,0.))/R;
-  vec2 duv=m+(uv-m)*mix(1.,.55,inD*z);
-  vec2 dir=normalize(q+1e-5)/vec2(AS,1.); float ab=(1.-z)*.014*inD;
-  vec3 tt=vec3(txt(duv+dir*ab),txt(duv),txt(duv-dir*ab));
-  vec3 col=mix(BG()+tt*INK(),BG()*(1.-tt*(1.-INK())),uLight);
-  col=glowOn(col,vec3(1.),exp(-pow((d-R)/.003,2.))*.35);
-  vec2 hl=q-vec2(-.4,.45)*R; col=glowOn(col,vec3(1.),exp(-dot(hl,hl)/(R*R*.012))*.5*inD);`},
  {n:'Brûlure de pellicule',tag:'Image · cinéma',img:'intro',d:'Une fuite de lumière chaude entre par le bord, comme sur une pellicule, et réveille la couleur.',s:`
   vec2 uv=vUv; vec2 m=M(); float f=fbm(uv*vec2(AS,1.)*1.5+vec2(uTime*.06,0.));
   float lk=smoothstep(.8,0.,length((uv-vec2(m.x,1.08))*vec2(AS*.55,1.))+(f-.5)*.45);
@@ -238,7 +238,7 @@ const FX=[
 /* ---------- la grille ---------- */
 const grid=document.getElementById('grid');
 FX.forEach((f,i)=>{const a=document.createElement('article'); a.className='t';
-  a.innerHTML=`<div class="t-c" data-i="${i}"></div><div class="t-cap"><span class="mono n">${String(i+1).padStart(2,'0')}</span><h2>${f.n}${f.keep?' <span class="keep mono">Retenu</span>':''}</h2><p class="tag">${f.tag}</p><p class="d">${f.d}</p></div>`;
+  a.innerHTML=`<div class="t-c" data-i="${i}"></div><div class="t-cap"><span class="mono n">${String(i+1).padStart(2,'0')}</span><h2>${f.n}${f.keep?' <span class="keep mono">Retenu'+(f.keep===2?' · sur blanc':'')+'</span>':''}</h2><p class="tag">${f.tag}</p><p class="d">${f.d}</p></div>`;
   grid.appendChild(a); f.el=a.querySelector('.t-c');
   f.m=[.5,.5]; f.mt=[.5,.5]; f.act=0; f.actT=0; f.vel=0; f.click=[.5,.5,-99]; f.trail=new Array(16).fill(0).map(()=>[.5,.5]);
   const set=(x,y)=>{const r=f.el.getBoundingClientRect(); f.mt=[(x-r.left)/r.width,1-(y-r.top)/r.height]; f.actT=1;};
