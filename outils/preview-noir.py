@@ -88,9 +88,10 @@ sub('  <section class="sec ag-sec" id="agences" aria-labelledby="ag-t">\n    <di
 sub("const sr2={left:sr.left,top:sr.top-ext,width:sr.width,height:sr.height+ext*2}; sr2.bottom=sr2.top+sr2.height;",
     "const stT=Math.min(Math.max(sr.top,0),sr.bottom-H); const sr2={left:sr.left,top:stT-ext*0.5,width:sr.width,height:H+ext}; sr2.bottom=sr2.top+sr2.height;")
 # « Films » devient « Works »
-sub('data-glow>Films<sup id="filmCount">','data-glow>Works<sup id="filmCount">')
-sub('<a class="roll" href="#films">Films</a>','<a class="roll" href="#films">Works</a>')
-sub('<a class="big" href="#films">Films</a>','<a class="big" href="#films">Works</a>')
+sub('data-glow>Films<sup id="filmCount">','data-glow>Projets<sup id="filmCount">')
+sub('<a class="roll" href="#films">Films</a>','<a class="roll" href="#films">Projets</a>')
+sub('<a class="big" href="#films">Films</a>','<a class="big" href="#films">Projets</a>')
+sub('<a class="down" href="#films">Voir les films <span aria-hidden="true">↓</span></a>','<a class="down" href="#films">Mes projets <span aria-hidden="true">↓</span></a>')
 for _n in ('Publicité narrative','Personnages et univers','Films de marque'):
     sub('<span class="roll-src" aria-hidden="true">'+_n+'</span>', '<span aria-hidden="true">'+_n+'</span>')
 sub("if(!routing&&location.pathname!=='/') history.pushState({},'','/');",
@@ -596,7 +597,7 @@ function sayAuroraOv(cv,o){ o=o||{};
     requestAnimationFrame(f); })(); })();
 /* le repère vertical « Sayki / section » */
 (function(){ if(innerWidth<900) return;
-  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Works'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
+  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Projets'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
     .map(function(x){return [document.querySelector(x[0]),x[1]];}).filter(function(x){return x[0];});
   var el=document.createElement('p'); el.className='crumb-fix mono'; el.setAttribute('aria-hidden','true'); el.innerHTML='<b>Sayki</b> / <span></span>'; document.body.appendChild(el);
   var sp=el.querySelector('span'), cur='', tm=0;
