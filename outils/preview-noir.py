@@ -54,6 +54,8 @@ LOUPE = '0.46'   # rayon du halo de révélation, en hauteur d'écran
 # ---------- 0. Page de preview ----------
 sub('<meta name="robots" content="noindex, nofollow">',
     '<meta name="robots" content="noindex, nofollow">\n<!-- PREVIEW « noir premium » v3 : générée par outils/preview-noir.py, ne pas copier sur main -->')
+for _n in ('Publicité narrative','Personnages et univers','Films de marque'):
+    sub('<span class="roll-src" aria-hidden="true">'+_n+'</span>', '<span aria-hidden="true">'+_n+'</span>')
 sub("if(!routing&&location.pathname!=='/') history.pushState({},'','/');",
     "if(!routing&&location.pathname!==HOME_P) history.pushState({},'',HOME_P);")
 sub("const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;",
@@ -235,7 +237,7 @@ html,body{background:var(--nuit)}
 .aura i:nth-child(2){opacity:.035}
 .aura i:nth-child(3){opacity:.03}
 /* les grands titres : liseré spectral — la lettre reste nette, sa tranche se décompose à l'opposé de la lumière (le curseur) */
-html.lens .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
+html.lens .lt,html.lens-t .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
 /* accents : neutres au repos */
 .display em,.h1 em,.st-lede em,.st-sec em{color:var(--ecran)}
 .h1 em{text-shadow:none}
@@ -366,8 +368,13 @@ JS = '''
     els=[].slice.call(document.querySelectorAll('.h1,.display,.mani')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin-w')&&!e.hidden;});
     els=els.filter(function(e){return !els.some(function(o){return o!==e&&o.contains(e);});});
     els.forEach(function(e){e._fs=parseFloat(getComputedStyle(e).fontSize)||40;});
-    els=els.filter(function(e){return e._fs>=100;});  /* seulement les très grands titres */
-    els.forEach(function(e){e.classList.add('lt');}); }
+    els=els.filter(function(e){return e._fs>=100||e.classList.contains('svc-name');});  /* les très grands titres, et les noms des services */
+    els.forEach(function(e){e.classList.add('lt'); var row=e.closest('.svc-row'); if(row){ e._row=row; e._h=0;
+      row.addEventListener('mouseenter',function(){e._hov=1;}); row.addEventListener('mouseleave',function(){e._hov=0;}); }}); }
+  /* tactile : les noms des services prennent le liseré en passant au centre de l'écran, et il s'ouvre avec la vitesse du défilement */
+  var svT=[], ly=scrollY, sv=0;
+  if(!fine&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('lens-t');
+    svT=[].slice.call(document.querySelectorAll('.svc-name')); svT.forEach(function(e){e.classList.add('lt'); e._fs=parseFloat(getComputedStyle(e).fontSize)||40;}); }
   function f(){
     var H=innerHeight;
     if(films){var fr=films.getBoundingClientRect(); window.__filmLight=fr.top<60&&fr.bottom>40; root.classList.toggle('cur-dark',ty>fr.top&&ty<fr.bottom);}
@@ -377,8 +384,14 @@ JS = '''
         var dx=(r.left+r.width/2)-x, dy=(r.top+r.height/2)-y, dl=Math.hypot(dx,dy)||1;
         var near=Math.max(0,1-Math.hypot(cx-x,cy-y)/(H*0.85));
         var off=0.3+e._fs*0.028*near*near;
+        if(e._row){ e._h+=((e._hov?1:0)-e._h)*0.12; off+=e._h*e._fs*0.018; near=Math.max(near,e._h); }   /* au survol de la ligne, le liseré s'ouvre */
         e.style.setProperty('--lsx',(dx/dl*off).toFixed(2)+'px'); e.style.setProperty('--lsy',(dy/dl*off).toFixed(2)+'px'); e.style.setProperty('--lsa',(0.45+0.3*near).toFixed(2));}
     }
+    if(svT.length){ var yy=scrollY; sv+=((yy-ly)-sv)*0.2; ly=yy;
+      for(var k=0;k<svT.length;k++){ var t=svT[k], q=t.getBoundingClientRect(); if(q.bottom<-80||q.top>H+80) continue;
+        var c=(q.top+q.height/2)/H-0.5, nr=Math.max(0,1-Math.abs(c)/0.55);
+        var o=0.4+t._fs*0.03*nr*nr+Math.min(Math.abs(sv),40)*0.05, sg=c<0?-1:1;
+        t.style.setProperty('--lsx',(o*0.35).toFixed(2)+'px'); t.style.setProperty('--lsy',(sg*o).toFixed(2)+'px'); t.style.setProperty('--lsa',(0.45+0.35*nr).toFixed(2)); } }
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();

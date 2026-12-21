@@ -785,7 +785,7 @@ html,body{background:var(--nuit)}
 .aura i:nth-child(2){opacity:.035}
 .aura i:nth-child(3){opacity:.03}
 /* les grands titres : liseré spectral — la lettre reste nette, sa tranche se décompose à l'opposé de la lumière (le curseur) */
-html.lens .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
+html.lens .lt,html.lens-t .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
 /* accents : neutres au repos */
 .display em,.h1 em,.st-lede em,.st-sec em{color:var(--ecran)}
 .h1 em{text-shadow:none}
@@ -1145,15 +1145,15 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
   <div class="light" id="light">
   <div class="svc wrap" aria-label="Services : publicité narrative, personnages et univers, films de marque">
     <article class="svc-row" data-preview="delforge">
-      <div><p class="svc-n mono">01</p><h3 class="display t-xl svc-name"><span class="sr">Publicité narrative</span><span class="roll-src" aria-hidden="true">Publicité narrative</span></h3><p class="display t-s svc-tag">Raconter une histoire plutôt qu’aligner des arguments.</p></div>
+      <div><p class="svc-n mono">01</p><h3 class="display t-xl svc-name"><span class="sr">Publicité narrative</span><span aria-hidden="true">Publicité narrative</span></h3><p class="display t-s svc-tag">Raconter une histoire plutôt qu’aligner des arguments.</p></div>
       <div class="svc-r"><p class="svc-body">Des spots de 15 à 90 secondes pour la TV, le digital et les réseaux. Je pars de votre concept ou je l’écris avec vous, j’en signe la direction artistique, puis je réalise le film jusqu’à la livraison.</p><p class="svc-tags mono">TV <i>/</i> Digital <i>/</i> Réseaux sociaux</p><p class="svc-foot mono">Versions courtes et accroches alternatives sur demande.</p></div>
     </article>
     <article class="svc-row" data-preview="loophole">
-      <div><p class="svc-n mono">02</p><h3 class="display t-xl svc-name"><span class="sr">Personnages et univers</span><span class="roll-src" aria-hidden="true">Personnages et univers</span></h3><p class="display t-s svc-tag">Un personnage et un monde qui restent les mêmes d’une campagne à l’autre.</p></div>
+      <div><p class="svc-n mono">02</p><h3 class="display t-xl svc-name"><span class="sr">Personnages et univers</span><span aria-hidden="true">Personnages et univers</span></h3><p class="display t-s svc-tag">Un personnage et un monde qui restent les mêmes d’une campagne à l’autre.</p></div>
       <div class="svc-r"><p class="svc-body">Une mascotte, une mini-série animée qui fait vivre votre personnage d’épisode en épisode sur Instagram, un univers propre à votre marque. Une fois créé, le personnage vit partout : sur vos réseaux, dans un film, dans un jeu. Je conçois aussi des concepts de jeux et d’activations : l’univers, les personnages et la mécanique, prêts à être développés par vos équipes ou vos partenaires.</p><p class="svc-tags mono">Mascottes <i>/</i> Mini-séries <i>/</i> Univers de marque <i>/</i> Concepts de jeux</p><p class="svc-foot mono">Livré avec sa fiche personnage, sa bible d’univers et sa charte graphique.</p></div>
     </article>
     <article class="svc-row" data-preview="vocli">
-      <div><p class="svc-n mono">03</p><h3 class="display t-xl svc-name"><span class="sr">Films de marque</span><span class="roll-src" aria-hidden="true">Films de marque</span></h3><p class="display t-s svc-tag">Faire comprendre ce que vous faites, et donner envie de vous choisir.</p></div>
+      <div><p class="svc-n mono">03</p><h3 class="display t-xl svc-name"><span class="sr">Films de marque</span><span aria-hidden="true">Films de marque</span></h3><p class="display t-s svc-tag">Faire comprendre ce que vous faites, et donner envie de vous choisir.</p></div>
       <div class="svc-r"><p class="svc-body">Explicatif, notoriété, film d’entreprise ou d’événement. Le plus souvent 60 à 90 secondes, pour présenter une offre, un métier ou un produit.</p><p class="svc-tags mono">Explicatifs <i>/</i> Notoriété <i>/</i> Films d’entreprise</p><p class="svc-foot mono">Livré en 16:9, 9:16 et 1:1. En français, en néerlandais ou dans la langue de votre choix.</p><p class="svc-fe"><a href="/film-explicatif/">Une vidéo explicative à prix fixe ? Voir l’offre Compris en 90 secondes&nbsp;→</a></p></div>
     </article>
     <p class="svc-incl mono">Chaque projet comprend : direction artistique, script, storyboard et animatique, casting des personnages et des voix, animation, montage, musique, masters 16:9, 9:16 et 1:1, sous-titres et cession des droits.</p>
@@ -2738,8 +2738,13 @@ requestAnimationFrame(frame);
     els=[].slice.call(document.querySelectorAll('.h1,.display,.mani')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin-w')&&!e.hidden;});
     els=els.filter(function(e){return !els.some(function(o){return o!==e&&o.contains(e);});});
     els.forEach(function(e){e._fs=parseFloat(getComputedStyle(e).fontSize)||40;});
-    els=els.filter(function(e){return e._fs>=100;});  /* seulement les très grands titres */
-    els.forEach(function(e){e.classList.add('lt');}); }
+    els=els.filter(function(e){return e._fs>=100||e.classList.contains('svc-name');});  /* les très grands titres, et les noms des services */
+    els.forEach(function(e){e.classList.add('lt'); var row=e.closest('.svc-row'); if(row){ e._row=row; e._h=0;
+      row.addEventListener('mouseenter',function(){e._hov=1;}); row.addEventListener('mouseleave',function(){e._hov=0;}); }}); }
+  /* tactile : les noms des services prennent le liseré en passant au centre de l'écran, et il s'ouvre avec la vitesse du défilement */
+  var svT=[], ly=scrollY, sv=0;
+  if(!fine&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('lens-t');
+    svT=[].slice.call(document.querySelectorAll('.svc-name')); svT.forEach(function(e){e.classList.add('lt'); e._fs=parseFloat(getComputedStyle(e).fontSize)||40;}); }
   function f(){
     var H=innerHeight;
     if(films){var fr=films.getBoundingClientRect(); window.__filmLight=fr.top<60&&fr.bottom>40; root.classList.toggle('cur-dark',ty>fr.top&&ty<fr.bottom);}
@@ -2749,8 +2754,14 @@ requestAnimationFrame(frame);
         var dx=(r.left+r.width/2)-x, dy=(r.top+r.height/2)-y, dl=Math.hypot(dx,dy)||1;
         var near=Math.max(0,1-Math.hypot(cx-x,cy-y)/(H*0.85));
         var off=0.3+e._fs*0.028*near*near;
+        if(e._row){ e._h+=((e._hov?1:0)-e._h)*0.12; off+=e._h*e._fs*0.018; near=Math.max(near,e._h); }   /* au survol de la ligne, le liseré s'ouvre */
         e.style.setProperty('--lsx',(dx/dl*off).toFixed(2)+'px'); e.style.setProperty('--lsy',(dy/dl*off).toFixed(2)+'px'); e.style.setProperty('--lsa',(0.45+0.3*near).toFixed(2));}
     }
+    if(svT.length){ var yy=scrollY; sv+=((yy-ly)-sv)*0.2; ly=yy;
+      for(var k=0;k<svT.length;k++){ var t=svT[k], q=t.getBoundingClientRect(); if(q.bottom<-80||q.top>H+80) continue;
+        var c=(q.top+q.height/2)/H-0.5, nr=Math.max(0,1-Math.abs(c)/0.55);
+        var o=0.4+t._fs*0.03*nr*nr+Math.min(Math.abs(sv),40)*0.05, sg=c<0?-1:1;
+        t.style.setProperty('--lsx',(o*0.35).toFixed(2)+'px'); t.style.setProperty('--lsy',(sg*o).toFixed(2)+'px'); t.style.setProperty('--lsa',(0.45+0.35*nr).toFixed(2)); } }
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();
