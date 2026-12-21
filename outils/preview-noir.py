@@ -49,7 +49,7 @@ def between(start, end):
 # ---------- Palette ----------
 P = dict(nuit='#0C0C0C', nuit2='#161616', lum='#EEEDEA', cendre='#8C8B87', papier='#F4F3F0', encre2='#6B6A66')
 GL = dict(bg='vec3(0.047,0.047,0.047)', tone='vec3(0.94,0.935,0.92)', light='vec3(1.0,0.99,0.97)')
-LOUPE = '0.40'   # rayon de la loupe, en hauteur d'écran
+LOUPE = '0.44'   # rayon de la loupe, en hauteur d'écran
 
 # ---------- 0. Page de preview ----------
 sub('<meta name="robots" content="noindex, nofollow">',
@@ -108,8 +108,8 @@ sub('vec3 irid(float t){return 0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+t));}\n'
     'vec3 sublime(vec3 c){c=satur(c,1.3); c=(c-0.5)*1.1+0.5+0.025; return clamp(c,0.0,1.0);}\n'
     '/* noir et blanc hors de la loupe */\n'
     'vec3 mono(vec3 c){float l=dot(c,vec3(0.299,0.587,0.114)); l=clamp((l-0.45)*1.25+0.45,0.0,1.0); l=mix(l,l*l*(3.0-2.0*l),0.6); return mix(NBG*0.6,NTONE,l);}\n'
-    '/* liseré de verre, éclairé en haut à gauche */\n'
-    'float glassRim(vec2 q,float d,float R){return smoothstep(0.0035,0.0,abs(d-R+0.003))*(0.45+0.55*max(dot(normalize(q+1e-5),vec2(-0.7071,0.7071)),0.0));}\n',
+    '/* bord de la loupe : flou et organique */\n'
+    'float softL(vec2 q,float d,float R,float t){vec2 dr=q/max(d,1e-4); float wob=(noise(dr*1.7+vec2(t*0.21,-t*0.17))-0.5)*0.22+(noise(dr*4.1+vec2(-t*0.31,t*0.27)+5.0)-0.5)*0.08; return smoothstep(R,R*0.5,d+wob*R-0.04);}\n',
     n=None)
 
 # cartes films : la loupe (même taille qu'ailleurs) grossit, révèle et sublime le film
@@ -126,12 +126,13 @@ card_new = card_old[:k].replace('uniform float uPar;', 'uniform float uPar; unif
   float k=uRes.y/max(uVH,1.0);
   vec2 q=(uv-uMouse)*vec2(asp,1.0)*k; float d=length(q);
   float R=HALO_R;
-  float inL=smoothstep(R,R-0.012,d)*uHover;
+  float inL=softL(q,d,R,uTime)*uHover;
   float t=clamp(d/R,0.0,1.0);
   vec2 sm=(uMouse-0.5)*0.9+0.5+vec2(0.0,uPar*0.045);
-  vec2 lu=mix(su,sm+(su-sm)*mix(0.72,1.0,pow(t,2.5)),inL);
+  vec2 lu=mix(su,sm+(su-sm)*mix(0.74,1.0,smoothstep(0.0,1.0,t)),inL);
   vec2 dirU=normalize((uv-uMouse)*vec2(asp,1.0)+1e-5)/vec2(asp,1.0);
-  float ab=pow(t,5.0)*0.024*inL;
+  float ring=inL*(1.0-inL)*4.0;
+  float ab=ring*0.007;
   vec2 vv=vec2(0.0,uVel*0.0009);
   vec3 real=vec3(src(lu+dirU*ab+vv).r,src(lu).g,src(lu-dirU*ab-vv).b);
   vec3 cc=src(su);
@@ -139,7 +140,7 @@ card_new = card_old[:k].replace('uniform float uPar;', 'uniform float uPar; unif
   vec3 col=mix(duo,sublime(real)*(1.0-0.16*pow(t,3.0)),inL);
   vec3 cs=satur(src(sm),1.6);
   col+=cs*smoothstep(R*1.55,R,d)*(1.0-inL)*0.2*uHover;
-  col+=mix(vec3(1.0),satur(real,1.5),0.45)*glassRim(q,d,R)*0.6*uHover;
+  col+=satur(real,1.6)*ring*0.14*uHover;
   gl_FragColor=vec4(col,uAlpha);
 }'''
 s = s[:i] + card_new + s[j:]
@@ -158,19 +159,20 @@ if k < 0 or 'uniform float uDim;' not in head:
 hero_new = head.replace('uniform float uDim;', 'uniform float uDim; uniform float uVH;') + '''  float k=uRes.y/max(uVH,1.0);
   vec2 q=(uv-uMouse)*vec2(asp,1.0)*k; float d=length(q);
   float R=HALO_R*(1.0+uMV*0.2);
-  float inL=smoothstep(R,R-0.012,d)*uAct;
+  float inL=softL(q,d,R,uTime)*uAct;
   float t=clamp(d/R,0.0,1.0);
-  vec2 lu=uMouse+(uv-uMouse)*mix(0.72,1.0,pow(t,2.5));
+  vec2 lu=uMouse+(uv-uMouse)*mix(0.74,1.0,smoothstep(0.0,1.0,t));
   vec2 duv=mix(uv,lu,inL);
   duv.y-=uScroll*0.08;
   vec2 dirU=normalize((uv-uMouse)*vec2(asp,1.0)+1e-5)/vec2(asp,1.0);
-  float ab=pow(t,5.0)*0.024*inL+uMV*0.006;
+  float ring=inL*(1.0-inL)*4.0;
+  float ab=ring*0.007+uMV*0.004;
   vec3 real=vec3(texture2D(uVid,cover(duv+dirU*ab,uRes,uVidRes)).r, texture2D(uVid,cover(duv,uRes,uVidRes)).g, texture2D(uVid,cover(duv-dirU*ab,uRes,uVidRes)).b);
   vec3 bw=mono(real)+(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.04;
   vec3 col=mix(bw,sublime(real)*(1.0-0.16*pow(t,3.0)),inL);
   vec3 cs=satur(texture2D(uVid,cover(uMouse,uRes,uVidRes)).rgb,1.6);
   col+=cs*smoothstep(R*1.55,R,d)*(1.0-inL)*0.2*uAct;
-  col+=mix(vec3(1.0),satur(real,1.5),0.45)*glassRim(q,d,R)*0.65*uAct;
+  col+=satur(real,1.6)*ring*0.16;
   col=mix(col,bw*0.8,uTint*(1.0-inL));
   float vis=1.0;
   vis*=mix(mix(1.0,0.2,uFade),1.0,smoothstep(0.0,0.62,uv.y));
@@ -212,17 +214,16 @@ void main(){
   gl_FragColor=vec4(NLIGHT,clamp(a,0.0,1.0));
 }'''
 s = s[:i] + bg_new + s[j:]
-# sortie du fond, en pleine résolution : la loupe sur le noir (trame de points et filet de verre)
+# sortie du fond, en pleine résolution : la loupe sur le noir (trame de points, bord flou)
 sub('    uniforms:{uTex:{value:bgRT.texture}},',
     '    uniforms:{uTex:{value:bgRT.texture},uM:{value:new THREE.Vector2(0.5,0.5)},uR:{value:new THREE.Vector2(1,1)},uT:{value:0}},')
 sub('''      void main(){vec4 c=texture2D(uTex,vUv); c.a=clamp(c.a+(hash(gl_FragCoord.xy)-0.5)*0.012,0.0,1.0); gl_FragColor=c;}`}));''',
     '''uniform vec2 uM; uniform vec2 uR; uniform float uT;
       void main(){vec4 c=texture2D(uTex,vUv);
         float asp=uR.x/uR.y; vec2 q=(vUv-uM)*vec2(asp,1.0); float d=length(q); float R=''' + LOUPE + '''; float px=1.0/uR.y;
-        float inL=smoothstep(R,R-2.0*px,d);
+        float inL=smoothstep(R,R*0.5,d);
         vec2 g=mod(gl_FragCoord.xy,5.0)-2.5; float dt=smoothstep(0.95,0.45,length(g));
-        float rim=smoothstep(1.4*px,0.0,abs(d-R+px))*(0.08+0.17*max(dot(normalize(q+1e-5),vec2(-0.7071,0.7071)),0.0));
-        float a=c.a+inL*(0.02+dt*0.055*(1.0-smoothstep(R*0.35,R,d)*0.6))+rim;
+        float a=c.a+inL*(0.03+dt*0.05);
         a=clamp(a+(hash(gl_FragCoord.xy+fract(uT))-0.5)*0.014,0.0,1.0);
         gl_FragColor=vec4(''' + GL['light'] + ''',a);}`}));''')
 sub('glow.m.x+=(mx/W-glow.m.x)*0.04; glow.m.y+=((1-my/H)-glow.m.y)*0.04;',
@@ -266,7 +267,7 @@ html,body{background:var(--nuit)}
 .aura i:nth-child(2){opacity:.035}
 .aura i:nth-child(3){opacity:.03}
 /* la loupe sur les grands textes : le texte se révèle en pleine lumière sous la loupe */
-html.lens .lt{-webkit-mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) - 1.5px),rgba(0,0,0,var(--lo,.34)) var(--lr,360px));mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) - 1.5px),rgba(0,0,0,var(--lo,.34)) var(--lr,360px))}
+html.lens .lt{-webkit-mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .5),rgba(0,0,0,var(--lo,.34)) var(--lr,360px));mask-image:radial-gradient(circle var(--lr,360px) at var(--lx,50%) var(--ly,50%),#000 calc(var(--lr,360px) * .5),rgba(0,0,0,var(--lo,.34)) var(--lr,360px))}
 /* accents : neutres au repos */
 .display em,.h1 em,.st-lede em,.st-sec em{color:var(--ecran)}
 .h1 em{text-shadow:none}
