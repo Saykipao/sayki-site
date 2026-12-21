@@ -14,7 +14,7 @@ Direction artistique (après les retours de Ludovic) :
 - vignettes Films en noir et blanc adouci (noirs relevés) ; sur mobile, les vignettes laissent au défilement des traces qui s'estompent, légèrement irisées (WebGL) ;
 - fin : la question « Une histoire en tête ? » seule sur le noir ; le volet noir se lève (masque horizontal)
   et découvre la réponse sur le papier, discrète et centrée : l'e-mail, le téléphone, un lien pour écrire ; la vague d'aurore (effet 05 du laboratoire) reste au bas
-  de l'écran, d'abord sur le noir, puis sur le papier ; la même vague au bas des deux manifestes ;
+  de l'écran, d'abord sur le noir, puis sur le papier ; la même vague au bas du premier manifeste, puis fixée au bas de l'écran de « Ma vision » jusqu'au Studio ;
 - arrondis d'origine, bouton WhatsApp vert, violet réservé au survol.
 
 Usage : python3 outils/preview-noir.py   (depuis la racine du dépôt)
@@ -200,8 +200,8 @@ new_contact = f'''<section class="cta fin" id="contact" aria-label="Contact">
       </div>
       <div class="fin-w">
         <div class="fin-c">
-          <a class="display fin-m" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
-          <a class="display fin-t" href="tel:+32475226124">+32 475 22 61 24</a>
+          <a class="fin-m" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
+          <a class="fin-t" href="tel:+32475226124">+32 475 22 61 24</a>
           <a class="btn mag fin-send" href="mailto:ludovic@sayki.studio">Envoyer un e-mail →</a>
         </div>
       </div>
@@ -282,13 +282,14 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 .fin-w,.fin-w *{text-shadow:none}
 .fin-m{font-family:var(--f-body);font-weight:300;font-size:clamp(26px,2.9vw,46px);line-height:1.1;letter-spacing:-.01em;color:var(--nuit);text-decoration:none;transition:color .3s;white-space:nowrap}
 .fin-t{margin-top:14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;line-height:1;color:var(--encre-2);text-decoration:none;transition:color .3s;white-space:nowrap}
-.fin-m:hover,.fin-t:hover{color:var(--violet)}
+@media (hover:hover){.fin-m:hover,.fin-t:hover{color:var(--violet)}}
 .fin-send{margin-top:clamp(30px,5vh,48px);padding:0 0 4px;background:none;border-radius:0;border-bottom:1px solid currentColor;color:var(--nuit);font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .fin-send:hover{background:none;color:var(--violet)}
 .fin-crumb{position:absolute;z-index:2;left:clamp(14px,1.6vw,28px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--nuit) calc(var(--e)*100%),var(--cendre))}
 .fin-crumb b{font-weight:400;color:color-mix(in srgb,var(--nuit) calc(var(--e)*100%),var(--lum))}
 /* la vague d'aurore aussi au bas du manifeste */
 .lede-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.aur-fix{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:6;pointer-events:none}
 #lede .pin-in>*:not(.lede-gl),#manifeste .pin-in>*:not(.lede-gl){position:relative;z-index:1}
 @media (max-width:899px){
   #contact.fin{height:230vh}
@@ -318,7 +319,8 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
 #cursor.big .c{background:var(--lum);border-color:var(--lum)}
 #cursor.big .l{color:var(--nuit)}
 /* sans WebGL (mobile) : vidéos et images en noir et blanc, couleur au toucher ou quand le film joue */
-.hero-media video,.sv,.media .m-bw{filter:grayscale(1) contrast(1.15) brightness(.92);transition:filter .9s var(--ease-out)}
+.media .m-bw{filter:grayscale(1) contrast(1.15) brightness(.92);transition:filter .9s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.hero-media video,.sv{filter:grayscale(1) contrast(1.15) brightness(.92);transition:filter .9s var(--ease-out)}}
 .hero.is-touch .hero-media video,.studio-sec.is-touch .sv{filter:saturate(1.3) contrast(1.08)}
 .film.is-live .m-bw{filter:none}
 .media video{filter:saturate(1.2)}
@@ -413,7 +415,7 @@ function sayAurora(cv,paper){
   requestAnimationFrame(f);
 })();
 /* la même vague au bas des deux manifestes (conviction et « Ma vision ») */
-['lede','manifeste'].forEach(function(id){ var sec=document.getElementById(id), pin=sec&&sec.querySelector('.pin-in'); if(!pin) return;
+['lede'].forEach(function(id){ var sec=document.getElementById(id), pin=sec&&sec.querySelector('.pin-in'); if(!pin) return;
   var cv=document.createElement('canvas'); cv.className='lede-gl'; cv.setAttribute('aria-hidden','true'); pin.insertBefore(cv,pin.firstChild);
   var draw=sayAurora(cv,false); if(!draw){cv.remove(); return;}
   function f(t){var r=sec.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) draw(t||0,-1); requestAnimationFrame(f);}
@@ -496,17 +498,51 @@ function sayAurora(cv,paper){
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       /* 3. à l'écran */
       gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(P3.p);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tb.t); gl.uniform1i(P3.u.uTrail,0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,cur.t); gl.uniform1i(P3.u.uCur,1);
       gl.uniform2f(P3.u.uPx,1/RW,1/RH);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4); gl.disable(gl.BLEND);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       var sw=ta; ta=tb; tb=sw;
       requestAnimationFrame(f);}
     requestAnimationFrame(f);
   }
   if(document.readyState==='complete') setTimeout(go,300); else addEventListener('load',function(){setTimeout(go,300);});
+})();
+/* de « Ma vision » jusqu'au Studio : la vague d'aurore reste fixée au bas de l'écran, sur le noir comme sur le papier */
+(function(){ var man=document.getElementById('manifeste'), stu=document.getElementById('studio'), lt=document.getElementById('light'); if(!man||!stu) return;
+  var cv=document.createElement('canvas'); cv.className='aur-fix'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
+  var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false}); if(!gl){cv.remove(); return;}
+  var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  var FS='precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uT;uniform float uAmt;uniform vec2 uL;'+
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
+    'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
+    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
+    'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
+    'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);float d=uv.y+.06;'+
+    'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
+    'float band=exp(-d*2.7)*(.8+.2*sin(uT*.35));float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);'+
+    'vec3 a=irid(f*1.3+uv.x*.4+uT*.04);float k=band*curt*(.35+.6*f)*uAmt;'+
+    'float onP=step(uL.x,uv.y)*step(uv.y,uL.y);'+
+    'float al=mix(clamp(k*.95,0.,1.),clamp(k*.32,0.,1.),onP);'+
+    'gl_FragColor=vec4(mix(a,a*.92,onP),al);}';
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+  var v=sh(gl.VERTEX_SHADER,VS), fr=sh(gl.FRAGMENT_SHADER,FS); if(!v||!fr){cv.remove(); return;}
+  var pr=gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,fr); gl.bindAttribLocation(pr,0,'p'); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove(); return;}
+  var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.useProgram(pr); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  var U={r:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT'),a:gl.getUniformLocation(pr,'uAmt'),l:gl.getUniformLocation(pr,'uL')};
+  var amt=0, shown=false;
+  function f(t){ var H=innerHeight, mr=man.getBoundingClientRect(), sr=stu.getBoundingClientRect();
+    var on=mr.top<H*0.6&&sr.top>H*0.75; amt+=((on?1:0)-amt)*0.06; if(amt<0.003&&!on) amt=0;
+    if(amt>0||shown){ var s=Math.min(devicePixelRatio||1,1.5), w=Math.round(innerWidth*s*.6), h=Math.round(H*s*.6);
+      if(cv.width!==w||cv.height!==h){cv.width=w; cv.height=h;}
+      gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      var lr=lt?lt.getBoundingClientRect():{top:0,bottom:0};
+      gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,(t||0)/1000); gl.uniform1f(U.a,amt); gl.uniform2f(U.l,1-lr.bottom/H,1-lr.top/H);
+      if(amt>0) gl.drawArrays(gl.TRIANGLE_STRIP,0,4); shown=amt>0; }
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);
 })();
 /* sans WebGL : toucher le hero ou la vidéo du studio révèle la couleur un instant */
 (function(){ if(document.documentElement.classList.contains('is-gl')) return;
