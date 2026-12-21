@@ -827,6 +827,8 @@ html,body{background:var(--nuit)}
 .fin-crumb{display:none !important}
 .hd-sec{display:none !important}   /* la section est déjà indiquée à la verticale */
 #methode{display:none !important}
+.fin-k{margin:0 auto clamp(20px,3vh,34px);max-width:44ch;font-size:clamp(14px,1.05vw,17px);line-height:1.55;color:color-mix(in srgb,var(--lum) 78%,transparent);text-wrap:balance}
+#studio #mani2.st-title{max-width:24ch;white-space:normal;font-size:clamp(32px,3.6vw,64px);line-height:1.08}
 #films .more i{background:var(--nuit)}
 #films .more i::before,#films .more i::after{background:var(--papier)}   /* le + reste lisible sur le papier */
 /* ---- studio + agences : la vidéo reste fixe, le texte défile par-dessus en colonnes étroites calées dans la grille ---- */
@@ -1000,6 +1002,8 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
 .is-washed{--ecran:#141414;--lum:#141414;--cendre:#55534f;color:#141414}
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
+.fin.fin-flow .fin-q{align-content:center}
+.has-flux #contact.fx-q .fin-q{opacity:0;filter:blur(12px)}
 /* la fin : plus de volet à bord droit, c'est l'eau qui monte (le papier vient du fluide) */
 .has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
 .has-flux #contact .fin-gl,.has-flux #contact .fin-gl2{display:none !important}
@@ -1043,7 +1047,6 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
   <nav class="hd-nav" aria-label="Navigation principale">
     <a class="roll" href="#films">Projets</a>
     <a class="roll" href="#services">Services</a>
-    <a class="roll" href="#agences">Agences</a>
     <a class="roll" href="#studio">Studio</a>
   </nav>
   <button class="hd-menu mono" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -1056,7 +1059,6 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
   <button class="menu-close mono" id="menuClose">Fermer</button>
   <a class="big" href="#films">Projets</a>
   <a class="big" href="#services">Services</a>
-  <a class="big" href="#agences">Agences</a>
   <a class="big" href="#studio">Studio</a>
 </div>
 
@@ -1298,19 +1300,11 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
       <span class="studio-veil"></span>
     </div>
     <div class="studio-in st2 wrap">
-      <div class="st2-b st2-b1">
+      <div class="st2-b st2-b1" id="agences">
         <p class="mono kicker">Le studio</p>
-        <h2 class="display mani st-big">Je fais vivre les univers de marques à travers <em>le design, l’animation et la narration.</em></h2>
+        <h2 class="display mani st-title" id="mani2">Directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et la création <em>d’univers de marques.</em></h2>
         <div class="st2-txt">
-          <p class="st2-lead">Directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et la création d’univers de marques.</p>
           <p>J’utilise l’IA pour apporter aux marques et aux entreprises mon œil d’expert en apportant ma sensibilité, de bonnes idées et surtout une combinaison entre technicité et direction artistique qui me permette de livrer des projets design, animés et narratifs de qualité publicitaire dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
-        </div>
-      </div>
-      <div class="st2-b st2-b2" id="agences" aria-labelledby="ag-t">
-        <h2 class="display mani" id="mani2"><span id="ag-t">La manière de produire change,<br class="m-br"> <em>pas les bonnes idées.</em></span></h2>
-        <div class="st2-txt">
-          <p class="st2-lead">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>
-          <p>Mon parcours de plus de 20 ans dans la communication digitale, la gamification et la création d’univers variés pour des centaines de clients me permet aujourd’hui d’avoir une vision précise et pertinente des différents métiers de la communication.</p>
         </div>
       </div>
     </div>
@@ -1323,6 +1317,7 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
     <div class="fin-in">
       <canvas class="fin-gl" aria-hidden="true"></canvas>
       <div class="fin-qb"><div class="fin-q">
+        <p class="fin-k">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>
         <h2 class="display fin-h">Un univers<br>à faire <em>vivre&nbsp;?</em></h2>
       </div></div>
       <div class="fin-w">
@@ -1883,7 +1878,7 @@ void main(){
   float d=length(p);
   float R=uHover*(0.25+1.6*max(asp,1.0));
   float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22;
-  float m=smoothstep(0.0,1.0,uHover);
+  float m=smoothstep(0.1,1.0,uHover);
   float edge=0.0;
   vec2 off=vec2(0.0,uVel*0.0009);
   vec3 cc=src(su);
@@ -2211,7 +2206,7 @@ uniform vec2 uFilm;
       it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);
       u.uHover.value=it.h;
       u.uMouse.value.lerp(it.mt,0.12);
-      const vt=(it.vidOn&&it.ht>0)?1:0; it.uv+=(vt-it.uv)*0.08; u.uUseVid.value=it.uv;
+      const vt=(it.vidOn&&it.ht>0)?1:0; it.uv+=(vt-it.uv)*0.03; u.uUseVid.value=it.uv;
       if(it.vid&&it.ht===0&&it.h<0.02&&!it.vid.paused) it.vid.pause();
       u.uVel.value=it.trans?0:vS; u.uTime.value=time;
       u.uPar.value=it.trans?0:clamp(((r.top+r.height/2)-H/2)/H,-1,1);
@@ -2944,7 +2939,7 @@ function sayAuroraOv(cv,o){ o=o||{};
     requestAnimationFrame(f); })(); })();
 /* le repère vertical « Sayki / section » */
 (function(){ if(innerWidth<900) return;
-  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Projets'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
+  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Projets'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#contact','Contact']]
     .map(function(x){return [document.querySelector(x[0]),x[1]];}).filter(function(x){return x[0];});
   var el=document.createElement('p'); el.className='crumb-fix mono'; el.setAttribute('aria-hidden','true'); el.innerHTML='<b>Sayki</b> / <span></span>'; document.body.appendChild(el);
   var sp=el.querySelector('span'), cur='', tm=0;
@@ -3320,7 +3315,7 @@ function step(now){
       var cx=f.x-.5,cy=f.y-.5;if(Math.abs(cx)<.3&&Math.abs(cy)<.22){f.a+=Math.PI*.5*rdt*4;}
       if(f.x<.03||f.x>.97){f.a=Math.PI-f.a;f.x=Math.min(.97,Math.max(.03,f.x));}if(f.y<.05||f.y>.95){f.a=-f.a;f.y=Math.min(.95,Math.max(.05,f.y));}
       push(f.x,f.y,vx*900,vy*900,S.rayon*1.6);wash(f.x,f.y,-.16*kk,S.rayon*(2.2+Math.sin(f.ph)*.8));pigment(f.x,f.y,f.c,.03*kk,S.rayon*3.2);});}
-    var show=fin.classList.contains('fx-show')?cv2>.7:cv2>.85;fin.classList.toggle('fx-show',show);}
+    var show=fin.classList.contains('fx-show')?cv2>.7:cv2>.85;fin.classList.toggle('fx-show',show);fin.classList.toggle('fx-q',cv2>.42);}
   var u;
   u=use(G.curl);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));blit(curlF);
   u=use(G.vort);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));gl.uniform1i(u.uC,tex(1,curlF.t));gl.uniform1f(u.curl,S.tourbillons);gl.uniform1f(u.dt,dt);blit(vel.w);vel.swap();

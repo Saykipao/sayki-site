@@ -827,6 +827,8 @@ html,body{background:var(--nuit)}
 .fin-crumb{display:none !important}
 .hd-sec{display:none !important}   /* la section est déjà indiquée à la verticale */
 #methode{display:none !important}
+.fin-k{margin:0 auto clamp(20px,3vh,34px);max-width:44ch;font-size:clamp(14px,1.05vw,17px);line-height:1.55;color:color-mix(in srgb,var(--lum) 78%,transparent);text-wrap:balance}
+#studio #mani2.st-title{max-width:24ch;white-space:normal;font-size:clamp(32px,3.6vw,64px);line-height:1.08}
 #films .more i{background:var(--nuit)}
 #films .more i::before,#films .more i::after{background:var(--papier)}   /* le + reste lisible sur le papier */
 /* ---- studio + agences : la vidéo reste fixe, le texte défile par-dessus en colonnes étroites calées dans la grille ---- */
@@ -1020,7 +1022,6 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
   <nav class="hd-nav" aria-label="Navigation principale">
     <a class="roll" href="#films">Projets</a>
     <a class="roll" href="#services">Services</a>
-    <a class="roll" href="#agences">Agences</a>
     <a class="roll" href="#studio">Studio</a>
   </nav>
   <button class="hd-menu mono" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -1033,7 +1034,6 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
   <button class="menu-close mono" id="menuClose">Fermer</button>
   <a class="big" href="#films">Projets</a>
   <a class="big" href="#services">Services</a>
-  <a class="big" href="#agences">Agences</a>
   <a class="big" href="#studio">Studio</a>
 </div>
 
@@ -1275,19 +1275,11 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
       <span class="studio-veil"></span>
     </div>
     <div class="studio-in st2 wrap">
-      <div class="st2-b st2-b1">
+      <div class="st2-b st2-b1" id="agences">
         <p class="mono kicker">Le studio</p>
-        <h2 class="display mani st-big">Je fais vivre les univers de marques à travers <em>le design, l’animation et la narration.</em></h2>
+        <h2 class="display mani st-title" id="mani2">Directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et la création <em>d’univers de marques.</em></h2>
         <div class="st2-txt">
-          <p class="st2-lead">Directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et la création d’univers de marques.</p>
           <p>J’utilise l’IA pour apporter aux marques et aux entreprises mon œil d’expert en apportant ma sensibilité, de bonnes idées et surtout une combinaison entre technicité et direction artistique qui me permette de livrer des projets design, animés et narratifs de qualité publicitaire dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
-        </div>
-      </div>
-      <div class="st2-b st2-b2" id="agences" aria-labelledby="ag-t">
-        <h2 class="display mani" id="mani2"><span id="ag-t">La manière de produire change,<br class="m-br"> <em>pas les bonnes idées.</em></span></h2>
-        <div class="st2-txt">
-          <p class="st2-lead">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>
-          <p>Mon parcours de plus de 20 ans dans la communication digitale, la gamification et la création d’univers variés pour des centaines de clients me permet aujourd’hui d’avoir une vision précise et pertinente des différents métiers de la communication.</p>
         </div>
       </div>
     </div>
@@ -1300,6 +1292,7 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
     <div class="fin-in">
       <canvas class="fin-gl" aria-hidden="true"></canvas>
       <div class="fin-qb"><div class="fin-q">
+        <p class="fin-k">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>
         <h2 class="display fin-h">Un univers<br>à faire <em>vivre&nbsp;?</em></h2>
       </div></div>
       <div class="fin-w">
@@ -2923,7 +2916,7 @@ function sayAuroraOv(cv,o){ o=o||{};
     requestAnimationFrame(f); })(); })();
 /* le repère vertical « Sayki / section » */
 (function(){ if(innerWidth<900) return;
-  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Projets'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
+  var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Projets'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#studio','Studio'],['#contact','Contact']]
     .map(function(x){return [document.querySelector(x[0]),x[1]];}).filter(function(x){return x[0];});
   var el=document.createElement('p'); el.className='crumb-fix mono'; el.setAttribute('aria-hidden','true'); el.innerHTML='<b>Sayki</b> / <span></span>'; document.body.appendChild(el);
   var sp=el.querySelector('span'), cur='', tm=0;

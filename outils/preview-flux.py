@@ -32,6 +32,8 @@ css='''<style>
 .is-washed{--ecran:#141414;--lum:#141414;--cendre:#55534f;color:#141414}
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
+.fin.fin-flow .fin-q{align-content:center}
+.has-flux #contact.fx-q .fin-q{opacity:0;filter:blur(12px)}
 /* la fin : plus de volet à bord droit, c'est l'eau qui monte (le papier vient du fluide) */
 .has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
 .has-flux #contact .fin-gl,.has-flux #contact .fin-gl2{display:none !important}
@@ -51,7 +53,8 @@ sub("hero.actT=1;","hero.actT=0;")
 sub("studio.actT=1;","studio.actT=0;")
 # vignettes du portfolio : plus de halo ni de dédoublement au survol, la couleur arrive en fondu
 sub("  float m=smoothstep(R,R-0.22,d+n);\n  float edge=smoothstep(0.0,0.5,m)*smoothstep(1.0,0.5,m);\n  vec2 dir=normalize(p+1e-5)/vec2(asp,1.0);\n  vec2 off=dir*edge*0.03+vec2(0.0,uVel*0.0009);",
-    "  float m=smoothstep(0.0,1.0,uHover);\n  float edge=0.0;\n  vec2 off=vec2(0.0,uVel*0.0009);")
+    "  float m=smoothstep(0.1,1.0,uHover);\n  float edge=0.0;\n  vec2 off=vec2(0.0,uVel*0.0009);")
+sub("it.uv+=(vt-it.uv)*0.08;","it.uv+=(vt-it.uv)*0.03;")
 sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  vec3 col=mix(duo,real,m);")
 # la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
 sub("hero.mesh.visible=hr.bottom>0&&hr.width>0;","hero.mesh.visible=hr.bottom>0&&hr.width>0&&!document.documentElement.classList.contains('flux-hero');")
