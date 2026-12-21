@@ -109,7 +109,7 @@ sub('vec3 irid(float t){return 0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+t));}\n'
 # cartes films : comme la v1 — noir et blanc au repos, la couleur se révèle au survol avec le liseré irisé
 END_G = 'return mix(c3,c4,(l-0.66)/0.34);}'
 sub('const vec3 c1=vec3(0.165,0.078,0.314); const vec3 c2=vec3(0.294,0.118,0.58); const vec3 c3=vec3(0.541,0.239,0.941); const vec3 c4=vec3(0.706,0.486,1.0);',
-    'const vec3 c1=vec3(0.03,0.03,0.03); const vec3 c2=vec3(0.20,0.20,0.20); const vec3 c3=vec3(0.56,0.555,0.54); const vec3 c4=vec3(0.94,0.935,0.92);')
+    'const vec3 c1=vec3(0.19,0.19,0.188); const vec3 c2=vec3(0.36,0.358,0.352); const vec3 c3=vec3(0.62,0.616,0.606); const vec3 c4=vec3(0.88,0.876,0.865);')
 sub('  vec3 duo=gmap(lum*1.08);\n', '  vec3 duo=gmap(lum*1.08);\n  duo+=(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.035;\n')
 
 # hero et studio : l'effet de la v1 (loupe, décalage RGB, révélation de la couleur au bord irisé),
@@ -310,6 +310,7 @@ html:not(.is-gl) #films{background:var(--papier)}
 html.cur-dark #cursor .c{border-color:var(--nuit)}
 html.cur-dark #cursor.big .c{background:var(--nuit);border-color:var(--nuit)}
 html.cur-dark #cursor.big .l{color:var(--lum)}
+#films .media .m-bw{filter:grayscale(1) contrast(.82) brightness(1.12)}
 /* curseur « Voir le film » : blanc */
 #cursor.big .c{background:var(--lum);border-color:var(--lum)}
 #cursor.big .l{color:var(--nuit)}
@@ -339,7 +340,9 @@ JS = '''
   if(fine){ root.classList.add('lens');
     els=[].slice.call(document.querySelectorAll('.h1,.display,.mani')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin')&&!e.hidden;});
     els=els.filter(function(e){return !els.some(function(o){return o!==e&&o.contains(e);});});
-    els.forEach(function(e){e.classList.add('lt'); e._fs=parseFloat(getComputedStyle(e).fontSize)||40;}); }
+    els.forEach(function(e){e._fs=parseFloat(getComputedStyle(e).fontSize)||40;});
+    els=els.filter(function(e){return e._fs>=100;});  /* seulement les très grands titres */
+    els.forEach(function(e){e.classList.add('lt');}); }
   function f(){
     var H=innerHeight;
     if(films){var fr=films.getBoundingClientRect(); window.__filmLight=fr.top<60&&fr.bottom>40; root.classList.toggle('cur-dark',ty>fr.top&&ty<fr.bottom);}
@@ -367,15 +370,15 @@ JS = '''
       'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
       'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
       'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);'+
-      'float e=uQ*1.34-.17;float d=uv.y-e;'+
+      'float e=uQ*1.3-.08;float d=uv.y-e;'+
       'float paper=smoothstep(.0012,-.0012,d);'+
       'vec3 N=vec3(.047),P=vec3(.957,.953,.941);vec3 col=mix(N,P,paper);'+
       'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
-      'float act=smoothstep(0.,.05,uQ)*smoothstep(1.,.92,uQ);'+
-      'float band=exp(-max(d,0.)*4.2)*step(0.,d);'+
+      'float act=smoothstep(1.,.9,uQ)*(.8+.2*sin(uT*.35));'+
+      'float band=exp(-max(d,0.)*2.6)*step(0.,d);'+
       'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);'+
       'vec3 a=irid(f*1.3+uv.x*.4+uT*.04);'+
-      'col+=a*band*curt*(.3+.55*f)*.75*act;'+
+      'col+=a*band*curt*(.35+.6*f)*.95*act;'+
       'float under=exp(min(d,0.)*26.)*paper;'+
       'col=mix(col,col*(.86+.14*a),under*act*.7);'+
       'col+=(hash(gl_FragCoord.xy+fract(uT))-.5)*.008;'+
@@ -399,7 +402,7 @@ JS = '''
     if(pr){ if(r.top<H&&r.bottom>0){ var dpr=Math.min(devicePixelRatio||1,1.5), w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr);
         if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
         gl.viewport(0,0,w,h); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,(t||0)/1000); gl.uniform1f(U.q,q); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);} }
-    else { var e=(q*1.34-.17)*100; inn.style.background='linear-gradient(to top,var(--papier) '+e.toFixed(2)+'%,var(--nuit) '+e.toFixed(2)+'%)'; }
+    else { var e=(q*1.3-.08)*100; inn.style.background='linear-gradient(to top,var(--papier) '+e.toFixed(2)+'%,var(--nuit) '+e.toFixed(2)+'%)'; }
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();
