@@ -431,7 +431,7 @@ function sayAurora(cv,paper){
       'vec2 cov(vec2 uv){float rs=uSz.x/uSz.y,ri=uTexRes.x/uTexRes.y;vec2 s=rs<ri?vec2(ri/rs,1.):vec2(1.,rs/ri);return (uv-.5)/s+.5;}'+
       'void main(){float w=uSz.x,h=uSz.y;vec2 px=vec2(vUv.x*w,(1.-vUv.y)*(h+2.*uM));float yc=px.y-uM;'+
       'float u=vUv.x*2.-1.;float bow=1.-u*u;'+
-      'float bend=uV*bow;'+
+      'float bend=uV>0.?uV*(bow-1.):uV*bow;'+
       'float ys=yc-bend;'+
       'float xs=px.x+sin(ys/h*3.14159+uT*1.3)*uV*.12;'+
       'if(ys<0.||ys>h||xs<0.||xs>w) discard;'+
