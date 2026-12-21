@@ -303,11 +303,13 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
    la vague reste fixée au bas de l'écran pendant tout ce temps, sur le noir puis sur le papier. */
 #contact.fin.fin-flow{height:auto;background:var(--nuit)}
 .fin.fin-flow .fin-in{position:relative;top:auto;height:auto;overflow:visible}
-.fin.fin-flow .fin-gl{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:2;pointer-events:none}
+.fin.fin-flow .fin-gl{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:1;pointer-events:none}
 .fin.fin-flow .fin-qb{display:block;position:relative;height:135vh;height:135svh}
 .fin.fin-flow .fin-q{position:sticky;top:0;translate:none;height:100vh;height:100svh;display:grid;place-items:center;padding:0 24px;z-index:3}
-.fin.fin-flow .fin-w{position:relative;inset:auto;height:auto;min-height:100vh;min-height:100svh;clip-path:none;pointer-events:auto;background:var(--papier);z-index:auto}
-.fin.fin-flow .fin-c{position:relative;z-index:3}
+/* le papier est un masque : son contenu (vague et coordonnées) est fixé à l'écran et déjà en place, le bord du papier le découvre */
+.fin.fin-flow .fin-w{position:relative;inset:auto;display:block;height:auto;min-height:100vh;min-height:100svh;clip-path:inset(0);pointer-events:auto;background:var(--papier);z-index:4}
+.fin.fin-flow .fin-gl2{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
+.fin.fin-flow .fin-c{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;display:grid;place-content:center;justify-items:center;padding:0 24px;z-index:1}
 .fin.fin-flow .fin-crumb{display:none}
 /* pied de page sur le papier, dans la continuité de la fin */
 .ft{position:relative;z-index:3;background:var(--papier);color:var(--nuit);--ecran:var(--nuit);--cendre:var(--encre-2);--trait:color-mix(in srgb,var(--nuit) 12%,transparent);margin-top:0}
@@ -446,10 +448,12 @@ function sayAuroraOv(cv){
   var eS=0;
   if(!root.classList.contains('is-smooth')&&matchMedia('(hover:none),(max-width:899px)').matches){
     sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');
-    var ov=sayAuroraOv(cv); if(!ov&&cv) cv.style.display='none';
+    var cv2=document.createElement('canvas'); cv2.className='fin-gl2'; cv2.setAttribute('aria-hidden','true'); fw.insertBefore(cv2,fw.firstChild);
+    var ov=sayAuroraOv(cv), ov2=sayAuroraOv(cv2); if(!ov&&cv) cv.style.display='none'; if(!ov2) cv2.style.display='none';
     (function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;
       window.__finLight=w.top<40;
-      if(ov){ var c=cv.getBoundingClientRect(); if(c.bottom>0&&c.top<H&&w.bottom>0) ov(t||0,1-(w.top-c.top)/c.height); }
+      if(ov){ var c=cv.getBoundingClientRect(); if(c.bottom>0&&c.top<H&&w.top>0) ov(t||0,-1); }   /* la vague sur le noir */
+      if(ov2&&w.top<H&&w.bottom>0) ov2(t||0,2);                                                /* la même vague sur le papier, sous le masque */
       requestAnimationFrame(g); })();
     return; }
   var draw=sayAurora(cv,true); if(!draw&&cv) cv.style.display='none';
