@@ -799,7 +799,8 @@ html,body{background:var(--nuit)}
 #top.hero::before{inset:var(--ht) var(--hm) var(--hm);background:linear-gradient(to right,color-mix(in srgb,var(--nuit) 60%,transparent) 0%,color-mix(in srgb,var(--nuit) 30%,transparent) 45%,transparent 75%),linear-gradient(to top,color-mix(in srgb,var(--nuit) 80%,transparent) 0%,color-mix(in srgb,var(--nuit) 30%,transparent) 45%,transparent 70%)}
 .hero-aur{position:absolute;inset:0;z-index:0;pointer-events:none;padding:var(--ht) var(--hm) var(--hm);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.hero-aur canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-aur{display:none}
+.aur-top{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
 #top .hero-k{margin:0 0 clamp(14px,2vh,24px);font-size:12px;letter-spacing:.2em;color:color-mix(in srgb,var(--lum) 78%,transparent)}
 /* le très gros texte : Geist serrée, juste au-dessus de la phrase */
 #top .h1{font-family:var(--f-body);font-weight:500;font-style:normal;text-transform:none;letter-spacing:-.05em;line-height:.94;
@@ -2866,11 +2867,15 @@ function sayAuroraOv(cv,o){ o=o||{};
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
     gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
 }
-/* hero : l'aurore passe derrière la vidéo, on la voit dans la marge du cadre */
-(function(){ var w=document.querySelector('.hero-aur'), cv=w&&w.querySelector('canvas'); if(!cv) return;
-  var ov=sayAuroraOv(cv); if(!ov){w.remove(); return;}   /* la même vague que sous « L'IA a rendu la création visuelle facile » */
-  var top=document.getElementById('top');
-  (function g(t){ var r=top.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) ov(t||0,-1); requestAnimationFrame(g); })(); })();
+/* hero et premier manifeste : une seule et même aurore, fixée à l'écran derrière la page ;
+   on la voit dans la marge du cadre du hero, puis sous « L'IA a rendu la création visuelle facile », sans coupure */
+(function(){ var lede=document.getElementById('lede'); if(!lede) return;
+  var cv=document.createElement('canvas'); cv.className='aur-top'; cv.setAttribute('aria-hidden','true'); document.body.insertBefore(cv,document.body.firstChild);
+  var ov=sayAuroraOv(cv); if(!ov){cv.remove(); return;}
+  var on=true;
+  (function g(t){ var vis=lede.getBoundingClientRect().bottom>0;
+    if(vis){ ov(t||0,-1); if(!on){on=true; cv.style.visibility='';} } else if(on){ on=false; cv.style.visibility='hidden'; }
+    requestAnimationFrame(g); })(); })();
 /* le repère vertical « Sayki / section » */
 (function(){ if(innerWidth<900) return;
   var L=[['#top','Accueil'],['#lede','Conviction'],['#films','Films'],['#manifeste','Vision'],['.refs','Clients'],['#services','Services'],['#light','Services'],['#methode','Méthode'],['#studio','Studio'],['#agences','Agences'],['#contact','Contact']]
@@ -2919,7 +2924,7 @@ function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeStat
   requestAnimationFrame(f);
 })();
 /* la même vague au bas des deux manifestes (conviction et « Ma vision ») */
-['lede'].forEach(function(id){ var sec=document.getElementById(id), pin=sec&&sec.querySelector('.pin-in'); if(!pin) return;
+[].forEach(function(id){   /* (le manifeste partage désormais la vague du hero : une seule toile fixe) */ var sec=document.getElementById(id), pin=sec&&sec.querySelector('.pin-in'); if(!pin) return;
   var cv=document.createElement('canvas'); cv.className='lede-gl'; cv.setAttribute('aria-hidden','true'); pin.insertBefore(cv,pin.firstChild);
   var draw=sayAurora(cv,false); if(!draw){cv.remove(); return;}
   function f(t){var r=sec.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) draw(t||0,-1); requestAnimationFrame(f);}
