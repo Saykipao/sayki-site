@@ -13,7 +13,7 @@ Direction artistique (après les retours de Ludovic sur les v2 à v4) :
   irisé (arc-en-ciel) ; mesuré en hauteur d'écran pour que le halo du hero soit aussi grand que celui du studio ;
 - les cartes films comme en v1 (noir et blanc, couleur au survol avec liseré irisé) ;
 - les grands textes se révèlent en pleine lumière sous le halo ;
-- coins droits, sections claires sur papier, violet réservé à l'interaction.
+- arrondis d'origine, sections claires sur papier, violet réservé à l'interaction.
 
 Usage : python3 outils/preview-noir.py   (depuis la racine du dépôt)
 Le fichier n'est écrit qu'à la fin, quand toutes les transformations ont réussi.
@@ -81,8 +81,6 @@ def css_map(css):
                       'background:linear-gradient(200deg,color-mix(in srgb,var(--nuit) 12%,transparent),color-mix(in srgb,var(--nuit) 2%,transparent) 72%)')
     for c in ('#9E37FF 45%,rgba(158,55,255,0) 100%', '#4C5BFF 45%,rgba(76,91,255,0) 100%', '#D84FD0 45%,rgba(216,79,208,0) 100%'):
         css = css.replace(f'radial-gradient(closest-side,{c})', 'radial-gradient(closest-side,var(--lum) 0%,transparent 100%)')
-    # coins droits partout (seuls les vrais cercles restent ronds)
-    css = re.sub(r'border-radius:(?:999px|16px|4px)', 'border-radius:0', css)
     return css
 
 
@@ -93,8 +91,6 @@ parts.append(s[last:])
 s = ''.join(parts)
 if 'rgba(21,10,38' in s.split('<script')[0] or '#150A26' in s.split('<script')[0]:
     sys.exit('ÉCHEC : il reste du mauve nuit dans la feuille de style')
-# la section claire qui monte : coins droits aussi
-sub("round ${(e*56).toFixed(1)}px ${(e*56).toFixed(1)}px 0 0)", "round 0)")
 
 # ---------- 2. Shaders ----------
 sub('vec3 irid(float t){return 0.5+0.5*cos(6.28318*(vec3(0.0,0.33,0.67)+t));}\n',
@@ -213,8 +209,8 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 /* chargement : lumière blanche */
 .ld-glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--lum) 10%,transparent),transparent)}
 .ld-logo svg{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--lum) 25%,transparent))}
-/* boutons : rectangles nets, clairs sur le noir, noirs sur le papier ; mauve au survol */
-.btn{border-radius:0;padding:16px 24px;letter-spacing:.01em;background:var(--lum);color:var(--nuit);transition:background .35s var(--ease-out),color .35s var(--ease-out),border-color .35s var(--ease-out)}
+/* boutons : arrondis comme avant, clairs sur le noir, noirs sur le papier ; mauve au survol */
+.btn{background:var(--lum);color:var(--nuit);transition:background .35s var(--ease-out),color .35s var(--ease-out),border-color .35s var(--ease-out)}
 .btn:hover{background:var(--violet);color:#fff}
 .light .btn,.hd-light .hd .btn{background:var(--nuit);color:var(--lum)}
 .light .btn:hover,.hd-light .hd .btn:hover{background:var(--violet);color:#fff}
@@ -231,10 +227,6 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 .cta-foot .cta-row{align-items:flex-end;gap:28px clamp(40px,6vw,120px)}
 @media (min-width:900px){.cta-row .cta-book{display:inline-flex}}
 @media (max-width:899px){.cta-row .cta-book{display:inline-flex;width:100%;justify-content:center}}
-/* WhatsApp : monochrome, carré */
-.wa-btn{border-radius:0;background:var(--nuit);color:var(--lum);border:1px solid color-mix(in srgb,var(--lum) 30%,transparent);box-shadow:none}
-.wa-btn:hover{background:var(--violet);border-color:var(--violet);color:#fff}
-.wa-l{background:var(--lum);color:var(--nuit)}
 /* sans WebGL (mobile) : vidéos et images en noir et blanc, couleur au toucher ou quand le film joue */
 .hero-media video,.sv,.media .m-bw{filter:grayscale(1) contrast(1.15) brightness(.92);transition:filter .9s var(--ease-out)}
 .hero.is-touch .hero-media video,.studio-sec.is-touch .sv{filter:saturate(1.3) contrast(1.08)}
