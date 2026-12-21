@@ -816,15 +816,50 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 .cta-m .btn:first-child:hover{background:var(--violet);border-color:var(--violet);color:#fff}
 .ck-yes{background:var(--lum);color:var(--nuit);border-color:var(--lum)}
 .more button::before{background:var(--violet)}
-/* contact : bloc sobre (réservation, e-mail, téléphone) */
-.cta{min-height:auto;padding-top:clamp(120px,12vw,220px);padding-bottom:clamp(80px,8vw,140px)}
-.cta-stage{grid-template-columns:minmax(0,1fr)}
-.cta-head{align-self:start}
-.cta-foot{grid-column:1;max-width:none;margin-top:0}
-.cta-foot .visit,.cta .lead{max-width:46ch}
-.cta-foot .cta-row{align-items:flex-end;gap:28px clamp(40px,6vw,120px)}
-@media (min-width:900px){.cta-row .cta-book{display:inline-flex}}
-@media (max-width:899px){.cta-row .cta-book{display:inline-flex;width:100%;justify-content:center}}
+/* la fin : du noir au papier, le logo en grain reste au centre */
+#contact.fin{display:block;align-content:normal;position:relative;z-index:3;height:260vh;min-height:0;padding:0;margin:0;max-width:none;--q:0;--o:0;--m:0;--ir:0px;background:var(--nuit)}
+.fin-paper,.fin-ring{position:absolute;inset:0;pointer-events:none}
+.fin-ring{background:conic-gradient(from var(--ia,0deg) at 50% 50%,#ff5fd2,#ffb35c,#f4ff7a,#5cffc0,#5cd8ff,#9d7bff,#ff5fd2);clip-path:circle(calc(var(--ir) + 2.5px) at 50% 50%);opacity:calc(var(--q) * (1 - var(--q)) * 4.5)}
+.fin-paper{background:var(--papier);clip-path:circle(var(--ir) at 50% 50%)}
+.fin-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-smooth .fin-in{position:relative;will-change:transform}
+.fin-emb{position:absolute;left:50%;top:50%;width:min(62vw,860px);translate:-50% -48%;scale:calc(1 - var(--q)*.06);color:color-mix(in srgb,#E6E5E1 calc(var(--q)*100%),#1D1D1C);pointer-events:none}
+.fin-logo{display:block;width:100%;height:auto;overflow:visible}
+.fin-irid{position:absolute;inset:0;opacity:calc(.9 - var(--q)*.3);-webkit-mask-image:radial-gradient(circle var(--fr,230px) at var(--fx,-999px) var(--fy,-999px),#000 0,#000 30%,transparent 100%);mask-image:radial-gradient(circle var(--fr,230px) at var(--fx,-999px) var(--fy,-999px),#000 0,#000 30%,transparent 100%)}
+.fin-l{position:absolute;left:clamp(24px,9vw,190px);top:50%;translate:0 calc(-50% - var(--o)*40px);width:min(30rem,calc(100vw - 48px));opacity:calc(1 - var(--o));color:var(--lum)}
+.fin-l .kicker{margin:0 0 22px}
+.fin-l .visit{margin:0 0 14px;font-size:clamp(15px,1.15vw,18px);line-height:1.55}
+.fin-l .lead{margin:0 0 30px;color:var(--cendre);font-size:clamp(14px,1vw,16px)}
+.fin-l .cta-book{display:inline-flex}
+.fin-big{display:grid;gap:2px;margin-top:clamp(28px,4vh,48px)}
+.fin-big a{white-space:nowrap;font-size:clamp(28px,2.6vw,44px);line-height:1.12;color:var(--lum);text-decoration:none;transition:color .3s;width:max-content}
+.fin-big a:hover{color:var(--violet)}
+.fin-r{position:absolute;right:clamp(24px,9vw,190px);top:58%;display:grid;gap:6px;opacity:calc(1 - var(--o));font-size:14px}
+.fin-r .fin-k{margin:0 0 12px;color:var(--lum);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.fin-r a{color:var(--cendre);text-decoration:none;transition:color .3s}
+.fin-r a:hover{color:var(--violet)}
+.fin.is-gone .fin-l,.fin.is-gone .fin-r{pointer-events:none}
+.fin-mail{position:absolute;left:50%;top:50%;translate:-50% -50%;opacity:var(--m);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nuit);text-decoration:none;white-space:nowrap;transition:color .3s;pointer-events:none}
+.fin.is-end .fin-mail{pointer-events:auto}
+.fin-mail:hover{color:var(--violet)}
+.fin-crumb{position:absolute;left:clamp(14px,1.6vw,28px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--nuit) calc(var(--q)*100%),var(--cendre))}
+.fin-crumb b{font-weight:400;color:color-mix(in srgb,var(--nuit) calc(var(--q)*100%),var(--lum))}
+@media (max-width:899px){
+  #contact.fin{height:220vh}
+  .fin-emb{width:92vw;translate:-50% -30%}
+  .fin-l{top:16%;translate:0 calc(var(--o)*-40px)}
+  .fin-r{top:auto;bottom:12%;left:clamp(24px,9vw,190px);right:auto}
+  .fin-l .cta-book{width:100%;justify-content:center}
+}
+/* pied de page sur le papier, dans la continuité de la fin */
+.ft{position:relative;z-index:3;background:var(--papier);color:var(--nuit);--ecran:var(--nuit);--cendre:var(--encre-2);--trait:color-mix(in srgb,var(--nuit) 12%,transparent);margin-top:0}
+.ft address,.ft-brand p{color:var(--encre-2)}
+.ft-ct a,.ft-bot a,.ft-bot button{color:var(--nuit)}
+.ft-ct a:hover,.ft-bot a:hover,.ft-bot button:hover{color:var(--violet)}
+.ft .ft-k{color:var(--encre-2)}
+/* curseur « Voir le film » : blanc */
+#cursor.big .c{background:var(--lum);border-color:var(--lum)}
+#cursor.big .l{color:var(--nuit)}
 /* sans WebGL (mobile) : vidéos et images en noir et blanc, couleur au toucher ou quand le film joue */
 .hero-media video,.sv,.media .m-bw{filter:grayscale(1) contrast(1.15) brightness(.92);transition:filter .9s var(--ease-out)}
 .hero.is-touch .hero-media video,.studio-sec.is-touch .sv{filter:saturate(1.3) contrast(1.08)}
@@ -1159,33 +1194,33 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
   </section>
 
 
-  <section class="cta wrap" id="contact">
-    <div class="cta-stage">
-      <div class="cta-head">
-        <p class="mono kicker">Une histoire en tête ?</p>
-        <!-- emplacement du titre : à écrire par Ludovic -->
-        <h2 class="display t-hero split" data-glow hidden>Vous n’avez pas <em class="zap" id="zap" data-text="zappé.">zappé.</em></h2>
+  <section class="cta fin" id="contact" aria-label="Contact">
+    <div class="fin-in">
+      <div class="fin-ring" aria-hidden="true"></div><div class="fin-paper" aria-hidden="true"></div>
+      <div class="fin-emb" aria-hidden="true">
+        <svg class="fin-logo" viewBox="368 170 632 420" xmlns="http://www.w3.org/2000/svg"><defs><filter id="finGrain" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.62" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs><g filter="url(#finGrain)" fill="currentColor"><path d="M695.1,504.1c-9.8,7.5-23.1,13.8-35.4,13.8h-7.8c-7.5,0-17.6-3.1-24.3-6.9s-11.7-8.2-15.2-14.6c-5.6-10.2-1.7-19.8,1.9-19.5s1.8.9,1.9,1.5c2.1,9,9.2,15.1,18.4,16.4,12.5,1.8,23.9-1.7,34.1-9.4,5.3-4,10.1-8.4,14.2-13.5l5-6.4c7.1-9,12.5-18.9,17.8-29.1l2.3-5.3-6.4,1-4.7.7-4.7.8-4.4.7-4.7.8-4.2.8-3.9.8-3.6.7-3.5.7-3.5.7-14.9,3.3c-21.4,4.7-42.4,10.7-63.3,18.2-16.7,6-32.7,13.1-48.4,21.3l-2.1.8c-4.7-.6-5.5-5.6-4.4-10.7s2.4-7.3,4.8-10.5,4.6-5.4,7.5-7.4l5.6-3.8c9.1-5.3,18.7-9,28.7-12.5,14.9-5.1,29.8-9.3,45.1-12.8l22.2-5,4.1-.8,4.2-.8,3.9-.7,4-.8,3.9-.7,4.7-.8,4.3-.7,4.3-.8,3.9-.7,4.3-.8,5.5-.8,5-.7,5.2-.7,6.3-.8,3.7-.5,3.9-.6c.7-.1,2.6-.2,2.9-.8l9.1-21.1,9.6-23.1c-3,2.4-5,5-7.5,7.5l-8.9,9-6.8,6.1-5.7,4.1c-2.5,1.8-5.5,2.7-8.8,2.2-6-1-11.8-3.6-16.3-7.7s-4.7-5.4-4.7-8.5l-.2-10.6-4.3,4.9-4.5,5.3-3.9,4.3-9.3,9.5c-2.5,2.6-5.5,4.7-8.6,6.2s-5.6,1.1-8.6.3c-5.4-1.4-10.6-3.6-14.8-7.3s-4.4-6.5-4.2-10.1l.4-6.3c0-.6,1-1.6.3-2.6l-6.8,9.2-6.9,8.8c-4.2,5.3-8.8,10-14.2,13.9s-8.5,3.1-13.1,1.8-7.7-2.7-10.9-5.3l-3-2.5c-1.3-1.1-2.5-2.8-3.5-4.3-3.7-6.1-4.5-13-3.5-20.1s2.9-13.8,5.7-20.6c7.8-18.6,18.6-35.5,31.6-51,5.2-6.3,10.9-11.8,16.9-17.1l7.3-5.4c3.3-2.5,7-4.3,11.2-5.2,10.1-2.4,24.3,4.4,28.4,14.5,2.5-1.5,4.4-1.4,6.6-.4,6.7.3,18.7,5.9,16.7,12.2s-3.2,7.6-5.1,11.4l-10.2,19.9-1.7,3.4-14.6,30-2.8,7.8c-.3.7.2,2.9,1,3,2.2.3,4.1-1.4,5.6-2.7l4.4-3.9,5.4-5.6,5.1-5.8c6.9-8.2,13.3-16.5,19.4-25.3,9.6-20.4,20.3-40,32.1-59.1,1.5-2.4,3.3-3.7,6-3,6.2,1.5,12.4,3.2,17.6,7.1s3.9,5.5,2.3,8.5l-12.4,22.5c-7.5,13.6-14.5,27.1-21.1,41.2s-5.3,11.6-7.3,17.8l-.6,3.2c0,.4.4,1.3.7,1.6,1.1,1.4,6.6-2.8,9-5.2l9.3-9.2c6.6-7.3,12.8-14.6,18.4-22.7l4.8-8.2,23.1-42.3,10.2-17.6c1.3-2.3,4.8-1.4,6.7-1l3.9.9,5.5,1.7c3.4,1.1,7.1,3,9.4,5.9s1,4,.4,5.5l-28.5,62.3-8.4,19.6c0,.3,0,1,.3.9.3,0,.9-.2,1.2-.4l3.7-3.2,4.4-3.5,8-6.9,9.3-8.6c2-1.9,4.4-3.7,5.5-6.2l4.6-10,11.4-25.7,4.5-10.1,14.8-32.1,8.2-17.7,14.5-30.9c1-2.1,3.9-1.9,5.7-1.6,6.6,1,12.6,2.8,18.4,6,2.3,1.3,5,4,4,6.9l-4.6,9.1-14.6,27.7-12.9,25.2-11.6,23.7-.3.6c0,.1,0,.7,0,.6.2-.1.7-.5.8-.6l3.1-3.6c7.6-8.8,15.9-16.9,24.6-24.6l10.6-8.4c4.2-3.3,12.6-8.7,16.8-7,7.5,3,13.3,9,15.2,16.8s-5.8,19.7-10.9,25.6l-3.3,3.8-3.9,4.4-6.9,6.5-8.7,7-2.6,1.8c-8.8,6.3-18.4,11.1-28.8,14.2l-.7.4c-.1,0,0,.6.1.8,3,5.4,6.3,10.4,10.3,15.1,3.7,3.6,5.7,4.9,11,4.1,4.7-1.5,8.7-3.7,12.6-6.7,10.5-7.9,19.5-17.5,27.6-27.8l2-2.5c1.6-2,2.8-4.2,4-6.6l7.5-14.9c6-12.1,12.4-23.7,19.8-34.9s5.4-1.3,7.3-.8c5.6,1.3,10.5,2.9,15,6.4l3,2.9,1.1,3.4-1.4,4.1-7.4,14.2-14.5,28.1-8.3,17.2c-2.5,5.2-4.5,10.4-6.2,16s-1.1,5.3,1.3,6.5c4.3,1.5,12.3-3,16.2-6.1l7-5.5,7.3-6.8,3.8-4,6.1-6.9,4-4.7,5.7-7.6,2.4-1.2c4.4,1.2,7,6,5.6,10.3-4,11.8-10,21-17.7,30.6l-5.8,6.5-4.1,4.1-5.8,4.8-2.7,2.1c-7.5,5.8-18.2,9.4-27.7,7.7s-11.2-3.2-16-6.3l-3.9-3.1c-5-4-6.7-11.4-5.8-18l.4-2.9.8-4.1c0-.1-.5-.6-.6-.5l-.5.6c-5.3,6.2-10.6,12.3-16.6,17.8l-9.6,7.8c-5,4-14.7,8.2-21.5,6.6-9.4-2.2-15.3-8.9-20.6-16.6-3.6-6-6.4-12.3-8.8-18.9-.1-.1-.7-.5-.8-.4l-.3.8-6.4,15.9-7.3,20.5c-.8,2.3-2.7,3.3-5,3l-4-.7c-4.8-.8-15.2-5-16.2-10s-.2-4.8.6-7.1l4.4-12.8c.1-.4.3-1.4,0-1.3l-1,.4-11.5,10-9.9,8.1-4.8,3.7c-3,2.4-4.9,4.8-6.3,8.3l-6.2,16.1,9-.4,8.8-.6,9.8-.8,11.1-.7,5.9-.4,11.1-.5,18.3-.3,5.6-.5h32.3c0,0,11.5.6,11.5.6l13,.6,8.9.4,7.6.7,7.4.8,7.2.7,5.6.7,5.2.8,4.6.8,4.4.8,3.6.7,4.2.9c9.5,1.9,18.6,4.6,27.4,8.6l6.2,3.6c3.9,2.2,6.2,8.4,4.9,13.6l-.7,2.9c-.7,2.8-1.9,5.5-3.9,7.6s-4.9,1.8-7.1.4c-8.4-5.5-17.3-9.6-26.9-12.6l-14.9-4-2.8-.6-4.7-.8-4.7-.8-5.1-.8-6.3-.7-7.4-.7-10.6-.8-10-.6c-21.8-1.2-43.5-.8-65.3,0l-13.9.5-13,.6-6.7.5-8.8.4-6.1.5c-1.8.2-3.4.5-5.2.6l-6.4.4c-1.7.1-3.1.6-4.8.6s-4.7,0-6.6,1.2l-4.6,11.2-2.7,6.1c-5.5,12.7-12.2,24.7-20.7,35.6l-2.2,2.9-4.6,5.6-2.7,3.2-8.4,8.1-4.3,3.6ZM845.5,321.5l9.7-6.2,10.1-7.5c7.3-5.9,13.9-12.3,20.2-19.3l2.8-3.5c2-2.6,3.4-5.1,4.7-8.5-.9-.3-2.1-.2-3,.4-5.5,3.2-10.4,6.9-15.2,11.1l-5.9,5.1-12.8,12.6-8,8.9-7.9,9.5c2-.4,3.5-1.3,5.3-2.5ZM605.6,368.9l9.7-10.5,4.9-5.7,2.3-2.8,6.2-8c5-6.4,9.2-13,13.1-20.1l5.7-10.4c2.5-4.6,5-9.2,6.2-14.3s-.2-3.9-1.8-4.8c-2.7-1.5-8.2,2-11.4,4.8l-4.8,4.2c-4.6,4.6-8.9,9.3-12.9,14.5l-6.1,8.1c-10.2,13.5-24.6,37.5-27.8,53.9s.4,2.7,1.1,2.7c2.1,0,3.9-1.1,5.3-2.4l6.6-5.6,3.7-3.6Z"/><path d="M538.1,367.9c8.6,6.4,14.6,15.7,16.3,26.4l.6,3.7c.3,2,.3,4.8,0,6.8l-.7,4.5-.6,3.1c-1.7,8-8.1,20.6-13.1,27.3l-5.5,7.4-5.4,6.4-4.1,4.6-8.6,8.6-8.3,7.5c-13.8,11.9-28.7,22.1-44.9,30.6l-10.5,4.9c-7.6,3.6-15.6,6-23.9,7.4l-3.3.6-6.5.4h-8.2c-8.7,0-18.4-4.4-25.1-9.9s-5.5-4.5-7.6-7.3c-8.6-11.5-7.6-23.2-1-35.5,5.5-10.3,14.5-20.3,23.5-27.9l5.5-4.7c22.1-18.7,60.9-36.8,88.4-47l19.3-7.2c-6-3.5-11.8-5.4-17.9-7.8l-30.6-10-6-1.9c-10.9-3.5-26-8.7-34.2-16s-8.8-9.7-10.2-16.4l-.7-3.5c-.7-3.5-.6-7.3,0-10.9l.8-4.9c2.2-13.2,11.9-30.9,20.2-41.6l5.7-7.3,3-3.6,5.9-6.6,11.1-11.1,5.8-5.3,4.2-3.6,5.9-5.1c8.4-7.2,17.4-13.5,26.8-19.4,15.6-9.8,31.8-17.8,49.4-23.5s10.2-3.2,15.6-4l4.8-.7c7.4-1.1,14.6.6,20.5,5.1l3.3,2.6,7.8,7.8,3.4,4.5c4.6,6.1,7,16.3,5.5,23.8l-.6,2.9c-1.8,9.1-10.6,23.7-16.5,31.7l-8.4,11.6-13,16.8-2.6,3.3-5.8,7.5-2.2,2.9-5.1,6.7-14.3,19.7-5.9,9-3.5,5.5c-.8,1.3-3.2,1.9-4.6,1.3-9-3.6-20.9-12.7-24.8-21.4s-.6-5.3.1-6.9c1.8-3.9,4.4-6.9,7.2-10l8.1-8.8,12.3-13.1,11.8-12.5,10.6-11.4,11.4-12.9,14.5-17.6,1.7-2.3c3.4-4.6,6.6-9.4,8.5-14.9l.8-3.2-.8-2.8c-1.6-1.9-4.1-1.3-6.2-.8l-3.9.9-10.4,3.8c-19.6,8.4-37.7,19.5-54.8,32.1l-3.4,2.6-8.5,6.8c-8.6,6.9-16.2,14.4-23.6,22.6-8.3,9.1-15.4,18.7-21.5,29.4s-6.6,13.3-8.8,20.6l-.3,3.5c-1.3,2.5-.2,7.6,1.1,9.7s4.1,4.8,7.1,5.9l9.9,3.8,8.3,2.6,12.6,3.9c10.7,3.3,21.2,6.7,31.4,11.3s10.8,5.3,15.7,9ZM412,493.2l4.1-.9c20.9-5.6,47.5-24.3,64-38.6l5.7-5c8.1-7,15.6-14.6,22.7-22.7,7.2-8.2,15.2-18.7,17.9-29.2s.1-3.8.2-5.6l-1.8-2-11.3,4.6c-25.7,11.5-49.8,25.8-72,43.1l-9.6,7.8-10.9,9.8c-7.8,7-20.8,22-22.1,32.4,0,.8.4,2.6.7,3.3,1.5,2.9,4.8,4,7.7,3.7l4.6-.6Z"/><path d="M981.5,257.5c-5.8,5-13.8,4.2-19.6-.7s-6.3-9.6-5.1-14.6c2.3-9.2,10.7-18.2,20.7-16s10.9,5,12.4,11.1-2.4,15.1-8.4,20.2Z"/><path d="M799.5,586.1l-1.4-4.3h6c.5,0,1.5-.7,1.5-1.2v-7.8s-16.6,7-16.6,7l-2.4-3.8,11.3-4.5,7.7-3.7v-9.3s-17.9,0-17.9,0v-3.9s17.9,0,17.9,0v-7.8s4.6,0,4.6,0v7.8c0,0,14.9,0,14.9,0v3.9s-14.9,0-14.9,0v6.6c0,0,7.3-5.1,7.3-5.1l3.9,2.7c-3.9,3-7.2,5.4-11.1,7.6v12.4c-.2,3-6.7,4.2-10.7,3.5Z"/><path d="M872.5,575.9c.4,2.4.7,4.1,2,5.9,1.4-1.6,1.2-2.8,1.3-5.2l2.7,2.3c.8.7-.1,5.1-2,6.4s-2.6.6-3.7,0c-2.4-1.2-3.5-3.5-3.9-6l-.8-5.1-.6-7.5h-24.2s-.2-3.6-.2-3.6l-3.7-2.8,3.8-4.3c2.3-2.6,3.6-6.5,5.1-9.5,1.3.5,2.3.7,4,1l-.8,3.5h25s0,3.6,0,3.6h-27.3c-1.8,3.3-3.6,5.5-6.1,8.4h7.1c0,0,13.7,0,13.7,0h8c0,.1,0,9.9,0,9.9l.5,3Z"/><path d="M712.4,581.2h-11.1c-1.4-.8-3-2.5-4-3.7v-21.7s3.3-3,3.3-3c1.7-1.5,4.5-.7,6.5-.6l5.1.2,3.9,4.2v20.5c-.8,1.4-2.4,3.1-3.8,4.2ZM711.6,575.1v-17c0,0-1.8-1.9-1.8-1.9h-5.7c-.8,0-2.2,1.5-2.2,2.2v17.3c2,1.3,4.2,1,6.5.8s3.2.2,3.2-1.4Z"/><path d="M637.1,576.8c-1.1,1.6-2.7,3.4-4.3,4.4h-14.5s0-29,0-29h14.6c1.6,1.1,3.1,2.7,4.2,4.3v20.3ZM632.6,573.8v-8.6s-.2-6-.2-6c0-1.2-.5-2.9-2.2-2.9h-7.4c0,0,0,9.6,0,9.6v3.1c0,2.8-.4,5.1,0,7.9h7.1c1.5,0,2.6-1.4,2.6-3.1Z"/><path d="M508.1,581.2h-11.3s-3.6-3.7-3.6-3.7v-5c1.2-.7,3.5-.6,4.2,0s-.1,3.9,1.9,4.2,4.9.4,7.1-.3,1.7-4.8.8-6.6-6.4,0-10.6-1.4l-3.4-3.3c-.5-3-.7-5.7-.2-8.7.9-1.3,2.7-3.3,4-4.1,3-.9,6-.2,9-.2s2.5.5,3.7,1.6c2.1,2,3,4.1,1.6,7.2h-3.7c0-1.3,0-2.7-.6-3.5s-2-1.2-2.9-1.2l-4.1.3c-.6,0-1.8.3-2.1.8-1.4,2.5-.6,6.9,1.1,6.9l9.1.2,3.6,3.7v9.2s-3.8,3.8-3.8,3.8Z"/><path d="M589.7,552.4c1.6-.2,3-.2,4.6,0v24.6s-4,4.3-4,4.3h-11.1s-3.7-3.4-3.7-3.4v-25.6s4.5,0,4.5,0v23.1c0,1.1,2.4,1.6,3.3,1.5l4-.3c1.7-.1,2.4-.9,2.4-2.4v-21.8Z"/><path d="M673.8,581.1h-14.1c0,0,.2-4.4.2-4.4l4.6-.2v-20.1c0,0-4.7-.2-4.7-.2v-3.9s7.4-.2,7.4-.2c2.4,0,4.2-.4,6.6.2v3.9c.1,0-3.2,0-3.2,0-.5,0-1.4.6-1.8,1.1v19.3s5,.6,5,.6v4Z"/><path d="M852.1,581.1c-2.8,2-5.5,3.7-8.4,5.2l-2.8-3.3,4-2.1c2.6-1.4,4.7-2.8,7.2-5.1l-7.2-4.7,2.9-2.9,7.6,4.7,4.2-5.4c1.3.2,2.8.8,4,1.7l-4.6,6.1,6.8,5.8-2.1,2.2c-2.2,2.4-2.9-1.7-7.9-4.7l-3.6,2.6Z"/><path d="M545.4,556.3v24.7c-1.5.3-3.1.3-4.5.1v-24.7s-6.9-.1-6.9-.1v-4.3c3.7.8,7,0,10.5,0l7.6.3v4c0,0-6.7,0-6.7,0Z"/><path d="M872.9,560.7h-24.1s-.1-3.8-.1-3.8h24.3c.6,1,.5,2.4,0,3.8Z"/><path d="M749.3,566c0-.9,1.2-2.7,2-3.3,2.3-1.5,5.4-.6,6.4,1.8s-.3,5.3-3,5.9-5.3-1-5.4-4.5Z"/></g></svg>
+        <svg class="fin-logo fin-irid" viewBox="368 170 632 420" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="finIr" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ff5fd2"/><stop offset=".18" stop-color="#ffb35c"/><stop offset=".34" stop-color="#f4ff7a"/><stop offset=".5" stop-color="#5cffc0"/><stop offset=".66" stop-color="#5cd8ff"/><stop offset=".82" stop-color="#9d7bff"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient></defs><g filter="url(#finGrain)" fill="url(#finIr)"><path d="M695.1,504.1c-9.8,7.5-23.1,13.8-35.4,13.8h-7.8c-7.5,0-17.6-3.1-24.3-6.9s-11.7-8.2-15.2-14.6c-5.6-10.2-1.7-19.8,1.9-19.5s1.8.9,1.9,1.5c2.1,9,9.2,15.1,18.4,16.4,12.5,1.8,23.9-1.7,34.1-9.4,5.3-4,10.1-8.4,14.2-13.5l5-6.4c7.1-9,12.5-18.9,17.8-29.1l2.3-5.3-6.4,1-4.7.7-4.7.8-4.4.7-4.7.8-4.2.8-3.9.8-3.6.7-3.5.7-3.5.7-14.9,3.3c-21.4,4.7-42.4,10.7-63.3,18.2-16.7,6-32.7,13.1-48.4,21.3l-2.1.8c-4.7-.6-5.5-5.6-4.4-10.7s2.4-7.3,4.8-10.5,4.6-5.4,7.5-7.4l5.6-3.8c9.1-5.3,18.7-9,28.7-12.5,14.9-5.1,29.8-9.3,45.1-12.8l22.2-5,4.1-.8,4.2-.8,3.9-.7,4-.8,3.9-.7,4.7-.8,4.3-.7,4.3-.8,3.9-.7,4.3-.8,5.5-.8,5-.7,5.2-.7,6.3-.8,3.7-.5,3.9-.6c.7-.1,2.6-.2,2.9-.8l9.1-21.1,9.6-23.1c-3,2.4-5,5-7.5,7.5l-8.9,9-6.8,6.1-5.7,4.1c-2.5,1.8-5.5,2.7-8.8,2.2-6-1-11.8-3.6-16.3-7.7s-4.7-5.4-4.7-8.5l-.2-10.6-4.3,4.9-4.5,5.3-3.9,4.3-9.3,9.5c-2.5,2.6-5.5,4.7-8.6,6.2s-5.6,1.1-8.6.3c-5.4-1.4-10.6-3.6-14.8-7.3s-4.4-6.5-4.2-10.1l.4-6.3c0-.6,1-1.6.3-2.6l-6.8,9.2-6.9,8.8c-4.2,5.3-8.8,10-14.2,13.9s-8.5,3.1-13.1,1.8-7.7-2.7-10.9-5.3l-3-2.5c-1.3-1.1-2.5-2.8-3.5-4.3-3.7-6.1-4.5-13-3.5-20.1s2.9-13.8,5.7-20.6c7.8-18.6,18.6-35.5,31.6-51,5.2-6.3,10.9-11.8,16.9-17.1l7.3-5.4c3.3-2.5,7-4.3,11.2-5.2,10.1-2.4,24.3,4.4,28.4,14.5,2.5-1.5,4.4-1.4,6.6-.4,6.7.3,18.7,5.9,16.7,12.2s-3.2,7.6-5.1,11.4l-10.2,19.9-1.7,3.4-14.6,30-2.8,7.8c-.3.7.2,2.9,1,3,2.2.3,4.1-1.4,5.6-2.7l4.4-3.9,5.4-5.6,5.1-5.8c6.9-8.2,13.3-16.5,19.4-25.3,9.6-20.4,20.3-40,32.1-59.1,1.5-2.4,3.3-3.7,6-3,6.2,1.5,12.4,3.2,17.6,7.1s3.9,5.5,2.3,8.5l-12.4,22.5c-7.5,13.6-14.5,27.1-21.1,41.2s-5.3,11.6-7.3,17.8l-.6,3.2c0,.4.4,1.3.7,1.6,1.1,1.4,6.6-2.8,9-5.2l9.3-9.2c6.6-7.3,12.8-14.6,18.4-22.7l4.8-8.2,23.1-42.3,10.2-17.6c1.3-2.3,4.8-1.4,6.7-1l3.9.9,5.5,1.7c3.4,1.1,7.1,3,9.4,5.9s1,4,.4,5.5l-28.5,62.3-8.4,19.6c0,.3,0,1,.3.9.3,0,.9-.2,1.2-.4l3.7-3.2,4.4-3.5,8-6.9,9.3-8.6c2-1.9,4.4-3.7,5.5-6.2l4.6-10,11.4-25.7,4.5-10.1,14.8-32.1,8.2-17.7,14.5-30.9c1-2.1,3.9-1.9,5.7-1.6,6.6,1,12.6,2.8,18.4,6,2.3,1.3,5,4,4,6.9l-4.6,9.1-14.6,27.7-12.9,25.2-11.6,23.7-.3.6c0,.1,0,.7,0,.6.2-.1.7-.5.8-.6l3.1-3.6c7.6-8.8,15.9-16.9,24.6-24.6l10.6-8.4c4.2-3.3,12.6-8.7,16.8-7,7.5,3,13.3,9,15.2,16.8s-5.8,19.7-10.9,25.6l-3.3,3.8-3.9,4.4-6.9,6.5-8.7,7-2.6,1.8c-8.8,6.3-18.4,11.1-28.8,14.2l-.7.4c-.1,0,0,.6.1.8,3,5.4,6.3,10.4,10.3,15.1,3.7,3.6,5.7,4.9,11,4.1,4.7-1.5,8.7-3.7,12.6-6.7,10.5-7.9,19.5-17.5,27.6-27.8l2-2.5c1.6-2,2.8-4.2,4-6.6l7.5-14.9c6-12.1,12.4-23.7,19.8-34.9s5.4-1.3,7.3-.8c5.6,1.3,10.5,2.9,15,6.4l3,2.9,1.1,3.4-1.4,4.1-7.4,14.2-14.5,28.1-8.3,17.2c-2.5,5.2-4.5,10.4-6.2,16s-1.1,5.3,1.3,6.5c4.3,1.5,12.3-3,16.2-6.1l7-5.5,7.3-6.8,3.8-4,6.1-6.9,4-4.7,5.7-7.6,2.4-1.2c4.4,1.2,7,6,5.6,10.3-4,11.8-10,21-17.7,30.6l-5.8,6.5-4.1,4.1-5.8,4.8-2.7,2.1c-7.5,5.8-18.2,9.4-27.7,7.7s-11.2-3.2-16-6.3l-3.9-3.1c-5-4-6.7-11.4-5.8-18l.4-2.9.8-4.1c0-.1-.5-.6-.6-.5l-.5.6c-5.3,6.2-10.6,12.3-16.6,17.8l-9.6,7.8c-5,4-14.7,8.2-21.5,6.6-9.4-2.2-15.3-8.9-20.6-16.6-3.6-6-6.4-12.3-8.8-18.9-.1-.1-.7-.5-.8-.4l-.3.8-6.4,15.9-7.3,20.5c-.8,2.3-2.7,3.3-5,3l-4-.7c-4.8-.8-15.2-5-16.2-10s-.2-4.8.6-7.1l4.4-12.8c.1-.4.3-1.4,0-1.3l-1,.4-11.5,10-9.9,8.1-4.8,3.7c-3,2.4-4.9,4.8-6.3,8.3l-6.2,16.1,9-.4,8.8-.6,9.8-.8,11.1-.7,5.9-.4,11.1-.5,18.3-.3,5.6-.5h32.3c0,0,11.5.6,11.5.6l13,.6,8.9.4,7.6.7,7.4.8,7.2.7,5.6.7,5.2.8,4.6.8,4.4.8,3.6.7,4.2.9c9.5,1.9,18.6,4.6,27.4,8.6l6.2,3.6c3.9,2.2,6.2,8.4,4.9,13.6l-.7,2.9c-.7,2.8-1.9,5.5-3.9,7.6s-4.9,1.8-7.1.4c-8.4-5.5-17.3-9.6-26.9-12.6l-14.9-4-2.8-.6-4.7-.8-4.7-.8-5.1-.8-6.3-.7-7.4-.7-10.6-.8-10-.6c-21.8-1.2-43.5-.8-65.3,0l-13.9.5-13,.6-6.7.5-8.8.4-6.1.5c-1.8.2-3.4.5-5.2.6l-6.4.4c-1.7.1-3.1.6-4.8.6s-4.7,0-6.6,1.2l-4.6,11.2-2.7,6.1c-5.5,12.7-12.2,24.7-20.7,35.6l-2.2,2.9-4.6,5.6-2.7,3.2-8.4,8.1-4.3,3.6ZM845.5,321.5l9.7-6.2,10.1-7.5c7.3-5.9,13.9-12.3,20.2-19.3l2.8-3.5c2-2.6,3.4-5.1,4.7-8.5-.9-.3-2.1-.2-3,.4-5.5,3.2-10.4,6.9-15.2,11.1l-5.9,5.1-12.8,12.6-8,8.9-7.9,9.5c2-.4,3.5-1.3,5.3-2.5ZM605.6,368.9l9.7-10.5,4.9-5.7,2.3-2.8,6.2-8c5-6.4,9.2-13,13.1-20.1l5.7-10.4c2.5-4.6,5-9.2,6.2-14.3s-.2-3.9-1.8-4.8c-2.7-1.5-8.2,2-11.4,4.8l-4.8,4.2c-4.6,4.6-8.9,9.3-12.9,14.5l-6.1,8.1c-10.2,13.5-24.6,37.5-27.8,53.9s.4,2.7,1.1,2.7c2.1,0,3.9-1.1,5.3-2.4l6.6-5.6,3.7-3.6Z"/><path d="M538.1,367.9c8.6,6.4,14.6,15.7,16.3,26.4l.6,3.7c.3,2,.3,4.8,0,6.8l-.7,4.5-.6,3.1c-1.7,8-8.1,20.6-13.1,27.3l-5.5,7.4-5.4,6.4-4.1,4.6-8.6,8.6-8.3,7.5c-13.8,11.9-28.7,22.1-44.9,30.6l-10.5,4.9c-7.6,3.6-15.6,6-23.9,7.4l-3.3.6-6.5.4h-8.2c-8.7,0-18.4-4.4-25.1-9.9s-5.5-4.5-7.6-7.3c-8.6-11.5-7.6-23.2-1-35.5,5.5-10.3,14.5-20.3,23.5-27.9l5.5-4.7c22.1-18.7,60.9-36.8,88.4-47l19.3-7.2c-6-3.5-11.8-5.4-17.9-7.8l-30.6-10-6-1.9c-10.9-3.5-26-8.7-34.2-16s-8.8-9.7-10.2-16.4l-.7-3.5c-.7-3.5-.6-7.3,0-10.9l.8-4.9c2.2-13.2,11.9-30.9,20.2-41.6l5.7-7.3,3-3.6,5.9-6.6,11.1-11.1,5.8-5.3,4.2-3.6,5.9-5.1c8.4-7.2,17.4-13.5,26.8-19.4,15.6-9.8,31.8-17.8,49.4-23.5s10.2-3.2,15.6-4l4.8-.7c7.4-1.1,14.6.6,20.5,5.1l3.3,2.6,7.8,7.8,3.4,4.5c4.6,6.1,7,16.3,5.5,23.8l-.6,2.9c-1.8,9.1-10.6,23.7-16.5,31.7l-8.4,11.6-13,16.8-2.6,3.3-5.8,7.5-2.2,2.9-5.1,6.7-14.3,19.7-5.9,9-3.5,5.5c-.8,1.3-3.2,1.9-4.6,1.3-9-3.6-20.9-12.7-24.8-21.4s-.6-5.3.1-6.9c1.8-3.9,4.4-6.9,7.2-10l8.1-8.8,12.3-13.1,11.8-12.5,10.6-11.4,11.4-12.9,14.5-17.6,1.7-2.3c3.4-4.6,6.6-9.4,8.5-14.9l.8-3.2-.8-2.8c-1.6-1.9-4.1-1.3-6.2-.8l-3.9.9-10.4,3.8c-19.6,8.4-37.7,19.5-54.8,32.1l-3.4,2.6-8.5,6.8c-8.6,6.9-16.2,14.4-23.6,22.6-8.3,9.1-15.4,18.7-21.5,29.4s-6.6,13.3-8.8,20.6l-.3,3.5c-1.3,2.5-.2,7.6,1.1,9.7s4.1,4.8,7.1,5.9l9.9,3.8,8.3,2.6,12.6,3.9c10.7,3.3,21.2,6.7,31.4,11.3s10.8,5.3,15.7,9ZM412,493.2l4.1-.9c20.9-5.6,47.5-24.3,64-38.6l5.7-5c8.1-7,15.6-14.6,22.7-22.7,7.2-8.2,15.2-18.7,17.9-29.2s.1-3.8.2-5.6l-1.8-2-11.3,4.6c-25.7,11.5-49.8,25.8-72,43.1l-9.6,7.8-10.9,9.8c-7.8,7-20.8,22-22.1,32.4,0,.8.4,2.6.7,3.3,1.5,2.9,4.8,4,7.7,3.7l4.6-.6Z"/><path d="M981.5,257.5c-5.8,5-13.8,4.2-19.6-.7s-6.3-9.6-5.1-14.6c2.3-9.2,10.7-18.2,20.7-16s10.9,5,12.4,11.1-2.4,15.1-8.4,20.2Z"/><path d="M799.5,586.1l-1.4-4.3h6c.5,0,1.5-.7,1.5-1.2v-7.8s-16.6,7-16.6,7l-2.4-3.8,11.3-4.5,7.7-3.7v-9.3s-17.9,0-17.9,0v-3.9s17.9,0,17.9,0v-7.8s4.6,0,4.6,0v7.8c0,0,14.9,0,14.9,0v3.9s-14.9,0-14.9,0v6.6c0,0,7.3-5.1,7.3-5.1l3.9,2.7c-3.9,3-7.2,5.4-11.1,7.6v12.4c-.2,3-6.7,4.2-10.7,3.5Z"/><path d="M872.5,575.9c.4,2.4.7,4.1,2,5.9,1.4-1.6,1.2-2.8,1.3-5.2l2.7,2.3c.8.7-.1,5.1-2,6.4s-2.6.6-3.7,0c-2.4-1.2-3.5-3.5-3.9-6l-.8-5.1-.6-7.5h-24.2s-.2-3.6-.2-3.6l-3.7-2.8,3.8-4.3c2.3-2.6,3.6-6.5,5.1-9.5,1.3.5,2.3.7,4,1l-.8,3.5h25s0,3.6,0,3.6h-27.3c-1.8,3.3-3.6,5.5-6.1,8.4h7.1c0,0,13.7,0,13.7,0h8c0,.1,0,9.9,0,9.9l.5,3Z"/><path d="M712.4,581.2h-11.1c-1.4-.8-3-2.5-4-3.7v-21.7s3.3-3,3.3-3c1.7-1.5,4.5-.7,6.5-.6l5.1.2,3.9,4.2v20.5c-.8,1.4-2.4,3.1-3.8,4.2ZM711.6,575.1v-17c0,0-1.8-1.9-1.8-1.9h-5.7c-.8,0-2.2,1.5-2.2,2.2v17.3c2,1.3,4.2,1,6.5.8s3.2.2,3.2-1.4Z"/><path d="M637.1,576.8c-1.1,1.6-2.7,3.4-4.3,4.4h-14.5s0-29,0-29h14.6c1.6,1.1,3.1,2.7,4.2,4.3v20.3ZM632.6,573.8v-8.6s-.2-6-.2-6c0-1.2-.5-2.9-2.2-2.9h-7.4c0,0,0,9.6,0,9.6v3.1c0,2.8-.4,5.1,0,7.9h7.1c1.5,0,2.6-1.4,2.6-3.1Z"/><path d="M508.1,581.2h-11.3s-3.6-3.7-3.6-3.7v-5c1.2-.7,3.5-.6,4.2,0s-.1,3.9,1.9,4.2,4.9.4,7.1-.3,1.7-4.8.8-6.6-6.4,0-10.6-1.4l-3.4-3.3c-.5-3-.7-5.7-.2-8.7.9-1.3,2.7-3.3,4-4.1,3-.9,6-.2,9-.2s2.5.5,3.7,1.6c2.1,2,3,4.1,1.6,7.2h-3.7c0-1.3,0-2.7-.6-3.5s-2-1.2-2.9-1.2l-4.1.3c-.6,0-1.8.3-2.1.8-1.4,2.5-.6,6.9,1.1,6.9l9.1.2,3.6,3.7v9.2s-3.8,3.8-3.8,3.8Z"/><path d="M589.7,552.4c1.6-.2,3-.2,4.6,0v24.6s-4,4.3-4,4.3h-11.1s-3.7-3.4-3.7-3.4v-25.6s4.5,0,4.5,0v23.1c0,1.1,2.4,1.6,3.3,1.5l4-.3c1.7-.1,2.4-.9,2.4-2.4v-21.8Z"/><path d="M673.8,581.1h-14.1c0,0,.2-4.4.2-4.4l4.6-.2v-20.1c0,0-4.7-.2-4.7-.2v-3.9s7.4-.2,7.4-.2c2.4,0,4.2-.4,6.6.2v3.9c.1,0-3.2,0-3.2,0-.5,0-1.4.6-1.8,1.1v19.3s5,.6,5,.6v4Z"/><path d="M852.1,581.1c-2.8,2-5.5,3.7-8.4,5.2l-2.8-3.3,4-2.1c2.6-1.4,4.7-2.8,7.2-5.1l-7.2-4.7,2.9-2.9,7.6,4.7,4.2-5.4c1.3.2,2.8.8,4,1.7l-4.6,6.1,6.8,5.8-2.1,2.2c-2.2,2.4-2.9-1.7-7.9-4.7l-3.6,2.6Z"/><path d="M545.4,556.3v24.7c-1.5.3-3.1.3-4.5.1v-24.7s-6.9-.1-6.9-.1v-4.3c3.7.8,7,0,10.5,0l7.6.3v4c0,0-6.7,0-6.7,0Z"/><path d="M872.9,560.7h-24.1s-.1-3.8-.1-3.8h24.3c.6,1,.5,2.4,0,3.8Z"/><path d="M749.3,566c0-.9,1.2-2.7,2-3.3,2.3-1.5,5.4-.6,6.4,1.8s-.3,5.3-3,5.9-5.3-1-5.4-4.5Z"/></g></svg>
       </div>
-      <div class="tv-wrap" id="tvWrap" hidden>
-        <span class="tv-halo" aria-hidden="true"></span>
-        <button class="tv" id="tv" type="button" data-cursor="Zapper" aria-label="Passer au film suivant">
-                    <video id="tvVid" src="assets/intro.mp4" poster="assets/intro.jpg" autoplay muted loop playsinline preload="metadata" crossorigin="anonymous"></video>
-        </button>
-        <span class="tv-cta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><b>Zapper</b></span>
+      <div class="fin-l">
+        <p class="mono kicker">Une histoire en tête ?</p>
+        <p class="visit">85 % des publicités digitales retiennent l’attention moins de 2,5 secondes (<a href="https://www.amplified.co/insight/why-does-the-attention-memory-threshold-matter" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Amplified</a>). Vous êtes sur ce site depuis <b id="visit">00:00</b>. Imaginez vos clients devant votre film avec le même intérêt.</p>
+        <p class="lead">Trente minutes pour parler de votre histoire. Café offert si vous passez au studio.</p>
+        <a class="btn mag cta-book" href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Réserver mes 30 minutes →</a>
+        <div class="fin-big"><a class="display" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a><a class="display" href="tel:+32475226124">+32 475 22 61 24</a></div>
       </div>
-      <div class="cta-foot">
-        <div>
-          <p class="visit">85 % des publicités digitales retiennent l’attention moins de 2,5 secondes (<a href="https://www.amplified.co/insight/why-does-the-attention-memory-threshold-matter" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Amplified</a>). Vous êtes sur ce site depuis <b id="visit">00:00</b>. Imaginez vos clients devant votre film avec le même intérêt.</p>
-          <p class="lead">Trente minutes pour parler de votre histoire. Café offert si vous passez au studio.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn mag cta-book" href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Réserver mes 30 minutes →</a>
-          <div class="cta-big"><a class="display" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a><a class="display" href="tel:+32475226124">+32 475 22 61 24</a></div>
-          <div class="cta-m"><a class="btn" href="mailto:ludovic@sayki.studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 5.5 12 12l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Contacter</span></a><a class="btn cta-m-tel" href="tel:+32475226124"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Appeler</span></a></div>
-          <div class="contact mono"><span>ludovic@sayki.studio</span><span>+32 475 22 61 24</span></div>
-        </div>
+      <div class="fin-r">
+        <p class="mono fin-k">Ailleurs</p>
+        <a href="https://www.linkedin.com/in/ludovic-pahaut-9755912b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://shaike.ai/shaiker/ludovic-pahaut/" target="_blank" rel="noopener">SHAIKE</a>
+        <a href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Calendly</a>
       </div>
-      <p class="zap-msg" id="zapMsg" aria-live="polite" hidden>Cliquez sur la télé pour zapper.</p>
+      <a class="fin-mail mono" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
+      <p class="fin-crumb mono"><b>Sayki</b> / Contact</p>
+      <div hidden>
+        <h2 data-glow><em class="zap" id="zap" data-text="zappé.">zappé.</em></h2>
+        <div class="tv-wrap" id="tvWrap"><button class="tv" id="tv" type="button"><video id="tvVid" muted loop playsinline preload="none"></video></button></div>
+        <p class="zap-msg" id="zapMsg"></p>
+      </div>
     </div>
   </section>
 
@@ -1800,7 +1835,7 @@ void main(){
   float fa=clamp(uFocusAmt,0.0,1.0);
   vec2 cf=vec2(uFocus.x*asp,uFocus.y); vec2 dd=p-cf;
   float glow=exp(-dot(dd,dd)/(0.42*0.42));
-  gl_FragColor=vec4(NLIGHT,clamp(glow*fa*0.09*uAlpha,0.0,1.0));
+  gl_FragColor=vec4(NLIGHT,0.0);
 }`;
 const FS_ZAP=COMMON+`
 uniform sampler2D uA; uniform sampler2D uB; uniform vec2 uResA; uniform vec2 uResB;
@@ -2447,7 +2482,7 @@ function layerUpdate(){
   const r=light.getBoundingClientRect();
   let hl=r.top<=56&&r.bottom>56;
   if(hl&&!H_ON&&innerWidth<900){const m=meth.getBoundingClientRect(); if(m.top<=56&&m.bottom>56) hl=false;}
-  root.classList.toggle('hd-light',hl);
+  root.classList.toggle('hd-light',hl||!!window.__finLight);
   const s=studioSec.getBoundingClientRect();
   if(!GL) studioMedia.style.opacity=clamp(Math.min((innerHeight-s.top)/(innerHeight*0.55),s.bottom/(innerHeight*0.55)),0,1).toFixed(3);
   if(!RM){layerClip(light,r);
@@ -2671,7 +2706,7 @@ requestAnimationFrame(frame);
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches||innerWidth<640||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root=document.documentElement; root.classList.add('lens');
-  var els=[].slice.call(document.querySelectorAll('.h1,.display,.mani,.mv-under p')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit')&&!e.hidden;});
+  var els=[].slice.call(document.querySelectorAll('.h1,.display,.mani,.mv-under p')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin')&&!e.hidden;});
   els=els.filter(function(e){return !els.some(function(o){return o!==e&&o.contains(e);});});
   els.forEach(function(e){e.classList.add('lt'); if(e.closest('.hero')) e.style.setProperty('--lo','.5');});
   var tx=innerWidth*.5,ty=innerHeight*.45,x=tx,y=ty;
@@ -2680,6 +2715,27 @@ requestAnimationFrame(frame);
     root.style.setProperty('--lr',(0.46*innerHeight).toFixed(1)+'px');
     for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect(); if(r.bottom<-80||r.top>innerHeight+80) continue;
       els[i].style.setProperty('--lx',(x-r.left).toFixed(1)+'px'); els[i].style.setProperty('--ly',(y-r.top).toFixed(1)+'px');}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+})();
+/* la fin : épinglée, du noir au papier ; reflet irisé du logo sous le curseur */
+(function(){ var sec=document.querySelector('#contact.fin'); if(!sec) return;
+  var inn=sec.querySelector('.fin-in'), emb=sec.querySelector('.fin-emb'), gr=document.getElementById('finIr'), root=document.documentElement;
+  var tx=-999,ty=-999,x=-999,y=-999;
+  addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY; if(x<-900){x=tx;y=ty;}},{passive:true});
+  function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
+  function f(t){
+    var r=sec.getBoundingClientRect(), H=innerHeight, run=Math.max(1,r.height-H), off=Math.min(Math.max(-r.top,0),run), p=off/run;
+    inn.style.transform=root.classList.contains('is-smooth')?'translate3d(0,'+off.toFixed(1)+'px,0)':'';
+    var q=ss(0.3,0.72,p), o=ss(0.12,0.4,p), m=ss(0.66,0.88,p);
+    sec.style.setProperty('--q',q.toFixed(3)); sec.style.setProperty('--ir',(q*Math.hypot(innerWidth,H)*0.52).toFixed(1)+'px'); sec.style.setProperty('--ia',(((t||0)/40)%360).toFixed(1)+'deg'); sec.style.setProperty('--o',o.toFixed(3)); sec.style.setProperty('--m',m.toFixed(3));
+    sec.classList.toggle('is-gone',o>0.5); sec.classList.toggle('is-end',m>0.5);
+    window.__finLight=(r.top<H*0.08)&&q>0.92;
+    x+=(tx-x)*0.12; y+=(ty-y)*0.12;
+    if(r.top<H&&r.bottom>0){ var e=emb.getBoundingClientRect();
+      emb.style.setProperty('--fx',(x-e.left).toFixed(1)+'px'); emb.style.setProperty('--fy',(y-e.top).toFixed(1)+'px');
+      emb.style.setProperty('--fr',Math.round(Math.min(e.width*0.3,280))+'px');
+      if(gr) gr.setAttribute('gradientTransform','rotate('+(((t||0)/80)%360).toFixed(1)+' .5 .5)'); }
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();

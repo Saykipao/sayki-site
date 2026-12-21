@@ -145,8 +145,8 @@ sub('uTint:{value:0},uFade:{value:0.2},uEdge:{value:0.3},uDim:{value:0.66},uClip
 sub('u.uRes.value.set(hr.width,hr.height);', 'u.uRes.value.set(hr.width,hr.height); u.uVH.value=H;')
 sub('u.uRes.value.set(sr2.width,sr2.height);', 'u.uRes.value.set(sr2.width,sr2.height); u.uVH.value=H;')
 
-# fond : un noir net. Plus de nappes, de trame ni de grain ; seulement une lumière douce et lisse
-# derrière le texte des manifestes (avec un tramage invisible pour éviter les paliers dans le dégradé)
+# fond : un noir net, sans aucun effet (plus de lumière derrière les manifestes non plus)
+# (le shader ne dessine plus rien : le fond reste un noir net)
 i, j = between('const FS_BG=COMMON+`', '`;\nconst FS_ZAP')
 s = s[:i] + '''const FS_BG=COMMON+`
 uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform vec2 uFocus; uniform float uFocusAmt; uniform float uScroll; uniform float uAlpha;
@@ -155,7 +155,7 @@ void main(){
   float fa=clamp(uFocusAmt,0.0,1.0);
   vec2 cf=vec2(uFocus.x*asp,uFocus.y); vec2 dd=p-cf;
   float glow=exp(-dot(dd,dd)/(0.42*0.42));
-  gl_FragColor=vec4(NLIGHT,clamp(glow*fa*0.09*uAlpha,0.0,1.0));
+  gl_FragColor=vec4(NLIGHT,0.0);
 }''' + s[j:]
 sub('''      void main(){vec4 c=texture2D(uTex,vUv); c.a=clamp(c.a+(hash(gl_FragCoord.xy)-0.5)*0.012,0.0,1.0); gl_FragColor=c;}`}));''',
     '''      void main(){vec4 c=texture2D(uTex,vUv); c.a=max(c.a+(hash(gl_FragCoord.xy)-0.5)*0.006,0.0); gl_FragColor=c;}`}));''')
@@ -163,11 +163,59 @@ sub('''      void main(){vec4 c=texture2D(uTex,vUv); c.a=clamp(c.a+(hash(gl_Frag
 # volet de transition (#wipe) : bord irisé gardé, voile noir
 sub('col+=vec3(0.294,0.118,0.58)*haze;', f'col+={GL["bg"]}*haze;')
 
-# ---------- 3. Contact : la télé à zapper disparaît, un bloc sobre reste ----------
-sub('<h2 class="display t-hero split" data-glow>Vous n’avez pas <em class="zap" id="zap" data-text="zappé.">zappé.</em></h2>',
-    '<!-- emplacement du titre : à écrire par Ludovic -->\n        <h2 class="display t-hero split" data-glow hidden>Vous n’avez pas <em class="zap" id="zap" data-text="zappé.">zappé.</em></h2>')
-sub('<div class="tv-wrap" id="tvWrap">', '<div class="tv-wrap" id="tvWrap" hidden>')
-sub('<p class="zap-msg" id="zapMsg" aria-live="polite">', '<p class="zap-msg" id="zapMsg" aria-live="polite" hidden>')
+# ---------- 3. Contact : une fin en deux temps, du noir au papier ----------
+# Le logo Sayki, en grain, reste au centre pendant que la page passe du noir au blanc ;
+# à gauche le contact, à droite les liens ; au bout, il ne reste que le logo et l'adresse e-mail.
+# Sous le curseur, le logo prend le reflet irisé du hero.
+i, j = between('<section class="cta wrap" id="contact">', '\n  </section>\n\n  <footer class="ft wrap">')
+old_contact = s[i:j]
+m = re.search(r'<p class="visit">.*?</p>', old_contact, flags=re.S)
+visit_html = m.group(0) if m else ''
+m = re.search(r'<a class="hd-logo"[^>]*><svg viewBox="368 170 632 420"[^>]*>(.*?)</svg>', s, flags=re.S)
+if not m or not visit_html:
+    sys.exit('ÉCHEC : logo ou phrase des 85 % introuvable')
+logo_paths = m.group(1)
+GRAIN_F = ('<filter id="finGrain" x="-4%" y="-6%" width="108%" height="112%">'
+           '<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="7" result="w"/>'
+           '<feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>'
+           '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="g"/>'
+           '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.62" result="ga"/>'
+           '<feComposite in="d" in2="ga" operator="in"/></filter>')
+IRID = ('<linearGradient id="finIr" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">'
+        '<stop offset="0" stop-color="#ff5fd2"/><stop offset=".18" stop-color="#ffb35c"/><stop offset=".34" stop-color="#f4ff7a"/>'
+        '<stop offset=".5" stop-color="#5cffc0"/><stop offset=".66" stop-color="#5cd8ff"/><stop offset=".82" stop-color="#9d7bff"/>'
+        '<stop offset="1" stop-color="#ff5fd2"/></linearGradient>')
+new_contact = f'''<section class="cta fin" id="contact" aria-label="Contact">
+    <div class="fin-in">
+      <div class="fin-ring" aria-hidden="true"></div><div class="fin-paper" aria-hidden="true"></div>
+      <div class="fin-emb" aria-hidden="true">
+        <svg class="fin-logo" viewBox="368 170 632 420" xmlns="http://www.w3.org/2000/svg"><defs>{GRAIN_F}</defs><g filter="url(#finGrain)" fill="currentColor">{logo_paths}</g></svg>
+        <svg class="fin-logo fin-irid" viewBox="368 170 632 420" xmlns="http://www.w3.org/2000/svg"><defs>{IRID}</defs><g filter="url(#finGrain)" fill="url(#finIr)">{logo_paths}</g></svg>
+      </div>
+      <div class="fin-l">
+        <p class="mono kicker">Une histoire en tête ?</p>
+        {visit_html}
+        <p class="lead">Trente minutes pour parler de votre histoire. Café offert si vous passez au studio.</p>
+        <a class="btn mag cta-book" href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Réserver mes 30 minutes →</a>
+        <div class="fin-big"><a class="display" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a><a class="display" href="tel:+32475226124">+32 475 22 61 24</a></div>
+      </div>
+      <div class="fin-r">
+        <p class="mono fin-k">Ailleurs</p>
+        <a href="https://www.linkedin.com/in/ludovic-pahaut-9755912b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://shaike.ai/shaiker/ludovic-pahaut/" target="_blank" rel="noopener">SHAIKE</a>
+        <a href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Calendly</a>
+      </div>
+      <a class="fin-mail mono" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
+      <p class="fin-crumb mono"><b>Sayki</b> / Contact</p>
+      <div hidden>
+        <h2 data-glow><em class="zap" id="zap" data-text="zappé.">zappé.</em></h2>
+        <div class="tv-wrap" id="tvWrap"><button class="tv" id="tv" type="button"><video id="tvVid" muted loop playsinline preload="none"></video></button></div>
+        <p class="zap-msg" id="zapMsg"></p>
+      </div>
+    </div>'''
+s = s[:i] + new_contact + s[j:]
+# le header passe en clair au-dessus du papier de la fin
+sub("root.classList.toggle('hd-light',hl);", "root.classList.toggle('hd-light',hl||!!window.__finLight);")
 
 # ---------- 4. Mobile : images des cartes en couleur, mises en noir et blanc par CSS ----------
 n_duo = len(re.findall(r'<img class="m-duo" src="assets/[a-z0-9-]+-duo\.jpg"', s))
@@ -218,15 +266,50 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 .cta-m .btn:first-child:hover{background:var(--violet);border-color:var(--violet);color:#fff}
 .ck-yes{background:var(--lum);color:var(--nuit);border-color:var(--lum)}
 .more button::before{background:var(--violet)}
-/* contact : bloc sobre (réservation, e-mail, téléphone) */
-.cta{min-height:auto;padding-top:clamp(120px,12vw,220px);padding-bottom:clamp(80px,8vw,140px)}
-.cta-stage{grid-template-columns:minmax(0,1fr)}
-.cta-head{align-self:start}
-.cta-foot{grid-column:1;max-width:none;margin-top:0}
-.cta-foot .visit,.cta .lead{max-width:46ch}
-.cta-foot .cta-row{align-items:flex-end;gap:28px clamp(40px,6vw,120px)}
-@media (min-width:900px){.cta-row .cta-book{display:inline-flex}}
-@media (max-width:899px){.cta-row .cta-book{display:inline-flex;width:100%;justify-content:center}}
+/* la fin : du noir au papier, le logo en grain reste au centre */
+#contact.fin{display:block;align-content:normal;position:relative;z-index:3;height:260vh;min-height:0;padding:0;margin:0;max-width:none;--q:0;--o:0;--m:0;--ir:0px;background:var(--nuit)}
+.fin-paper,.fin-ring{position:absolute;inset:0;pointer-events:none}
+.fin-ring{background:conic-gradient(from var(--ia,0deg) at 50% 50%,#ff5fd2,#ffb35c,#f4ff7a,#5cffc0,#5cd8ff,#9d7bff,#ff5fd2);clip-path:circle(calc(var(--ir) + 2.5px) at 50% 50%);opacity:calc(var(--q) * (1 - var(--q)) * 4.5)}
+.fin-paper{background:var(--papier);clip-path:circle(var(--ir) at 50% 50%)}
+.fin-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-smooth .fin-in{position:relative;will-change:transform}
+.fin-emb{position:absolute;left:50%;top:50%;width:min(62vw,860px);translate:-50% -48%;scale:calc(1 - var(--q)*.06);color:color-mix(in srgb,#E6E5E1 calc(var(--q)*100%),#1D1D1C);pointer-events:none}
+.fin-logo{display:block;width:100%;height:auto;overflow:visible}
+.fin-irid{position:absolute;inset:0;opacity:calc(.9 - var(--q)*.3);-webkit-mask-image:radial-gradient(circle var(--fr,230px) at var(--fx,-999px) var(--fy,-999px),#000 0,#000 30%,transparent 100%);mask-image:radial-gradient(circle var(--fr,230px) at var(--fx,-999px) var(--fy,-999px),#000 0,#000 30%,transparent 100%)}
+.fin-l{position:absolute;left:clamp(24px,9vw,190px);top:50%;translate:0 calc(-50% - var(--o)*40px);width:min(30rem,calc(100vw - 48px));opacity:calc(1 - var(--o));color:var(--lum)}
+.fin-l .kicker{margin:0 0 22px}
+.fin-l .visit{margin:0 0 14px;font-size:clamp(15px,1.15vw,18px);line-height:1.55}
+.fin-l .lead{margin:0 0 30px;color:var(--cendre);font-size:clamp(14px,1vw,16px)}
+.fin-l .cta-book{display:inline-flex}
+.fin-big{display:grid;gap:2px;margin-top:clamp(28px,4vh,48px)}
+.fin-big a{white-space:nowrap;font-size:clamp(28px,2.6vw,44px);line-height:1.12;color:var(--lum);text-decoration:none;transition:color .3s;width:max-content}
+.fin-big a:hover{color:var(--violet)}
+.fin-r{position:absolute;right:clamp(24px,9vw,190px);top:58%;display:grid;gap:6px;opacity:calc(1 - var(--o));font-size:14px}
+.fin-r .fin-k{margin:0 0 12px;color:var(--lum);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.fin-r a{color:var(--cendre);text-decoration:none;transition:color .3s}
+.fin-r a:hover{color:var(--violet)}
+.fin.is-gone .fin-l,.fin.is-gone .fin-r{pointer-events:none}
+.fin-mail{position:absolute;left:50%;top:50%;translate:-50% -50%;opacity:var(--m);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nuit);text-decoration:none;white-space:nowrap;transition:color .3s;pointer-events:none}
+.fin.is-end .fin-mail{pointer-events:auto}
+.fin-mail:hover{color:var(--violet)}
+.fin-crumb{position:absolute;left:clamp(14px,1.6vw,28px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--nuit) calc(var(--q)*100%),var(--cendre))}
+.fin-crumb b{font-weight:400;color:color-mix(in srgb,var(--nuit) calc(var(--q)*100%),var(--lum))}
+@media (max-width:899px){
+  #contact.fin{height:220vh}
+  .fin-emb{width:92vw;translate:-50% -30%}
+  .fin-l{top:16%;translate:0 calc(var(--o)*-40px)}
+  .fin-r{top:auto;bottom:12%;left:clamp(24px,9vw,190px);right:auto}
+  .fin-l .cta-book{width:100%;justify-content:center}
+}
+/* pied de page sur le papier, dans la continuité de la fin */
+.ft{position:relative;z-index:3;background:var(--papier);color:var(--nuit);--ecran:var(--nuit);--cendre:var(--encre-2);--trait:color-mix(in srgb,var(--nuit) 12%,transparent);margin-top:0}
+.ft address,.ft-brand p{color:var(--encre-2)}
+.ft-ct a,.ft-bot a,.ft-bot button{color:var(--nuit)}
+.ft-ct a:hover,.ft-bot a:hover,.ft-bot button:hover{color:var(--violet)}
+.ft .ft-k{color:var(--encre-2)}
+/* curseur « Voir le film » : blanc */
+#cursor.big .c{background:var(--lum);border-color:var(--lum)}
+#cursor.big .l{color:var(--nuit)}
 /* sans WebGL (mobile) : vidéos et images en noir et blanc, couleur au toucher ou quand le film joue */
 .hero-media video,.sv,.media .m-bw{filter:grayscale(1) contrast(1.15) brightness(.92);transition:filter .9s var(--ease-out)}
 .hero.is-touch .hero-media video,.studio-sec.is-touch .sv{filter:saturate(1.3) contrast(1.08)}
@@ -247,7 +330,7 @@ JS = '''
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches||innerWidth<640||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root=document.documentElement; root.classList.add('lens');
-  var els=[].slice.call(document.querySelectorAll('.h1,.display,.mani,.mv-under p')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit')&&!e.hidden;});
+  var els=[].slice.call(document.querySelectorAll('.h1,.display,.mani,.mv-under p')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin')&&!e.hidden;});
   els=els.filter(function(e){return !els.some(function(o){return o!==e&&o.contains(e);});});
   els.forEach(function(e){e.classList.add('lt'); if(e.closest('.hero')) e.style.setProperty('--lo','.5');});
   var tx=innerWidth*.5,ty=innerHeight*.45,x=tx,y=ty;
@@ -256,6 +339,27 @@ JS = '''
     root.style.setProperty('--lr',(''' + LOUPE + '''*innerHeight).toFixed(1)+'px');
     for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect(); if(r.bottom<-80||r.top>innerHeight+80) continue;
       els[i].style.setProperty('--lx',(x-r.left).toFixed(1)+'px'); els[i].style.setProperty('--ly',(y-r.top).toFixed(1)+'px');}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+})();
+/* la fin : épinglée, du noir au papier ; reflet irisé du logo sous le curseur */
+(function(){ var sec=document.querySelector('#contact.fin'); if(!sec) return;
+  var inn=sec.querySelector('.fin-in'), emb=sec.querySelector('.fin-emb'), gr=document.getElementById('finIr'), root=document.documentElement;
+  var tx=-999,ty=-999,x=-999,y=-999;
+  addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY; if(x<-900){x=tx;y=ty;}},{passive:true});
+  function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
+  function f(t){
+    var r=sec.getBoundingClientRect(), H=innerHeight, run=Math.max(1,r.height-H), off=Math.min(Math.max(-r.top,0),run), p=off/run;
+    inn.style.transform=root.classList.contains('is-smooth')?'translate3d(0,'+off.toFixed(1)+'px,0)':'';
+    var q=ss(0.3,0.72,p), o=ss(0.12,0.4,p), m=ss(0.66,0.88,p);
+    sec.style.setProperty('--q',q.toFixed(3)); sec.style.setProperty('--ir',(q*Math.hypot(innerWidth,H)*0.52).toFixed(1)+'px'); sec.style.setProperty('--ia',(((t||0)/40)%360).toFixed(1)+'deg'); sec.style.setProperty('--o',o.toFixed(3)); sec.style.setProperty('--m',m.toFixed(3));
+    sec.classList.toggle('is-gone',o>0.5); sec.classList.toggle('is-end',m>0.5);
+    window.__finLight=(r.top<H*0.08)&&q>0.92;
+    x+=(tx-x)*0.12; y+=(ty-y)*0.12;
+    if(r.top<H&&r.bottom>0){ var e=emb.getBoundingClientRect();
+      emb.style.setProperty('--fx',(x-e.left).toFixed(1)+'px'); emb.style.setProperty('--fy',(y-e.top).toFixed(1)+'px');
+      emb.style.setProperty('--fr',Math.round(Math.min(e.width*0.3,280))+'px');
+      if(gr) gr.setAttribute('gradientTransform','rotate('+(((t||0)/80)%360).toFixed(1)+' .5 .5)'); }
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();
