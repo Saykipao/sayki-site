@@ -10,9 +10,11 @@ Direction artistique (après les retours de Ludovic) :
 - noir assumé (#0C0C0C), net, sans effet WebGL sur le fond ;
 - hero, studio et cartes : la révélation irisée de la v1 (loupe, décalage RGB, bord arc-en-ciel) ;
 - section Films sur le papier (peint dans le fond 3D, sous les vignettes ; en CSS sans WebGL) ;
-- grands titres : liseré spectral orienté par le curseur (effet 03 du laboratoire) ;
-- fin : le contact sur le noir, puis le papier monte par un masque horizontal avec une aurore
-  irisée sur sa lisière (effet 05 du laboratoire) ; au bout, seule l'adresse e-mail reste ;
+- très grands titres (100 px et plus) : liseré spectral orienté par le curseur (effet 03 du laboratoire) ;
+- vignettes Films en noir et blanc adouci (noirs relevés) ;
+- fin : la question « Une histoire en tête ? » sur le noir ; le volet noir se lève (masque horizontal)
+  et découvre le contact complet sur le papier ; la vague d'aurore (effet 05 du laboratoire) reste au bas
+  de l'écran, d'abord sur le noir, puis sur le papier ; la même vague au bas du manifeste ;
 - arrondis d'origine, bouton WhatsApp vert, violet réservé au survol.
 
 Usage : python3 outils/preview-noir.py   (depuis la racine du dépôt)
@@ -193,20 +195,27 @@ IRID = ('<linearGradient id="finIr" x1="0" y1="0" x2="1" y2="1" gradientUnits="o
 new_contact = f'''<section class="cta fin" id="contact" aria-label="Contact">
     <div class="fin-in">
       <canvas class="fin-gl" aria-hidden="true"></canvas>
-      <div class="fin-l">
-        <p class="mono kicker">Une histoire en tête ?</p>
-        {visit_html}
-        <p class="lead">Trente minutes pour parler de votre histoire. Café offert si vous passez au studio.</p>
-        <a class="btn mag cta-book" href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Réserver mes 30 minutes →</a>
-        <div class="fin-big"><a class="display" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a><a class="display" href="tel:+32475226124">+32 475 22 61 24</a></div>
+      <div class="fin-q">
+        <p class="mono kicker">Contact</p>
+        <h2 class="display fin-h">Une histoire<br>en <em>tête&nbsp;?</em></h2>
       </div>
-      <div class="fin-r">
-        <p class="mono fin-k">Ailleurs</p>
-        <a href="https://www.linkedin.com/in/ludovic-pahaut-9755912b/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://shaike.ai/shaiker/ludovic-pahaut/" target="_blank" rel="noopener">SHAIKE</a>
-        <a href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Calendly</a>
+      <div class="fin-w">
+        <div class="fin-w-l">
+          <p class="mono kicker">Une histoire en tête ?</p>
+          <p class="lead">Trente minutes pour parler de votre histoire. Café offert si vous passez au studio.</p>
+          <a class="btn mag cta-book" href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Réserver mes 30 minutes →</a>
+          <div class="fin-big"><a class="display" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a><a class="display" href="tel:+32475226124">+32 475 22 61 24</a></div>
+          {visit_html}
+        </div>
+        <div class="fin-w-r">
+          <p class="mono fin-k">Studio</p>
+          <address>Business Center Actibel<br>Route de Louvain-la-Neuve 4, bte 19<br>5001 Belgrade (Namur)</address>
+          <p class="mono fin-k">Ailleurs</p>
+          <a href="https://www.linkedin.com/in/ludovic-pahaut-9755912b/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://shaike.ai/shaiker/ludovic-pahaut/" target="_blank" rel="noopener">SHAIKE</a>
+          <a href="https://calendly.com/ludovic-sayki/30min" target="_blank" rel="noopener">Calendly</a>
+        </div>
       </div>
-      <a class="fin-mail mono" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
       <p class="fin-crumb mono"><b>Sayki</b> / Contact</p>
       <div hidden>
         <h2 data-glow><em class="zap" id="zap" data-text="zappé.">zappé.</em></h2>
@@ -267,34 +276,44 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 .cta-m .btn:first-child:hover{background:var(--violet);border-color:var(--violet);color:#fff}
 .ck-yes{background:var(--lum);color:var(--nuit);border-color:var(--lum)}
 .more button::before{background:var(--violet)}
-/* la fin : du noir au papier, le logo en grain reste au centre */
-#contact.fin{display:block;align-content:normal;position:relative;z-index:3;height:260vh;min-height:0;padding:0;margin:0;max-width:none;--q:0;--o:0;--m:0;background:var(--nuit)}
+/* la fin : une question sur le noir ; le volet noir se lève et découvre le contact complet sur le papier ;
+   la vague d'aurore reste au bas de l'écran, d'abord sur le noir, puis sur le papier */
+#contact.fin{display:block;align-content:normal;position:relative;z-index:3;height:260vh;min-height:0;padding:0;margin:0;max-width:none;--e:0;background:var(--nuit)}
 .fin-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .is-smooth .fin-in{position:relative;will-change:transform}
 .fin-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fin-l{z-index:1;position:absolute;left:clamp(24px,9vw,190px);top:50%;translate:0 calc(-50% - var(--o)*40px);width:min(30rem,calc(100vw - 48px));opacity:calc(1 - var(--o));color:var(--lum)}
-.fin-l .kicker{margin:0 0 22px}
-.fin-l .visit{margin:0 0 14px;font-size:clamp(15px,1.15vw,18px);line-height:1.55}
-.fin-l .lead{margin:0 0 30px;color:var(--cendre);font-size:clamp(14px,1vw,16px)}
-.fin-l .cta-book{display:inline-flex}
-.fin-big{display:grid;gap:2px;margin-top:clamp(28px,4vh,48px)}
-.fin-big a{white-space:nowrap;font-size:clamp(28px,2.6vw,44px);line-height:1.12;color:var(--lum);text-decoration:none;transition:color .3s;width:max-content}
+.fin-q{position:absolute;left:0;right:0;top:50%;z-index:1;text-align:center;translate:0 calc(-50% - var(--e)*100svh);color:var(--lum);pointer-events:none}
+.fin-q .kicker{margin:0 0 26px;color:var(--cendre)}
+.fin-h{margin:0 auto;max-width:none;width:100%;text-align:center;font-size:clamp(56px,8.4vw,150px);line-height:.96;letter-spacing:-.02em;color:var(--lum)}
+.fin-h em{font-style:italic}
+.fin-w{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,18rem);column-gap:clamp(40px,8vw,160px);align-items:start;padding:clamp(120px,19vh,200px) clamp(24px,9vw,190px) 0;color:var(--nuit);clip-path:inset(calc((1 - var(--e))*100%) 0 0 0);--ecran:var(--nuit);--cendre:var(--encre-2)}
+.fin.is-end .fin-w{pointer-events:auto}
+.fin-w{pointer-events:none}
+.fin-w .kicker{margin:0 0 20px;color:var(--encre-2)}
+.fin-w .lead{margin:0 0 28px;max-width:34ch;font-size:clamp(17px,1.3vw,21px);line-height:1.5;color:var(--nuit)}
+.fin-w .cta-book{display:inline-flex;background:var(--nuit);color:var(--lum)}
+.fin-w .cta-book:hover{background:var(--violet);color:#fff}
+.fin-big{display:grid;gap:2px;margin-top:clamp(30px,5vh,56px)}
+.fin-big a{white-space:nowrap;font-size:clamp(34px,3.6vw,60px);line-height:1.08;color:var(--nuit);text-decoration:none;transition:color .3s;width:max-content}
 .fin-big a:hover{color:var(--violet)}
-.fin-r{z-index:1;position:absolute;right:clamp(24px,9vw,190px);top:58%;display:grid;gap:6px;opacity:calc(1 - var(--o));font-size:14px}
-.fin-r .fin-k{margin:0 0 12px;color:var(--lum);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.fin-r a{color:var(--cendre);text-decoration:none;transition:color .3s}
-.fin-r a:hover{color:var(--violet)}
-.fin.is-gone .fin-l,.fin.is-gone .fin-r{pointer-events:none}
-.fin-mail{z-index:1;position:absolute;left:50%;top:50%;translate:-50% -50%;opacity:var(--m);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--nuit);text-decoration:none;white-space:nowrap;transition:color .3s;pointer-events:none}
-.fin.is-end .fin-mail{pointer-events:auto}
-.fin-mail:hover{color:var(--violet)}
-.fin-crumb{z-index:1;position:absolute;left:clamp(14px,1.6vw,28px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--nuit) calc(var(--q)*100%),var(--cendre))}
-.fin-crumb b{font-weight:400;color:color-mix(in srgb,var(--nuit) calc(var(--q)*100%),var(--lum))}
+.fin-w .visit{margin:clamp(24px,4vh,40px) 0 0;max-width:46ch;font-size:13px;line-height:1.6;color:var(--encre-2)}
+.fin-w-r{padding-top:6px;display:grid;gap:6px;align-content:start;font-size:14px}
+.fin-w-r .fin-k{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nuit)}
+.fin-w-r .fin-k:not(:first-child){margin-top:28px}
+.fin-w-r address{font-style:normal;line-height:1.6;color:var(--encre-2)}
+.fin-w-r a{color:var(--encre-2);text-decoration:none;transition:color .3s;width:max-content}
+.fin-w-r a:hover{color:var(--violet)}
+.fin-crumb{position:absolute;z-index:2;left:clamp(14px,1.6vw,28px);bottom:clamp(28px,5vh,48px);margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--nuit) calc(var(--e)*100%),var(--cendre))}
+.fin-crumb b{font-weight:400;color:color-mix(in srgb,var(--nuit) calc(var(--e)*100%),var(--lum))}
+/* la vague d'aurore aussi au bas du manifeste */
+.lede-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+#lede .pin-in>*:not(.lede-gl){position:relative;z-index:1}
 @media (max-width:899px){
-  #contact.fin{height:220vh}
-  .fin-l{top:16%;translate:0 calc(var(--o)*-40px)}
-  .fin-r{top:auto;bottom:12%;left:clamp(24px,9vw,190px);right:auto}
-  .fin-l .cta-book{width:100%;justify-content:center}
+  #contact.fin{height:230vh}
+  .fin-w{grid-template-columns:minmax(0,1fr);row-gap:36px;padding:110px 24px 0}
+  .fin-big a{font-size:clamp(28px,8vw,40px)}
+  .fin-w .cta-book{width:100%;justify-content:center}
+  .fin-crumb{display:none}
 }
 /* pied de page sur le papier, dans la continuité de la fin */
 .ft{position:relative;z-index:3;background:var(--papier);color:var(--nuit);--ecran:var(--nuit);--cendre:var(--encre-2);--trait:color-mix(in srgb,var(--nuit) 12%,transparent);margin-top:0}
@@ -338,7 +357,7 @@ JS = '''
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=640&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=[];
   if(fine){ root.classList.add('lens');
-    els=[].slice.call(document.querySelectorAll('.h1,.display,.mani')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin')&&!e.hidden;});
+    els=[].slice.call(document.querySelectorAll('.h1,.display,.mani')).filter(function(e){return !e.closest('.hd,.menu,#menu,#fp,.ld,.ft,.cta-big,.cta-row,.visit,.fin-w')&&!e.hidden;});
     els=els.filter(function(e){return !els.some(function(o){return o!==e&&o.contains(e);});});
     els.forEach(function(e){e._fs=parseFloat(getComputedStyle(e).fontSize)||40;});
     els=els.filter(function(e){return e._fs>=100;});  /* seulement les très grands titres */
@@ -357,53 +376,62 @@ JS = '''
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();
-/* la fin : épinglée ; le papier monte par un masque horizontal, une aurore irisée court sur la lisière */
+/* la vague d'aurore (effet 05 du laboratoire) : au bas du manifeste, et au bas de la fin où elle reste en place quand le volet se lève */
+function sayAurora(cv,paper){
+  var gl=cv&&cv.getContext('webgl',{antialias:false,alpha:false}); if(!gl) return null;
+  var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  var FS='precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uT;uniform float uE;'+
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
+    'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
+    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
+    'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
+    'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);'+
+    'vec3 N=vec3(.047),P=vec3(.957,.953,.941);'+
+    'float paper=smoothstep(uE+.0012,uE-.0012,uv.y);'+
+    'float d=uv.y+.06;'+
+    'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
+    'float band=exp(-d*2.7)*(.8+.2*sin(uT*.35));'+
+    'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);'+
+    'vec3 a=irid(f*1.3+uv.x*.4+uT*.04);float k=band*curt*(.35+.6*f);'+
+    'vec3 dk=N+a*k*.95;'+
+    'vec3 lt=P*(1.-(1.-a)*k*.42);'+
+    'vec3 col=mix(dk,lt,paper);'+
+    'col+=(hash(gl_FragCoord.xy+fract(uT))-.5)*.008;'+
+    'gl_FragColor=vec4(col,1.);}';
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+  var v=sh(gl.VERTEX_SHADER,VS), fr=sh(gl.FRAGMENT_SHADER,FS); if(!v||!fr) return null;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,fr);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return null;
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.useProgram(pr);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  var U={r:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT'),e:gl.getUniformLocation(pr,'uE')};
+  return function(t,e){var dpr=Math.min(devicePixelRatio||1,1.5), w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr); if(!w||!h) return;
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+    gl.viewport(0,0,w,h); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+}
+/* la fin : épinglée ; une question sur le noir, puis le volet se lève et découvre le contact sur le papier */
 (function(){ var sec=document.querySelector('#contact.fin'); if(!sec) return;
   var inn=sec.querySelector('.fin-in'), cv=sec.querySelector('.fin-gl'), root=document.documentElement;
   function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
-  var gl=cv&&cv.getContext('webgl',{antialias:false,alpha:false}), pr=null, U={};
-  if(gl){
-    var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-    var FS='precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uT;uniform float uQ;'+
-      'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
-      'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
-      'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
-      'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
-      'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);'+
-      'float e=uQ*1.3-.08;float d=uv.y-e;'+
-      'float paper=smoothstep(.0012,-.0012,d);'+
-      'vec3 N=vec3(.047),P=vec3(.957,.953,.941);vec3 col=mix(N,P,paper);'+
-      'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
-      'float act=smoothstep(1.,.9,uQ)*(.8+.2*sin(uT*.35));'+
-      'float band=exp(-max(d,0.)*2.6)*step(0.,d);'+
-      'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);'+
-      'vec3 a=irid(f*1.3+uv.x*.4+uT*.04);'+
-      'col+=a*band*curt*(.35+.6*f)*.95*act;'+
-      'float under=exp(min(d,0.)*26.)*paper;'+
-      'col=mix(col,col*(.86+.14*a),under*act*.7);'+
-      'col+=(hash(gl_FragCoord.xy+fract(uT))-.5)*.008;'+
-      'gl_FragColor=vec4(col,1.);}';
-    function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
-    var v=sh(gl.VERTEX_SHADER,VS), fr=sh(gl.FRAGMENT_SHADER,FS);
-    if(v&&fr){pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,fr);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);
-      if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) pr=null;}
-    if(pr){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-      gl.useProgram(pr);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-      U={r:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT'),q:gl.getUniformLocation(pr,'uQ')};}
-  }
-  if(!pr&&cv) cv.style.display='none';
+  var draw=sayAurora(cv,true); if(!draw&&cv) cv.style.display='none';
   function f(t){
     var r=sec.getBoundingClientRect(), H=innerHeight, run=Math.max(1,r.height-H), off=Math.min(Math.max(-r.top,0),run), p=off/run;
     inn.style.transform=root.classList.contains('is-smooth')?'translate3d(0,'+off.toFixed(1)+'px,0)':'';
-    var q=ss(0.28,0.74,p), o=ss(0.12,0.4,p), m=ss(0.7,0.9,p);
-    sec.style.setProperty('--q',q.toFixed(3)); sec.style.setProperty('--o',o.toFixed(3)); sec.style.setProperty('--m',m.toFixed(3));
-    sec.classList.toggle('is-gone',o>0.5); sec.classList.toggle('is-end',m>0.5);
-    window.__finLight=(r.top<H*0.08)&&q>0.9;
-    if(pr){ if(r.top<H&&r.bottom>0){ var dpr=Math.min(devicePixelRatio||1,1.5), w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr);
-        if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
-        gl.viewport(0,0,w,h); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,(t||0)/1000); gl.uniform1f(U.q,q); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);} }
-    else { var e=(q*1.3-.08)*100; inn.style.background='linear-gradient(to top,var(--papier) '+e.toFixed(2)+'%,var(--nuit) '+e.toFixed(2)+'%)'; }
+    var e=ss(0.2,0.72,p)*1.04-0.02;
+    sec.style.setProperty('--e',Math.max(0,e).toFixed(4));
+    sec.classList.toggle('is-end',e>0.85);
+    window.__finLight=(r.top<H*0.08)&&e>0.93;
+    if(draw){ if(r.top<H&&r.bottom>0) draw(t||0,e); }
+    else { var ep=(Math.max(0,e)*100).toFixed(2); inn.style.background='linear-gradient(to top,var(--papier) '+ep+'%,var(--nuit) '+ep+'%)'; }
     requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+})();
+/* la même vague au bas du manifeste */
+(function(){ var pin=document.querySelector('#lede .pin-in'); if(!pin) return;
+  var cv=document.createElement('canvas'); cv.className='lede-gl'; cv.setAttribute('aria-hidden','true'); pin.insertBefore(cv,pin.firstChild);
+  var draw=sayAurora(cv,false); if(!draw){cv.remove(); return;}
+  var sec=document.getElementById('lede');
+  function f(t){var r=sec.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) draw(t||0,-1); requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();
 /* sans WebGL : toucher le hero ou la vidéo du studio révèle la couleur un instant */
