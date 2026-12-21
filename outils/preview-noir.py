@@ -54,6 +54,20 @@ LOUPE = '0.46'   # rayon du halo de révélation, en hauteur d'écran
 # ---------- 0. Page de preview ----------
 sub('<meta name="robots" content="noindex, nofollow">',
     '<meta name="robots" content="noindex, nofollow">\n<!-- PREVIEW « noir premium » v3 : générée par outils/preview-noir.py, ne pas copier sur main -->')
+# clients et partenaires : sur ordinateur aussi, le mur de noms (2 lignes, grand corps) à la place du bandeau
+sub("const ROWS=4, rows=[];", "const ROWS=innerWidth>=900?2:4, rows=[];")
+sub("function frame(){ raf=0; if(innerWidth>=900) return; const t=target();", "function frame(){ raf=0; const t=target();")
+sub("@media (max-width:899px) and (prefers-reduced-motion:reduce){.mwall-r span{animation:none;opacity:.8}}",
+"""@media (max-width:899px) and (prefers-reduced-motion:reduce){.mwall-r span{animation:none;opacity:.8}}
+@keyframes wallGlowD{0%,100%{opacity:.16}45%,55%{opacity:1}}
+@media (min-width:900px){
+  .refs .marquee{display:none}
+  .mwall{display:grid;gap:clamp(4px,.6vw,12px);overflow:hidden;padding:clamp(28px,3vw,56px) 0;border-block:1px solid var(--trait)}
+  .mwall-r{display:flex;gap:clamp(36px,3.4vw,64px);white-space:nowrap;width:max-content;will-change:transform;backface-visibility:hidden;contain:layout paint}
+  .mwall-r span{font-family:var(--f-display);font-size:clamp(64px,7.4vw,140px);line-height:1.02;letter-spacing:-.025em;color:var(--ecran);opacity:.18;animation:wallGlowD 9s ease-in-out infinite;will-change:opacity;animation-delay:calc(var(--k,0) * -0.41s)}
+  .mwall-r span:nth-child(even){font-style:italic}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){.mwall-r span{animation:none;opacity:.8}}""")
 for _n in ('Publicité narrative','Personnages et univers','Films de marque'):
     sub('<span class="roll-src" aria-hidden="true">'+_n+'</span>', '<span aria-hidden="true">'+_n+'</span>')
 sub("if(!routing&&location.pathname!=='/') history.pushState({},'','/');",
