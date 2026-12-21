@@ -195,9 +195,9 @@ IRID = ('<linearGradient id="finIr" x1="0" y1="0" x2="1" y2="1" gradientUnits="o
 new_contact = f'''<section class="cta fin" id="contact" aria-label="Contact">
     <div class="fin-in">
       <canvas class="fin-gl" aria-hidden="true"></canvas>
-      <div class="fin-q">
+      <div class="fin-qb"><div class="fin-q">
         <h2 class="display fin-h">Une histoire<br>en <em>tête&nbsp;?</em></h2>
-      </div>
+      </div></div>
       <div class="fin-w">
         <div class="fin-c">
           <a class="fin-m" href="mailto:ludovic@sayki.studio">ludovic@sayki.studio</a>
@@ -273,6 +273,7 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
 #contact.fin.is-white{background:var(--papier)}
 .is-smooth .fin-in{position:relative;will-change:transform}
 .fin-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fin-qb{display:contents}
 .fin-q{position:absolute;left:0;right:0;top:50%;top:50svh;z-index:1;text-align:center;translate:0 calc(-50% - var(--qy,0px));color:var(--lum);pointer-events:none}
 .fin-h{margin:0 auto;max-width:none;width:100%;text-align:center;font-size:clamp(56px,8.4vw,150px);line-height:.96;letter-spacing:-.02em;color:var(--lum)}
 .fin-h em{font-style:italic}
@@ -297,12 +298,16 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
   .fin-c{width:100%}
   .fin-crumb{display:none}
 }
-/* tactile : la fin n'est plus épinglée (la barre d'adresse d'iOS la faisait trembler) ; la question sur le noir,
-   puis le papier monte avec le défilement, la vague au bas de l'écran blanc */
+/* tactile : le volet sans aucun calcul de position — le défilement natif du téléphone le fait lui-même (rien ne peut trembler).
+   La question reste à l'écran sur le noir, puis le papier monte et la pousse vers le haut, comme sur ordinateur ;
+   la vague reste fixée au bas de l'écran pendant tout ce temps, sur le noir puis sur le papier. */
 #contact.fin.fin-flow{height:auto;background:var(--nuit)}
-.fin.fin-flow .fin-in{position:relative;top:auto;height:auto;overflow:hidden}
-.fin.fin-flow .fin-q{position:relative;top:auto;translate:none;min-height:100svh;display:grid;place-items:center;padding:0 24px}
-.fin.fin-flow .fin-w{position:relative;inset:auto;height:auto;min-height:100svh;clip-path:none;pointer-events:auto}
+.fin.fin-flow .fin-in{position:relative;top:auto;height:auto;overflow:visible}
+.fin.fin-flow .fin-gl{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:2;pointer-events:none}
+.fin.fin-flow .fin-qb{display:block;position:relative;height:135vh;height:135svh}
+.fin.fin-flow .fin-q{position:sticky;top:0;translate:none;height:100vh;height:100svh;display:grid;place-items:center;padding:0 24px;z-index:3}
+.fin.fin-flow .fin-w{position:relative;inset:auto;height:auto;min-height:100vh;min-height:100svh;clip-path:none;pointer-events:auto;background:var(--papier);z-index:auto}
+.fin.fin-flow .fin-c{position:relative;z-index:3}
 .fin.fin-flow .fin-crumb{display:none}
 /* pied de page sur le papier, dans la continuité de la fin */
 .ft{position:relative;z-index:3;background:var(--papier);color:var(--nuit);--ecran:var(--nuit);--cendre:var(--encre-2);--trait:color-mix(in srgb,var(--nuit) 12%,transparent);margin-top:0}
@@ -404,19 +409,46 @@ function sayAurora(cv,paper){
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
     gl.viewport(0,0,w,h); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
 }
+function sayAuroraOv(cv){
+  var gl=cv&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false}); if(!gl) return null;
+  var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  var FS='precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uT;uniform float uE;'+
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
+    'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
+    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
+    'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
+    'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);'+
+    'float paper=smoothstep(uE+.002,uE-.002,uv.y);float d=uv.y+.06;'+
+    'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
+    'float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);vec3 a=irid(f*1.3+uv.x*.4+uT*.04);'+
+    'float kd=clamp(exp(-d*2.7)*(.8+.2*sin(uT*.35))*curt*(.35+.6*f)*.95,0.,1.);'+
+    'vec3 ac=clamp(mix(vec3(dot(a,vec3(.333))),a,1.5),0.,1.);float kl=clamp(exp(-d*1.7)*curt*(.4+.75*f)*1.25,0.,.9);'+
+    'vec3 c=mix(a,ac*.93,paper);float al=mix(kd,kl,paper);gl_FragColor=vec4(c*al,al);}';
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+  var v=sh(gl.VERTEX_SHADER,VS), fr=sh(gl.FRAGMENT_SHADER,FS); if(!v||!fr) return null;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,fr);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return null;
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.useProgram(pr);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  var U={r:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT'),e:gl.getUniformLocation(pr,'uE')};
+  return function(t,e){var dpr=Math.min(devicePixelRatio||1,1.5), w=Math.round(cv.clientWidth*dpr*.7), h=Math.round(cv.clientHeight*dpr*.7); if(!w||!h) return;
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+    gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+}
 /* la fin : épinglée ; une question sur le noir, puis le volet se lève et découvre le contact sur le papier */
 (function(){ var sec=document.querySelector('#contact.fin'); if(!sec) return;
   var inn=sec.querySelector('.fin-in'), cv=sec.querySelector('.fin-gl'), root=document.documentElement;
   function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
   var eS=0;
-  var draw=sayAurora(cv,true); if(!draw&&cv) cv.style.display='none';
   if(!root.classList.contains('is-smooth')&&matchMedia('(hover:none),(max-width:899px)').matches){
-    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w'), q=sec.querySelector('.fin-q');
-    if(!draw){ inn.style.background='linear-gradient(to top,var(--papier) 50%,var(--nuit) 50%)'; }
-    (function g(t){ var r=sec.getBoundingClientRect(), H=innerHeight, w=fw.getBoundingClientRect();
-      if(draw&&r.top<H&&r.bottom>0) draw(t||0,w.height/(w.height+q.offsetHeight));
-      window.__finLight=w.top<40; requestAnimationFrame(g); })();
+    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');
+    var ov=sayAuroraOv(cv); if(!ov&&cv) cv.style.display='none';
+    (function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;
+      window.__finLight=w.top<40;
+      if(ov){ var c=cv.getBoundingClientRect(); if(c.bottom>0&&c.top<H&&w.bottom>0) ov(t||0,1-(w.top-c.top)/c.height); }
+      requestAnimationFrame(g); })();
     return; }
+  var draw=sayAurora(cv,true); if(!draw&&cv) cv.style.display='none';
   function f(t){
     var r=sec.getBoundingClientRect(), H=innerHeight, IH0=inn.clientHeight||H, run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=off/run;
     inn.style.transform=root.classList.contains('is-smooth')?'translate3d(0,'+off.toFixed(1)+'px,0)':'';
@@ -448,13 +480,13 @@ function sayAurora(cv,paper){
     var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,depth:false,stencil:false,preserveDrawingBuffer:true});
     var M=110;
     if(!gl){cv.remove(); return;}
-    var VS='precision highp float;attribute vec2 a;attribute vec2 b;uniform vec4 uR;uniform vec2 uV;uniform float uD;uniform float uAmp;uniform float uT;uniform float uSeed;'+
+    var VS='precision highp float;attribute vec2 a;attribute vec2 b;uniform vec4 uR;uniform vec2 uV;uniform float uD;uniform float uAmp;uniform float uT;uniform float uTy;uniform float uSeed;'+
       'varying vec2 vUv;varying float vSh;'+
-      'float wv(vec2 q){return sin(q.x*3.3+q.y*1.5-uT*2.6+uSeed)*.58+sin(q.x*1.6-q.y*2.7-uT*1.9+uSeed*1.7)*.42;}'+
+      'float wv(vec2 q){return sin(q.x*3.3-uT*2.6+uSeed)*.55+sin(q.y*2.7-uTy*2.4+q.x*1.3+uSeed*1.7)*.45;}'+
       'void main(){vec2 q=a;float A=uAmp;float bow=sin(3.14159*q.x);'+
       'vec2 P=uR.xy+q*uR.zw;'+
       'P.y+=b.x;'+                       /* le centre traîne derrière les bords */
-      'float w=wv(q);float Z=b.x*1.1+w*abs(A)*.9*q.x;'+              /* les plis du drapeau */
+      'float w=wv(q);float Z=abs(b.x)*1.05+w*abs(A)*.9*q.x;'+              /* les plis du drapeau */
       'float D=uD;vec2 C=uV*.5;vec2 S=C+(P-C)*D/(D-Z);'+
       'float sl=(wv(q+vec2(.02,0.))-w)/.02;'+
       'vSh=b.y*.35+sl*q.x*clamp(abs(A)/45.,0.,1.)*.6;vUv=q;'+
@@ -471,7 +503,7 @@ function sayAurora(cv,paper){
     var v=sh(gl.VERTEX_SHADER,VS), fr=sh(gl.FRAGMENT_SHADER,FS); if(!v||!fr){cv.remove(); return;}
     var pr=gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,fr); gl.bindAttribLocation(pr,0,'a'); gl.bindAttribLocation(pr,1,'b'); gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove(); return;}
-    var U={}; ['uD','uR','uV','uAmp','uT','uSeed','uTex','uSz','uTexRes','uPosY','uLive','uAl','uRad'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+    var U={}; ['uD','uR','uV','uAmp','uT','uTy','uSeed','uTex','uSz','uTexRes','uPosY','uLive','uAl','uRad'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
     /* une grille fine : la toile */
     var NX=36, NY=22, vt=[], ix=[];
     for(var j=0;j<=NY;j++) for(var i=0;i<=NX;i++) vt.push(i/NX,j/NY);
@@ -506,12 +538,12 @@ function sayAurora(cv,paper){
       var im=new Image(); im.decoding='async'; im.onload=function(){ gl.bindTexture(gl.TEXTURE_2D,t); texParams(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im); m._w=im.naturalWidth; m._h=im.naturalHeight; m._ok=1; dirty=true; }; im.src=m._src; }
     var dpr=Math.min(devicePixelRatio||1,2);
-    var last=scrollY, vel=0, pvel=0, amp=0, av=0, T=0, energy=0;
+    var last=scrollY, vel=0, pvel=0, amp=0, av=0, T=0, Ty=0, energy=0;
     function f(){ var H=innerHeight;
       var y=scrollY, dv=y-last; last=y; pvel=vel; vel+=(dv-vel)*0.35;
       energy=sim(Math.max(-60,Math.min(60,vel)),Math.max(-20,Math.min(20,vel-pvel)));
       var tgt=Math.max(-40,Math.min(40,vel*1.1)); av+=(tgt-amp)*0.11; av*=0.8; amp+=av;   /* un ressort : le drapeau se repose avec un dernier pli */
-      T+=0.016*(1+Math.min(Math.abs(vel),40)*0.07);
+      T+=0.016*(1+Math.min(Math.abs(vel),40)*0.07); Ty+=0.016*Math.max(-40,Math.min(40,vel))*0.09;   /* les plis descendent quand la page monte, et l'inverse */
       var moving=dv!==0||Math.abs(amp)>0.04||Math.abs(av)>0.04||energy>0.05, d=dirty; dirty=false;
       for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue; var r=m.getBoundingClientRect(); if(r.bottom<-160||r.top>H+160||!r.width) continue;
         load(m); if(!m._ok) continue;
@@ -522,7 +554,7 @@ function sayAurora(cv,paper){
         if(m._cv.width!==cw||m._cv.height!==ch){ m._cv.width=cw; m._cv.height=ch; m._cx=m._cv.getContext('2d'); }
         if(cv.width<cw||cv.height<ch){ cv.width=Math.max(cv.width,cw); cv.height=Math.max(cv.height,ch); }
         gl.viewport(0,0,cw,ch); gl.enable(gl.SCISSOR_TEST); gl.scissor(0,0,cw,ch); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
-        gl.uniform2f(U.uV,w+2*M,h+2*M); gl.uniform1f(U.uD,H*1.25); gl.uniform1f(U.uAmp,amp); gl.uniform1f(U.uT,T); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U.uTex,0);
+        gl.uniform2f(U.uV,w+2*M,h+2*M); gl.uniform1f(U.uD,H*1.25); gl.uniform1f(U.uAmp,amp); gl.uniform1f(U.uT,T); gl.uniform1f(U.uTy,Ty); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U.uTex,0);
         if(live){ if(!m._vt){m._vt=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,m._vt); texParams();} gl.bindTexture(gl.TEXTURE_2D,m._vt); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
           try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m._vid);}catch(e){live=false;} }
         if(!live) gl.bindTexture(gl.TEXTURE_2D,m._tex);
