@@ -261,8 +261,11 @@ CSS = '''
 html,body{background:var(--nuit)}
 .aura{display:none}   /* fond noir assumé : plus de halos gris derrière (ils s'arrêtaient net sur la fin) */
 /* ---- hero : la vidéo dans un cadre, l'aurore qui passe derrière, dans la marge ---- */
-#top.hero{--hm:clamp(16px,2.9vw,54px);--ht:clamp(84px,calc(5vw + 44px),124px);align-items:flex-start;justify-content:flex-end;text-align:left;
-  padding-left:calc(max(var(--pad), calc((100% - 1560px) / 2)) + var(--hm));padding-right:calc(max(var(--pad), calc((100% - 1560px) / 2)) + var(--hm));
+/* largeur de la fenêtre : le cadre, le menu et les textes du hero sortent de la colonne centrale */
+:root{--hm:clamp(16px,2.9vw,54px);--hin:clamp(18px,2.6vw,48px)}
+.hd.wrap{padding-left:max(var(--hm), env(safe-area-inset-left,0px));padding-right:max(var(--hm), env(safe-area-inset-right,0px))}
+#top.hero{--ht:clamp(84px,calc(5vw + 44px),124px);align-items:flex-start;justify-content:flex-end;text-align:left;
+  padding-left:calc(var(--hm) + var(--hin));padding-right:calc(var(--hm) + var(--hin));
   padding-top:calc(var(--ht) + 40px);padding-bottom:calc(var(--hm) + clamp(24px,3.4vw,52px))}
 #top .hero-media{inset:var(--ht) var(--hm) var(--hm);overflow:hidden}
 #top.hero::before{inset:var(--ht) var(--hm) var(--hm);background:linear-gradient(to right,color-mix(in srgb,var(--nuit) 60%,transparent) 0%,color-mix(in srgb,var(--nuit) 30%,transparent) 45%,transparent 75%),linear-gradient(to top,color-mix(in srgb,var(--nuit) 80%,transparent) 0%,color-mix(in srgb,var(--nuit) 30%,transparent) 45%,transparent 70%)}
@@ -277,10 +280,11 @@ html,body{background:var(--nuit)}
 #top .h1 em{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit;color:inherit;padding-left:0;text-shadow:inherit}
 #top .h1 .ln{padding:.1em .12em .12em;margin:-.1em -.12em -.12em}
 #top .hero-bot{position:relative;left:auto;right:auto;bottom:auto;width:100%;padding-inline:0;margin-top:clamp(22px,3.4vh,40px)}
+#top .hero-bot .down{margin-left:auto;align-self:flex-end}
 #top .hero-sub{gap:14px;max-width:min(52ch,62vw)}
 #top .hero-sub span:first-child{font-size:clamp(16px,1.35vw,21px);line-height:1.45}
 /* repères verticaux, comme sur la fin : le showreel à droite, dans le cadre */
-#top .hero-tc{display:flex;gap:22px;top:50%;bottom:auto;right:calc(var(--hm) + clamp(10px,1.1vw,18px));translate:0 -50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--lum) 70%,transparent);z-index:2}
+#top .hero-tc{display:none !important;gap:22px;top:50%;bottom:auto;right:calc(var(--hm) + clamp(10px,1.1vw,18px));translate:0 -50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--lum) 70%,transparent);z-index:2}
 #top .hero-tc b{color:var(--lum);font-weight:400}
 @media (max-width:640px){#top .h1{font-size:clamp(24px,7.4vw,40px);line-height:.96}#top .hero-sub{max-width:none}#top .hero-tc{right:calc(var(--hm) + 6px)}}
 /* le nom de la section, à la verticale, sur toutes les sections (ordinateur et tablette) */
@@ -291,6 +295,11 @@ html,body{background:var(--nuit)}
 .crumb-fix.is-swap span{opacity:0;translate:0 -6px}
 .fin-crumb{display:none !important}
 .hd-sec{display:none !important}   /* la section est déjà indiquée à la verticale */
+/* chargement : logo plus petit, sans phrase, barre aux couleurs de l'aurore */
+.ld-logo{width:min(134px,32vw)}
+.ld-say{display:none !important}
+.ld-bar{height:2px;border-radius:2px;width:min(130px,34vw)}
+.ld-bar i{background:linear-gradient(90deg,#3D4DC4,#9E29FA 50%,#FF3C9E) !important;box-shadow:0 0 12px rgba(158,41,250,.45) !important}
 @media (max-width:899px){.crumb-fix{display:none}}
 /* les grands titres : liseré spectral — la lettre reste nette, sa tranche se décompose à l'opposé de la lumière (le curseur) */
 html.lens .lt,html.lens-t .lt{text-shadow:calc(var(--lsx,0px)*-1) calc(var(--lsy,0px)*-1) 0 rgba(255,46,96,var(--lsa,.8)),var(--lsx,0px) var(--lsy,0px) 0 rgba(36,168,255,var(--lsa,.8))}
@@ -459,7 +468,7 @@ function sayAurora(cv,paper){
     'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
     'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
-    'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
+    'vec3 irid(float t){return vec3(.62+.38*cos(6.28318*t),.16+.14*cos(6.28318*(t+.5)),.66+.34*cos(6.28318*(t+.3)));}'+   /* aurore sans vert : roses, prunes, bleus, violets */
     'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);'+
     'vec3 N=vec3(.047),P=vec3(.957,.953,.941);'+
     'float paper=smoothstep(uE+.0012,uE-.0012,uv.y);'+
@@ -491,7 +500,7 @@ function sayAuroraOv(cv,o){ o=o||{};
     'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
     'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
-    'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
+    'vec3 irid(float t){return vec3(.62+.38*cos(6.28318*t),.16+.14*cos(6.28318*(t+.5)),.66+.34*cos(6.28318*(t+.3)));}'+   /* aurore sans vert : roses, prunes, bleus, violets */
     'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);'+
     'float paper=smoothstep(uE+.002,uE-.002,uv.y);float d=uv.y+.06;'+
     'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
@@ -698,7 +707,7 @@ function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeStat
     'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}'+
     'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p*=2.02;a*=.5;}return s;}'+
-    'vec3 irid(float t){return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67)));}'+
+    'vec3 irid(float t){return vec3(.62+.38*cos(6.28318*t),.16+.14*cos(6.28318*(t+.5)),.66+.34*cos(6.28318*(t+.3)));}'+   /* aurore sans vert : roses, prunes, bleus, violets */
     'void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 p=uv*vec2(asp,1.);float d=uv.y+.06;'+
     'float f=fbm(vec2(p.x*1.1+uT*.03,d*2.6-uT*.05)+fbm(p*1.4+uT*.02));'+
     'float band=exp(-d*2.7)*(.8+.2*sin(uT*.35));float curt=.55+.45*sin(p.x*6.+f*6.+uT*.25);'+
