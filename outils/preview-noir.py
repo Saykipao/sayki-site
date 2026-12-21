@@ -297,6 +297,13 @@ html:not(.h-on) #methode .frame .val{color:var(--encre-2)}
   .fin-c{width:100%}
   .fin-crumb{display:none}
 }
+/* tactile : la fin n'est plus épinglée (la barre d'adresse d'iOS la faisait trembler) ; la question sur le noir,
+   puis le papier monte avec le défilement, la vague au bas de l'écran blanc */
+#contact.fin.fin-flow{height:auto;background:var(--nuit)}
+.fin.fin-flow .fin-in{position:relative;top:auto;height:auto;overflow:hidden}
+.fin.fin-flow .fin-q{position:relative;top:auto;translate:none;min-height:100svh;display:grid;place-items:center;padding:0 24px}
+.fin.fin-flow .fin-w{position:relative;inset:auto;height:auto;min-height:100svh;clip-path:none;pointer-events:auto}
+.fin.fin-flow .fin-crumb{display:none}
 /* pied de page sur le papier, dans la continuité de la fin */
 .ft{position:relative;z-index:3;background:var(--papier);color:var(--nuit);--ecran:var(--nuit);--cendre:var(--encre-2);--trait:color-mix(in srgb,var(--nuit) 12%,transparent);margin-top:0}
 .ft address,.ft-brand p{color:var(--encre-2)}
@@ -403,6 +410,13 @@ function sayAurora(cv,paper){
   function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
   var eS=0;
   var draw=sayAurora(cv,true); if(!draw&&cv) cv.style.display='none';
+  if(!root.classList.contains('is-smooth')&&matchMedia('(hover:none),(max-width:899px)').matches){
+    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w'), q=sec.querySelector('.fin-q');
+    if(!draw){ inn.style.background='linear-gradient(to top,var(--papier) 50%,var(--nuit) 50%)'; }
+    (function g(t){ var r=sec.getBoundingClientRect(), H=innerHeight, w=fw.getBoundingClientRect();
+      if(draw&&r.top<H&&r.bottom>0) draw(t||0,w.height/(w.height+q.offsetHeight));
+      window.__finLight=w.top<40; requestAnimationFrame(g); })();
+    return; }
   function f(t){
     var r=sec.getBoundingClientRect(), H=innerHeight, IH0=inn.clientHeight||H, run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=off/run;
     inn.style.transform=root.classList.contains('is-smooth')?'translate3d(0,'+off.toFixed(1)+'px,0)':'';
@@ -440,10 +454,10 @@ function sayAurora(cv,paper){
       'void main(){vec2 q=a;float A=uAmp;float bow=sin(3.14159*q.x);'+
       'vec2 P=uR.xy+q*uR.zw;'+
       'P.y+=b.x;'+                       /* le centre traîne derrière les bords */
-      'float w=wv(q);float Z=b.x*1.15+w*abs(A)*1.3;'+              /* les plis du drapeau */
+      'float w=wv(q);float Z=b.x*1.1+w*abs(A)*.9*q.x;'+              /* les plis du drapeau */
       'float D=uD;vec2 C=uV*.5;vec2 S=C+(P-C)*D/(D-Z);'+
       'float sl=(wv(q+vec2(.02,0.))-w)/.02;'+
-      'vSh=b.y*.35+sl*clamp(abs(A)/45.,0.,1.)*.7;vUv=q;'+
+      'vSh=b.y*.35+sl*q.x*clamp(abs(A)/45.,0.,1.)*.6;vUv=q;'+
       'gl_Position=vec4(S.x/uV.x*2.-1.,1.-S.y/uV.y*2.,0.,1.);}';
     var FS='precision mediump float;varying vec2 vUv;varying float vSh;uniform sampler2D uTex;uniform vec2 uSz;uniform vec2 uTexRes;uniform float uPosY;uniform float uLive;uniform float uAl;uniform float uRad;'+
       'void main(){float rs=uSz.x/uSz.y,ri=uTexRes.x/uTexRes.y;vec2 s=rs<ri?vec2(ri/rs,1.):vec2(1.,rs/ri);vec2 pos=vec2(.5,1.-uPosY);'+
@@ -469,14 +483,14 @@ function sayAurora(cv,paper){
        le ventre (le milieu reste en arrière quand la page part, se creuse pendant le défilement, repart dans l'autre sens à l'arrêt),
        la bascule (le bord qui suit traîne plus que celui qui mène) et un petit pli secondaire. */
     var GX=NX+1, GY=NY+1, NN=GX*GY, SB=new Float32Array(NN*2);
-    function osc(w,z){return {m:0,v:0,w:w,z:z,step:function(f){var a=-w*w*this.m-2*z*w*this.v+f; this.v+=a; this.m=Math.max(-72,Math.min(72,this.m+this.v));}};}
-    var O1=osc(.15,.22), O2=osc(.21,.2), O3=osc(.4,.3);
+    function osc(w,z){return {m:0,v:0,w:w,z:z,step:function(f){var a=-w*w*this.m-2*z*w*this.v+f; this.v+=a; this.m=Math.max(-48,Math.min(48,this.m+this.v));}};}
+    var O1=osc(.14,.24), O2=osc(.2,.22), O3=osc(.36,.3);
     var bb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bb); gl.bufferData(gl.ARRAY_BUFFER,SB,gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);
-    function sim(v,acc){ O1.step(v*.02+acc*.25); O2.step(acc*.6); O3.step(v*.005+acc*.125);
+    function sim(v,acc){ O1.step(v*.011+acc*.14); O2.step(acc*.32); O3.step(v*.003+acc*.07);
       var PI=Math.PI;
       for(var j=0;j<GY;j++){ var y=j/NY, ty=(2*y-1)*.8;
-        for(var i=0;i<GX;i++){ var x=i/NX, s1=Math.sin(PI*x), c1=Math.cos(PI*x), s3=Math.sin(3*PI*x), c3=Math.cos(3*PI*x), n=j*GX+i;
+        for(var i=0;i<GX;i++){ var x=i/NX, h=PI/2, s1=Math.sin(h*x), c1=Math.cos(h*x)*.5, s3=Math.sin(3*h*x), c3=Math.cos(3*h*x)*.5, n=j*GX+i;
           SB[2*n]=O1.m*s1+O2.m*s1*ty+O3.m*s3*.6;
           SB[2*n+1]=(O1.m*c1*PI+O2.m*c1*PI*ty+O3.m*c3*3*PI*.6)/NX; } }
       gl.bindBuffer(gl.ARRAY_BUFFER,bb); gl.bufferSubData(gl.ARRAY_BUFFER,0,SB);
