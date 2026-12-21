@@ -215,7 +215,7 @@ new_contact = f'''<section class="cta fin" id="contact" aria-label="Contact">
     </div>'''
 s = s[:i] + new_contact + s[j:]
 # le header passe en clair au-dessus du papier de la fin
-sub("root.classList.toggle('hd-light',hl);", "root.classList.toggle('hd-light',hl||!!window.__finLight||!!window.__filmLight);")
+sub("root.classList.toggle('hd-light',hl);", "root.classList.toggle('hd-light',hl||!!window.__finLight||!!window.__filmLight); window.sayChrome&&sayChrome(hl||!!window.__finLight||!!window.__filmLight,!!window.__finLight);")
 
 # ---------- 4. Mobile : images des cartes en couleur, mises en noir et blanc par CSS ----------
 n_duo = len(re.findall(r'<img class="m-duo" src="assets/[a-z0-9-]+-duo\.jpg"', s))
@@ -441,6 +441,11 @@ function sayAuroraOv(cv){
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
     gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.r,w,h); gl.uniform1f(U.t,t/1000); gl.uniform1f(U.e,e); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
 }
+/* Safari teinte sa barre d'adresse et le rebond de fin de page avec la couleur de la page : on la suit (noir ou papier) */
+var sayChromeState=null;
+function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState) return; sayChromeState=k;
+  var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',light?'#F4F3F0':'#0C0C0C');
+  document.documentElement.style.backgroundColor=end?'#F4F3F0':''; document.body.style.backgroundColor=end?'#F4F3F0':''; }
 /* la fin : épinglée ; une question sur le noir, puis le volet se lève et découvre le contact sur le papier */
 (function(){ var sec=document.querySelector('#contact.fin'); if(!sec) return;
   var inn=sec.querySelector('.fin-in'), cv=sec.querySelector('.fin-gl'), root=document.documentElement;
