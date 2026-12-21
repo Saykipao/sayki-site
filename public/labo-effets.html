@@ -39,6 +39,7 @@ a{color:inherit}
 .t-cap{display:grid;grid-template-columns:auto 1fr;column-gap:14px;margin-top:18px}
 .t-cap .n{color:var(--mute);padding-top:5px}
 .t-cap h2{margin:0;font-weight:400;font-size:18px;letter-spacing:-.005em}
+.t-cap .keep{margin-left:10px;font-size:10px;color:var(--mute);vertical-align:2px}
 .t-cap .tag{grid-column:2;margin:4px 0 0;font-size:13px;color:var(--mute)}
 .t-cap .d{grid-column:2;margin:12px 0 0;font-size:14px;line-height:1.65;font-weight:300;max-width:46ch}
 .fin{padding:0 0 18vh clamp(24px,20vw,420px)}
@@ -68,7 +69,7 @@ a{color:inherit}
   <p class="mono">Preview · 20 effets WebGL</p>
   <h1>Vingt façons<br>de <em>révéler.</em></h1>
   <p>Un même langage que le hero : l’image dort en noir et blanc, la lumière la réveille, l’arc-en-ciel n’apparaît qu’au bord, là où la lumière se plie.</p>
-  <p>Les six premiers sont ceux que vous avez gardés ; les quatorze suivants sont nouveaux, tous tirés de vrais phénomènes optiques. Chaque effet fonctionne sur le noir et sur le blanc (bouton en haut à droite). Sans survol, la lumière se promène seule. Notez les numéros qui vous parlent.</p>
+  <p>Les sept premiers sont ceux que vous avez retenus ; les suivants sont des pistes, tirées de vrais phénomènes optiques. Chaque effet fonctionne sur le noir et sur le blanc (bouton en haut à droite). Sans survol, la lumière se promène seule. Notez les numéros qui vous parlent.</p>
 </section>
 
 <main class="grid" id="grid"></main>
@@ -84,7 +85,7 @@ a{color:inherit}
 (function(){
 /* ---------- les vingt effets ---------- */
 const FX=[
- {n:'Prisme',tag:'Révélation · image',img:'elba',d:'La signature du hero : loupe, décalage RGB et couleur révélée au bord irisé.',s:`
+ {n:'Prisme',keep:1,tag:'Révélation · image',img:'elba',d:'La signature du hero : loupe, décalage RGB et couleur révélée au bord irisé.',s:`
   vec2 uv=vUv; float d=dM(uv); float R=.30; vec2 m=M();
   float lens=smoothstep(R,R*.55,d); float ring=smoothstep(R*.55,R,d)*smoothstep(R*1.35,R,d);
   vec2 duv=uv-(uv-m)*lens*.12; vec2 dir=normalize((uv-m)*vec2(AS,1.)+1e-5)/vec2(AS,1.);
@@ -93,36 +94,44 @@ const FX=[
   float nR=noise(uv*vec2(AS,1.)*3.2+uTime*.22)*.16; float rev=smoothstep(R*1.3,R*.5,d+nR-.06);
   float e=smoothstep(0.,.5,rev)*smoothstep(1.,.5,rev);
   vec3 col=mix(bw(c),c,rev)+irid(d*2.5-uTime*.35)*e*.42;`},
- {n:'Film irisé',tag:'Texte',word:'Histoires',d:'Une pellicule de savon glisse sur les lettres là où passe la lumière.',s:`
+ {n:'Film irisé',keep:1,tag:'Texte',word:'Histoires',d:'Une pellicule de savon glisse sur les lettres là où passe la lumière.',s:`
   vec2 uv=vUv; float t=txt(uv); float d=dM(uv);
   float f=fbm(uv*vec2(AS,1.)*2.5+uTime*.08);
   float g=smoothstep(.55,0.,d);
   vec3 film=irid(f*1.6+d*1.2-uTime*.12);
   vec3 base=mix(BG(),INK(),.9);
   vec3 col=mix(BG(),mix(base,mix(base,film*(1.-uLight*.25),.85),g),t);`},
- {n:'Liseré spectral',tag:'Texte',word:'Lumière',d:'La lettre reste nette ; seule sa tranche se décompose, à l’opposé de la source.',s:`
+ {n:'Liseré spectral',keep:1,tag:'Texte',word:'Lumière',d:'La lettre reste nette ; seule sa tranche se décompose, à l’opposé de la source.',s:`
   vec2 uv=vUv; vec2 m=M(); vec2 L=normalize((uv-m)*vec2(AS,1.)+1e-4)/vec2(AS,1.);
   float k=.004+.012*smoothstep(.7,0.,dM(uv));
   vec3 tt=vec3(txt(uv+L*k),txt(uv),txt(uv-L*k));
   vec3 add=BG()+tt*INK(); vec3 sb=BG()*(1.-tt*(1.-INK()));
   vec3 col=mix(add,sb,uLight);`},
- {n:'Dispersion',tag:'Image · vitesse',img:'disney',d:'L’image se dédouble en rouge, vert et bleu seulement quand on bouge vite.',s:`
+ {n:'Dispersion',keep:1,tag:'Image · vitesse',img:'disney',d:'L’image se dédouble en rouge, vert et bleu seulement quand on bouge vite.',s:`
   vec2 uv=vUv; float v=clamp(uVel*7.+(.25+.25*sin(uTime*1.7))*(1.-uAct),0.,1.);
   float w=smoothstep(.65,0.,dM(uv)); vec2 o=vec2(.022*v*w,.004*v*w);
   vec3 c=vec3(img(uv+o).r,img(uv).g,img(uv-o).b);
   vec3 col=mix(bw(img(uv)),c,w);`},
- {n:'Aurore',tag:'Fond',d:'Un voile lumineux qui respire très lentement ; le curseur l’attire à peine.',s:`
+ {n:'Aurore',keep:1,tag:'Fond',d:'Un voile lumineux qui respire très lentement ; le curseur l’attire à peine.',s:`
   vec2 uv=vUv; vec2 p=uv*vec2(AS,1.);
   float f=fbm(vec2(p.x*1.1+uTime*.03,p.y*2.6-uTime*.04)+fbm(p*1.4+uTime*.02));
   float band=smoothstep(.32,0.,abs(uv.y-.5-(f-.5)*.7));
   float m=.45+.55*smoothstep(.9,0.,dM(uv));
   vec3 col=glowOn(BG(),irid(f*1.3+uv.x*.4+uTime*.04),band*m*.3);`},
- {n:'Caustiques',tag:'Fond',d:'La lumière d’un fond de piscine, réfractée en couleurs autour du curseur.',s:`
+ {n:'Caustiques',keep:1,tag:'Fond',d:'La lumière d’un fond de piscine, réfractée en couleurs autour du curseur.',s:`
   vec2 uv=vUv; vec2 p=mod(uv*vec2(AS,1.)*6.2831,6.2831)-250.; vec2 i=p; float c=1.; float t=uTime*.35+23.;
   for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1))); i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x)); c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}
   c/=4.; c=1.17-pow(c,1.4); c=pow(abs(c),8.);
   float w=smoothstep(.6,0.,dM(uv));
   vec3 col=glowOn(BG(),irid(c*.6+uTime*.05+uv.x*.3),clamp(c*w*.55,0.,1.));`},
+ {n:'Ombres chromatiques',keep:1,tag:'Texte',word:'Ombre',d:'Trois lumières colorées éclairent les lettres ; leurs ombres se séparent selon le curseur.',s:`
+  vec2 uv=vUv; vec2 m=M(); vec2 L=(uv-m)*vec2(AS,1.); vec2 dir=normalize(L+1e-4)/vec2(AS,1.);
+  float k=.012+.02*smoothstep(.8,0.,length(L));
+  vec3 s3=vec3(txtS(uv-dir*k),txtS(uv-dir*k*1.7),txtS(uv-dir*k*2.4));
+  float t=txt(uv);
+  vec3 dk=BG()+s3*vec3(.9,.35,1.)*.0+vec3(s3.x,s3.y*.5+s3.z*.2,s3.z)*.32;
+  vec3 lt=BG()*(1.-.42*vec3(s3.y+s3.z,s3.x+s3.z,s3.x+s3.y)*.5);
+  vec3 col=mix(mix(dk,lt,uLight),INK(),t);`},
  {n:'Bulle',tag:'Révélation · image',img:'ascension',d:'Une bulle de savon glisse sur l’image : elle la grossit, la colore, et sa paroi chatoie.',s:`
   vec2 uv=vUv; vec2 m=M(); vec2 q=(uv-m)*vec2(AS,1.); float d=length(q); float R=.24;
   float inb=smoothstep(R,R-.006,d); float z=sqrt(max(R*R-d*d,0.))/R;
@@ -219,14 +228,6 @@ const FX=[
   vec3 c=vec3(img(uv+off*1.25).r,img(uv+off).g,img(uv+off*.75).b)*(1.+(hash(v.zw)-.5)*.14*w);
   vec3 col=mix(bw(img(uv)),c,w);
   col=glowOn(col,irid(hash(v.zw)+uTime*.05),(1.-smoothstep(0.,.035,v.y-v.x))*w*.5);`},
- {n:'Ombres chromatiques',tag:'Texte',word:'Ombre',d:'Trois lumières colorées éclairent les lettres ; leurs ombres se séparent selon le curseur.',s:`
-  vec2 uv=vUv; vec2 m=M(); vec2 L=(uv-m)*vec2(AS,1.); vec2 dir=normalize(L+1e-4)/vec2(AS,1.);
-  float k=.012+.02*smoothstep(.8,0.,length(L));
-  vec3 s3=vec3(txtS(uv-dir*k),txtS(uv-dir*k*1.7),txtS(uv-dir*k*2.4));
-  float t=txt(uv);
-  vec3 dk=BG()+s3*vec3(.9,.35,1.)*.0+vec3(s3.x,s3.y*.5+s3.z*.2,s3.z)*.32;
-  vec3 lt=BG()*(1.-.42*vec3(s3.y+s3.z,s3.x+s3.z,s3.x+s3.y)*.5);
-  vec3 col=mix(mix(dk,lt,uLight),INK(),t);`},
  {n:'Couronne',tag:'Fond',d:'La couronne irisée qui entoure la lune dans la brume, autour du curseur.',s:`
   vec2 uv=vUv; float d=dM(uv); vec3 cc=vec3(0.);
   for(int i=1;i<4;i++){float r=.085*float(i); cc+=irid(d*3.2-.1+float(i)*.05)*exp(-pow((d-r)/.034,2.))/float(i);}
@@ -237,7 +238,7 @@ const FX=[
 /* ---------- la grille ---------- */
 const grid=document.getElementById('grid');
 FX.forEach((f,i)=>{const a=document.createElement('article'); a.className='t';
-  a.innerHTML=`<div class="t-c" data-i="${i}"></div><div class="t-cap"><span class="mono n">${String(i+1).padStart(2,'0')}</span><h2>${f.n}</h2><p class="tag">${f.tag}</p><p class="d">${f.d}</p></div>`;
+  a.innerHTML=`<div class="t-c" data-i="${i}"></div><div class="t-cap"><span class="mono n">${String(i+1).padStart(2,'0')}</span><h2>${f.n}${f.keep?' <span class="keep mono">Retenu</span>':''}</h2><p class="tag">${f.tag}</p><p class="d">${f.d}</p></div>`;
   grid.appendChild(a); f.el=a.querySelector('.t-c');
   f.m=[.5,.5]; f.mt=[.5,.5]; f.act=0; f.actT=0; f.vel=0; f.click=[.5,.5,-99]; f.trail=new Array(16).fill(0).map(()=>[.5,.5]);
   const set=(x,y)=>{const r=f.el.getBoundingClientRect(); f.mt=[(x-r.left)/r.width,1-(y-r.top)/r.height]; f.actT=1;};
