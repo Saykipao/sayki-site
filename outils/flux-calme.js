@@ -151,7 +151,7 @@ var SEUIL=0,NOIR=true,glisse=0,seuilEl=null;
   addEventListener('keydown',function(e){if(SEUIL&&(e.key==='Escape'||e.key==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();sortir();}});
   ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(SEUIL&&e.cancelable)e.preventDefault();},{passive:false,capture:true});});
   d.querySelector('.seuil-ok').addEventListener('click',sortir);d.querySelector('.seuil-non').addEventListener('click',sortir);})();
-var TS=[['seuil','.seuil'],['hero','#top'],['lede','#lede .pin-in'],['vision','#manifeste .pin-in'],['saiki','#saiki .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l'],['contact','#contact .fin-c']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
+var TS=[['seuil','.seuil'],['vision','#manifeste .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l'],['contact','#contact .fin-c']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
   [].slice.call(box.querySelectorAll('[data-water]')).forEach(splitW);
   return{id:d[0],box:box,duo:box.querySelector('.duo'),tex:mkTex(),cv:cv,cx:cv.getContext('2d'),words:null,dirty:true,r:[0,0,0,0],on:false,a:0,sw:0,swn:0,mur:d[0]==='refs'?box.querySelector('.mwall'):null};}).filter(Boolean);
 /* le mur de clients défile et respire : il est redessiné à chaque image, juste sur sa hauteur */
@@ -183,7 +183,7 @@ function toucher(cy){TS.forEach(function(T){if(!T.duo||!T.on)return;var q=bc(T.d
 /* LE DOIGT. Glisser = la page défile, comme partout ; une petite trace reste là où il s'est posé, attachée au contenu.
    Rester appuyé une demi-seconde = l'encre s'ouvre sous le doigt, la page se fige et on joue ; on lâche, elle repart. */
 var TCH={on:false,play:false,slide:false,sg:0,x:0,y:0,x0:0,y0:0,t0:0,fin:0},APPUI=500;
-function jouable(cy){if(!intro())return 0;if(SEUIL)return 1;if(CV>=.97)return -1;if(CV>.02||cy<70)return 0;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]+CH*.08&&Y<ZR[i][1]-CH*.08)return 0;return 1;}
+function jouable(cy){if(!intro())return 0;if(SEUIL)return 1;if(CV>=.97)return -1;if(CV>.02||cy<70||surVis(cy))return 0;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]+CH*.08&&Y<ZR[i][1]-CH*.08)return 0;return 1;}
 if(NAT){
   var DOC={passive:true};
   addEventListener('touchstart',function(e){if(e.touches.length>1||e.target.closest&&e.target.closest('.hd,.menu,#menu,.wa-btn,.fp,.ck,button,.btn,input,textarea')){TCH.on=TCH.play=false;return;}
@@ -297,10 +297,10 @@ function pigment(x,y,c,k,r){splatTo(dye,x,y,[c[0]*k,c[1]*k,c[2]*k,0],r);}
 function wash(x,y,k,r){splatTo(dye,x,y,[0,0,0,k],r);}
 function clean(x,y,k,r){INK=performance.now();var u=use(G.clean);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform1f(u.asp,W/H);gl.uniform2f(u.pt,x,y);gl.uniform1f(u.r,r);gl.uniform1f(u.k,k);gl.uniform1f(u.lo,LO);blit(dye.w);dye.swap();}
 var vt=gl.createTexture(),vtOk=false,vW=16,vH=9;gl.bindTexture(gl.TEXTURE_2D,vt);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-var heroV=document.getElementById('heroVid'),heroM=document.getElementById('heroMedia');
+var heroV=document.getElementById('heroVid'),heroM=document.querySelector('#top #heroMedia');
 var stuV=document.getElementById('svDuo'),stuS=document.getElementById('studio'),vtQ=null;
 function upV(v){var heroV=v;if(vtQ!==v)vtOk=false;if(!heroV||heroV.readyState<2||!heroV.videoWidth)return vtOk;if(v.requestVideoFrameCallback){if(!v._rv){v._rv=true;v._nf=true;(function g(){v.requestVideoFrameCallback(function(){v._nf=true;g();});})();}if(vtOk&&!v._nf)return true;v._nf=false;}gl.bindTexture(gl.TEXTURE_2D,vt);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,heroV);}catch(e){return vtOk;}vtOk=true;vtQ=v;VU=true;vW=heroV.videoWidth;vH=heroV.videoHeight;return true;}
-if(heroM)root.classList.add('flux-hero');
+if(heroM||document.getElementById('svDuo'))root.classList.add('flux-hero');
 var pm={x:.5,y:.5,dx:0,dy:0,moved:false,seen:false,path:[]};
 addEventListener('pointermove',function(e){if(NAT&&e.pointerType==='touch')return;var ev=e.getCoalescedEvents?e.getCoalescedEvents():null;if(!ev||!ev.length)ev=[e];
   if(!pm.seen){pm.x=e.clientX/CW;pm.y=1-(e.clientY+PAD)/CH;pm.path=[[pm.x,pm.y]];}
@@ -323,7 +323,7 @@ function drawGiants(){var k=gcv.width/CW;gx.clearRect(0,0,gcv.width,gcv.height);
     g.lines.forEach(function(l,i){gx.fillText(l,pad*k,(y0+(i+.84)*fs*.86)*k);});});
   gl.bindTexture(gl.TEXTURE_2D,giantTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gcv);}
 /* place libre autour de la fin du noir : la vague ne monte pas sur le texte du dessus et ne descend pas sur le titre du dessous */
-var PLA={films:['#lede .s1','#films .sec-hd','#films .more,#films .grid','#mani'],light:['.mwall','.svc-row','#light','#saiki .kicker']},plT=0,ZL={};
+var PLA={films:['#aucun','#films .sec-hd','#films .more,#films .grid','#mani'],light:['.mwall','.svc-row','#light','#studio .kicker']},plT=0,ZL={};
 function places(){if(performance.now()-plT<700)return;plT=performance.now();LMAX=.04;zones.forEach(function(z){var P0=PLA[z.id];if(!P0)return;var fr=z.dataset.fluxFrom&&document.getElementById(z.dataset.fluxFrom),h=bc(fr||z).top,b=bc(z).bottom;
     var q=P0.map(function(c){var l=[].slice.call(document.querySelectorAll(c)).filter(function(e){return e.offsetHeight>0;});return l.length?bc(l[0]):null;});
     var f=function(d,m){return Math.min(m,Math.max(.03,(d-14)/CH-.055));},pb=parseFloat(getComputedStyle(z).paddingBottom)||0;
@@ -349,6 +349,8 @@ var heroA=0,lit=0;
 function intro(){return root.classList.contains('is-in')||!root.classList.contains('js-intro');}
 var CV=0,lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
 /* près du contact, pendant un défilement rapide au doigt, le fluide attend : il ne se voit pas à cette vitesse */
+/* le nouveau début (la tête en 3D) a sa propre encre : ici on se tait au-dessus de lui, et on dort quand il remplit l'écran */
+var VIS=document.getElementById('visage');function surVis(cy){if(!VIS||SEUIL)return false;var q=VIS['getBoundingClientRect']();return cy>=q.top&&cy<q.bottom;}
 var VITE=false,VT=-1e9,LIRE=0,MG=0,MP=0,ZR=[],LAG=0,LV=0,PH=0,LIM=[.2,.2,.2,.2],LMAX=.2,RDT=1/60,EN=0;
 var ZMy=new Float32Array(4).fill(-9),ZMl=new Float32Array(8),ZMn=0;
 function zoneM(a,b,L){if(ZMn>1||b<-.4||a>1.4)return;ZMy[ZMn*2]=a;ZMy[ZMn*2+1]=b;ZMl.set(L,ZMn*4);ZMn++;}
@@ -363,6 +365,7 @@ function step(now){
   gl.disable(gl.BLEND);
   /* les textes : le passage de la souris lave doucement le noir et fait lire la phrase de lumière */
   var charge=!intro();NOIR=charge||!!SEUIL;
+  if(VIS&&!NOIR){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
   thin();var act=[],overT=false;TS.forEach(function(T){if(NOIR&&T.id!=='seuil'){T.a=T.l=0;T.on=false;return;}var b=boite(T),tgt=1;
     if(T.id==='seuil')tgt=SEUIL&&!charge?1:0;
     if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97?1:0;
@@ -375,7 +378,7 @@ function step(now){
   if(NAT&&intro()&&!TCH.on&&Math.abs(dy)<.5&&(step.d=(step.d||0)+1)%8===0){var pr=TS.filter(function(T){return T.dirty&&bc(T.box).width;})[0];if(pr)drawSec(pr,now);}
   barre(rdt,t,charge);touche(now,rdt);
   /* hero : un seul geste. L'encre se retire partout où passe la souris, sur la phrase comme sur le film */
-  if(pm.moved&&CV<.02&&intro()){trace(1,function(x,y){var Y=(1-y)*CH;if(Y-PAD<70)return false;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]+CH*.42&&Y<ZR[i][1]-CH*.3)return false;return true;});}
+  if(pm.moved&&CV<.02&&intro()){trace(1,function(x,y){var Y=(1-y)*CH;if(Y-PAD<70||surVis(Y-PAD))return false;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]+CH*.42&&Y<ZR[i][1]-CH*.3)return false;return true;});}
   if(pm.moved){pm.moved=false;drag(C.elan);}
   if(!NAT)swim.forEach(function(f){f.ph+=rdt;f.a+=(Math.sin(f.ph*.5)*.8+Math.sin(f.ph*.17+f.x*4)*.5)*rdt*.6;
     var vx=Math.cos(f.a)*f.s,vy=Math.sin(f.a)*f.s;f.x+=vx;f.y+=vy;
@@ -436,6 +439,6 @@ function step(now){
 for(var j=0;j<6;j++){var c0=PAL[j%PAL.length],x0=Math.random(),y0=.2+Math.random()*.6;push(x0,y0,(Math.random()-.5)*160,(Math.random()-.5)*160,S.rayon*5);}
 requestAnimationFrame(step);
 /* y a-t-il de l'encre à cet endroit de l'écran ? dans le noir, sur le contact blanc, ou autour d'une vignette survolée ; jamais sur le papier */
-function encreIci(cy){if(!intro())return false;if(SEUIL||CV>=.97)return true;if(CV>.02||cy<70)return false;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]&&Y<ZR[i][1])return false;return true;}
+function encreIci(cy){if(!intro())return false;if(SEUIL||CV>=.97)return true;if(CV>.02||cy<70)return false;if(surVis(cy))return true;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]&&Y<ZR[i][1])return false;return true;}
 window.FLUX={vol:function(){return{cv:CV,mg:MG,vite:VITE,natif:TS.filter(function(T){return T.nv;}).length};},encre:encreIci,cfg:C,def:D,etat:function(){return{nat:NAT,net:QL[qi],ms:QF.m,sim:simA,encre:inkA,joue:TCH.play,W:W,H:H,PAD:PAD,PIN:PIN};},set:function(o){lire(o);appliquer();if('txtTitre' in o||'txtCorps' in o)redraw();if(window.SON)SON.maj();}};
 })();

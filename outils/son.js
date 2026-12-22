@@ -14,11 +14,11 @@ addEventListener('load',function(){var c=navigator.connection;if(veut&&!(c&&c.sa
 function noeuds(){
   N.mas=ctx.createGain();N.mas.gain.value=0;var lim=ctx.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;N.mas.connect(lim);lim.connect(ctx.destination);
   N.duck=ctx.createGain();N.duck.connect(N.mas);
-  N.mus=ctx.createGain();N.mus.gain.value=.5;N.mus.connect(N.duck);
+  N.mus=ctx.createGain();N.mus.gain.value=.5;/* devant les visages, la musique est étouffée comme derrière une porte ; la révélation l'ouvre */N.lp=ctx.createBiquadFilter();N.lp.type='lowpass';N.lp.frequency.value=18000;N.lp.Q.value=.4;N.mus.connect(N.lp);N.lp.connect(N.duck);
   N.enc=ctx.createGain();N.enc.gain.value=1;N.enc.connect(N.duck);
   /* l'espace : une réverbération douce, fabriquée ici */
   var sr=ctx.sampleRate,n=Math.floor(sr*1.9),ir=ctx.createBuffer(2,n,sr);for(var c=0;c<2;c++){var d=ir.getChannelData(c),y=0;for(var i=0;i<n;i++){var u=i/n;y+=((Math.random()*2-1)-y)*(.42-.34*u);d[i]=y*Math.pow(1-u,2.6)*Math.min(1,i/(sr*.012));}}
-  N.rev=ctx.createConvolver();N.rev.buffer=ir;N.env=ctx.createGain();N.env.gain.value=.55;N.env.connect(N.rev);N.rev.connect(N.enc);
+  N.rev=ctx.createConvolver();N.rev.buffer=ir;N.env=ctx.createGain();N.env.gain.value=.55;N.env.connect(N.rev);N.rev.connect(N.duck);N.ki=ctx.createGain();N.ki.gain.value=0;N.lp.connect(N.ki);N.ki.connect(N.rev);
   /* le souffle de l'eau : bruit doux, filtré par le geste */
   var m=Math.floor(sr*3),Xf=Math.floor(sr*.25),bb=ctx.createBuffer(1,m,sr),q=bb.getChannelData(0),a=0,z=0;for(i=0;i<m+Xf;i++){var w=Math.random()*2-1;a=.985*a+w*.12;z=.9*z+w*.25;var h=(a+z)*.5;if(i<m)q[i]=i<Xf?h*Math.sqrt(i/Xf):h;else q[i-m]+=h*Math.sqrt(1-(i-m)/Xf);}
   N.br=ctx.createBufferSource();N.br.buffer=bb;N.br.loop=true;N.bp=ctx.createBiquadFilter();N.bp.type='bandpass';N.bp.Q.value=3.2;N.bp.frequency.value=260;N.bp2=ctx.createBiquadFilter();N.bp2.type='bandpass';N.bp2.Q.value=6;N.bp2.frequency.value=700;
@@ -70,6 +70,11 @@ function boucle(now){
   if(e>.06&&!document.hidden){gr+=dt*(1.5+6.5*e);while(gr>1){gr-=1;grain(e);}}
   raf=(audible&&(e>.002||touch||c>0))?requestAnimationFrame(boucle):0;if(!raf){last=0;e=0;if(audible){va(N.g1.gain,0,.05);va(N.g2.gain,0,.05);}}
 }
+/* les visages : le filtre s'ouvre avec la part révélée, 気 envoie la musique dans la réverbération, et chaque éveil a son éclat */
+function eclat(x,y,oct,f){if(!buf||!audible)return;var t=ctx.currentTime+Math.random()*.05,D=.22+Math.random()*.45,s=ctx.createBufferSource(),g=ctx.createGain(),q=ctx.createBiquadFilter(),o=ctx.createGain(),p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();s.buffer=buf;s.playbackRate.value=oct;q.type='bandpass';q.Q.value=.8;q.frequency.value=500+y*2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3*f,t+D*.45);g.gain.linearRampToValueAtTime(0,t+D);if(p.pan)p.pan.value=(x-.5)*1.7;o.gain.value=.6;s.connect(q);q.connect(g);g.connect(o);o.connect(p);p.connect(N.duck);p.connect(N.env);s.start(t,L0+Math.random()*(L-3),D*oct+.1);s.stop(t+D+.05);}
+var vsE=document.getElementById('visage'),porte=true;
+setInterval(function(){if(!ctx||!audible||!window.VISAGE||!vsE)return;var r=vsE.getBoundingClientRect(),la=r.bottom>innerHeight*.55&&!root.classList.contains('vs-sans');if(!la){if(!porte){porte=true;va(N.lp.frequency,18000,.5);va(N.ki.gain,0,.4);}return;}porte=false;var S=VISAGE.etat(),o=Math.max(S.f[0]*.72,S.f[1]*.72,Math.max(S.touche[0],S.touche[1])*.5)+.28*Math.min(S.f[0],S.f[1]);va(N.lp.frequency,420*Math.pow(43,Math.min(1,o)),.25);va(N.ki.gain,.55*S.f[1],.4);},60);
+window.SONV={eveil:function(s){var n=0,h=setInterval(function(){if(++n>20){clearInterval(h);return;}eclat(s?.75:.25,s?.15:.9,s?.5:2,.75*(1-n/24));},105);}};
 window.SON={voix:function(){return N.enc;},etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
 peindre();
 })();

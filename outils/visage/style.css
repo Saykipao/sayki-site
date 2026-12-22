@@ -1,0 +1,46 @@
+/* LE HÉROS « LES DEUX VISAGES » : styles du prototype, limités à la section */
+#visage{--pad:clamp(18px,3.2vw,56px);--hf:clamp(46px,min(16vw,11.5svh),150px);--hb:calc(62px + env(safe-area-inset-bottom,0px) + 116px);position:relative;z-index:1;touch-action:pan-y;color:var(--lum);font:400 15px/1.45 var(--f-body)}
+#visage :is(h1,h2,p){text-wrap:initial}
+@media (hover:hover){#visage{cursor:none}}
+#visage .vs-scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#visage .vs-recit{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+#visage .vs-signes{height:225vh;height:225svh}
+#visage .vs-b{box-sizing:border-box;min-height:140vh;min-height:140svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 max(var(--pad),calc((100% - 1560px)/2))}
+#visage .kicker{margin:0 0 clamp(16px,2.4vh,28px);font:400 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+#visage .duo{display:grid;margin:0;max-width:none;justify-items:start;justify-content:start;align-items:start}#visage .duo>span{grid-area:1/1;display:block;white-space:inherit;margin:0}
+#visage .vs-t{font:400 clamp(38px,min(6.4vw,13vh),136px)/1.03 var(--f-display);letter-spacing:-.018em;white-space:nowrap}
+#visage .vs-p{font:400 clamp(17px,1.62vw,29px)/1.46 var(--f-body);letter-spacing:normal;width:min(100%,40vw);max-width:27em !important;text-wrap:pretty}
+#visage .duet .vs-t{font-size:clamp(38px,min(5.8vw,11.4vh),124px)}#visage .duet .vs-p{margin:clamp(26px,4.6vh,54px) 0 0;font-size:clamp(16px,1.42vw,26px)}#visage .der .vs-p{margin:0}#visage .vs-b.duet{min-height:165vh;min-height:165svh}#visage .vs-b.der{min-height:100vh;min-height:100svh}
+@media (min-aspect-ratio:9/10){#visage .vs-b.der{padding-left:max(56%,calc(50% + 90px))}#visage .der .vs-p{width:100%}}
+#visage .vs-fin{height:0}
+/* tant que la 3D n'est pas prête, la phrase est déjà là, en vrai texte */
+#visage [data-encre],#visage [data-encre] *{color:transparent}
+#visage .vs-hero [data-encre] :is(.duo-o,.duo-o *),#visage .vs-hb [data-encre],#visage .vs-hb[data-encre] *{color:#bdbcb9;transition:color 1.2s}
+.vs-pret #visage .vs-hero [data-encre],.vs-pret #visage .vs-hero [data-encre] :not([data-dom]),.vs-pret #visage .vs-hb :not([data-dom]){color:transparent}
+#visage .vs-hero{--in:max(var(--pad),calc((100% - 1560px)/2));--st:clamp(58px,8.4vh,84px);position:relative;height:100vh;height:100svh;min-height:560px}
+#visage .vs-h1{position:absolute;left:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px) + clamp(46px,5.8vh,76px));margin:0;font:400 clamp(48px,min(9vw,17.5svh),196px)/.92 var(--f-display);letter-spacing:-.028em;white-space:nowrap}
+#visage .vs-hb{position:absolute;left:var(--in);right:var(--in);bottom:0}
+#visage .vs-hs{display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding-bottom:clamp(34px,6.4vh,76px)}
+#visage .vs-hs p{margin:0;font-size:clamp(15px,1.12vw,23px);line-height:1.48;white-space:nowrap}
+#visage .vs-hs a[data-dom]{color:#eee;mix-blend-mode:difference;pointer-events:auto;font-size:clamp(14px,1.05vw,21px);font-weight:500;text-decoration:none;white-space:nowrap;background:linear-gradient(#8f8e8b,#8f8e8b) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1)}
+#visage .vs-hs a:is(:hover,:focus-visible){background-size:100% 1px}
+#visage .vs-hr{margin:0;height:var(--st);display:flex;align-items:center;font-size:clamp(12px,.88vw,18px);line-height:1.5;background:linear-gradient(90deg,rgba(238,237,234,.17) 0,rgba(238,237,234,.17) 34%,transparent 50%) 0 0/100% 1px no-repeat}
+#visage #scene{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.vs-pret #visage #scene{opacity:1}
+:is(.seuil-on,.is-loading).vs-pret #visage #scene{opacity:0}
+#visage .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#visage .dit{position:absolute;z-index:2;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font-size:clamp(15px,1.05vw,18px);color:#eee;mix-blend-mode:difference;opacity:0;transition:opacity .9s;pointer-events:none}
+#visage .dit.la{opacity:.82}
+#visage .dit.au-h{left:auto;right:max(var(--pad),calc((100% - 1560px)/2));bottom:0;height:clamp(58px,8.4vh,84px);display:flex;align-items:center;font-size:clamp(13px,.95vw,18px)}
+.vs-sans #visage [data-encre] :is(.duo-o,.duo-o *),.vs-sans #visage .kicker *,.vs-sans #visage .kicker{color:var(--lum)}
+#visage .secours{display:none;position:absolute;inset:0;left:54%;place-content:center;text-align:center;font:400 28px/1.3 var(--f-display)}.vs-sans #visage .secours{display:grid}
+#visage .secours b{display:block;font:400 min(18vw,240px)/1.1 "Shippori Mincho",serif}.vs-sans #visage .vs-signes{height:0}
+/* téléphone : tant que le doigt ne touche pas un texte, c'est le vrai texte qu'on voit (il suit le défilement sans retard) */
+#visage .vs-nat .duo-o,#visage .vs-nat .duo-o *{color:rgb(184,182,178)}#visage p.vs-nat .duo-o,#visage p.vs-nat .duo-o *{color:rgb(189,187,183)}
+#visage .kicker.vs-nat,#visage .kicker.vs-nat *{color:rgb(189,187,183)}
+.vs-pret #visage .vs-hb.vs-nat :not([data-dom]){color:rgb(184,182,178);transition:none}.vs-pret #visage .vs-hb.vs-nat .vs-hr *{color:rgb(140,139,136)}
+.vs-pret #visage .vs-hero .vs-h1.vs-nat :is(.duo-o,.duo-o *){color:rgb(184,182,178);transition:none}
+@media (max-aspect-ratio:9/10){#visage .secours{left:0;bottom:50%}#visage .secours b{font-size:30vw}#visage .vs-b{justify-content:flex-end;padding-bottom:7vh}#visage .vs-t{font-size:clamp(38px,min(12vw,8.4svh),84px)}#visage .vs-p{width:100%;font-size:clamp(15.5px,4.1vw,22px);line-height:1.45}#visage .duet .vs-t{font-size:clamp(34px,min(10.4vw,6.4svh),76px)}#visage .duet .vs-p{margin-top:18px;font-size:clamp(14px,3.75vw,21px);line-height:1.42}#visage .vs-b.duet{padding-bottom:4.5vh}#visage .vs-b.der{padding-bottom:13vh}}
+@media (min-aspect-ratio:9/10) and (max-aspect-ratio:3/2){#visage .vs-hs p{white-space:normal;max-width:42vw}#visage .vs-hs{align-items:flex-end}#visage .vs-h1{font-size:clamp(44px,7.6vw,120px);bottom:calc(var(--st) + clamp(34px,6.4vh,76px) + clamp(76px,9.4vh,110px))}}
+@media (max-width:899px){#visage .vs-hero{--st:calc(62px + env(safe-area-inset-bottom,0px))}#visage .vs-hs p{white-space:normal;font-size:14.5px;max-width:27ch}#visage .vs-hs{align-items:flex-end;gap:22px;padding-bottom:30px}#visage .vs-hs a{font-size:14.5px}#visage .vs-h1{font-size:var(--hf);bottom:var(--hb)}#visage .vs-hr{font-size:clamp(11.5px,3.15vw,15px);line-height:1.45;text-wrap:balance}
+ #visage .dit.au-h{left:auto;right:var(--pad);bottom:calc(var(--hb) + var(--hf)*2.02);width:7.5em;height:auto;text-align:right;font-size:13px;line-height:1.35}}

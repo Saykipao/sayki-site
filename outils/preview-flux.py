@@ -474,5 +474,43 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
 </style>
 </head>""")
 # rappel sans WebGL ni animation : les deux phrases s'affichent l'une sous l'autre
+# ===== LE NOUVEAU DÉBUT : une seule section, la tête, à la place du héros, de « Quand tout est possible » et de Sayki Studio =====
+V=R/'outils/visage'
+i=s.index('  <section class="hero wrap" id="top"'); j=s.index('  <section class="sec wrap" id="films"',i)
+s=s[:i]+V.joinpath('section.html').read_text(encoding='utf-8')+'\n\n'+s[j:]
+i=s.index('  <section class="manifesto saiki" id="saiki"'); j=s.index('  <section class="studio-sec" id="studio">',i); s=s[:i]+s[j:]
+sub('href="#saiki">Studio</a>','href="#studio">Studio</a>',2)
+sub("['#saiki','Studio'],","")
+sub("['#lede','Conviction'],","['#saiki','Studio'],['#lede','Conviction'],['#visage .der','Mission'],")
+# ce que les anciens scripts du site cherchent encore : des éléments vides, hors de la page
+sub('</main>','</main>\n<div id="anciens" hidden><div id="heroMedia"><video id="heroVid" muted></video></div><b id="heroTc"></b><div id="lede0"><div class="pin-in"><p id="mani0"></p></div></div></div>')
+sub("ledeSec=$('#lede')","ledeSec=$('#lede0')")
+sub("    new Promise(r=>{if(heroVid.readyState>=3) r(); else {heroVid.addEventListener('canplay',r,{once:true}); heroVid.addEventListener('error',r,{once:true});}}),\n","    new Promise(r=>{window.__visagePret=r; if(document.documentElement.classList.contains('vs-pret')||document.documentElement.classList.contains('vs-sans')) r();}),\n")
+sub('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori','<link rel="preload" href="assets/visage-tete.json" as="fetch" crossorigin>\n<link rel="preload" href="assets/visage-peau.webp" as="image" crossorigin>\n<link rel="preload" href="assets/visage-grain.webp" as="image" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori')
+k=s.rindex('</style>\n</head>'); s=s[:k]+V.joinpath('style.css').read_text(encoding='utf-8')+s[k:]
+v=V.joinpath('visage.js').read_text(encoding='utf-8')
+def vs(a,b,n=1):
+    global v
+    assert v.count(a)==n,('visage.js',a[:90],v.count(a)); v=v.replace(a,b)
+for f in ('frontiere','relief-ao','grain','peau'): vs("'%s.webp'"%f,"'assets/visage-%s.webp'"%f)
+vs("fetch('tete.json')","fetch('assets/visage-tete.json')")
+vs("'500 40px Mincho'","'500 40px \"Shippori Mincho\"'"); vs("var MIN='Mincho,", "var MIN='\"Shippori Mincho\",")
+vs("root.classList.add('sans')","root.classList.add('vs-sans');if(window.__visagePret)__visagePret()"); vs("root.classList.add('pret');T0=performance.now();lancee=true;","root.classList.add('vs-pret');if(window.__visagePret)__visagePret();T0=performance.now();lancee=true;")
+# matières choisies : aurore pour 才, encre flottante pour 気 ; plus rien n'est lu ni écrit dans le navigateur
+i=v.index("try{var g0=JSON.parse(localStorage"); j=v.index("catch(e){}",i)+10; v=v[:i]+v[j:]
+i=v.index("try{localStorage.setItem('sayki-matieres-2'"); j=v.index("catch(e){}",i)+10; v=v[:i]+v[j:]
+# l'invitation ne se pose jamais sur un texte
+vs("if(T){pm.tl=pm.tl||now;","if(T&&TXT.some(function(U){if(U.a<.05)return false;var u=U.el.getBoundingClientRect();return u.bottom>CH-90&&u.top<CH;}))T=null;if(T){pm.tl=pm.tl||now;")
+# la scène attend la fin du chargement et de la leçon ; elle dort derrière un film ouvert
+vs("if(!lancee||document.hidden)return;","if(!lancee||document.hidden)return;if(/\\b(seuil-on|is-loading|is-locked)\\b/.test(root.className)){dern=0;return;}")
+# le bas de la scène devient transparent quand la vague de Projets arrive, pour qu'elle passe devant
+vs("  HTOP=cv.getBoundingClientRect().top;","  if(root.classList.contains('has-flux')){var bv=Math.round(1000*rp(1.14,.97,q.bottom/CH))/1000;if(bv!==recit.b){recit.b=bv;scn.style.webkitMaskImage=scn.style.maskImage=bv?'linear-gradient(to top,transparent '+(8*bv).toFixed(1)+'%,rgba(0,0,0,.13) '+(18*bv).toFixed(1)+'%,rgba(0,0,0,.5) '+(33*bv).toFixed(1)+'%,rgba(0,0,0,.87) '+(48*bv).toFixed(1)+'%,#000 '+(60*bv).toFixed(1)+'%)':'';}}\n  HTOP=cv.getBoundingClientRect().top;")
+# téléphone : vrai texte tant que le doigt ne le touche pas ; un simple défilement ne dépose pas d'encre
+vs("if(T.bas&&va!==T.a)T.el.style.opacity=T.a;","if(TACT){var na=!(temps-(T.tou===undefined?-1e9:T.tou)<(LIRE>.4?11:5)/1);if(na!==T.nat){T.nat=na;T.el.classList.toggle('vs-nat',na);}if(va!==T.a)T.el.style.opacity=na||T.bas?T.a:1;}else if(T.bas&&va!==T.a)T.el.style.opacity=T.a;")
+vs("if(Z[0]<0||Z[0]>1||Z[1]<0||Z[1]>1)return;pm.ec=temps;","if(Z[0]<0||Z[0]>1||Z[1]<0||Z[1]>1)return;pm.ec=temps;T.tou=temps;")
+vs("uf.uTa.value.set(vus[0]?vus[0].a:0,vus[1]?vus[1].a:0,vus[2]?vus[2].a:0)","uf.uTa.value.set(vus[0]&&!vus[0].nat?vus[0].a:0,vus[1]&&!vus[1].nat?vus[1].a:0,vus[2]&&!vus[2].nat?vus[2].a:0)")
+vs("pm.t0=e.timeStamp;pm.p0=p;SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);}});","pm.t0=e.timeStamp;pm.p0=p;pm.att=function(){pm.att=null;clearTimeout(pm.ti);SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);};clearTimeout(pm.ti);pm.ti=setTimeout(function(){if(pm.att)pm.att();},130);}});\nsec.addEventListener('pointercancel',function(){clearTimeout(pm.ti);pm.att=null;});sec.addEventListener('pointerup',function(){if(pm.att)pm.att();});")
+vs("function geste(dt){\n","function geste(dt){\n  if(pm.att)return;\n")
+s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))
