@@ -17,7 +17,8 @@ sub("  var cv=document.createElement('canvas'); cv.className='aur-fix';","  if(1
 sub("bgOut.material.uniforms.uFilm.value.set(1-fr.bottom/H,1-fr.top/H);","bgOut.material.uniforms.uFilm.value.set(-1,-1);")
 # 3. sections claires (les grands mots et leurs vagues blanches sont retirés à la demande de Ludovic)
 sub('<section class="sec wrap" id="films">','<section class="sec wrap" id="films" data-flux-paper>')
-sub('<div class="light" id="light">','<div class="light" id="light" data-flux-paper>')
+sub('<div class="light" id="light">','<div class="light" id="light" data-flux-paper data-flux-from="services">')
+sub('<section class="sec wrap svc-hd" id="services">','<section class="sec wrap svc-hd light" id="services">')
 # 4. CSS
 css='''<style>
 /* l'eau : une seule toile derrière toute la page */
@@ -33,6 +34,8 @@ css='''<style>
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
 .fin.fin-flow .fin-q{align-content:center}
+/* premier manifeste : le texte vit dans l'eau (dessiné par le moteur) ; le texte de la page reste pour la lecture d'écran et la sélection */
+.flux-lede #lede .mani,.flux-lede #lede .mani em,.flux-lede #lede .mani .mw,.flux-lede #lede .mv-under,.flux-lede #lede .mv-under p,.flux-lede #lede .mv-under .mw,.flux-lede #lede .kicker{color:transparent !important;text-shadow:none !important;opacity:1 !important}
 .has-flux #contact.fx-q .fin-q{opacity:0;filter:blur(12px)}
 /* la fin : plus de volet à bord droit, c'est l'eau qui monte (le papier vient du fluide) */
 .has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
@@ -54,8 +57,13 @@ sub("studio.actT=1;","studio.actT=0;")
 # vignettes du portfolio : la couleur se révèle depuis le curseur (bord doux et irrégulier), sans halo ni dédoublement
 sub("  float m=smoothstep(R,R-0.22,d+n);\n  float edge=smoothstep(0.0,0.5,m)*smoothstep(1.0,0.5,m);\n  vec2 dir=normalize(p+1e-5)/vec2(asp,1.0);\n  vec2 off=dir*edge*0.03+vec2(0.0,uVel*0.0009);",
     "  float m=smoothstep(R,R-0.22,d+n);\n  float edge=0.0;\n  vec2 off=vec2(0.0,uVel*0.0009);")
+# révélation : depuis le curseur, l'image passe d'abord au noir (l'ombre), puis la couleur sort du noir (la lumière)
+sub("  float R=uHover*(0.25+1.6*max(asp,1.0));\n  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22;\n  float m=smoothstep(R,R-0.22,d+n);",
+    "  float full=0.25+1.6*max(asp,1.0);\n  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22+noise(uv*vec2(asp,1.0)*11.0-uTime*0.4)*0.08;\n  float Rd=smoothstep(0.0,0.55,uHover)*full;\n  float Rc=smoothstep(0.38,1.0,uHover)*full;\n  float md=smoothstep(Rd,Rd-0.3,d+n);\n  float m=smoothstep(Rc,Rc-0.38,d+n*1.3);")
+sub("it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);","it.h+=(it.ht-it.h)*(it.ht>it.h?0.028:0.05);")
 sub("it.uv+=(vt-it.uv)*0.08;","it.uv+=(vt-it.uv)*0.03;")
 sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  vec3 col=mix(duo,real,m);")
+sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,vec3(0.018,0.017,0.02),md);\n  col=mix(col,real*mix(0.35,1.0,m),m);")
 # la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
 sub("hero.mesh.visible=hr.bottom>0&&hr.width>0;","hero.mesh.visible=hr.bottom>0&&hr.width>0&&!document.documentElement.classList.contains('flux-hero');")
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
