@@ -203,6 +203,13 @@ s=s.replace('class="roll" href="#studio"','class="roll" href="#saiki"').replace(
 sub("['#studio','Studio'],['#contact','Contact']]\n","['#saiki','Studio'],['#studio','Studio'],['#contact','Contact']]\n")
 # le menu passe au noir quand le papier l'atteint
 sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
+# anciens effets du contact : invisibles depuis l'eau, mais ils tournaient encore (deux toiles WebGL)
+sub("var ov=sayAuroraOv(cv), ov2=sayAuroraOv(cv2);","var ov=null, ov2=null;")
+sub("var draw=sayAurora(cv,true); if(!draw&&cv)","var draw=null; if(!draw&&cv)")
+sub("    else { var ep=(Math.max(0,e)*100)","    else if(!root.classList.contains('has-flux')) { var ep=(Math.max(0,e)*100)")
+# vignettes mobiles : toile plus petite, et une vidéo n'est redessinée que quand elle a une nouvelle image
+sub("    var M=110;\n","    var M=64;\n")
+sub("        if(!(moving||live||d||","        var neuve=live&&m._vid.currentTime!==m._ct; if(live) m._ct=m._vid.currentTime;\n        if(!(moving||neuve||(live&&m._live<.98)||d||")
 # le bouton Contact mène aux coordonnées, tout au bout
 sub("  window.scrollTo({top:Math.max(0,y),behavior:","  window.scrollTo({top:sel==='#contact'?document.documentElement.scrollHeight:Math.max(0,y),behavior:")
 # contact
@@ -262,6 +269,8 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 }
 .flux-lede .mwall{border-color:transparent}.flux-lede .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
 .flux-hero #studioMedia{opacity:.001 !important}
+/* tactile : un appui long sert à jouer avec l'encre, jamais à sélectionner */
+@media (hover:none),(max-width:899px){html{-webkit-tap-highlight-color:transparent}body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text !important;user-select:text !important}}
 /* 才気 : seul dans le noir, en très grand ; son sens dans la lumière */
 .saiki .pin-in{justify-items:center;text-align:center}
 .saiki .kicker{margin:0 0 clamp(10px,2vh,24px)}
