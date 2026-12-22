@@ -81,7 +81,7 @@ css='''<style>
 .has-flux #contact .fin-w{clip-path:none !important;background:transparent !important}
 .has-flux #contact .fin-c{opacity:0;filter:blur(14px);transition:opacity 1.3s cubic-bezier(.22,1,.36,1),filter 1.3s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .has-flux #contact.fx-show .fin-c{opacity:1;filter:none;pointer-events:auto}
-.has-flux #contact .fin-q{transition:opacity 1s,filter 1s}
+.has-flux #contact .fin-q{transition:opacity .55s,filter .55s}
 .has-flux #contact.fx-show .fin-q{opacity:0;filter:blur(12px)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pathway+Extreme:wght@900&display=swap">
