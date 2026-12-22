@@ -263,6 +263,8 @@ paire('Je suis directeur artistique et designer multidisciplinaire, mon parcours
 paire('J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.','J’éteins l’IA pour apporter à ma femme et à mes enfants ma présence et une combinaison entre bons petits plats et jeux vidéo. Ils me permettent de vivre des moments remarquables, sans budget ni délai, loin de toutes nos nouvelles réalités.')
 sub('<h2 class="display mani st-title" id="mani2" data-water><span class="duo-o">','<h2 class="display mani st-title duo" id="mani2" data-water><span class="duo-o">')
 s=s.replace('<p data-water><span class="duo-o">','<p class="duo" data-water><span class="duo-o">')
+# le portrait : une version légère sur téléphone et tablette (l'original en 1920 px était renvoyé à la carte graphique à chaque image)
+sub('id="svDuo" src="assets/studio.mp4" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"></video>','id="svDuo" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"><source src="assets/studio-m.mp4" type="video/mp4" media="(max-width: 600px)"><source src="assets/studio-t.mp4" type="video/mp4" media="(max-width: 1024px)"><source src="assets/studio.mp4" type="video/mp4"></video>')
 # services : quatre métiers, trois exemples chacun, rien d'autre
 SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
  ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
