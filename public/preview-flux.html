@@ -3270,10 +3270,11 @@ function drawGiants(){var k=gcv.width/CW;gx.clearRect(0,0,gcv.width,gcv.height);
   gl.bindTexture(gl.TEXTURE_2D,giantTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gcv);}
 if(document.fonts)document.fonts.load('900 100px "Pathway Extreme"').then(function(){giantDirty=true;}).catch(function(){});
 
-var lastY=scrollY,sv=0,lastGY=-1;
+var lastY=scrollY,sv=0,lastGY=-1,BL=[];
+function band(y0,y1,k,t){var u=use(G.band);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
 function vY(){var sm=document.getElementById('smooth');if(root.classList.contains('is-smooth')&&sm){var m=getComputedStyle(sm).transform;if(m&&m!=='none'){var p=m.split(',');return -parseFloat(p[5]||p[13]||0);}}return scrollY;}
 function step(now){
-  var t=now/1000;resize();
+  var t=now/1000;resize();BL.length=0;
   var rdt=Math.min((now-(step.p||now))/1000,1/30)||1/60;step.p=now;var dt=rdt*S.temps;
   var y=vY(),dy=y-lastY;lastY=y;sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;
   gl.disable(gl.BLEND);
@@ -3294,7 +3295,7 @@ function step(now){
   if(Math.abs(sv)>2){push(Math.random(),.2+Math.random()*.6,(Math.random()-.5)*sv*4,-sv*6*S.remous,S.rayon*4);}
   /* papier : films, services */
   zones.forEach(function(z){var q=z.getBoundingClientRect();if(q.bottom<-CH*.2||q.top>CH*1.2)return;
-    var u=use(G.band);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,1-q.bottom/CH,1-q.top/CH);gl.uniform1f(u.k,.5);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();
+    BL.push([1-q.bottom/CH,1-q.top/CH,.5]);band(1-q.bottom/CH,1-q.top/CH,.5,t);
     if(Math.random()<.15){var x=Math.random(),yy=1-Math.min(Math.max(q.top/CH,0),1);push(x,yy,(Math.random()-.5)*30,(Math.random()-.5)*30,S.rayon*10);}});
   /* sections sombres : la vague d'eau claire, lente, puis l'encre qui revient */
   giants.forEach(function(g){var q=g.el.getBoundingClientRect();var inView=q.bottom>CH*.15&&q.top<CH*.85;
@@ -3307,7 +3308,7 @@ function step(now){
   if(fin){var cv2=0,fq=fin.getBoundingClientRect();
     if(fin.classList.contains('fin-flow')){var fw=fin.querySelector('.fin-w');if(fw){var wr=fw.getBoundingClientRect();cv2=Math.min(1.2,Math.max(0,1-wr.top/CH));if(wr.bottom<0)cv2=0;}}
     else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;}
-    if(cv2>.01){var u0=use(G.band);gl.uniform1i(u0.uT,tex(0,dye.r.t));gl.uniform2f(u0.yb,-.2,cv2*1.08);gl.uniform1f(u0.k,cv2>.95?.06:.35);gl.uniform1f(u0.t,t);blit(dye.w);dye.swap();
+    if(cv2>.01){BL.push([-.2,cv2*1.08,cv2>.95?.06:.35]);band(-.2,cv2*1.08,cv2>.95?.06:.35,t);
       if(Math.random()<.2){var xx=Math.random();push(xx,Math.min(1,cv2),(Math.random()-.5)*40,20,S.rayon*10);}}
     /* sur le papier du contact : de l'encre noire et des pigments qui se mélangent dans l'eau, sur les bords, loin du texte */
     if(false&&cv2>.6){var kk=Math.min(1,(cv2-.6)/.4);inks.forEach(function(f){f.ph+=rdt;f.a+=(Math.sin(f.ph*.6)*.9+Math.sin(f.ph*.21)*.5)*rdt*.7;
@@ -3325,6 +3326,8 @@ function step(now){
   u=use(G.grad);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uP,tex(0,pres.r.t));gl.uniform1i(u.uV,tex(1,vel.r.t));blit(vel.w);vel.swap();
   function adv(src,diss,ce){var u2=use(G.advect);gl.uniform1f(u2.ce,ce?1:0);gl.uniform2f(u2.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u2.uV,tex(0,vel.r.t));gl.uniform1i(u2.uS,tex(1,src.r.t));gl.uniform1f(u2.dt,dt);gl.uniform1f(u2.diss,diss);gl.uniform2f(u2.shift,0,shift);blit(src.w);src.swap();}
   adv(vel,S.vitesse,1);adv(dye,S.pigment,1);adv(img,1.1,0);
+  /* après le déplacement, on repose le papier : les rangées qui entrent par le bord ne passent jamais par le noir */
+  BL.forEach(function(b){band(b[0],b[1],b[2],t);});
   u=use(G.show);gl.uniform1i(u.uDye,tex(0,dye.r.t));gl.uniform1i(u.uGiant,tex(1,giantTex));gl.uniform1i(u.uImg,tex(2,img.r.t));gl.uniform1i(u.uPl,tex(3,plate.t));gl.uniform1f(u.t,t);gl.uniform2f(u.res,W,H);gl.uniform2f(u.dtx,dye.r.tx[0]*2,dye.r.tx[1]*2);blit(null);
   requestAnimationFrame(step);}
 for(var j=0;j<6;j++){var c0=PAL[j%PAL.length],x0=Math.random(),y0=.2+Math.random()*.6;push(x0,y0,(Math.random()-.5)*160,(Math.random()-.5)*160,S.rayon*5);pigment(x0,y0,c0,.18,S.rayon*8);}
