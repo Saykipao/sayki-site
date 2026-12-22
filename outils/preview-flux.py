@@ -39,12 +39,15 @@ css='''<style>
 /* hero : plus d'air à gauche et en bas dans la vidéo */
 #top.hero{padding-left:calc(var(--hm) + clamp(48px,8vw,168px)) !important;padding-bottom:calc(var(--hm) + clamp(56px,8.5vw,168px)) !important}
 @media (max-width:760px){#top.hero{padding-left:calc(var(--hm) + 30px) !important;padding-bottom:calc(var(--hm) + 44px) !important}}
+#top .hero-roles{position:relative;z-index:1;margin:0 0 clamp(18px,2.6vh,30px);font-size:clamp(14px,1.15vw,18px);line-height:1.45;color:#fff;opacity:0;transform:translateY(12px);transition:opacity 1s .2s,transform 1.2s cubic-bezier(.16,1,.3,1) .2s}
+.is-in #top .hero-roles,html:not(.js-intro) #top .hero-roles{opacity:1;transform:none}
+#top .hero-bot{justify-content:flex-end}
 /* du blanc après « Films de marque » */
 .has-flux #light{padding-bottom:clamp(160px,26vh,320px)}
 /* Services : plus de grand titre (gardé pour la lecture d'écran) */
 .has-flux #services h2{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hero : le gros titre dans la police à empattements des manifestes */
-#top .h1{font-family:var(--f-display) !important;font-weight:400 !important;letter-spacing:-.03em !important;line-height:.9 !important;font-size:clamp(34px,min(5.5vw, calc((100svh - 420px) / 2.7)),124px) !important}
+#top .h1{font-family:var(--f-display) !important;font-weight:400 !important;letter-spacing:-.03em !important;line-height:.9 !important;font-size:clamp(34px,min(4.4vw, calc((100svh - 400px) / 2.2)),104px) !important}
 @media (max-width:760px){#top .h1{white-space:normal !important;text-wrap:balance !important;font-size:clamp(34px,10.5vw,56px) !important}#top .h1 .ln{white-space:normal}}
 #top .h1 em{font-style:italic !important}
 /* respirations : du noir sous les logos, du noir au-dessus du studio */
@@ -54,9 +57,12 @@ css='''<style>
 .has-flux #contact:not(.fin-flow) .fin-q{translate:0 -50% !important}
 .has-flux #contact.fx-q .fin-q{opacity:1;filter:none}
 .has-flux #contact.fx-show .fin-q{opacity:0 !important;filter:blur(12px) !important}
+/* contact : les coordonnées sont dessinées dans l'eau ; le texte de la page reste pour cliquer et lire à l'écran */
+.has-flux.flux-lede #contact .fin-c .fin-m,.has-flux.flux-lede #contact .fin-c .fin-t,.has-flux.flux-lede #contact .fin-c .fin-send{color:transparent !important;border-color:transparent !important}
+.has-flux #contact .fin-w{clip-path:none !important}
 /* pied de page : une seule ligne dans le contact */
 .has-flux .ft{display:none !important}
-.fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:color-mix(in srgb,var(--nuit) 70%,transparent);pointer-events:auto;text-wrap:balance}
+.fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:rgba(244,243,240,.42);pointer-events:auto;text-wrap:balance}
 .fx-ft a,.fx-ft button{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.fx-ft a:hover,.fx-ft button:hover{border-color:currentColor}
 .fin.fin-flow .fx-ft{position:fixed}
 .has-flux #contact .fx-ft{opacity:0;transition:opacity 1s}.has-flux #contact.fx-show .fx-ft{opacity:1}
@@ -95,12 +101,16 @@ sub('<p class="mono kicker">Le studio</p>','<p class="mono kicker">Ludovic Pahau
 sub('''      <span class="ln"><span style="--d:0">Je fais vivre les univers</span></span>
       <span class="ln"><span style="--d:1">de marques à travers</span></span>
       <span class="ln"><span style="--d:2">le design, l’animation</span></span>
-      <span class="ln"><span style="--d:3">et la narration.</span></span>''','''      <span class="ln"><span style="--d:0">Je révèle les univers des marques</span></span>
-      <span class="ln"><span style="--d:1">à travers le design, l’animation</span></span>
-      <span class="ln"><span style="--d:2">et la narration.</span></span>''')
+      <span class="ln"><span style="--d:3">et la narration.</span></span>''','''      <span class="ln"><span style="--d:0">Je révèle les univers des marques à travers</span></span>
+      <span class="ln"><span style="--d:1">le design, l’animation et la narration.</span></span>''')
 # contact : sans la phrase d'introduction, la question devient « révéler »
 sub('        <p class="fin-k">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>\n','')
 sub('<h2 class="display fin-h">Un univers<br>à faire <em>vivre&nbsp;?</em></h2>','<h2 class="display fin-h">Un univers<br>à <em>révéler&nbsp;?</em></h2>')
+# hero : les métiers au-dessus du gros titre, sur deux lignes
+sub('      <p class="hero-sub"><span>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</span></p>\n','')
+sub('    <h1 class="h1">\n      <span class="ln"><span style="--d:0">Je révèle','    <p class="hero-roles">Art &amp; Creative director, Multidisciplinary designer,<br>Creative technologist, AI Filmmaker</p>\n    <h1 class="h1">\n      <span class="ln"><span style="--d:0">Je révèle')
+# vision : « révèle » à la place de « libère »
+sub('où l’IA libère les artistes','où l’IA révèle les artistes')
 sub("it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);","it.h+=(it.ht-it.h)*(it.ht>it.h?0.035:0.05);")
 # en quittant une vignette, l'aurore continue dans l'eau autour d'elle
 sub("media.addEventListener('mouseleave',()=>{if(!it.trans&&!busy&&!filmOn) it.ht=0;});",
