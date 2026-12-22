@@ -258,7 +258,7 @@ SERV=[('Art direction',['Concept créatif','Direction artistique de campagne','K
  ('Brand worlds',['Univers visuel de marque','Lancement de produit','Refonte d’image','Identité en mouvement']),
  ('Film &amp; motion',['Publicité narrative','Film de marque','Film d’événement','Reveal de logo']),
  ('Character design',['Mascotte de marque','Personnage de campagne','Héros de série','Casting d’un film d’animation']),
- ('Digital &amp; play',['Jeu de marque','Activation digitale','Programme de fidélité','Interface d’application'])]
+ ('Digital experiences',['Jeu de marque','Activation digitale','Programme de fidélité','Interface d’application'])]
 i=s.index('  <div class="svc wrap"'); j=s.index('</p>\n  </div>',s.index('<p class="svc-incl',i))+len('</p>\n  </div>')
 s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n'+''.join('    <article class="svc-row"><h3 class="display svc-name" lang="en"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
 # chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
