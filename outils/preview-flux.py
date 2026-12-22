@@ -283,7 +283,7 @@ bloc('        <h2 class="display fin-h">','</h2>\n','        <h2 class="display 
 sub('        <div class="fin-c">','        <div class="fin-roll"><div class="fin-l"><p class="display fin-h duo" data-water><span>et prend vie<br>dans la <em>lumière.</em></span></p></div><div class="fin-p">\n        <div class="fin-c">')
 sub('<a href="/mentions-legales/">Mentions légales</a></p>\n      </div>\n      <p class="fin-crumb','<a href="/mentions-legales/">Mentions légales</a></p>\n        </div></div>\n      </div>\n      <p class="fin-crumb')
 sub("run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=off/run;","run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=Math.min(1,off/(IH0*2.3)); rouler((off/IH0-2.05)/1);")
-sub("(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;","(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight; rouler(-w.top/H-.35);")
+sub("(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;","(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight; rouler(-w.top/(rlE.offsetHeight||H)-.35);")
 sub("  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia","  var rlE=sec.querySelector('.fin-roll'); function rouler(v){v=Math.min(1,Math.max(0,v));window.__finRoll=v;rlE.style.transform='translate3d(0,'+(-v*100).toFixed(3)+'%,0)';}\n  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia")
 sub('<a class="fin-m" ','<a class="fin-m" data-water ')
 sub('<a class="fin-t" ','<a class="fin-t" data-water ')
