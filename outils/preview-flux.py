@@ -207,6 +207,9 @@ sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
 sub("var ov=sayAuroraOv(cv), ov2=sayAuroraOv(cv2);","var ov=null, ov2=null;")
 sub("var draw=sayAurora(cv,true); if(!draw&&cv)","var draw=null; if(!draw&&cv)")
 sub("    else { var ep=(Math.max(0,e)*100)","    else if(!root.classList.contains('has-flux')) { var ep=(Math.max(0,e)*100)")
+# images des vignettes : décodées hors du dessin, avant d'arriver à l'écran, et envoyées à la carte graphique une par image
+sub("im.onload=function(){ gl.bindTexture(gl.TEXTURE_2D,t);","var pret=function(){ file.push(function(){ gl.bindTexture(gl.TEXTURE_2D,t);")
+sub("m._ok=1; dirty=true; }; im.src=m._src; }","m._ok=1; dirty=true; }); }; im.src=m._src; if(im.decode) im.decode().then(pret,function(){ if(im.complete&&im.naturalWidth) pret(); else im.onload=pret; }); else im.onload=pret; }\n    var file=[];")
 # vignettes mobiles : une seule toile collée à la page, dessinée directement (avant : une toile par vignette, recopiée à chaque image)
 def entre(a,b,neuf):
     global s
@@ -224,7 +227,9 @@ entre("      var c=document.createElement('canvas'); c.className='flag-cv';","  
     var vu=false;
 """)
 sub("    var last=scrollY, vel=0, pvel=0, amp=0,","    cadre();\n    var last=scrollY, vel=0, pvel=0, amp=0,")
-entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue;","      requestAnimationFrame(f);}\n    addEventListener('resize'","""      var CHf=HT+2*PD, ici=fr.bottom>-PD&&fr.top<H+PD;
+entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue;","      requestAnimationFrame(f);}\n    addEventListener('resize'","""      if(file.length) file.shift()();
+      if(fr.top<H*2.5&&fr.bottom>-H) for(var pi=0;pi<medias.length;pi++){ var pm0=medias[pi]; if(pm0._tex||!pm0._src) continue; var pr=pm0.getBoundingClientRect(); if(pr.width&&pr.top<H*2.5&&pr.bottom>-H){ load(pm0); break; } }
+      var CHf=HT+2*PD, ici=fr.bottom>-PD&&fr.top<H+PD;
       if(ici!==vu){ vu=ici; cv.style.visibility=ici?'visible':'hidden'; d=true; }
       if(ici){ var liste=[], bouge=moving||d, sg='';
         for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue; var r=m.getBoundingClientRect(); if(r.bottom<-PD-60||r.top>H+PD+60||!r.width) continue;
