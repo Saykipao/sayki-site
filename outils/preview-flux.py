@@ -112,7 +112,7 @@ sub('        <p class="fin-k">J’ai créé le studio Sayki il y a maintenant pl
 sub('<h2 class="display fin-h">Un univers<br>à faire <em>vivre&nbsp;?</em></h2>','<h2 class="display fin-h">Un univers<br>à <em>révéler&nbsp;?</em></h2>')
 # hero : les métiers au-dessus du gros titre, sur deux lignes
 sub('      <p class="hero-sub"><span>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</span></p>\n','')
-sub('    <h1 class="h1">\n      <span class="ln"><span style="--d:0">Je révèle','    <p class="hero-roles">Art &amp; Creative director, Multidisciplinary designer,<br>Creative technologist, AI Filmmaker</p>\n    <h1 class="h1">\n      <span class="ln"><span style="--d:0">Je révèle')
+sub('    <h1 class="h1">\n      <span class="ln"><span style="--d:0">Je révèle','    <p class="hero-roles">Art &amp; Creative director, Multidisciplinary designer, <br>Creative technologist, AI Filmmaker</p>\n    <h1 class="h1">\n      <span class="ln"><span style="--d:0">Je révèle')
 # vision : « révèle » à la place de « libère »
 sub('où l’IA libère les artistes','où l’IA révèle les artistes')
 sub("it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);","it.h+=(it.ht-it.h)*(it.ht>it.h?0.035:0.05);")
