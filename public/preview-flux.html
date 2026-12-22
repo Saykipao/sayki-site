@@ -3383,7 +3383,7 @@ var FS={
   /* le film n'a pas de cadre : ses bords se perdent dans le fond */
   'float filmA(vec2 q,float n){float l=uFE.x>0.?smoothstep(0.,uFE.x,q.x+n*.2)*smoothstep(0.,.05,q.x):1.,r=uFE.y>0.?smoothstep(1.,1.-uFE.y,q.x+n*.2)*smoothstep(1.,.95,q.x):1.,u=smoothstep(0.,uFE.z,q.y+n*.14),b=smoothstep(1.,1.-uFE.w,q.y+n*.24)*smoothstep(1.,.88,q.y);return l*r*b*u;}'+
   'vec3 aurG(float p){vec3 a=mix(uCo[0],uCo[1],smoothstep(0.,.35,p));a=mix(a,uCo[2],smoothstep(.3,.7,p));return mix(a,uCo[3],smoothstep(.72,1.,p));}'+
-  'void main(){vec4 d=texture2D(uDye,vUv);float ar=res.x/res.y;'+
+  'void main(){vec4 d=texture2D(uDye,vUv);d.a-=min(max(d.g,0.)*1.3,1.6);/* le noir étiré par le défilement reste d un seul tenant avec le bord */float ar=res.x/res.y;'+
   'float gr=vn(vUv*res/vec2(240.)+.3);vec3 c=vec3(.047);'+
   /* le papier : l'eau claire retire le noir */
   'float n=fbm(vUv*vec2(ar,1.)*uTr.z+t*.02);float ja=d.a+(n-.5)*uTr.y;float wm=smoothstep(.49-uTr.x,.49+uTr.x,ja);float al=0.;vec2 q=vec2(-1.);'+
@@ -3558,7 +3558,7 @@ function step(now){
     if(BE.length<4)BE.push(1-q.bottom/CH);FA[FA[0]>-9?1:0]=1-q.top/CH;
     BL.push([1-q.bottom/CH,1-q.top/CH,kz,true]);band(1-q.bottom/CH,1-q.top/CH,kz,t,true);
     /* au défilement, le noir laisse derrière lui les mêmes traces que les vignettes */
-    var vs2=Math.min(1,Math.abs(dy)/CH/RDT*.9)*C.finScroll;if(vs2>.04&&q.top>-CH*.05&&q.top<CH*1.02){for(var e2=0;e2<2;e2++){var ex=Math.random(),ey=1-q.top/CH-.01;encre(ex,ey,.12*Math.min(1.6,vs2)*Math.min(1,rdt*60),S.rayon*(1+Math.random()*2));push(ex,ey,(Math.random()-.5)*170*vs2,-(dy>0?130:60)*vs2,S.rayon*1.8);}}
+    var vs2=Math.min(1,Math.abs(dy)/CH/RDT*.9)*C.finScroll;if(vs2>.04&&q.top>-CH*.05&&q.top<CH*1.02){for(var e2=0;e2<2;e2++){var ex=Math.random()*1.1-.05,ey=1-q.top/CH+.012;splatTo(dye,ex,ey,[0,.3*Math.min(1.5,vs2)*Math.min(1,rdt*60),0,0],S.rayon*(2+Math.random()*3.5));push(ex,ey,(Math.random()-.5)*120*vs2,-(dy>0?150:50)*vs2,S.rayon*3);}}
     if(Math.random()<.15){var x=Math.random(),yy=1-Math.min(Math.max(q.top/CH,0),1);push(x,yy,(Math.random()-.5)*30,(Math.random()-.5)*30,S.rayon*10);}});
   /* sections sombres : la vague d'eau claire, lente, puis l'encre qui revient */
   giants.forEach(function(g){var q=g.el.getBoundingClientRect();var inView=q.bottom>CH*.15&&q.top<CH*.85;
