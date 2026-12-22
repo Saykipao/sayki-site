@@ -44,6 +44,8 @@ css='''<style>
 #top .hero-bot{justify-content:flex-end}
 /* du blanc après « Films de marque » */
 .has-flux #light{padding-bottom:clamp(160px,26vh,320px)}
+/* le sélecteur d'essai des effets drapeau (1 courbe, 2 deux côtés…) n'apparaît plus : la variante retenue reste active */
+.flag-pick{display:none !important}
 /* Services : plus de grand titre (gardé pour la lecture d'écran) */
 .has-flux #services h2{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hero : le gros titre dans la police à empattements des manifestes */
@@ -64,7 +66,8 @@ css='''<style>
 .has-flux .ft{display:none !important}
 .fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:color-mix(in srgb,var(--nuit) 60%,transparent);pointer-events:auto;text-wrap:balance}
 .fx-ft a,.fx-ft button{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.fx-ft a:hover,.fx-ft button:hover{border-color:currentColor}
-.fin.fin-flow .fx-ft{position:fixed}
+.fin.fin-flow .fx-ft{position:fixed;z-index:2}
+.has-flux #contact:not(.fx-show) .fx-ft{visibility:hidden;pointer-events:none}
 .has-flux #contact .fx-ft{opacity:0;transition:opacity 1s}.has-flux #contact.fx-show .fx-ft{opacity:1}
 /* plus d'épinglage des manifestes : le texte n'est plus révélé au défilement, il se révèle dans l'eau */
 .has-flux .manifesto{height:auto !important}
