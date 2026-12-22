@@ -208,7 +208,7 @@ function drawGiants(){var k=gcv.width/CW;gx.clearRect(0,0,gcv.width,gcv.height);
     g.lines.forEach(function(l,i){gx.fillText(l,pad*k,(y0+(i+.84)*fs*.86)*k);});});
   gl.bindTexture(gl.TEXTURE_2D,giantTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gcv);}
 /* place libre autour de la fin du noir : la vague ne monte pas sur le texte du dessus et ne descend pas sur le titre du dessous */
-var PLA={films:['#lede .ld','#films .sec-hd','#films .more,#films .grid','#mani'],light:['.mwall','.svc-row','#light','#saiki .kicker']},plT=0,ZL={};
+var PLA={films:['#lede .s1','#films .sec-hd','#films .more,#films .grid','#mani'],light:['.mwall','.svc-row','#light','#saiki .kicker']},plT=0,ZL={};
 function places(){if(performance.now()-plT<700)return;plT=performance.now();LMAX=.04;zones.forEach(function(z){var P0=PLA[z.id];if(!P0)return;var fr=z.dataset.fluxFrom&&document.getElementById(z.dataset.fluxFrom),h=(fr||z).getBoundingClientRect().top,b=z.getBoundingClientRect().bottom;
     var q=P0.map(function(c){var l=[].slice.call(document.querySelectorAll(c)).filter(function(e){return e.offsetHeight>0;});return l.length?l[0].getBoundingClientRect():null;});
     var f=function(d,m){return Math.min(m,Math.max(.03,(d-14)/CH-.055));},pb=parseFloat(getComputedStyle(z).paddingBottom)||0;

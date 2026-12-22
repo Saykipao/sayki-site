@@ -1085,15 +1085,15 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .mv-under .kicker{margin-bottom:14px !important}
 #mani.duo,#mani0.duo{font-size:clamp(40px,min(7vw,17svh),150px);line-height:.94}
 @media (min-width:1000px){#manifeste .pin-in{grid-template-columns:minmax(0,1fr) minmax(0,min(25rem,29vw));column-gap:clamp(40px,6vw,120px);align-items:end}}
-/* section 1 : un seul bloc au centre de l'écran. La phrase sur deux lignes, le devoir à gauche, la mission à droite, plus bas */
+/* section 1 : sur la grille du site. La phrase sur deux lignes, le devoir à gauche, la mission sur la colonne de droite des services, plus bas */
 @media (min-width:900px){
-  #lede .pin-in{display:flex !important;justify-content:center;align-items:center}
-  #lede .ld{--t:clamp(46px,min(5.5vw,12.5svh),160px);flex:none;width:calc(var(--t)*11.6);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);column-gap:calc(var(--t)*1.6)}
-  #lede #mani0.duo{grid-column:1/-1;justify-self:start;margin:0 !important;font-size:var(--t);line-height:.98}
+  #lede .pin-in{display:flex !important;align-items:center}
+  #lede .s1{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,6vw,120px)}
+  #lede #mani0.duo{grid-column:1/-1;justify-self:start;margin:0 !important}
   #lede .bm{display:none}
-  #lede .ld-a{margin:clamp(34px,6vh,84px) 0 0}
-  #lede .ld-b{margin:clamp(110px,17.5vh,250px) 0 0}
-  #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.28vw,29px) !important;max-width:none !important;text-wrap:pretty}
+  #lede .s1-a{margin:clamp(34px,6vh,84px) 0 0}
+  #lede .s1-b{margin:clamp(110px,17.5vh,250px) 0 0}
+  #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.3vw,22px) !important;max-width:27em !important;text-wrap:pretty}
 }
 .flux-lede .mwall{border-color:transparent}.flux-lede .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
 .flux-hero #studioMedia{opacity:.001 !important}
@@ -1211,12 +1211,12 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
 
   <section class="manifesto pin lede" id="lede" aria-label="Notre conviction">
     <div class="pin-in wrap">
-      <div class="ld">
+      <div class="s1">
       <h2 class="display mani duo" data-water id="mani0"><span class="duo-o">Quand tout est possible,<br>il devient facile <br class="bm">de <em>créer.</em></span> <span class="duo-l">Quand tout est possible,<br>il devient difficile <br class="bm">de <em>choisir.</em></span></h2>
-      <div class="mv-mission mv-under ld-a">
+      <div class="mv-mission mv-under s1-a">
         <p data-water>C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</p>
       </div>
-      <div class="mv-mission mv-under ld-b">
+      <div class="mv-mission mv-under s1-b">
         <p class="mono kicker" data-water>Ma mission</p>
         <p data-water>Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p>
       </div>
@@ -3519,7 +3519,7 @@ function drawGiants(){var k=gcv.width/CW;gx.clearRect(0,0,gcv.width,gcv.height);
     g.lines.forEach(function(l,i){gx.fillText(l,pad*k,(y0+(i+.84)*fs*.86)*k);});});
   gl.bindTexture(gl.TEXTURE_2D,giantTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gcv);}
 /* place libre autour de la fin du noir : la vague ne monte pas sur le texte du dessus et ne descend pas sur le titre du dessous */
-var PLA={films:['#lede .ld','#films .sec-hd','#films .more,#films .grid','#mani'],light:['.mwall','.svc-row','#light','#saiki .kicker']},plT=0,ZL={};
+var PLA={films:['#lede .s1','#films .sec-hd','#films .more,#films .grid','#mani'],light:['.mwall','.svc-row','#light','#saiki .kicker']},plT=0,ZL={};
 function places(){if(performance.now()-plT<700)return;plT=performance.now();LMAX=.04;zones.forEach(function(z){var P0=PLA[z.id];if(!P0)return;var fr=z.dataset.fluxFrom&&document.getElementById(z.dataset.fluxFrom),h=(fr||z).getBoundingClientRect().top,b=z.getBoundingClientRect().bottom;
     var q=P0.map(function(c){var l=[].slice.call(document.querySelectorAll(c)).filter(function(e){return e.offsetHeight>0;});return l.length?l[0].getBoundingClientRect():null;});
     var f=function(d,m){return Math.min(m,Math.max(.03,(d-14)/CH-.055));},pb=parseFloat(getComputedStyle(z).paddingBottom)||0;

@@ -160,11 +160,11 @@ bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div 
   </section>
 ''')
 # section 1
-bloc('      <p class="display mani" id="mani0">','</div>\n','      <div class="ld">\n      '+duo('h2','display mani','Quand tout est possible,<br>il devient facile <br class="bm">de <em>créer.</em>','Quand tout est possible,<br>il devient difficile <br class="bm">de <em>choisir.</em>',' id="mani0"')+'''
-      <div class="mv-mission mv-under ld-a">
+bloc('      <p class="display mani" id="mani0">','</div>\n','      <div class="s1">\n      '+duo('h2','display mani','Quand tout est possible,<br>il devient facile <br class="bm">de <em>créer.</em>','Quand tout est possible,<br>il devient difficile <br class="bm">de <em>choisir.</em>',' id="mani0"')+'''
+      <div class="mv-mission mv-under s1-a">
         <p data-water>C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</p>
       </div>
-      <div class="mv-mission mv-under ld-b">
+      <div class="mv-mission mv-under s1-b">
         <p class="mono kicker" data-water>Ma mission</p>
         <p data-water>Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p>
       </div>
@@ -250,15 +250,15 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .mv-under .kicker{margin-bottom:14px !important}
 #mani.duo,#mani0.duo{font-size:clamp(40px,min(7vw,17svh),150px);line-height:.94}
 @media (min-width:1000px){#manifeste .pin-in{grid-template-columns:minmax(0,1fr) minmax(0,min(25rem,29vw));column-gap:clamp(40px,6vw,120px);align-items:end}}
-/* section 1 : un seul bloc au centre de l'écran. La phrase sur deux lignes, le devoir à gauche, la mission à droite, plus bas */
+/* section 1 : sur la grille du site. La phrase sur deux lignes, le devoir à gauche, la mission sur la colonne de droite des services, plus bas */
 @media (min-width:900px){
-  #lede .pin-in{display:flex !important;justify-content:center;align-items:center}
-  #lede .ld{--t:clamp(46px,min(5.5vw,12.5svh),160px);flex:none;width:calc(var(--t)*11.6);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);column-gap:calc(var(--t)*1.6)}
-  #lede #mani0.duo{grid-column:1/-1;justify-self:start;margin:0 !important;font-size:var(--t);line-height:.98}
+  #lede .pin-in{display:flex !important;align-items:center}
+  #lede .s1{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,6vw,120px)}
+  #lede #mani0.duo{grid-column:1/-1;justify-self:start;margin:0 !important}
   #lede .bm{display:none}
-  #lede .ld-a{margin:clamp(34px,6vh,84px) 0 0}
-  #lede .ld-b{margin:clamp(110px,17.5vh,250px) 0 0}
-  #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.28vw,29px) !important;max-width:none !important;text-wrap:pretty}
+  #lede .s1-a{margin:clamp(34px,6vh,84px) 0 0}
+  #lede .s1-b{margin:clamp(110px,17.5vh,250px) 0 0}
+  #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.3vw,22px) !important;max-width:27em !important;text-wrap:pretty}
 }
 .flux-lede .mwall{border-color:transparent}.flux-lede .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
 .flux-hero #studioMedia{opacity:.001 !important}
