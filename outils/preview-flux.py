@@ -86,7 +86,7 @@ css='''<style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=%E6%89%8D%E6%B0%97&display=swap">
 </head>'''
 sub('</head>',css)
-sub('</body>','''<script>\n'''+js+'\n</script>\n<script>\n'+(R/'outils/son.js').read_text(encoding='utf-8')+'\n</script>\n</body>')
+sub('</body>','''<script>\n'''+js+'\n</script>\n<script>\n'+(R/'outils/grain.js').read_text(encoding='utf-8')+'\n</script>\n<script>\n'+(R/'outils/son.js').read_text(encoding='utf-8')+'\n</script>\n</body>')
 # le son : un bouton dans l'en-tête, avant le menu
 sub('  <button class="hd-menu mono" id="menuBtn"','  <button class="hd-son" id="sonBtn" type="button" aria-pressed="false" aria-label="Mettre la musique"><span class="hd-son-t">Son</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M-14 7q3.5-6 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0" vector-effect="non-scaling-stroke"/></svg></button>\n  <button class="hd-menu mono" id="menuBtn"')
 sub('<title>','<title>[eau] ')
@@ -253,6 +253,16 @@ entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) cont
             if(!m._on){ m._on=1; m.classList.add('gl-on'); } }); } }
 """)
 sub("    addEventListener('resize',function(){dirty=true;});\n    requestAnimationFrame(f);","    addEventListener('resize',function(){dirty=true; if(innerWidth!==CWf) cadre();});\n    requestAnimationFrame(f);")
+# Ludovic Pahaut : l'artiste dans l'ombre, l'homme dans la lumière
+def paire(o,l,attrs=''): 
+    global s
+    i=s.index(o); assert s.count(o)==1,o[:60]
+    s=s.replace(o,'<span class="duo-o">'+o+'</span> <span class="duo-l">'+l+'</span>')
+paire('Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em>','Depuis toujours, je mets mon cœur et mon temps <em>au service de ceux que j’aime.</em>')
+paire('Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.','Je suis un mari et le père de deux enfants, mon parcours me mène aujourd’hui du footing du dimanche au film du soir, avec de la musique entre les deux.')
+paire('J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.','J’éteins l’IA pour apporter à ma femme et à mes enfants ma présence et une combinaison entre bons petits plats et jeux vidéo. Ils me permettent de vivre des moments remarquables, sans budget ni délai, loin de toutes nos nouvelles réalités.')
+sub('<h2 class="display mani st-title" id="mani2" data-water><span class="duo-o">','<h2 class="display mani st-title duo" id="mani2" data-water><span class="duo-o">')
+s=s.replace('<p data-water><span class="duo-o">','<p class="duo" data-water><span class="duo-o">')
 # services : quatre métiers, trois exemples chacun, rien d'autre
 SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
  ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
@@ -343,6 +353,12 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 @keyframes seuilNon{to{opacity:1}}.seuil-pret .seuil .seuil-non{visibility:hidden}
 .seuil button:focus-visible{outline:2px solid var(--lum);outline-offset:4px}
 .seuil-on{overflow:hidden}.seuil-on .hd{z-index:39}.seuil-on :is(main,.hd-nav,.hd-menu,.hd .btn,.hd-tel,.crumb-fix,.wa-btn,.ck,.fp,.flag-cv){visibility:hidden !important}
+/* grain : une texture fine fabriquée au chargement, simplement posée par-dessus (aucun mode de fusion, donc presque gratuit) ; elle frémit sur ordinateur, reste fixe sur mobile */
+body::after{content:none !important}
+.pell{position:fixed;left:0;top:0;width:calc(100% + 256px);height:calc(100lvh + 256px);z-index:9;pointer-events:none;opacity:var(--pell,.14);background-size:256px 256px;will-change:transform}
+@media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
+@keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
+#studio .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}

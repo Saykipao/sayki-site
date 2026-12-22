@@ -1118,6 +1118,12 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 @keyframes seuilNon{to{opacity:1}}.seuil-pret .seuil .seuil-non{visibility:hidden}
 .seuil button:focus-visible{outline:2px solid var(--lum);outline-offset:4px}
 .seuil-on{overflow:hidden}.seuil-on .hd{z-index:39}.seuil-on :is(main,.hd-nav,.hd-menu,.hd .btn,.hd-tel,.crumb-fix,.wa-btn,.ck,.fp,.flag-cv){visibility:hidden !important}
+/* grain : une texture fine fabriquée au chargement, simplement posée par-dessus (aucun mode de fusion, donc presque gratuit) ; elle frémit sur ordinateur, reste fixe sur mobile */
+body::after{content:none !important}
+.pell{position:fixed;left:0;top:0;width:calc(100% + 256px);height:calc(100lvh + 256px);z-index:9;pointer-events:none;opacity:var(--pell,.14);background-size:256px 256px;will-change:transform}
+@media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
+@keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
+#studio .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
@@ -1483,10 +1489,10 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
     <div class="studio-in st2 wrap">
       <div class="st2-b st2-b1" id="agences">
         <p class="mono kicker" data-water>Ludovic Pahaut</p>
-        <h2 class="display mani st-title" id="mani2" data-water>Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em></h2>
+        <h2 class="display mani st-title duo" id="mani2" data-water><span class="duo-o">Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em></span> <span class="duo-l">Depuis toujours, je mets mon cœur et mon temps <em>au service de ceux que j’aime.</em></span></h2>
         <div class="st2-txt">
-          <p data-water>Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.</p>
-          <p data-water>J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
+          <p class="duo" data-water><span class="duo-o">Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.</span> <span class="duo-l">Je suis un mari et le père de deux enfants, mon parcours me mène aujourd’hui du footing du dimanche au film du soir, avec de la musique entre les deux.</span></p>
+          <p class="duo" data-water><span class="duo-o">J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.</span> <span class="duo-l">J’éteins l’IA pour apporter à ma femme et à mes enfants ma présence et une combinaison entre bons petits plats et jeux vidéo. Ils me permettent de vivre des moments remarquables, sans budget ni délai, loin de toutes nos nouvelles réalités.</span></p>
         </div>
       </div>
     </div>
@@ -3394,14 +3400,14 @@ var D={taille:7,force:1,ouverture:22,duree:1,transition:26,bord:120,grain:3.7,
   filmLum:78,filmContraste:1.2,filmRemous:1,txtTitre:80,txtCorps:56,
   finVague:50,finScroll:1.5,finAurore:100,
   vigForce:.5,vigNoir:.5,vigElan:1,vigTaille:1,vigDuree:1,curseur:12,
-  sonMusique:100,sonEncre:100};
+  pellicule:14,sonMusique:100,sonEncre:100};
 var C={};for(var dk in D)C[dk]=D[dk];
 function lire(o){for(var k in o)if(k in D){if(typeof D[k]==='string'){if(/^#[0-9a-f]{6}$/i.test(o[k]))C[k]=o[k];}else{var v=parseFloat(o[k]);if(isFinite(v))C[k]=v;}}}
 try{var rq=new URLSearchParams(location.search).get('reglages');if(rq)rq.split('~').forEach(function(x){var i=x.indexOf('.'),o={};o[x.slice(0,i)]=x[i+1]==='h'?'#'+x.slice(i+2):x.slice(i+1);lire(o);});}catch(e){}
 var RR=.012,AD=.66,COL=new Float32Array(12);
 function appliquer(){S.temps=Math.max(.05,C.vitesse/100);S.tourbillons=C.tourbillons;S.vitesse=C.frein;RR=Math.pow(C.taille/100,2);AD=.853/(Math.max(.2,C.duree)*S.temps);
   ['c1','c2','c3','c4'].forEach(function(k,i){for(var j=0;j<3;j++)COL[i*3+j]=parseInt(C[k].substr(1+j*2,2),16)/255;var a=window.__AU&&window.__AU[i];if(a)a.set(COL[i*3],COL[i*3+1],COL[i*3+2]);});
-  root.style.setProperty('--cur',C.curseur+'px');}
+  root.style.setProperty('--cur',C.curseur+'px');root.style.setProperty('--pell',C.pellicule/100);}
 appliquer();
 root.classList.add('has-flux');
 
@@ -3656,7 +3662,7 @@ var FE=[.42,0,.26,.42];
 var heroA=0,lit=0;
 function intro(){return root.classList.contains('is-in')||!root.classList.contains('js-intro');}
 var CV=0,lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
-var MG=0,MP=0,ZR=[],LAG=0,LV=0,PH=0,LIM=[.2,.2,.2,.2],LMAX=.2,RDT=1/60,EN=0;
+var LIRE=0,MG=0,MP=0,ZR=[],LAG=0,LV=0,PH=0,LIM=[.2,.2,.2,.2],LMAX=.2,RDT=1/60,EN=0;
 var ZMy=new Float32Array(4).fill(-9),ZMl=new Float32Array(8),ZMn=0;
 function zoneM(a,b,L){if(ZMn>1||b<-.4||a>1.4)return;ZMy[ZMn*2]=a;ZMy[ZMn*2+1]=b;ZMl.set(L,ZMn*4);ZMn++;}
 function band(y0,y1,k,t,fr){var u=use(G.band);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.kd,1-Math.pow(.7,RDT*60));gl.uniform1f(u.en,EN);gl.uniform4f(u.fa,fr?1:0,C.finVague/100,LAG,PH);var Lz=fr||LIM;gl.uniform4f(u.lim,Lz[0],Lz[1],Lz[2],Lz[3]);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
@@ -3717,7 +3723,7 @@ function step(now){
       if(cv2>.97&&MOB){drop.ph+=rdt*.22;var dx2=.5+.34*Math.sin(drop.ph*1.1),dy2=.5+.3*Math.sin(drop.ph*.7);clean(dx2,dy2,-.06,S.rayon*8);push(dx2,dy2,Math.cos(drop.ph*1.1)*50,Math.cos(drop.ph*.7)*40,S.rayon*5);}}
     showC=cv2>.97&&(window.__finRoll||0)>.45;fin.classList.toggle('fx-show',showC);fin.classList.toggle('fx-q',outQ);}
   var u;
-  var nw=performance.now(),simO=!NAT||nw-ACT<1500,inkO=!NAT||nw-INK<5000;
+  var nw=performance.now(),simO=!NAT||nw-ACT<1500,inkO=!NAT||nw-INK<5000+LIRE*18000;
   if(!simO&&simA)[vel,off,pres].forEach(vider);if(!inkO&&inkA)vider(dye);simA=simO;inkA=inkO;
   if(simO){
   u=use(G.curl);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));blit(curlF);
@@ -3729,7 +3735,8 @@ function step(now){
   }
   function adv(src,diss,ce,ad){var u2=use(G.advect);gl.uniform1f(u2.ce,ce?1:0);gl.uniform1f(u2.ad,ad||0);gl.uniform2f(u2.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u2.uV,tex(0,vel.r.t));gl.uniform1i(u2.uS,tex(1,src.r.t));gl.uniform1f(u2.dt,dt);gl.uniform1f(u2.diss,diss);gl.uniform2f(u2.shift,0,shift);blit(src.w);src.swap();}
   strokes(rdt);if(pm.path.length)pm.path=[pm.path[pm.path.length-1]];
-  if(simO)adv(vel,S.vitesse,1);if(inkO)adv(dye,2.7/(Math.max(.1,C.vigDuree)*S.temps),1,AD*(1-.68*MG)*(NAT?.6+.4*MG:1));
+  if(simO)adv(vel,S.vitesse,1);/* textes longs (Ludovic Pahaut) : la lumière reste, le temps de lire */var tl=TS.filter(function(T){return T.id==='studio';})[0],lg=tl&&tl.on&&tl.r[1]+tl.r[3]*.36<.8&&tl.r[1]+tl.r[3]*.7>.25?1:0;LIRE+=(lg-LIRE)*Math.min(1,rdt*2.5);
+  if(inkO)adv(dye,2.7/(Math.max(.1,C.vigDuree)*S.temps),1,AD*(1-.8*LIRE)*(1-.68*MG)*(NAT?.6+.4*MG:1));
   if((NAT?simO:hA>.001)&&RGBA.type!==gl.UNSIGNED_BYTE){var uw=use(G.warp);gl.uniform1i(uw.uV,tex(0,vel.r.t));gl.uniform1i(uw.uS,tex(1,off.r.t));gl.uniform2f(uw.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1f(uw.dt,dt);gl.uniform1f(uw.rl,Math.exp(-rdt*1.9));gl.uniform2f(uw.shift,0,shift);blit(off.w);off.swap();}
   /* après le déplacement, on repose le papier : les rangées qui entrent par le bord ne passent jamais par le noir */
   BL.forEach(function(b){band(b[0],b[1],b[2],t,b[3]);});
@@ -3740,7 +3747,19 @@ function step(now){
   requestAnimationFrame(step);}
 for(var j=0;j<6;j++){var c0=PAL[j%PAL.length],x0=Math.random(),y0=.2+Math.random()*.6;push(x0,y0,(Math.random()-.5)*160,(Math.random()-.5)*160,S.rayon*5);}
 requestAnimationFrame(step);
-window.FLUX={cfg:C,def:D,etat:function(){return{nat:NAT,net:QL[qi],ms:QF.m,sim:simA,encre:inkA,joue:TCH.play,W:W,H:H,PAD:PAD,PIN:PIN};},set:function(o){lire(o);appliquer();if('txtTitre' in o||'txtCorps' in o)redraw();if(window.SON)SON.maj();}};
+/* y a-t-il de l'encre à cet endroit de l'écran ? dans le noir, sur le contact blanc, ou autour d'une vignette survolée ; jamais sur le papier */
+function encreIci(cy){if(!intro())return false;if(SEUIL||CV>=.97)return true;if(CV>.02||cy<70)return false;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]&&Y<ZR[i][1])return false;return true;}
+window.FLUX={encre:encreIci,cfg:C,def:D,etat:function(){return{nat:NAT,net:QL[qi],ms:QF.m,sim:simA,encre:inkA,joue:TCH.play,W:W,H:H,PAD:PAD,PIN:PIN};},set:function(o){lire(o);appliquer();if('txtTitre' in o||'txtCorps' in o)redraw();if(window.SON)SON.maj();}};
+})();
+
+</script>
+<script>
+/* LE GRAIN — une tuile de bruit fin, claire et sombre à parts égales, calculée une seule fois sur l'appareil (rien à télécharger) */
+(function(){
+function faire(){var n=512,c=document.createElement('canvas');c.width=c.height=n;var x=c.getContext('2d'),im=x.createImageData(n,n),d=im.data;
+  for(var i=0;i<d.length;i+=4){var v=(Math.random()+Math.random()+Math.random()-1.5)*.62;d[i]=d[i+1]=d[i+2]=v>0?255:0;d[i+3]=Math.min(255,Math.abs(v)*255);}
+  x.putImageData(im,0,0);c.toBlob(function(b){if(!b)return;var e=document.createElement('div');e.className='pell';e.setAttribute('aria-hidden','true');e.style.backgroundImage='url('+URL.createObjectURL(b)+')';document.body.appendChild(e);});}
+if(window.requestIdleCallback)requestIdleCallback(faire,{timeout:1500});else setTimeout(faire,300);
 })();
 
 </script>
@@ -3794,8 +3813,10 @@ function films(){if(!ctx)return;var f=[].some.call(document.querySelectorAll('vi
 ['play','playing','pause','ended','volumechange','emptied'].forEach(function(n){document.addEventListener(n,films,true);});
 /* ---------- le geste ---------- */
 var px=-1,py=-1,d=0,X=.5,Y=.5,e=0,vs=0,last=0,maj=0,gr=0,deriv=0;
-function suit(x,y){if(px>=0)d+=Math.hypot(x-px,y-py)/innerHeight;px=x;py=y;X=x/innerWidth;Y=y/innerHeight;if(audible&&!raf)boucle();}
-addEventListener('pointermove',function(o){if(o.pointerType==='touch'||!root.classList.contains('has-flux'))return;if(o.target.closest&&o.target.closest('.fp,.menu,.hd')){px=-1;return;}suit(o.clientX,o.clientY);},{passive:true});
+var vig=false;
+function encre(){return vig&&root.classList.contains('has-flux')||!!(window.FLUX&&FLUX.encre&&FLUX.encre(Y*innerHeight));}
+function suit(x,y){X=x/innerWidth;Y=y/innerHeight;if(!encre()){px=-1;d=0;return;}if(px>=0)d+=Math.hypot(x-px,y-py)/innerHeight;px=x;py=y;if(audible&&!raf)boucle();}
+addEventListener('pointermove',function(o){if(o.pointerType==='touch'||!root.classList.contains('has-flux'))return;if(o.target.closest&&o.target.closest('.fp,.menu,.hd')){px=-1;return;}vig=!!(o.target.closest&&o.target.closest('#grid .media'));suit(o.clientX,o.clientY);},{passive:true});
 addEventListener('touchmove',function(o){if(!root.classList.contains('a-joue')){px=-1;return;}suit(o.touches[0].clientX,o.touches[0].clientY);},{passive:true});
 addEventListener('touchstart',function(o){px=-1;X=o.touches[0].clientX/innerWidth;Y=o.touches[0].clientY/innerHeight;},{passive:true});
 new MutationObserver(function(){if(audible&&!raf&&root.classList.contains('a-joue'))boucle();}).observe(root,{attributes:true,attributeFilter:['class']});
@@ -3807,15 +3828,15 @@ function grain(f){if(!buf)return;var t=ctx.currentTime+Math.random()*.04,D=.22+M
 function boucle(now){
   now=now||performance.now();var dt=Math.min(.1,Math.max(.001,(now-(last||now-16))/1000));last=now;
   var touch=root.classList.contains('a-joue'),s=d/dt;d=0;vs+=(s-vs)*(1-Math.exp(-dt/.06));
-  var c=Math.max(0,Math.min(1,(vs-.12)/1.9));c=Math.pow(c,.75);if(touch)c=Math.max(c,.3);
-  e+=(c-e)*(1-Math.exp(-dt/(c>e?.09:.5)));deriv+=((Math.random()*2-1)-deriv)*(1-Math.exp(-dt/.12));
+  var c=Math.max(0,Math.min(1,(vs-.12)/1.9));c=Math.pow(c,.75);var ici=encre();if(!ici)c=0;else if(touch)c=Math.max(c,.3);
+  e+=(c-e)*(1-Math.exp(-dt/(c>e?.09:ici?.5:.1)));deriv+=((Math.random()*2-1)-deriv)*(1-Math.exp(-dt/.12));
   if(now-maj>32){maj=now;var vm=cfg('sonMusique',100)/100,ve=cfg('sonEncre',100)/100;
-    va(N.mus.gain,.5*vm,.1);va(N.enc.gain,ve,.05);
+    va(N.mus.gain,.5*vm,.1);/* hors de l'encre, sa voix se tait tout de suite, réverbération comprise */va(N.enc.gain,ici?ve:0,ici?.05:.09);
     va(N.bp.frequency,170+620*e*(.55+.9*(1-Y))+90*deriv*e,.07);va(N.bp2.frequency,520+1500*e*(.4+(1-Y))+260*deriv,.05);va(N.g1.gain,.2*Math.pow(e,1.35)*(.75+1.1*deriv),.05);va(N.g2.gain,.075*e*e*(.7+1.6*Math.abs(deriv)),.04);if(N.pan.pan)va(N.pan.pan,(X-.5)*1.3,.08);}
   if(e>.06&&!document.hidden){gr+=dt*(1.5+6.5*e);while(gr>1){gr-=1;grain(e);}}
   raf=(audible&&(e>.002||touch||c>0))?requestAnimationFrame(boucle):0;if(!raf){last=0;e=0;if(audible){va(N.g1.gain,0,.05);va(N.g2.gain,0,.05);}}
 }
-window.SON={etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
+window.SON={voix:function(){return N.enc;},etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
 peindre();
 })();
 
