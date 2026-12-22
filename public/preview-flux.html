@@ -1781,8 +1781,7 @@ if(SMOOTH){
 function goTo(sel){
   const el=$(sel); if(!el) return;
   const y=el.getBoundingClientRect().top+(SMOOTH?cur:scrollY)-(sel==='#top'?0:70);
-  if(sel==='#contact') y=document.documentElement.scrollHeight;
-  window.scrollTo({top:Math.max(0,y),behavior:SMOOTH?'instant':(RM?'auto':'smooth')});
+  window.scrollTo({top:sel==='#contact'?document.documentElement.scrollHeight:Math.max(0,y),behavior:SMOOTH?'instant':(RM?'auto':'smooth')});
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]'); if(!a||a.dataset.open) return;

@@ -204,7 +204,7 @@ sub("['#studio','Studio'],['#contact','Contact']]\n","['#saiki','Studio'],['#stu
 # le menu passe au noir quand le papier l'atteint
 sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
 # le bouton Contact mène aux coordonnées, tout au bout
-sub("  window.scrollTo({top:Math.max(0,y),behavior:","  if(sel==='#contact') y=document.documentElement.scrollHeight;\n  window.scrollTo({top:Math.max(0,y),behavior:")
+sub("  window.scrollTo({top:Math.max(0,y),behavior:","  window.scrollTo({top:sel==='#contact'?document.documentElement.scrollHeight:Math.max(0,y),behavior:")
 # contact
 bloc('        <h2 class="display fin-h">','</h2>\n','        <h2 class="display fin-h duo" data-water><span>Tout projet<br>commence<br>dans le <em>noir…</em></span></h2>\n')
 # le volet découvre la suite de la phrase ; les coordonnées arrivent en continuant à défiler
