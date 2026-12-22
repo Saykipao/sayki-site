@@ -83,7 +83,7 @@ dialog textarea{width:100%;height:200px;background:var(--n);color:var(--l);borde
   </div>
   <footer>
     <button class="fort" id="copie">Copier mes réglages</button>
-    <div class="deux"><button id="ouvrir">Voir le site ainsi</button><button id="zero">Tout réinitialiser</button></div>
+    <div class="deux"><button id="ouvrir">Voir le site ainsi</button><button id="zero">Tout réinitialiser</button></div><button id="retour" hidden>Revenir à mes réglages d’avant</button>
   </footer>
 </aside>
 <main><iframe id="f" title="Aperçu du site"></iframe><button id="ouvre">Afficher les réglages</button><div id="dit" role="status"></div></main>
@@ -172,7 +172,9 @@ function monter(){
 function peint(k){var h=H[k];if(!h)return;if(h.col){h.col.value=C[k];if(H.bande)H.bande.style.background='linear-gradient(90deg,'+[C.c1,C.c2,C.c3,C.c4].join()+')';return}
  var p=h.p;h.r.value=C[k];h.r.style.setProperty('--p',(C[k]-p[2])/(p[3]-p[2])*100+'%');if(document.activeElement!==h.v)h.v.value=(p[5]==='×'?'× ':'')+fmt(C[k])+(p[5]&&p[5]!=='×'?' '+p[5]:'');h.c.classList.toggle('mod',C[k]!==D[k])}
 function maj(k){if(orig)original(false);peint(k);var o={};o[k]=C[k];envoie(o);clearTimeout(maj.t);maj.t=setTimeout(function(){put(KEY,diff())},250)}
-function tout(o){if(orig)original(false);for(var k in D){C[k]=k in o?o[k]:D[k];peint(k)}envoie(C);put(KEY,diff())}
+/* avant de tout changer d'un coup, on garde les réglages en cours */
+function garde(){var d=diff();if(Object.keys(d).length){put(KEY+'-avant',d);$('retour').hidden=false}}
+function tout(o){if(orig)original(false);garde();for(var k in D){C[k]=k in o?o[k]:D[k];peint(k)}envoie(C);put(KEY,diff())}
 function original(on){orig=on;$('avant').setAttribute('aria-pressed',on);envoie(on?D:C)}
 function essais(){var L=get(KEY+'-essais',[]),z=$('essais');z.textContent='';
  L.forEach(function(o,i){var b=document.createElement('button');b.textContent='Essai '+o.n;b.title='Clic droit : supprimer';b.onclick=function(){tout(o.r);dit('Essai '+o.n)};b.oncontextmenu=function(e){e.preventDefault();L.splice(i,1);put(KEY+'-essais',L);essais()};z.appendChild(b)});
@@ -206,6 +208,7 @@ $('avant').onclick=function(){original(!orig)};
 $('tel').onclick=function(){var on=document.body.classList.toggle('tel');this.setAttribute('aria-pressed',on);f.src=SRC+'?v='+Date.now()};
 $('cache').onclick=function(){document.body.classList.add('plein')};$('ouvre').onclick=function(){document.body.classList.remove('plein')};
 $('zero').onclick=function(){tout({});dit('Réglages d’origine')};
+$('retour').onclick=function(){var a=get(KEY+'-avant',null);if(a){tout(a);dit('Réglages d’avant')}};if(get(KEY+'-avant',null))$('retour').hidden=false;
 $('ouvrir').onclick=function(){window.open(url(),'_blank')};
 $('copie').onclick=function(){var o=diff(),k=Object.keys(o),t='Mes réglages Aurora\n'+url()+'\n\n'+(k.length?k.map(function(x){var h=H[x];return (h&&h.p?h.p[1]:'Couleur '+x.slice(1))+' : '+(typeof o[x]==='string'?o[x]:fmt(o[x])+(h.p[5]&&h.p[5]!=='×'?' '+h.p[5]:''))}).join('\n'):'Aucun changement');
  function secours(){$('txt').value=t;$('dlg').showModal();$('txt').select()}
