@@ -332,7 +332,7 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
   #lede .s1-b{margin:clamp(110px,17.5vh,250px) 0 0}
   #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.3vw,22px) !important;max-width:27em !important;text-wrap:pretty}
 }
-.flux-lede .mwall{border-color:transparent}.flux-lede .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
+.flux-lede .mwall{border-color:transparent}.flux-lede .refs:not(.natif) .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
 .flux-hero #studioMedia{opacity:.001 !important}
 /* chargement : l'écran laisse voir l'eau, le filet d'aurore remplace la barre */
 .ld-shine{background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0) 38%,#006b85 44%,#1adb75 50%,#b8f566 56%,rgba(255,255,255,0) 62%,transparent 70%) !important}
@@ -368,6 +368,17 @@ body::after{content:none !important}
 @media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
 @keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
 #studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
+/* la hauteur des sections ne suit pas la barre d'adresse du téléphone : sinon toute la page se décale dès qu'on change de sens */
+@supports (height:100svh){.has-flux .pin-in{height:100svh}.has-flux .manifesto .pin-in{height:auto !important;min-height:100svh}}
+/* mobile : dans le noir, le vrai texte (voir « textes natifs » dans le moteur) */
+.flux-lede .natif:not(#_) [data-water],.flux-lede .natif:not(#_) [data-water] *{color:var(--tn3) !important}
+.flux-lede .natif:not(#_) :is(.hero-p,.down,.st-title,.st2-txt,.fin-h):is([data-water],[data-water] *),.flux-lede .natif:not(#_) :is(.hero-p,.down,.st-title,.st2-txt,.fin-h) *{color:var(--tn2) !important}
+.flux-lede .natif:not(#_):not(#_) .duo-o,.flux-lede .natif:not(#_):not(#_) .duo-o *{color:var(--tn1) !important}
+.flux-lede .natif .duo-l{visibility:hidden}
+.flux-lede .natif:not(#_) [data-ul]{border-color:var(--tn3) !important}
+.flux-lede .natif .mwall{border-color:rgb(33,33,33)}
+.flux-lede .natif:not(#_) .mwall-r span{color:rgb(255,252,247) !important;animation:mur9 9s linear infinite !important;opacity:.17}
+@keyframes mur9{0%{opacity:.17;animation-timing-function:cubic-bezier(.37,0,.63,1)}45%{opacity:.94}55%{opacity:.94;animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{opacity:.17}}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
