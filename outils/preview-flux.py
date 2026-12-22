@@ -67,9 +67,7 @@ css='''<style>
 .has-flux .ft{display:none !important}
 .fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:color-mix(in srgb,var(--nuit) 60%,transparent);pointer-events:auto;text-wrap:balance}
 .fx-ft a,.fx-ft button{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.fx-ft a:hover,.fx-ft button:hover{border-color:currentColor}
-.fin.fin-flow .fx-ft{position:fixed;z-index:2;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.has-flux #contact:not(.fx-show) .fx-ft{visibility:hidden;pointer-events:none}
-.has-flux #contact .fx-ft{opacity:0;transition:opacity 1s}.has-flux #contact.fx-show .fx-ft{opacity:1}
+.fin.fin-flow .fx-ft{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 /* plus d'épinglage des manifestes : le texte n'est plus révélé au défilement, il se révèle dans l'eau */
 .has-flux .manifesto{height:auto !important}
 .has-flux .manifesto .pin-in{height:auto !important;min-height:100svh;position:relative !important;top:auto !important;transform:none !important;padding-block:var(--sec)}
@@ -80,8 +78,8 @@ css='''<style>
 .has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
 .has-flux #contact .fin-gl,.has-flux #contact .fin-gl2{display:none !important}
 .has-flux #contact .fin-w{clip-path:none !important;background:transparent !important}
-.has-flux #contact .fin-c{opacity:0;filter:blur(14px);transition:opacity 1.3s cubic-bezier(.22,1,.36,1),filter 1.3s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.has-flux #contact.fx-show .fin-c{opacity:1;filter:none;pointer-events:auto}
+.has-flux #contact .fin-c{pointer-events:none}
+.has-flux #contact.fx-show .fin-c{pointer-events:auto}
 .has-flux #contact .fin-q{transition:opacity .55s,filter .55s}
 .has-flux #contact.fx-show .fin-q{opacity:0;filter:blur(12px)}
 </style>
@@ -205,8 +203,16 @@ s=s.replace('class="roll" href="#studio"','class="roll" href="#saiki"').replace(
 sub("['#studio','Studio'],['#contact','Contact']]\n","['#saiki','Studio'],['#studio','Studio'],['#contact','Contact']]\n")
 # le menu passe au noir quand le papier l'atteint
 sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
+# le bouton Contact mène aux coordonnées, tout au bout
+sub("  window.scrollTo({top:Math.max(0,y),behavior:","  if(sel==='#contact') y=document.documentElement.scrollHeight;\n  window.scrollTo({top:Math.max(0,y),behavior:")
 # contact
-bloc('        <h2 class="display fin-h">','</h2>\n','        '+duo('h2','display fin-h','Tout projet<br>commence<br>dans le <em>noir.</em>','Tout projet<br>finit dans<br>la <em>lumière.</em>')+'\n')
+bloc('        <h2 class="display fin-h">','</h2>\n','        <h2 class="display fin-h duo" data-water><span>Tout projet<br>commence<br>dans le <em>noir…</em></span></h2>\n')
+# le volet découvre la suite de la phrase ; les coordonnées arrivent en continuant à défiler
+sub('        <div class="fin-c">','        <div class="fin-roll"><div class="fin-l"><p class="display fin-h duo" data-water><span>et prend vie<br>dans la <em>lumière.</em></span></p></div><div class="fin-p">\n        <div class="fin-c">')
+sub('<a href="/mentions-legales/">Mentions légales</a></p>\n      </div>\n      <p class="fin-crumb','<a href="/mentions-legales/">Mentions légales</a></p>\n        </div></div>\n      </div>\n      <p class="fin-crumb')
+sub("run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=off/run;","run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=Math.min(1,off/(IH0*2.3)); rouler((off/IH0-2.05)/1);")
+sub("(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;","(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight; rouler(-w.top/H-.35);")
+sub("  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia","  var rlE=sec.querySelector('.fin-roll'); function rouler(v){v=Math.min(1,Math.max(0,v));window.__finRoll=v;rlE.style.transform='translate3d(0,'+(-v*100).toFixed(3)+'%,0)';}\n  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia")
 sub('<a class="fin-m" ','<a class="fin-m" data-water ')
 sub('<a class="fin-t" ','<a class="fin-t" data-water ')
 sub('<a class="btn mag fin-send" ','<a class="btn fin-send" data-water data-ul ')
@@ -271,11 +277,17 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 /* contact : la question devient une affirmation que le papier vient éclairer */
 #contact .fin-h.duo{width:auto;font-size:clamp(56px,8.4vw,150px);line-height:.94}
 .flux-lede #contact .fin-h.duo{justify-items:center;justify-content:center}
-.has-flux #contact.fin:not(.fin-flow){height:330vh !important}
+#contact.fin:not(.fin-flow){height:408vh !important}
+#contact .fin.fin-flow .fin-w,.fin.fin-flow .fin-w{min-height:242vh;min-height:242svh}
+html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
+.fin-roll{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;will-change:transform}
+.fin-l,.fin-p{position:absolute;left:0;right:0;top:0;height:100%;display:grid;place-items:center;text-align:center}
+.fin-l{pointer-events:none}.fin-l .fin-h{color:var(--nuit)}.fin-p{top:100%}
+.fin.fin-flow .fin-roll{position:fixed;z-index:1}.fin.fin-flow .fin-c{position:static;height:auto;padding:0}
 .has-flux #contact.fx-q .fin-q,.has-flux #contact.fx-show .fin-q{opacity:1 !important;filter:none !important}
 .has-flux #contact.fx-show .fin-q{pointer-events:none}
 .has-flux .fin.fin-flow .fin-qb{height:275vh;height:275svh}
-.has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:175vh;min-height:175svh;pointer-events:none}
+.has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:242vh;min-height:242svh;pointer-events:none}
 .has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
 @media (max-width:899px){
   #top.hero{--in:var(--pad);--st:66px;min-height:560px !important}
