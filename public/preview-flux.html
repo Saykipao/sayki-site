@@ -3363,7 +3363,12 @@ var ringU={r:0,w:0,a:0,box:[0,0,0,0]};
 /* l'aurore sort de derrière la vignette, de tout son bord, va un peu au-delà puis s'éteint */
 function ringUpd(rdt){if(!RING){ringU.a=0;return;}var R0=RING;R0.g+=rdt;if(!R0.on)R0.a-=rdt*3;if(R0.a<=0||R0.g>2.2){RING=null;ringU.a=0;return;}
   var q=R0.el.getBoundingClientRect();if(!q.width){ringU.a=0;return;}var u=Math.min(1,Math.max(0,(R0.g-.12)/.75));u=1-Math.pow(1-u,3);
-  ringU.r=(8+u*64)/CH;ringU.w=46/CH;var f=R0.g<.9?1:1-Math.min(1,(R0.g-.9)/1.1);ringU.a=Math.max(0,R0.a)*f*Math.min(1,R0.g/.2);
+  ringU.r=(8+u*64)/CH;ringU.w=46/CH;ringU.a=0;
+  /* l'aurore est éjectée dans l'eau depuis le bord de la vignette : elle tourbillonne comme ailleurs, puis se dissout */
+  if(R0.on&&R0.g>.08&&R0.g<.85){var ka=1-Math.max(0,(R0.g-.5)/.35);for(var k=0;k<4;k++){var side=Math.random()*4|0,v=Math.random(),x,y,nx=0,ny=0;
+      if(side===0){x=q.left+v*q.width;y=q.top;ny=-1;}else if(side===1){x=q.left+v*q.width;y=q.bottom;ny=1;}else if(side===2){x=q.left;y=q.top+v*q.height;nx=-1;}else{x=q.right;y=q.top+v*q.height;nx=1;}
+      var ux=x/CW,uy=1-y/CH,tg=(Math.random()-.5)*2;splatTo(dye,ux,uy,[.2*ka,.2*ka,.2*ka,0],S.rayon*(1.6+Math.random()*2.2));
+      push(ux,uy,(nx*520+(-ny)*tg*380)*ka,(-ny*520+nx*tg*380)*ka,S.rayon*2.4);}}
   ringU.box=[q.left/CW,q.top/CH,q.width/CW,q.height/CH];}
 var lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
 function band(y0,y1,k,t){var u=use(G.band);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
