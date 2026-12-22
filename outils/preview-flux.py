@@ -231,6 +231,7 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .flux-lede.a-eclaire #top .hero-hint{opacity:0}
 html:not(.flux-lede) #top .hero-hint{display:none}
 .hh-t{display:none}@media (hover:none){.hh-s{display:none}.hh-t{display:inline}}
+@media (min-width:900px) and (max-aspect-ratio:11/10){#top .hero-media{width:82vw;height:62svh}}
 html:not(.flux-lede) #top .hero-tx{bottom:96px}
 /* section 1 et vision : la phrase à gauche, le texte à droite */
 .mv-under p:not(.kicker){margin:0 !important;font-size:clamp(17px,1.3vw,22px) !important;line-height:1.42 !important;max-width:36ch !important}

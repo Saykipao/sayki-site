@@ -226,7 +226,7 @@ function step(now){
   /* palette unique (verte) : plus de calcul par section */
   /* hero : l'eau claire n'ouvre que la phrase ; partout ailleurs, la souris est la lampe */
   if(heroM&&pm.moved){var hd=document.querySelector('#top .duo');if(hd){var dq=hd.getBoundingClientRect(),px=pm.x*CW,py2=(1-pm.y)*CH;
-    if(py2>96&&px>dq.left-60&&px<dq.right+50&&py2>dq.top-36&&py2<dq.bottom+36){overT=true;clean(pm.x,pm.y,.05,S.rayon*5);push(pm.x,pm.y,pm.dx*600,pm.dy*600,S.rayon*2);if(lit<30&&++lit===30)root.classList.add('a-eclaire');}}}
+    if(py2>96&&px>dq.left-60&&px<dq.right+50&&py2>dq.top-30&&py2<dq.bottom+8){overT=true;clean(pm.x,pm.y,.05,S.rayon*3.1);push(pm.x,pm.y,pm.dx*380,pm.dy*380,S.rayon*2);if(lit<30&&++lit===30)root.classList.add('a-eclaire');}}}
   if(pm.moved){pm.moved=false;var pf=overT?300:1000;push(pm.x,pm.y,pm.dx*pf,pm.dy*pf,S.rayon*1.2);var c=PAL[((pm.ci=(pm.ci+1)%(PAL.length*80))/80)|0];}
   swim.forEach(function(f){f.ph+=rdt;f.a+=(Math.sin(f.ph*.5)*.8+Math.sin(f.ph*.17+f.x*4)*.5)*rdt*.6;
     var vx=Math.cos(f.a)*f.s,vy=Math.sin(f.a)*f.s;f.x+=vx;f.y+=vy;
