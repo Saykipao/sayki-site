@@ -114,7 +114,10 @@ sub('où l’IA libère les artistes','où l’IA révèle les artistes')
 sub("it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);","it.h+=(it.ht-it.h)*(it.ht>it.h?0.035:0.05);")
 # en quittant une vignette, l'aurore continue dans l'eau autour d'elle
 sub("media.addEventListener('mouseleave',()=>{if(!it.trans&&!busy&&!filmOn) it.ht=0;});",
-    "media.addEventListener('mouseleave',()=>{if(!it.trans&&!busy&&!filmOn){it.ht=0;const q=media.getBoundingClientRect();window.dispatchEvent(new CustomEvent('flux-card',{detail:{l:q.left,t:q.top,w:q.width,h:q.height}}));}});")
+    "media.addEventListener('mouseleave',()=>{if(!it.trans&&!busy&&!filmOn){it.ht=0;window.dispatchEvent(new CustomEvent('flux-unhover',{detail:{el:media}}));}});")
+# au survol, l'anneau d'aurore de la vignette continue au-delà de son cadre, sur le blanc
+sub("media.addEventListener('mouseenter',()=>{it.ht=1;ensureVid(it);it.vid.play().catch(()=>{});});",
+    "media.addEventListener('mouseenter',(e)=>{window.dispatchEvent(new CustomEvent('flux-hover',{detail:{el:media,x:e.clientX,y:e.clientY}}));it.ht=1;ensureVid(it);it.vid.play().catch(()=>{});});")
 sub("it.uv+=(vt-it.uv)*0.08;","it.uv+=(vt-it.uv)*0.03;")
 sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  vec3 col=mix(duo,real,m);")
 sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,real,m);\n  float e1=0.0, e2=m*(1.0-m)*4.0;\n  float ps=clamp(0.25+0.55*e2+(noise(uv*vec2(asp,1.0)*2.5+uTime*0.12)-0.5)*0.7,0.0,1.0);\n  vec3 aur=mix(vec3(0.03,0.10,0.32),vec3(0.0,0.42,0.52),smoothstep(0.0,0.35,ps));aur=mix(aur,vec3(0.10,0.86,0.46),smoothstep(0.3,0.7,ps));aur=mix(aur,vec3(0.72,0.96,0.40),smoothstep(0.72,1.0,ps));\n  col+=aur*e2*0.9;")
