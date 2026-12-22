@@ -75,6 +75,6 @@ function eclat(x,y,oct,f){if(!buf||!audible)return;var t=ctx.currentTime+Math.ra
 var vsE=document.getElementById('visage'),porte=true;
 setInterval(function(){if(!ctx||!audible||!window.VISAGE||!vsE)return;var r=vsE.getBoundingClientRect(),la=r.bottom>innerHeight*.55&&!root.classList.contains('vs-sans');if(!la){if(!porte){porte=true;va(N.lp.frequency,18000,.5);va(N.ki.gain,0,.4);}return;}porte=false;var S=VISAGE.etat(),o=Math.max(S.f[0]*.72,S.f[1]*.72,Math.max(S.touche[0],S.touche[1])*.5)+.28*Math.min(S.f[0],S.f[1]);va(N.lp.frequency,420*Math.pow(43,Math.min(1,o)),.25);va(N.ki.gain,.55*S.f[1],.4);},60);
 window.SONV={eveil:function(s){var n=0,h=setInterval(function(){if(++n>20){clearInterval(h);return;}eclat(s?.75:.25,s?.15:.9,s?.5:2,.75*(1-n/24));},105);}};
-window.SON={voix:function(){return N.enc;},etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
+window.SON={voix:function(){return N.enc;},etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value,lp:N.lp&&N.lp.frequency.value,ki:N.ki&&N.ki.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
 peindre();
 })();
