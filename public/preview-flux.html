@@ -3370,14 +3370,14 @@ ink:P+'varying vec2 vUv;uniform sampler2D uT;uniform float asp,t,k,lg,nb,ex,sd0;
   'float s=.006+.022*min(h,1.);float m=smoothstep(h*lg+s,h*lg-s,d);o.r=mix(o.r,max(o.r,m*1.35),k);}/* la légende sous la vignette reste lisible */float cy=smoothstep(.008,.03,p.y-b.y)*(1.-smoothstep(.16,.24,p.y-b.y))*smoothstep(a.x-.05,a.x,p.x)*smoothstep(b.x+.05,b.x,p.x);o.r*=1.-.3*cy;gl_FragColor=o;}',
  splat:P+'varying vec2 vUv;uniform sampler2D uT;uniform float asp;uniform vec4 col;uniform vec2 pt;uniform float r;void main(){vec2 p=vUv-pt;p.x*=asp;float s=exp(-dot(p,p)/r);gl_FragColor=texture2D(uT,vUv)+col*s;}',
  /* l'eau claire sur une bande (une section claire) : remplit jusqu'à saturation, bords irréguliers */
- band:P+'varying vec2 vUv;uniform sampler2D uT;uniform vec2 yb;uniform float k,t,asp,fe;uniform vec4 fa;'+NOISE+'void main(){float n=fbm(vec2(vUv.x*3.,vUv.y*2.)+t*.03)-.5;float top=yb.y,s=.06,na=.12;'+
+ band:P+'varying vec2 vUv;uniform sampler2D uT;uniform vec2 yb;uniform float k,t,asp,fe,kd,en;uniform vec4 fa;'+NOISE+'void main(){float n=fbm(vec2(vUv.x*3.,vUv.y*2.)+t*.03)-.5;float top=yb.y,s=.06,na=.12;'+
   /* la fin du noir : des coulées d encre qui descendent dans le papier, plus longues quand on défile (fa : actif, longueur, retard dû au défilement, nombre) */
   'if(fa.x>.5){float ry=vUv.y-yb.y,U=vUv.x*asp;float X=U+(vn(vec2(U*1.7+4.,ry*3.6+t*.06))-.5)*.34+(vn(vec2(U*4.+1.,ry*9.-t*.09))-.5)*.1;'+
   'float A=1.-abs(2.*vn(vec2(X*fa.w*.55,t*.03+2.))-1.),B=1.-abs(2.*vn(vec2(X*fa.w*1.3+9.,t*.05))-1.),M=smoothstep(.15,.8,vn(vec2(U*.9+3.,t*.04)));'+
   'float h=pow(A,fe)*(.45+.65*M)+pow(B,fe*1.2)*(.2+.5*(1.-M));h=min(h,1.25);'+
   'float g=pow(1.-abs(2.*vn(vec2(X*fa.w*.7+31.,t*.04))-1.),4.);top+=.02-.025*(M-.5)-h*(fa.y+max(fa.z,0.))+g*max(-fa.z,0.);s=.034+.05*min(h,1.);na=.05;}'+
-  'float m=smoothstep(yb.x-.06,yb.x+.06,vUv.y+n*.12)*smoothstep(top+s,top-s,vUv.y+n*na);vec4 o=texture2D(uT,vUv);float ed=1.-smoothstep(.0,.05,min(vUv.y,1.-vUv.y));o.a=max(o.a,min(o.a+m*max(k,ed),m*1.25));'+
-  'if(fa.x>.5&&vUv.y<yb.y+.02&&vUv.y>yb.x)o.a=mix(o.a,min(o.a,m*1.25),.3);gl_FragColor=o;}',
+  'float m=smoothstep(yb.x-.06,yb.x+.06,vUv.y+n*.12)*smoothstep(top+s,top-s,vUv.y+n*na);vec4 o=texture2D(uT,vUv);float ed=1.-smoothstep(.0,.05,min(vUv.y,1.-vUv.y));float neuf=en>0.?1.-smoothstep(en,en+.03,vUv.y):en<0.?smoothstep(1.+en-.03,1.+en,vUv.y):0.;float kk=max(max(k,ed),neuf);o.a=max(o.a,min(o.a+m*1.25*kk,m*1.25));'+
+  'if(fa.x>.5&&vUv.y>yb.x)o.a=mix(o.a,min(o.a,m*1.25),max(kd,neuf)*smoothstep(yb.y+.16,yb.y+.03,vUv.y));gl_FragColor=o;}',
  advect:P+'varying vec2 vUv;uniform sampler2D uV,uS;uniform vec2 texel;uniform float dt,diss,ce,ad;uniform vec2 shift;void main(){vec2 c=vUv-dt*texture2D(uV,vUv).xy*texel-shift;vec4 r=texture2D(uS,clamp(c,vec2(0.),vec2(1.)));float e=step(0.,c.y)*step(c.y,1.);if(ce>.5)r.a*=e;else r*=e;r.rgb/=(1.+diss*dt);r.a/=(1.+(ad>0.?ad:diss)*dt);gl_FragColor=r;}',
  warp:P+'varying vec2 vUv;uniform sampler2D uV,uS;uniform vec2 texel;uniform float dt,rl;uniform vec2 shift;void main(){vec2 m=dt*texture2D(uV,vUv).xy*texel;vec2 o=texture2D(uS,clamp(vUv-m-shift,vec2(0.),vec2(1.))).xy-m*.2;float l=length(o);o*=rl/(1.+max(0.,l-.012)*14.);gl_FragColor=vec4(o,0.,1.);}',
  div:P+'varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uV;void main(){float L=texture2D(uV,vL).x,R=texture2D(uV,vR).x,T=texture2D(uV,vT).y,B=texture2D(uV,vB).y;vec2 C=texture2D(uV,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}',
@@ -3530,15 +3530,15 @@ var FE=[.42,0,.26,.42];
 var heroA=0,lit=0;
 function intro(){return root.classList.contains('is-in')||!root.classList.contains('js-intro');}
 var CV=0,lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
-var LAG=0;
-function band(y0,y1,k,t,fr){var u=use(G.band);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.fe,16/Math.max(.5,C.finEpais));gl.uniform4f(u.fa,fr?1:0,C.finLong/100,LAG,C.finNombre);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
+var LAG=0,RDT=1/60,EN=0;
+function band(y0,y1,k,t,fr){var u=use(G.band);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.kd,1-Math.pow(.7,RDT*60));gl.uniform1f(u.en,EN);gl.uniform1f(u.fe,16/Math.max(.5,C.finEpais));gl.uniform4f(u.fa,fr?1:0,C.finLong/100,LAG,C.finNombre);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
 function vY(){var sm=document.getElementById('smooth');if(root.classList.contains('is-smooth')&&sm){var m=getComputedStyle(sm).transform;if(m&&m!=='none'){var p=m.split(',');return -parseFloat(p[5]||p[13]||0);}}return scrollY;}
 function step(now){
   var t=now/1000;resize();BL.length=0;BE.length=0;FA[0]=FA[1]=-9;var pmv=pm.moved;
-  var rdt=Math.min((now-(step.p||now))/1000,1/30)||1/60;step.p=now;var dt=rdt*S.temps;
-  var y=vY(),dy=y-lastY;lastY=y;sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;
+  RDT=Math.min((now-(step.p||now))/1000,.4)||1/60;var rdt=Math.min(RDT,1/30);step.p=now;var dt=rdt*S.temps;
+  var y=vY(),dy=y-lastY;lastY=y;sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
   /* le noir traîne derrière la page : il s'étire dans le sens du défilement, puis se rétracte */
-  var lt=Math.max(-.42,Math.min(.42,dy/CH/rdt*.16*C.finScroll));LAG+=(lt-LAG)*(1-Math.exp(-rdt*(Math.abs(lt)>Math.abs(LAG)?7:1/Math.max(.1,C.finRetour))));
+  var lt=Math.max(-.42,Math.min(.42,dy/CH/RDT*.16*C.finScroll));LAG+=(lt-LAG)*(1-Math.exp(-RDT*(Math.abs(lt)>Math.abs(LAG)?7:1/Math.max(.1,C.finRetour))));
   gl.disable(gl.BLEND);
   /* les textes : le passage de la souris lave doucement le noir et fait lire la phrase de lumière */
   thin();var act=[],overT=false;TS.forEach(function(T){var b=T.box.getBoundingClientRect(),tgt=1;
@@ -3564,7 +3564,7 @@ function step(now){
   if(Math.abs(sv)>2){push(Math.random(),.2+Math.random()*.6,(Math.random()-.5)*sv*4,-sv*6*S.remous,S.rayon*4);}
   /* papier : films, services */
   zones.forEach(function(z){var q=z.getBoundingClientRect(),fr=z.dataset.fluxFrom&&document.getElementById(z.dataset.fluxFrom);if(fr)q={top:fr.getBoundingClientRect().top,bottom:q.bottom};if(q.bottom<-CH*.2||q.top>CH*1.2)return;
-    var kz=.5;
+    var kz=1-Math.pow(.5,RDT*60);
     if(BE.length<4)BE.push(1-q.bottom/CH);FA[FA[0]>-9?1:0]=1-q.top/CH;
     BL.push([1-q.bottom/CH,1-q.top/CH,kz,true]);band(1-q.bottom/CH,1-q.top/CH,kz,t,true);
     if(Math.abs(LAG)>.02&&q.top>-CH*.3&&q.top<CH*1.1)push(Math.random(),1-q.top/CH-LAG*Math.random(),(Math.random()-.5)*160,-LAG*260,S.rayon*3);
@@ -3581,7 +3581,7 @@ function step(now){
     if(fin.classList.contains('fin-flow')){var fw=fin.querySelector('.fin-w');if(fw){var wr=fw.getBoundingClientRect();raw=1-wr.top/CH;cv2=Math.min(1.2,Math.max(0,raw));outQ=raw>1.16;showC=raw>1.2;}}
     else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,fq.height-CH);outQ=raw>.76;showC=raw>.785;}CV=cv2;
     /* contact : le papier se lève par l'eau et fait lire la phrase de lumière ; une fois blanc, la souris y révèle du noir (le négatif) */
-    if(cv2>.01){var kc=cv2>.97?.009:.3;if(BE.length<4)BE.push(cv2*1.08);BL.push([-.2,cv2*1.08,kc]);band(-.2,cv2*1.08,kc,t);
+    if(cv2>.01){var kc=cv2>.97?.009:1-Math.pow(.7,RDT*60);if(BE.length<4)BE.push(cv2*1.08);BL.push([-.2,cv2*1.08,kc]);band(-.2,cv2*1.08,kc,t);
       if(Math.random()<.2){var xx=Math.random();push(xx,Math.min(1,cv2),(Math.random()-.5)*40,20,S.rayon*10);}
       if(cv2>.97&&pmv){trace(-1,function(){return true;});}
       if(cv2>.97&&MOB){drop.ph+=rdt*.22;var dx2=.5+.34*Math.sin(drop.ph*1.1),dy2=.5+.3*Math.sin(drop.ph*.7);clean(dx2,dy2,-.03,S.rayon*6);push(dx2,dy2,Math.cos(drop.ph*1.1)*50,Math.cos(drop.ph*.7)*40,S.rayon*5);}}
