@@ -251,6 +251,9 @@ entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) cont
             if(!m._on){ m._on=1; m.classList.add('gl-on'); } }); } }
 """)
 sub("    addEventListener('resize',function(){dirty=true;});\n    requestAnimationFrame(f);","    addEventListener('resize',function(){dirty=true; if(innerWidth!==CWf) cadre();});\n    requestAnimationFrame(f);")
+# chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
+sub("ldBar.style.setProperty('--p',shown.toFixed(4));","ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;")
+sub("    setTimeout(()=>{ intro(true);\n","    if(root.classList.contains('has-flux')){ setTimeout(()=>{ intro(true); ld.classList.add('gone'); setTimeout(()=>{ld.hidden=true; root.classList.remove('is-loading');},700); },260); return; }\n    setTimeout(()=>{ intro(true);\n")
 # le bouton Contact mène aux coordonnées, tout au bout
 sub("  window.scrollTo({top:Math.max(0,y),behavior:","  window.scrollTo({top:sel==='#contact'?document.documentElement.scrollHeight:Math.max(0,y),behavior:")
 # contact
@@ -310,6 +313,27 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 }
 .flux-lede .mwall{border-color:transparent}.flux-lede .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
 .flux-hero #studioMedia{opacity:.001 !important}
+/* chargement : l'écran laisse voir l'eau, le filet d'aurore remplace la barre */
+.ld-shine{background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0) 38%,#006b85 44%,#1adb75 50%,#b8f566 56%,rgba(255,255,255,0) 62%,transparent 70%) !important}
+.ld-bar i{background:linear-gradient(90deg,#006b85,#1adb75 55%,#b8f566) !important;box-shadow:0 0 14px rgba(26,219,117,.5) !important}
+.has-flux .ld{background:transparent}.has-flux .ld-glow{display:none}
+.has-flux .ld-bar{width:min(260px,58vw);background:none;height:2px}.has-flux .ld-bar i{opacity:0}
+.has-flux.is-loading:not(.is-in) :is(main,.hd,.crumb-fix,.wa-btn,.fp,#gl){visibility:hidden}
+/* première visite au doigt */
+.seuil{position:fixed;inset:0;z-index:38;display:grid;place-items:center;text-align:center;touch-action:none;transition:opacity .5s}
+.seuil.fini{opacity:0;pointer-events:none}.seuil[hidden]{display:none}
+.is-loading:not(.is-in) .seuil{visibility:hidden}
+.seuil .duo{margin:0 0 24svh;justify-items:center;font-size:clamp(40px,13.2vw,64px);line-height:.98;letter-spacing:-.02em}
+.seuil-pt{position:absolute;left:50%;top:66svh;width:70px;height:70px;margin:-35px 0 0 -35px;border:1.5px solid var(--lum);border-radius:50%;opacity:.9;animation:seuilPt 2s cubic-bezier(.45,0,.35,1) infinite;transition:opacity .3s}
+@keyframes seuilPt{0%,100%{transform:scale(1)}50%{transform:scale(.62)}}
+.a-joue .seuil-pt,.seuil-pret .seuil-pt{opacity:0}
+.seuil button{all:unset;position:absolute;left:50%;translate:-50% 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seuil .seuil-ok{bottom:max(13svh,84px);min-width:104px;padding:17px 0;border-radius:999px;background:var(--lum) !important;color:var(--nuit);font:500 17px/1 var(--f-body);text-align:center;box-shadow:0 0 0 1px rgba(11,11,11,.16),0 10px 34px rgba(11,11,11,.2);opacity:0;visibility:hidden;scale:.86;transition:opacity .5s,scale .6s cubic-bezier(.16,1,.3,1),visibility .5s}
+.seuil-pret .seuil .seuil-ok{opacity:1;visibility:visible;scale:1}
+.seuil .seuil-non{bottom:max(3.4svh,22px);padding:12px 18px;font:400 14px/1 var(--f-body);color:color-mix(in srgb,var(--lum) 62%,transparent);opacity:0;animation:seuilNon .6s 5s forwards}
+@keyframes seuilNon{to{opacity:1}}.seuil-pret .seuil .seuil-non{visibility:hidden}
+.seuil button:focus-visible{outline:2px solid var(--lum);outline-offset:4px}
+.seuil-on{overflow:hidden}.seuil-on :is(main,.hd-nav,.hd-menu,.hd .btn,.hd-tel,.crumb-fix,.wa-btn,.ck,.fp,.flag-cv){visibility:hidden !important}
 /* tactile : un appui long sert à jouer avec l'encre, jamais à sélectionner */
 @media (hover:none),(max-width:899px){html{-webkit-tap-highlight-color:transparent}body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text !important;user-select:text !important}}
 /* 才気 : seul dans le noir, en très grand ; son sens dans la lumière */
