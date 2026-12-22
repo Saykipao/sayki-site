@@ -173,10 +173,10 @@ function ringUpd(rdt){if(!RING){ringU.a=0;return;}var R0=RING;R0.g+=rdt;if(!R0.o
   var q=R0.el.getBoundingClientRect();if(!q.width){ringU.a=0;return;}var u=Math.min(1,Math.max(0,(R0.g-.12)/.75));u=1-Math.pow(1-u,3);
   ringU.r=(8+u*64)/CH;ringU.w=46/CH;ringU.a=0;
   /* l'aurore est éjectée dans l'eau depuis le bord de la vignette : elle tourbillonne comme ailleurs, puis se dissout */
-  if(R0.on&&R0.g>.08&&R0.g<.85){var ka=1-Math.max(0,(R0.g-.5)/.35);for(var k=0;k<4;k++){var side=Math.random()*4|0,v=Math.random(),x,y,nx=0,ny=0;
+  if(R0.on&&R0.g>.08&&R0.g<.6){var ka=1-Math.max(0,(R0.g-.35)/.25);for(var k=0;k<2;k++){var side=Math.random()*4|0,v=Math.random(),x,y,nx=0,ny=0;
       if(side===0){x=q.left+v*q.width;y=q.top;ny=-1;}else if(side===1){x=q.left+v*q.width;y=q.bottom;ny=1;}else if(side===2){x=q.left;y=q.top+v*q.height;nx=-1;}else{x=q.right;y=q.top+v*q.height;nx=1;}
-      var ux=x/CW,uy=1-y/CH,tg=(Math.random()-.5)*2;splatTo(dye,ux,uy,[.2*ka,.2*ka,.2*ka,0],S.rayon*(1.6+Math.random()*2.2));
-      push(ux,uy,(nx*520+(-ny)*tg*380)*ka,(-ny*520+nx*tg*380)*ka,S.rayon*2.4);}}
+      var ux=x/CW,uy=1-y/CH,tg=(Math.random()-.5)*2;splatTo(dye,ux,uy,[.05*ka,.05*ka,.05*ka,0],S.rayon*(1.2+Math.random()*1.6));
+      push(ux,uy,(nx*240+(-ny)*tg*200)*ka,(-ny*240+nx*tg*200)*ka,S.rayon*1.8);}}
   ringU.box=[q.left/CW,q.top/CH,q.width/CW,q.height/CH];}
 var lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
 function band(y0,y1,k,t){var u=use(G.band);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
@@ -250,7 +250,7 @@ function step(now){
   u=use(G.pres);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uD,tex(0,div.t));for(var i2=0;i2<Q.iters;i2++){gl.uniform1i(u.uP,tex(1,pres.r.t));blit(pres.w);pres.swap();}
   u=use(G.grad);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uP,tex(0,pres.r.t));gl.uniform1i(u.uV,tex(1,vel.r.t));blit(vel.w);vel.swap();
   function adv(src,diss,ce,ad){var u2=use(G.advect);gl.uniform1f(u2.ce,ce?1:0);gl.uniform1f(u2.ad,ad||0);gl.uniform2f(u2.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u2.uV,tex(0,vel.r.t));gl.uniform1i(u2.uS,tex(1,src.r.t));gl.uniform1f(u2.dt,dt);gl.uniform1f(u2.diss,diss);gl.uniform2f(u2.shift,0,shift);blit(src.w);src.swap();}
-  adv(vel,S.vitesse,1);adv(dye,3.2,1,.16);adv(img,1.1,0);
+  adv(vel,S.vitesse,1);adv(dye,6,1,.16);adv(img,1.1,0);
   /* après le déplacement, on repose le papier : les rangées qui entrent par le bord ne passent jamais par le noir */
   BL.forEach(function(b){band(b[0],b[1],b[2],t);});
   u=use(G.show);gl.uniform1i(u.uDye,tex(0,dye.r.t));gl.uniform1i(u.uGiant,tex(1,giantTex));gl.uniform1i(u.uImg,tex(2,img.r.t));gl.uniform1i(u.uPl,tex(3,plate.t));var T0=TS[0],T1=TS[1];gl.uniform1i(u.uT0,tex(4,T0?T0.tex:giantTex));gl.uniform1i(u.uT1,tex(5,T1?T1.tex:giantTex));gl.uniform1i(u.uVl,tex(6,vel.r.t));gl.uniform4fv(u.uR0,T0&&T0.on?T0.r:[0,0,0,0]);gl.uniform4fv(u.uR1,T1&&T1.on?T1.r:[0,0,0,0]);var T2=TS[2];gl.uniform1i(u.uT2,tex(7,T2?T2.tex:giantTex));gl.uniform4fv(u.uR2,T2&&T2.on?T2.r:[0,0,0,0]);gl.uniform1f(u.uA2,T2?T2.a:0);gl.uniform4fv(u.uRB,ringU.box);gl.uniform1f(u.uRR,ringU.r);gl.uniform1f(u.uRW,ringU.w);gl.uniform1f(u.uRA,ringU.a);gl.uniform1f(u.uP0,palS.p0);gl.uniform4f(u.uBE,BE[0]!=null?BE[0]:-9,BE[1]!=null?BE[1]:-9,BE[2]!=null?BE[2]:-9,BE[3]!=null?BE[3]:-9);gl.uniform4fv(u.uPb,palS.b);gl.uniform4fv(u.uPv,palS.v);gl.uniform1f(u.t,t);gl.uniform2f(u.res,W,H);gl.uniform2f(u.dtx,dye.r.tx[0]*2,dye.r.tx[1]*2);blit(null);
