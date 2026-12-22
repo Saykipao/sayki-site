@@ -1003,13 +1003,28 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
 .fin.fin-flow .fin-q{align-content:center}
+/* hero : le gros titre dans la police à empattements des manifestes */
+#top .h1{font-family:var(--f-display) !important;font-weight:400 !important;letter-spacing:-.03em !important;line-height:.9 !important;font-size:clamp(34px,min(7.6vw, calc((100svh - 440px) / 3.4)),150px) !important}
+#top .h1 em{font-style:italic !important}
+/* respirations : du noir sous les logos, du noir au-dessus du studio */
+.has-flux .refs{padding-bottom:clamp(110px,20vh,240px) !important}
+.has-flux #studio{margin-top:clamp(110px,20vh,240px)}
+/* contact : la question reste immobile, puis s'efface quand l'adresse apparaît */
+.has-flux #contact:not(.fin-flow) .fin-q{translate:0 -50% !important}
+.has-flux #contact.fx-q .fin-q{opacity:1;filter:none}
+.has-flux #contact.fx-show .fin-q{opacity:0 !important;filter:blur(12px) !important}
+/* pied de page : une seule ligne dans le contact */
+.has-flux .ft{display:none !important}
+.fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:color-mix(in srgb,var(--nuit) 70%,transparent);pointer-events:auto;text-wrap:balance}
+.fx-ft a,.fx-ft button{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.fx-ft a:hover,.fx-ft button:hover{border-color:currentColor}
+.fin.fin-flow .fx-ft{position:fixed}
+.has-flux #contact .fx-ft{opacity:0;transition:opacity 1s}.has-flux #contact.fx-show .fx-ft{opacity:1}
 /* plus d'épinglage des manifestes : le texte n'est plus révélé au défilement, il se révèle dans l'eau */
 .has-flux .manifesto{height:auto !important}
 .has-flux .manifesto .pin-in{height:auto !important;min-height:100svh;position:relative !important;top:auto !important;transform:none !important;padding-block:var(--sec)}
 @supports (height:100dvh){.has-flux .manifesto .pin-in{min-height:100dvh}}
 /* premier manifeste : le texte vit dans l'eau (dessiné par le moteur) ; le texte de la page reste pour la lecture d'écran et la sélection */
 .flux-lede :is(#lede,#manifeste) .mani,.flux-lede :is(#lede,#manifeste) .mani em,.flux-lede :is(#lede,#manifeste) .mani .mw,.flux-lede #lede .mv-under,.flux-lede #lede .mv-under p,.flux-lede #lede .mv-under .mw,.flux-lede :is(#lede,#manifeste) .kicker{color:transparent !important;text-shadow:none !important;opacity:1 !important}
-.has-flux #contact.fx-q .fin-q{opacity:0;filter:blur(12px)}
 /* la fin : plus de volet à bord droit, c'est l'eau qui monte (le papier vient du fluide) */
 .has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
 .has-flux #contact .fin-gl,.has-flux #contact .fin-gl2{display:none !important}
@@ -1332,6 +1347,7 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
           <a class="fin-t" href="tel:+32475226124">+32 475 22 61 24</a>
           <a class="btn mag fin-send" href="mailto:ludovic@sayki.studio">Envoyer un e-mail →</a>
         </div>
+        <p class="fx-ft mono">© 2026 Sayki Studio SRL · Route de Perwez 149, 5310 Aische-en-Refail · TVA BE0776985836 · <a href="https://www.linkedin.com/in/ludovic-pahaut-9755912b/" target="_blank" rel="noopener">LinkedIn</a> · <button type="button" class="ck-open" onclick="document.getElementById('ckOpen').click()">Cookies</button> · <a href="/mentions-legales/">Mentions légales</a></p>
       </div>
       <p class="fin-crumb mono"><b>Sayki</b> / Contact</p>
       <div hidden>
@@ -1884,8 +1900,8 @@ void main(){
   float d=length(p);
   float full=0.25+1.6*max(asp,1.0);
   float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22+noise(uv*vec2(asp,1.0)*11.0-uTime*0.4)*0.08;
-  float Rd=smoothstep(0.0,0.55,uHover)*full;
-  float Rc=smoothstep(0.38,1.0,uHover)*full;
+  float Rd=0.0;
+  float Rc=smoothstep(0.0,1.0,uHover)*full;
   float md=smoothstep(Rd,Rd-0.3,d+n);
   float m=smoothstep(Rc,Rc-0.38,d+n*1.3);
   float edge=0.0;
@@ -1895,12 +1911,11 @@ void main(){
   float lum=dot(cc,vec3(0.299,0.587,0.114));
   vec3 duo=gmap(lum*1.08);
   duo+=(hash(uv*uRes*0.6+floor(uTime*24.0))-0.5)*0.035;
-  vec3 col=mix(duo,vec3(0.018,0.017,0.02),md);
-  col=mix(col,real*mix(0.35,1.0,m),m);
-  float e1=md*(1.0-md)*4.0, e2=m*(1.0-m)*4.0;
+  vec3 col=mix(duo,real,m);
+  float e1=0.0, e2=m*(1.0-m)*4.0;
   float ps=clamp(0.25+0.55*e2+(noise(uv*vec2(asp,1.0)*2.5+uTime*0.12)-0.5)*0.7,0.0,1.0);
   vec3 aur=mix(vec3(0.03,0.10,0.32),vec3(0.0,0.42,0.52),smoothstep(0.0,0.35,ps));aur=mix(aur,vec3(0.10,0.86,0.46),smoothstep(0.3,0.7,ps));aur=mix(aur,vec3(0.72,0.96,0.40),smoothstep(0.72,1.0,ps));
-  col+=aur*(e1*0.5+e2*0.85);
+  col+=aur*e2*0.9;
   gl_FragColor=vec4(col,uAlpha);
 }`;
 const FS_HERO=COMMON+`
@@ -2217,7 +2232,7 @@ uniform vec2 uFilm;
       if(!it.mesh.visible) continue;
       place(it.mesh,r);
       u.uRes.value.set(r.width,r.height);
-      it.h+=(it.ht-it.h)*(it.ht>it.h?0.028:0.05);
+      it.h+=(it.ht-it.h)*(it.ht>it.h?0.035:0.05);
       u.uHover.value=it.h;
       u.uMouse.value.lerp(it.mt,0.12);
       const vt=(it.vidOn&&it.ht>0)?1:0; it.uv+=(vt-it.uv)*0.03; u.uUseVid.value=it.uv;
@@ -3228,7 +3243,7 @@ var FS={
   'vec3 pap=vec3(.957,.953,.941)*(.975+.025*gr);float gi=texture2D(uGiant,vec2(vUv.x,1.-vUv.y)).a;pap=mix(pap,vec3(.075,.07,.08),gi*.13);'+
   
   'vec2 vl=texture2D(uVl,vUv).xy;vec2 sp=vec2(vUv.x,1.-vUv.y);vec2 so=vec2(-vl.x,vl.y)*.00032+(vec2(vn(vUv*14.+t*.3),vn(vUv*14.-t*.27+7.))-.5)*.0035*smoothstep(.12,.6,d.a);'+
-  'float tm=max(txt(sp+so),txt(sp+so*1.5)*.16);c=mix(c,vec3(.36,.355,.35),tm);pap=mix(pap,vec3(.07,.068,.072),tm);'+
+  'float tm=txt(sp);c=mix(c,vec3(.36,.355,.35),tm);pap=mix(pap,vec3(.07,.068,.072),tm);'+
   'c=mix(c,pap,wm);'+
   /* l'aurore ne vit qu'à la jonction du noir et du blanc : un seul dégradé fondu (bleu nuit, violet, rose), jamais des taches séparées */
   'float af=fbm(vUv*vec2(res.x/res.y,1.)*1.1+vec2(t*.012,-t*.008));float hu=af*1.3+t*.008;'+
@@ -3239,7 +3254,7 @@ var FS={
   'vec3 aR=mix(vec3(.42,.02,.05),vec3(1.,.16,.08),smoothstep(0.,.38,ps));aR=mix(aR,vec3(1.,.42,.08),smoothstep(.45,.8,ps));aR=mix(aR,vec3(.55,.92,.25),smoothstep(.86,1.,ps)*.55);float pv=uP0;pv=mix(pv,uPv.x,smoothstep(uPb.x+.08,uPb.x-.04,vUv.y));pv=mix(pv,uPv.y,smoothstep(uPb.y+.08,uPb.y-.04,vUv.y));pv=mix(pv,uPv.z,smoothstep(uPb.z+.08,uPb.z-.04,vUv.y));pv=mix(pv,uPv.w,smoothstep(uPb.w+.08,uPb.w-.04,vUv.y));aur=mix(aur,aR,clamp(pv,0.,1.));'+
   'float jb=exp(-pow((ja-.47)/.15,2.));c=mix(c,aur*(.75+.25*wm),jb*.72);'+
   /* la vidéo du hero : nette au centre, ses bords se délitent dans l eau */
-  'vec4 im=texture2D(uImg,vUv);vec4 pl=texture2D(uPl,vUv);float ia=smoothstep(.12,.8,im.a+(fbm(vUv*7.+t*.05)-.5)*.4*(1.-pl.a));c=mix(c,im.rgb/max(im.a,.001),ia);c=mix(c,pl.rgb/max(pl.a,.001),smoothstep(.75,1.,pl.a));'+
+  'vec4 im=texture2D(uImg,vUv);vec4 pl=texture2D(uPl,vUv);float ia=smoothstep(.12,.8,im.a+(fbm(vUv*7.+t*.05)-.5)*.4*(1.-pl.a));c=mix(c,im.rgb/max(im.a,.001),ia);float ve=ia*(1.-ia)*4.;float vp=clamp(ia*1.05+(af-.5)*.5,0.,1.);vec3 aG=mix(vec3(.03,.10,.32),vec3(.0,.42,.52),smoothstep(0.,.35,vp));aG=mix(aG,vec3(.10,.86,.46),smoothstep(.3,.7,vp));aG=mix(aG,vec3(.72,.96,.40),smoothstep(.72,1.,vp));c+=aG*ve*.75;c=mix(c,pl.rgb/max(pl.a,.001),smoothstep(.75,1.,pl.a));'+
   'c+=(h21(vUv*res+fract(t)*91.)-.5)*.026;gl_FragColor=vec4(c,1.);}'
 };
 function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null;}return s;}
@@ -3316,13 +3331,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){TS.
 if(window.ResizeObserver)TS.forEach(function(T){new ResizeObserver(function(){T.dirty=true;T.words=null;}).observe(T.box);});
 
 /* palette par section : 0 = aurore verte, 1 = aurore rouge ; chaque jonction prend la couleur de la section qui arrive dessous */
-var PALS={top:0,lede:0,films:0,manifeste:1,refs:1,services:1,methode:1,studio:0,contact:1},refsEl=document.querySelector('.refs');if(refsEl&&!refsEl.id)refsEl.dataset.pal='refs';
+var PALS={top:0,lede:0,films:0,manifeste:0,refs:0,services:0,methode:0,studio:0,contact:0},refsEl=document.querySelector('.refs');if(refsEl&&!refsEl.id)refsEl.dataset.pal='refs';
 var palSecs=Object.keys(PALS).map(function(k){var e=k==='refs'?refsEl:document.getElementById(k);return e?{e:e,v:PALS[k]}:null;}).filter(Boolean),palS={p0:0,b:new Float32Array([-9,-9,-9,-9]),v:new Float32Array(4)};
 function palUpd(){var L=palSecs.map(function(o){var q=o.e.getBoundingClientRect();return{t:q.top,h:q.height,v:o.v};}).filter(function(o){return o.h>0;}).sort(function(a,b){return a.t-b.t;});
   var p0=L.length?L[0].v:0,k=0;palS.b.fill(-9);palS.v.fill(0);
   L.forEach(function(o){if(o.t<=0)p0=o.v;else if(o.t<CH&&k<4){palS.b[k]=1-o.t/CH;palS.v[k]=o.v;k++;}});palS.p0=p0;}
 /* taches de l'eau claire du contact : x, y, seuil, phase, force, taille */
-var BLOOM=[[.16,.3,.0,0,1,34],[.84,.7,.06,1,1,34],[.3,.82,.14,2,1,36],[.74,.2,.2,3,1,36],[.5,.5,.38,4,1.5,64],[.5,.34,.46,5,1.2,50],[.5,.66,.5,6,1.2,50]];
+var BLOOM=[[.16,.3,.0,0,1,34],[.84,.7,.08,1,1,34],[.26,.8,.18,2,1,36],[.76,.22,.26,3,1,36],[.5,.5,.62,4,1.6,64],[.5,.36,.68,5,1.2,50],[.5,.64,.7,6,1.2,50],[.5,.07,.72,7,1.1,40]];
 var lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
 function band(y0,y1,k,t){var u=use(G.band);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
 function vY(){var sm=document.getElementById('smooth');if(root.classList.contains('is-smooth')&&sm){var m=getComputedStyle(sm).transform;if(m&&m!=='none'){var p=m.split(',');return -parseFloat(p[5]||p[13]||0);}}return scrollY;}
@@ -3334,9 +3349,12 @@ function step(now){
   /* manifestes : le passage de la souris (ou une goutte qui erre, sur tactile) lave doucement le noir */
   var dropOn=false;TS.forEach(function(T,ti){var b=T.box.getBoundingClientRect(),vis=b.top<CH&&b.bottom>0&&b.width>0;T.on=vis;
     T.r=[b.left/CW,b.top/CH,b.width/CW,b.height/CH];if(!vis)return;if(T.dirty)drawSec(T);
-    if(pm.moved){var py=(1-pm.y)*CH;if(py>b.top-40&&py<b.bottom+40){clean(pm.x,pm.y,.1,S.rayon*14);push(pm.x,pm.y,pm.dx*2600,pm.dy*2600,S.rayon*3);}}
-    if(MOB&&!dropOn&&b.top<CH*.6&&b.bottom>CH*.4){dropOn=true;drop.ph+=rdt*.22;drop.x=.5+.36*Math.sin(drop.ph*1.1);drop.y=1-(Math.max(b.top,0)+Math.min(b.height,CH)*(.5+.4*Math.sin(drop.ph*.7)))/CH;clean(drop.x,drop.y,.03,S.rayon*12);push(drop.x,drop.y,Math.cos(drop.ph*1.1)*50,Math.cos(drop.ph*.7)*40,S.rayon*5);}});
+    if(pm.moved){var py=(1-pm.y)*CH;if(py>b.top-40&&py<b.bottom+40){clean(pm.x,pm.y,.045,S.rayon*5);push(pm.x,pm.y,pm.dx*1500,pm.dy*1500,S.rayon*2);}}
+    if(MOB&&!dropOn&&b.top<CH*.6&&b.bottom>CH*.4){dropOn=true;drop.ph+=rdt*.22;drop.x=.5+.36*Math.sin(drop.ph*1.1);drop.y=1-(Math.max(b.top,0)+Math.min(b.height,CH)*(.5+.4*Math.sin(drop.ph*.7)))/CH;clean(drop.x,drop.y,.02,S.rayon*6);push(drop.x,drop.y,Math.cos(drop.ph*1.1)*50,Math.cos(drop.ph*.7)*40,S.rayon*5);}});
   palUpd();
+  /* autour du hero : la souris lave aussi le noir des marges, jamais sur la vidéo */
+  if(heroM&&pm.moved){var hb=heroM.getBoundingClientRect(),ht=document.getElementById('top'),tb=ht?ht.getBoundingClientRect():hb,px=pm.x*CW,py2=(1-pm.y)*CH;
+    if(py2>tb.top&&py2<tb.bottom&&tb.bottom>0&&!(px>hb.left-6&&px<hb.right+6&&py2>hb.top-6&&py2<hb.bottom+6)){clean(pm.x,pm.y,.045,S.rayon*4);push(pm.x,pm.y,pm.dx*1500,pm.dy*1500,S.rayon*2);}}
   if(pm.moved){pm.moved=false;push(pm.x,pm.y,pm.dx*1000,pm.dy*1000,S.rayon*1.2);var c=PAL[((pm.ci=(pm.ci+1)%(PAL.length*80))/80)|0];}
   swim.forEach(function(f){f.ph+=rdt;f.a+=(Math.sin(f.ph*.5)*.8+Math.sin(f.ph*.17+f.x*4)*.5)*rdt*.6;
     var vx=Math.cos(f.a)*f.s,vy=Math.sin(f.a)*f.s;f.x+=vx;f.y+=vy;
