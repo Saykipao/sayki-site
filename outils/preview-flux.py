@@ -253,6 +253,14 @@ entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) cont
             if(!m._on){ m._on=1; m.classList.add('gl-on'); } }); } }
 """)
 sub("    addEventListener('resize',function(){dirty=true;});\n    requestAnimationFrame(f);","    addEventListener('resize',function(){dirty=true; if(innerWidth!==CWf) cadre();});\n    requestAnimationFrame(f);")
+# services : cinq métiers, quatre exemples chacun, rien d'autre
+SERV=[('Art direction',['Concept créatif','Direction artistique de campagne','Key visuals','Réponse à un brief d’agence']),
+ ('Brand worlds',['Univers visuel de marque','Lancement de produit','Refonte d’image','Identité en mouvement']),
+ ('Film &amp; motion',['Publicité narrative','Film de marque','Film d’événement','Reveal de logo']),
+ ('Character design',['Mascotte de marque','Personnage de campagne','Héros de série','Casting d’un film d’animation']),
+ ('Digital &amp; play',['Jeu de marque','Activation digitale','Programme de fidélité','Interface d’application'])]
+i=s.index('  <div class="svc wrap"'); j=s.index('</p>\n  </div>',s.index('<p class="svc-incl',i))+len('</p>\n  </div>')
+s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n'+''.join('    <article class="svc-row"><h3 class="display svc-name" lang="en"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
 # chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
 sub("ldBar.style.setProperty('--p',shown.toFixed(4));","ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;")
 sub("    setTimeout(()=>{ intro(true);\n","    if(root.classList.contains('has-flux')){ setTimeout(()=>{ intro(true); ld.classList.add('gone'); setTimeout(()=>{ld.hidden=true; root.classList.remove('is-loading');},700); },260); return; }\n    setTimeout(()=>{ intro(true);\n")
@@ -336,6 +344,11 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 @keyframes seuilNon{to{opacity:1}}.seuil-pret .seuil .seuil-non{visibility:hidden}
 .seuil button:focus-visible{outline:2px solid var(--lum);outline-offset:4px}
 .seuil-on{overflow:hidden}.seuil-on .hd{z-index:39}.seuil-on :is(main,.hd-nav,.hd-menu,.hd .btn,.hd-tel,.crumb-fix,.wa-btn,.ck,.fp,.flag-cv){visibility:hidden !important}
+/* services : le métier en grand, ses exemples en face, sur la colonne de droite */
+.svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
+.svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
+.svc-l{list-style:none;margin:0;padding:clamp(4px,.75vw,14px) 0 0;display:grid;gap:.22em;font-size:clamp(19px,1.72vw,31px);line-height:1.28;letter-spacing:-.012em}
+@media (max-width:860px){.svc .svc-row{grid-template-columns:minmax(0,1fr);padding-block:34px 36px}.svc .svc-name{font-size:clamp(40px,13.4vw,92px)}.svc-l{padding:0;font-size:clamp(18px,4.9vw,26px)}}
 /* le bouton du son : une petite houle, plate quand la musique est coupée */
 .hd-son{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;font-weight:500;line-height:1;padding:12px 4px;margin-left:8px;-webkit-tap-highlight-color:transparent}
 .hd-son svg{width:28px;height:14px;flex:none;overflow:hidden}

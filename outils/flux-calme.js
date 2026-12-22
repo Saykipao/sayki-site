@@ -42,7 +42,7 @@ var D={taille:7,force:1,ouverture:22,duree:1,transition:26,bord:120,grain:3.7,
   filmLum:78,filmContraste:1.2,filmRemous:1,txtTitre:80,txtCorps:56,
   finVague:50,finScroll:1.5,finAurore:100,
   vigForce:.5,vigNoir:.5,vigElan:1,vigTaille:1,vigDuree:1,curseur:12,
-  sonMusique:100,sonRalenti:45,sonEncre:100};
+  sonMusique:100,sonEncre:100};
 var C={};for(var dk in D)C[dk]=D[dk];
 function lire(o){for(var k in o)if(k in D){if(typeof D[k]==='string'){if(/^#[0-9a-f]{6}$/i.test(o[k]))C[k]=o[k];}else{var v=parseFloat(o[k]);if(isFinite(v))C[k]=v;}}}
 try{var rq=new URLSearchParams(location.search).get('reglages');if(rq)rq.split('~').forEach(function(x){var i=x.indexOf('.'),o={};o[x.slice(0,i)]=x[i+1]==='h'?'#'+x.slice(i+2):x.slice(i+1);lire(o);});}catch(e){}
