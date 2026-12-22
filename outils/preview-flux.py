@@ -100,7 +100,7 @@ sub("  float m=smoothstep(R,R-0.22,d+n);\n  float edge=smoothstep(0.0,0.5,m)*smo
 sub("  float R=uHover*(0.25+1.6*max(asp,1.0));\n  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22;\n  float m=smoothstep(R,R-0.22,d+n);",
     "  float full=0.25+1.6*max(asp,1.0);\n  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22+noise(uv*vec2(asp,1.0)*11.0-uTime*0.4)*0.08;\n  float Rd=0.0;\n  float Rc=smoothstep(0.0,1.0,uHover)*full;\n  float md=smoothstep(Rd,Rd-0.3,d+n);\n  float m=smoothstep(Rc,Rc-0.38,d+n*1.3);")
 # studio : le nom à la place de « Le studio »
-sub('<p class="mono kicker">Le studio</p>','<p class="mono kicker">Ludovic Pahaut</p>')
+sub('<p class="mono kicker">Le studio</p>','<p class="mono kicker" data-water>Ludovic Pahaut</p>')
 # hero : le nouveau titre en trois lignes
 sub('''      <span class="ln"><span style="--d:0">Je fais vivre les univers</span></span>
       <span class="ln"><span style="--d:1">de marques à travers</span></span>
@@ -128,6 +128,9 @@ sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,real,m);\n  float e1=0.0, 
 # les vignettes partagent les couleurs d'aurore de l'eau
 sub("uniform float uHover; uniform vec2 uMouse; uniform float uTime; uniform float uVel; uniform float uAlpha; uniform float uProg; uniform float uPar;","uniform float uHover; uniform vec2 uMouse; uniform float uTime; uniform float uVel; uniform float uAlpha; uniform float uProg; uniform float uPar; uniform vec3 uAu[4];")
 sub("uAlpha:{value:0},uProg:{value:0},uPar:{value:0}}});","uAlpha:{value:0},uProg:{value:0},uPar:{value:0},uAu:{value:window.__AU||(window.__AU=[[.03,.10,.32],[0,.42,.52],[.10,.86,.46],[.72,.96,.40]].map(c=>new THREE.Vector3(...c)))}}});")
+# le studio et le mur de clients sont dessinés par l'eau : la souris y révèle la lumière comme ailleurs
+sub('<p class="refs-l mono wrap">','<p class="refs-l mono wrap" data-water>')
+sub("studio.mesh.visible=sr2.bottom>0&&sr2.top<H;","studio.mesh.visible=sr2.bottom>0&&sr2.top<H&&!document.documentElement.classList.contains('flux-hero');")
 # la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
 sub("hero.mesh.visible=hr.bottom>0&&hr.width>0;","hero.mesh.visible=hr.bottom>0&&hr.width>0&&!document.documentElement.classList.contains('flux-hero');")
 # =====================================================================
@@ -154,7 +157,6 @@ bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div 
     </div>
     <div class="hero-strip">
       <p class="hero-roles" data-water>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</p>
-      <p class="hero-hint" aria-hidden="true"><i></i><span class="hh-s">Chaque phrase en cache une autre. Éclairez-la.</span><span class="hh-t">Chaque phrase en cache une autre. Touchez-la.</span></p>
     </div>
 '''+media+'''    <div class="hero-tc mono" aria-hidden="true" hidden><b id="heroTc">00:00:00:00</b></div>
   </section>
@@ -193,10 +195,10 @@ sub('  <section class="studio-sec" id="studio">','''  <section class="manifesto 
   </section>
 
   <section class="studio-sec" id="studio">''')
-bloc('        <h2 class="display mani st-title" id="mani2">','        </div>\n','''        <h2 class="display mani st-title" id="mani2">Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em></h2>
+bloc('        <h2 class="display mani st-title" id="mani2">','        </div>\n','''        <h2 class="display mani st-title" id="mani2" data-water>Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em></h2>
         <div class="st2-txt">
-          <p>Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.</p>
-          <p>J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
+          <p data-water>Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.</p>
+          <p data-water>J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
         </div>
 ''')
 s=s.replace('class="roll" href="#studio"','class="roll" href="#saiki"').replace('class="big" href="#studio"','class="big" href="#saiki"')
@@ -204,7 +206,7 @@ sub("['#studio','Studio'],['#contact','Contact']]\n","['#saiki','Studio'],['#stu
 # le menu passe au noir quand le papier l'atteint
 sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
 # contact
-bloc('        <h2 class="display fin-h">','</h2>\n','        '+duo('h2','display fin-h','Tout projet<br>commence<br>dans le <em>noir.</em>','Tout projet<br>finit<br>dans la <em>lumière.</em>')+'\n')
+bloc('        <h2 class="display fin-h">','</h2>\n','        '+duo('h2','display fin-h','Tout projet<br>commence<br>dans le <em>noir.</em>','Tout projet<br>finit dans<br>la <em>lumière.</em>')+'\n')
 sub('<a class="fin-m" ','<a class="fin-m" data-water ')
 sub('<a class="fin-t" ','<a class="fin-t" data-water ')
 sub('<a class="btn mag fin-send" ','<a class="btn fin-send" data-water data-ul ')
@@ -220,24 +222,21 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .flux-lede .duo:not(.sk)>span{grid-area:1/1}
 .flux-lede [data-water],.flux-lede [data-water] *{color:transparent !important;text-shadow:none !important;opacity:1 !important;border-color:transparent !important;transition:none !important}
 /* hero : la phrase et son texte forment un seul bloc , ancré en bas à gauche */
-#top.hero{--in:calc(var(--hm) + clamp(0px,1.2vw,28px));--st:clamp(58px,8.4vh,84px);display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
-#top .hero-media{position:absolute;inset:clamp(56px,7vh,96px) 0 auto auto;z-index:0;width:67vw;height:min(74svh,52vw);aspect-ratio:auto;overflow:hidden}
-#top .hero-bl{position:absolute;z-index:1;left:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px));display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3.4vh,40px);padding-top:.2em}
-#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.7vw,12svh),150px) !important;align-items:start;margin:0;padding-top:.12em}
-#top .hero-side{display:flex;align-items:baseline;gap:clamp(32px,3.6vw,72px)}
+:root{--gx:max(var(--pad),calc((100% - 1560px)/2))}
+/* le menu et le hero suivent la grille du site */
+@media (min-width:900px){.has-flux .hd{padding-left:var(--gx) !important;padding-right:var(--gx) !important}}
+#top.hero{--in:var(--gx);--st:clamp(58px,8.4vh,84px);display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
+#top .hero-media{position:absolute;inset:clamp(56px,7vh,96px) 0 auto auto;z-index:0;width:min(67vw,calc(100vw - (100vw - 1560px)/2 - 520px));height:min(74svh,52vw);aspect-ratio:auto;overflow:hidden}
+#top .hero-bl{position:absolute;z-index:1;left:var(--in);right:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px));display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3.4vh,40px);padding-top:.2em}
+#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.7vw,12svh),128px) !important;align-items:start;margin:0;padding-top:.12em}
+#top .hero-side{width:100%;justify-content:space-between;display:flex;align-items:baseline;gap:clamp(32px,3.6vw,72px)}
 #top .hero-p{margin:0;white-space:nowrap;font-size:clamp(15px,1.12vw,23px);line-height:1.48;color:var(--lum)}
 #cursor:not(.big) .c{width:var(--cur,12px);height:var(--cur,12px);margin:calc(var(--cur,12px)/-2) 0 0 calc(var(--cur,12px)/-2)}
 #top .down{margin:0;flex:none;font-size:clamp(14px,1.05vw,21px);color:var(--lum)}
 #top .hero-strip{position:absolute;z-index:2;left:var(--in);right:var(--in);bottom:0;height:var(--st);display:flex;align-items:center;justify-content:flex-start;gap:clamp(28px,3.4vw,84px);border-top:1px solid color-mix(in srgb,var(--lum) 16%,transparent)}
 #top .hero-roles{margin:0;max-width:none;font-size:clamp(12px,.88vw,18px);line-height:1.5;color:color-mix(in srgb,var(--lum) 66%,transparent);opacity:1;transform:none}
-#top .hero-hint{display:flex;align-items:center;gap:.75em;margin:0;flex:none;font-size:clamp(12px,.88vw,18px);line-height:1.5;color:var(--lum);transition:opacity .9s ease}
-#top .hero-hint i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--lum);box-shadow:0 0 14px 3px color-mix(in srgb,var(--lum) 45%,transparent);animation:hhP 2.8s ease-in-out infinite}
-@keyframes hhP{0%,100%{opacity:.25}50%{opacity:1}}
 #top .hero-strip{transition:opacity 1.4s ease 1.5s}
 .js-intro:not(.is-in) #top .hero-strip{opacity:0}
-.flux-lede.a-eclaire #top .hero-hint{opacity:0}
-html:not(.flux-lede) #top .hero-hint{display:none}
-.hh-t{display:none}@media (hover:none){.hh-s{display:none}.hh-t{display:inline}}
 @media (min-width:900px) and (max-aspect-ratio:11/10){#top .hero-media{width:82vw;height:60svh}}
 /* section 1 et vision : la phrase à gauche, le texte à droite */
 .mv-under p:not(.kicker){margin:0 !important;font-size:clamp(17px,1.3vw,22px) !important;line-height:1.42 !important;max-width:36ch !important}
@@ -255,6 +254,8 @@ html:not(.flux-lede) #top .hero-hint{display:none}
   #lede .ld-b{margin:clamp(110px,17.5vh,250px) 0 0}
   #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.28vw,29px) !important;max-width:none !important;text-wrap:pretty}
 }
+.flux-lede .mwall{border-color:transparent}.flux-lede .mwall-r span{color:transparent !important;animation:none !important;opacity:1 !important}
+.flux-hero #studioMedia{opacity:.001 !important}
 /* 才気 : seul dans le noir, en très grand ; son sens dans la lumière */
 .saiki .pin-in{justify-items:center;text-align:center}
 .saiki .kicker{margin:0 0 clamp(10px,2vh,24px)}
@@ -277,7 +278,7 @@ html:not(.flux-lede) #top .hero-hint{display:none}
 .has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:175vh;min-height:175svh;pointer-events:none}
 .has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
 @media (max-width:899px){
-  #top.hero{--in:calc(var(--hm) + 4px);--st:66px;min-height:560px !important}
+  #top.hero{--in:var(--pad);--st:66px;min-height:560px !important}
   :root #top .hero-media{inset:70px 0 auto 0 !important;width:100%;height:56svh}
   :root #top .hero-bl{left:var(--in);right:var(--in);bottom:calc(var(--st) + 30px);gap:22px;align-items:flex-start;text-align:left}
   :root #top .h1.duo{font-size:clamp(33px,10vw,88px) !important;justify-items:start}
@@ -287,6 +288,7 @@ html:not(.flux-lede) #top .hero-hint{display:none}
   :root #top .down{font-size:14.5px;white-space:nowrap}
   #top .hero-roles{display:none}
 }
+@media (max-width:420px){#top.hero{--in:16px}}
 @media (max-width:899px) and (max-height:640px){:root #top .hero-media{height:48svh}}
 @media (max-width:899px){
   #mani.duo,#mani0.duo{font-size:clamp(30px,10.4vw,84px)}
