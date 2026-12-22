@@ -86,7 +86,9 @@ css='''<style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=%E6%89%8D%E6%B0%97&display=swap">
 </head>'''
 sub('</head>',css)
-sub('</body>','''<script>\n'''+js+'\n</script>\n</body>')
+sub('</body>','''<script>\n'''+js+'\n</script>\n<script>\n'+(R/'outils/son.js').read_text(encoding='utf-8')+'\n</script>\n</body>')
+# le son : un bouton dans l'en-tête, avant le menu
+sub('  <button class="hd-menu mono" id="menuBtn"','  <button class="hd-son" id="sonBtn" type="button" aria-pressed="false" aria-label="Mettre la musique"><span class="hd-son-t">Son</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M-14 7q3.5-6 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0" vector-effect="non-scaling-stroke"/></svg></button>\n  <button class="hd-menu mono" id="menuBtn"')
 sub('<title>','<title>[eau] ')
 # plus de halo (lentille arc-en-ciel) sur les vidéos du hero et du studio : un effet de trop avec l'eau
 sub("hero.actT=1;","hero.actT=0;")
@@ -333,7 +335,20 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .seuil .seuil-non{bottom:max(3.4svh,22px);padding:12px 18px;font:400 14px/1 var(--f-body);color:color-mix(in srgb,var(--lum) 62%,transparent);opacity:0;animation:seuilNon .6s 5s forwards}
 @keyframes seuilNon{to{opacity:1}}.seuil-pret .seuil .seuil-non{visibility:hidden}
 .seuil button:focus-visible{outline:2px solid var(--lum);outline-offset:4px}
-.seuil-on{overflow:hidden}.seuil-on :is(main,.hd-nav,.hd-menu,.hd .btn,.hd-tel,.crumb-fix,.wa-btn,.ck,.fp,.flag-cv){visibility:hidden !important}
+.seuil-on{overflow:hidden}.seuil-on .hd{z-index:39}.seuil-on :is(main,.hd-nav,.hd-menu,.hd .btn,.hd-tel,.crumb-fix,.wa-btn,.ck,.fp,.flag-cv){visibility:hidden !important}
+/* le bouton du son : une petite houle, plate quand la musique est coupée */
+.hd-son{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;font-weight:500;line-height:1;padding:12px 4px;margin-left:8px;-webkit-tap-highlight-color:transparent}
+.hd-son svg{width:28px;height:14px;flex:none;overflow:hidden}
+.hd-son path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;transform-origin:0 7px;scale:1 .06;transition:scale .7s cubic-bezier(.16,1,.3,1);animation:sonHoule 1.9s linear infinite paused}
+.son-on .hd-son path{scale:1 .92;animation-play-state:running}
+.hd-son.attend path{scale:1 .4;animation-play-state:running}
+@keyframes sonHoule{to{transform:translateX(14px)}}
+.hd-son:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
+@media (max-width:860px){.hd-son{margin-left:auto;padding:14px 8px}.hd-son+.hd-menu{margin-left:0}.hd-son{gap:7px}.hd-son svg{width:21px}.hd-son-t{font-family:var(--f-mono,monospace);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase}}
+@media (min-width:861px){.hd-nav{translate:0 4px}}
+@media (max-width:374px){.hd{gap:8px !important}.hd-son{padding:14px 4px}}
+@media (max-width:340px){.hd-son svg{display:none}html:not(.son-on) .hd-son-t{text-decoration:line-through}}
+@media (prefers-reduced-motion:reduce){.hd-son path{animation:none}}
 /* tactile : un appui long sert à jouer avec l'encre, jamais à sélectionner */
 @media (hover:none),(max-width:899px){html{-webkit-tap-highlight-color:transparent}body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text !important;user-select:text !important}}
 /* 才気 : seul dans le noir, en très grand ; son sens dans la lumière */
