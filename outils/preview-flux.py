@@ -253,14 +253,13 @@ entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) cont
             if(!m._on){ m._on=1; m.classList.add('gl-on'); } }); } }
 """)
 sub("    addEventListener('resize',function(){dirty=true;});\n    requestAnimationFrame(f);","    addEventListener('resize',function(){dirty=true; if(innerWidth!==CWf) cadre();});\n    requestAnimationFrame(f);")
-# services : cinq métiers, quatre exemples chacun, rien d'autre
-SERV=[('Art direction',['Concept créatif','Direction artistique de campagne','Key visuals','Réponse à un brief d’agence']),
- ('Brand worlds',['Univers visuel de marque','Lancement de produit','Refonte d’image','Identité en mouvement']),
- ('Film &amp; motion',['Publicité narrative','Film de marque','Film d’événement','Reveal de logo']),
- ('Character design',['Mascotte de marque','Personnage de campagne','Héros de série','Casting d’un film d’animation']),
- ('Digital experiences',['Jeu de marque','Activation digitale','Programme de fidélité','Interface d’application'])]
+# services : quatre métiers, trois exemples chacun, rien d'autre
+SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
+ ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
+ ('Personnages',['Mascotte','Personnage animé','Série animée']),
+ ('Sites et jeux',['Site immersif','Mini-jeu','Application'])]
 i=s.index('  <div class="svc wrap"'); j=s.index('</p>\n  </div>',s.index('<p class="svc-incl',i))+len('</p>\n  </div>')
-s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n'+''.join('    <article class="svc-row"><h3 class="display svc-name" lang="en"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
+s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n'+''.join('    <article class="svc-row"><h3 class="display svc-name"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
 # chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
 sub("ldBar.style.setProperty('--p',shown.toFixed(4));","ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;")
 sub("    setTimeout(()=>{ intro(true);\n","    if(root.classList.contains('has-flux')){ setTimeout(()=>{ intro(true); ld.classList.add('gone'); setTimeout(()=>{ld.hidden=true; root.classList.remove('is-loading');},700); },260); return; }\n    setTimeout(()=>{ intro(true);\n")
