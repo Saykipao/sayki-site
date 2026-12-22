@@ -17,14 +17,19 @@
 #visage [data-encre],#visage [data-encre] *{color:transparent}
 #visage .vs-hero [data-encre] :is(.duo-o,.duo-o *),#visage .vs-hb [data-encre],#visage .vs-hb[data-encre] *{color:#bdbcb9;transition:color 1.2s}
 .vs-pret #visage .vs-hero [data-encre],.vs-pret #visage .vs-hero [data-encre] :not([data-dom]),.vs-pret #visage .vs-hb :not([data-dom]){color:transparent}
-#visage .vs-hero{--in:max(var(--pad),calc((100% - 1560px)/2));--st:clamp(58px,8.4vh,84px);position:relative;height:100vh;height:100svh;min-height:560px}
+#visage .vs-hero{--in:max(var(--pad),calc((100% - 1560px)/2));--st:clamp(58px,8.4vh,84px);position:relative;height:145vh;height:145svh}
+/* le héros reste en place et s'efface en fondu, il ne part pas vers le haut */
+#visage .vs-pose{position:sticky;top:0;height:100vh;height:100svh;min-height:560px}
+#visage .vs-signes{margin-top:-45vh;margin-top:-45svh}
+.vs-sans #visage .vs-hero{height:100svh;min-height:560px}.vs-sans #visage .vs-signes{margin-top:0}
+#visage .vs-recit{transition:opacity 1.2s}.seuil-on #visage .vs-recit{opacity:0}
 #visage .vs-h1{position:absolute;left:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px) + clamp(46px,5.8vh,76px));margin:0;font:400 clamp(48px,min(9vw,17.5svh),196px)/.92 var(--f-display);letter-spacing:-.028em;white-space:nowrap}
 #visage .vs-hb{position:absolute;left:var(--in);right:var(--in);bottom:0}
 #visage .vs-hs{display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding-bottom:clamp(34px,6.4vh,76px)}
 #visage .vs-hs p{margin:0;font-size:clamp(15px,1.12vw,23px);line-height:1.48;white-space:nowrap}
 #visage .vs-hs a[data-dom]{color:#eee;mix-blend-mode:difference;pointer-events:auto;font-size:clamp(14px,1.05vw,21px);font-weight:500;text-decoration:none;white-space:nowrap;background:linear-gradient(#8f8e8b,#8f8e8b) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1)}
 #visage .vs-hs a:is(:hover,:focus-visible){background-size:100% 1px}
-#visage .vs-hr{margin:0;height:var(--st);display:flex;align-items:center;font-size:clamp(12px,.88vw,18px);line-height:1.5;background:linear-gradient(90deg,rgba(238,237,234,.17) 0,rgba(238,237,234,.17) 34%,transparent 50%) 0 0/100% 1px no-repeat}
+#visage .vs-hr{margin:0;height:var(--st);display:flex;align-items:center;font-size:clamp(12px,.88vw,18px);line-height:1.5;background:linear-gradient(rgba(238,237,234,.17),rgba(238,237,234,.17)) 0 0/100% 1px no-repeat}
 #visage #scene{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
 .vs-pret #visage #scene{opacity:1}
 :is(.seuil-on,.is-loading).vs-pret #visage #scene{opacity:0}
@@ -44,3 +49,21 @@
 @media (min-aspect-ratio:9/10) and (max-aspect-ratio:3/2){#visage .vs-hs p{white-space:normal;max-width:42vw}#visage .vs-hs{align-items:flex-end}#visage .vs-h1{font-size:clamp(44px,7.6vw,120px);bottom:calc(var(--st) + clamp(34px,6.4vh,76px) + clamp(76px,9.4vh,110px))}}
 @media (max-width:899px){#visage .vs-hero{--st:calc(62px + env(safe-area-inset-bottom,0px))}#visage .vs-hs p{white-space:normal;font-size:14.5px;max-width:27ch}#visage .vs-hs{align-items:flex-end;gap:22px;padding-bottom:30px}#visage .vs-hs a{font-size:14.5px}#visage .vs-h1{font-size:var(--hf);bottom:var(--hb)}#visage .vs-hr{font-size:clamp(11.5px,3.15vw,15px);line-height:1.45;text-wrap:balance}
  #visage .dit.au-h{left:auto;right:var(--pad);bottom:calc(var(--hb) + var(--hf)*2.02);width:7.5em;height:auto;text-align:right;font-size:13px;line-height:1.35}}
+/* l'ouverture */
+.seuil{pointer-events:none}
+.seuil .duo,.seuil.souris .duo{margin:0 !important;font-size:clamp(30px,min(3.4vw,7svh),56px) !important;line-height:1.1;white-space:nowrap}
+.seuil-fin :is(.hd-nav,.hd-menu,.hd .btn,.hd-tel){animation:hdEntre 1.2s ease backwards}
+@keyframes hdEntre{from{opacity:0}}
+/* survols : le vert de l'aurore à la place du mauve */
+:root{--aurore:#7BEBA4}
+html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films .btn:hover{background:var(--aurore);color:var(--nuit)}
+#films .more button{padding:19px 32px;gap:12px}
+#films .more button::before{background:var(--aurore)}
+#films .more button:hover,#films .more button:hover b{color:var(--nuit)}
+/* Ludovic Pahaut : la phrase aussi grande que « Quand tout est possible », la suite comme « Ma mission » */
+#studio #mani2.st-title{font-size:clamp(38px,min(5.8vw,11.4vh),124px);line-height:1.03}
+#studio .st2-b1{grid-column:1/-1}
+#studio .st2-txt{max-width:none;padding-right:0}
+#studio .st2-txt p.duo{max-width:none;font:400 clamp(17px,1.62vw,29px)/1.46 var(--f-body)}
+#studio .st2-txt p.duo>span{max-width:27em;text-wrap:pretty}
+@media (max-width:899px){#studio #mani2.st-title{font-size:clamp(26px,9.3vw,76px)}#studio .st2-txt p.duo{font-size:clamp(15.5px,4.1vw,22px);line-height:1.45}}

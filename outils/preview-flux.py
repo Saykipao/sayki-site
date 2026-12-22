@@ -499,10 +499,31 @@ vs("root.classList.add('sans')","root.classList.add('vs-sans');if(window.__visag
 # matières choisies : aurore pour 才, encre flottante pour 気 ; plus rien n'est lu ni écrit dans le navigateur
 i=v.index("try{var g0=JSON.parse(localStorage"); j=v.index("catch(e){}",i)+10; v=v[:i]+v[j:]
 i=v.index("try{localStorage.setItem('sayki-matieres-2'"); j=v.index("catch(e){}",i)+10; v=v[:i]+v[j:]
+# main au repos : l'encre passe d'elle-même sur la phrase, puis les signes, pour donner envie de jouer
+vs("function geste(dt){\n","""var AU={t:0,q:'',d:0,y:0,m:0};
+function seul(dt){var now=performance.now(),y=sec.getBoundingClientRect().top;if(Math.abs(y-AU.y)>1)AU.m=now;AU.y=y;
+  if(CALME||pm.on||now-Math.max(pm.t,AU.m,T0)<2600){AU.t=0;AU.d=0;return null;}
+  var L=[],ar=CW/CH;if(PO.m<.05)KP.forEach(function(K){var w=K[2]*.95/ar;L.push([K[0]-w,1-K[1]-K[2]*.62,w*2,K[2]*1.24]);});
+  else{var T=TXT.filter(function(T){return T.duo&&T.a>.9&&T.el.tagName!=='P';})[0]||TXT.filter(function(T){return T.duo&&T.a>.9;})[0];if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}
+  var q=L.length+(T?TXT.indexOf(T):'s');if(!L.length||q!==AU.q){AU.q=q;AU.t=0;AU.d=0;if(!L.length)return null;}
+  AU.t+=dt;var R=[];L.forEach(function(r){var n=Math.max(1,Math.min(4,Math.ceil(r[3]/.135)));for(var i=0;i<n;i++)R.push([r,i,n]);});
+  var D=1.3,k=Math.floor(AU.t/D);if(k>=R.length){AU.d=0;if(AU.t>R.length*D+8)AU.t=0;return null;}
+  var z=R[k],r=z[0],u=AU.t/D-k;u=u*u*(3-2*u);if(z[1]%2)u=1-u;var P=[r[0]+r[2]*(-.02+1.04*u),1-(r[1]+r[3]*((z[1]+.5)/z[2]+.05*Math.sin(u*6)))],o=AU.d&&(z[1]>0||AU.k===k)?AU.d:P;AU.k=k;AU.d=P;return[o,P];}
+function geste(dt){var a=pm.path.length<2&&!pm.att&&seul(dt);if(!a){geste0(dt);return;}var o=pm.path,lu=pm.lu;pm.path=a;geste0(dt);pm.path=o;pm.lu=lu;}
+function geste0(dt){
+  if(pm.att)return;
+""")
+vs("if(AC.her>.9){if(","if(AC.her>.9&&PH0>.12)q='';else if(AC.her>.9){if(")
+# le héros reste en place et s'efface en fondu
+vs("*rp(.0,.2,T.cy);","*rp(.0,.2,T.cy);if(T.he){T.a=1-rp(.04,.4,hq);var hv=T.a<.02?'hidden':'';if(hv!==T.hv){T.hv=hv;T.el.style.visibility=hv;}}")
+vs("  TXT.forEach(function(T){var b=T.el.getBoundingClientRect();T.r=","  var hq=PH0=-q.top/CH;if(pose&&root.classList.contains('is-smooth'))pose.style.transform='translate3d(0,'+Math.max(0,Math.min(pose.parentNode.offsetHeight-pose.offsetHeight,-q.top)).toFixed(2)+'px,0)';\n  TXT.forEach(function(T){var b=T.el.getBoundingClientRect();T.r=")
+vs("function recit(dt){","var PH0=0,pose=sec.querySelector('.vs-pose');\nfunction recit(dt){")
+# « Révéler plus » : un seul bouton, sans disque au curseur ni rond
+sub(' data-cursor="Révéler|plus"',''); sub('id="moreN">+6</b><i aria-hidden="true"></i>','id="moreN">+6</b>')
 # l'invitation ne se pose jamais sur un texte
 vs("if(T){pm.tl=pm.tl||now;","if(T&&TXT.some(function(U){if(U.a<.05)return false;var u=U.el.getBoundingClientRect();return u.bottom>CH-90&&u.top<CH;}))T=null;if(T){pm.tl=pm.tl||now;")
 # la scène attend la fin du chargement et de la leçon ; elle dort derrière un film ouvert
-vs("if(!lancee||document.hidden)return;","if(!lancee||document.hidden)return;if(/\\b(seuil-on|is-loading|is-locked)\\b/.test(root.className)){dern=0;return;}")
+vs("if(!lancee||document.hidden)return;","if(!lancee||document.hidden)return;if(/\\b(seuil-on|is-loading|is-locked)\\b/.test(root.className)){dern=0;T0=performance.now();return;}")
 # le bas de la scène devient transparent quand la vague de Projets arrive, pour qu'elle passe devant
 vs("  HTOP=cv.getBoundingClientRect().top;","  if(root.classList.contains('has-flux')){var bv=Math.round(1000*rp(1.14,.97,q.bottom/CH))/1000;if(bv!==recit.b){recit.b=bv;scn.style.webkitMaskImage=scn.style.maskImage=bv?'linear-gradient(to top,transparent '+(8*bv).toFixed(1)+'%,rgba(0,0,0,.13) '+(18*bv).toFixed(1)+'%,rgba(0,0,0,.5) '+(33*bv).toFixed(1)+'%,rgba(0,0,0,.87) '+(48*bv).toFixed(1)+'%,#000 '+(60*bv).toFixed(1)+'%)':'';}}\n  HTOP=cv.getBoundingClientRect().top;")
 # téléphone : vrai texte tant que le doigt ne le touche pas ; un simple défilement ne dépose pas d'encre
@@ -510,7 +531,7 @@ vs("if(T.bas&&va!==T.a)T.el.style.opacity=T.a;","if(TACT){var na=!(temps-(T.tou=
 vs("if(Z[0]<0||Z[0]>1||Z[1]<0||Z[1]>1)return;pm.ec=temps;","if(Z[0]<0||Z[0]>1||Z[1]<0||Z[1]>1)return;pm.ec=temps;T.tou=temps;")
 vs("uf.uTa.value.set(vus[0]?vus[0].a:0,vus[1]?vus[1].a:0,vus[2]?vus[2].a:0)","uf.uTa.value.set(vus[0]&&!vus[0].nat?vus[0].a:0,vus[1]&&!vus[1].nat?vus[1].a:0,vus[2]&&!vus[2].nat?vus[2].a:0)")
 vs("pm.t0=e.timeStamp;pm.p0=p;SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);}});","pm.t0=e.timeStamp;pm.p0=p;pm.att=function(){pm.att=null;clearTimeout(pm.ti);SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);};clearTimeout(pm.ti);pm.ti=setTimeout(function(){if(pm.att)pm.att();},130);}});\nsec.addEventListener('pointercancel',function(){clearTimeout(pm.ti);pm.att=null;});sec.addEventListener('pointerup',function(){if(pm.att)pm.att();});")
-vs("function geste(dt){\n","function geste(dt){\n  if(pm.att)return;\n")
+
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))

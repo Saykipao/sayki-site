@@ -1247,14 +1247,19 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
 #visage [data-encre],#visage [data-encre] *{color:transparent}
 #visage .vs-hero [data-encre] :is(.duo-o,.duo-o *),#visage .vs-hb [data-encre],#visage .vs-hb[data-encre] *{color:#bdbcb9;transition:color 1.2s}
 .vs-pret #visage .vs-hero [data-encre],.vs-pret #visage .vs-hero [data-encre] :not([data-dom]),.vs-pret #visage .vs-hb :not([data-dom]){color:transparent}
-#visage .vs-hero{--in:max(var(--pad),calc((100% - 1560px)/2));--st:clamp(58px,8.4vh,84px);position:relative;height:100vh;height:100svh;min-height:560px}
+#visage .vs-hero{--in:max(var(--pad),calc((100% - 1560px)/2));--st:clamp(58px,8.4vh,84px);position:relative;height:145vh;height:145svh}
+/* le héros reste en place et s'efface en fondu, il ne part pas vers le haut */
+#visage .vs-pose{position:sticky;top:0;height:100vh;height:100svh;min-height:560px}
+#visage .vs-signes{margin-top:-45vh;margin-top:-45svh}
+.vs-sans #visage .vs-hero{height:100svh;min-height:560px}.vs-sans #visage .vs-signes{margin-top:0}
+#visage .vs-recit{transition:opacity 1.2s}.seuil-on #visage .vs-recit{opacity:0}
 #visage .vs-h1{position:absolute;left:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px) + clamp(46px,5.8vh,76px));margin:0;font:400 clamp(48px,min(9vw,17.5svh),196px)/.92 var(--f-display);letter-spacing:-.028em;white-space:nowrap}
 #visage .vs-hb{position:absolute;left:var(--in);right:var(--in);bottom:0}
 #visage .vs-hs{display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding-bottom:clamp(34px,6.4vh,76px)}
 #visage .vs-hs p{margin:0;font-size:clamp(15px,1.12vw,23px);line-height:1.48;white-space:nowrap}
 #visage .vs-hs a[data-dom]{color:#eee;mix-blend-mode:difference;pointer-events:auto;font-size:clamp(14px,1.05vw,21px);font-weight:500;text-decoration:none;white-space:nowrap;background:linear-gradient(#8f8e8b,#8f8e8b) 0 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1)}
 #visage .vs-hs a:is(:hover,:focus-visible){background-size:100% 1px}
-#visage .vs-hr{margin:0;height:var(--st);display:flex;align-items:center;font-size:clamp(12px,.88vw,18px);line-height:1.5;background:linear-gradient(90deg,rgba(238,237,234,.17) 0,rgba(238,237,234,.17) 34%,transparent 50%) 0 0/100% 1px no-repeat}
+#visage .vs-hr{margin:0;height:var(--st);display:flex;align-items:center;font-size:clamp(12px,.88vw,18px);line-height:1.5;background:linear-gradient(rgba(238,237,234,.17),rgba(238,237,234,.17)) 0 0/100% 1px no-repeat}
 #visage #scene{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
 .vs-pret #visage #scene{opacity:1}
 :is(.seuil-on,.is-loading).vs-pret #visage #scene{opacity:0}
@@ -1274,6 +1279,24 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
 @media (min-aspect-ratio:9/10) and (max-aspect-ratio:3/2){#visage .vs-hs p{white-space:normal;max-width:42vw}#visage .vs-hs{align-items:flex-end}#visage .vs-h1{font-size:clamp(44px,7.6vw,120px);bottom:calc(var(--st) + clamp(34px,6.4vh,76px) + clamp(76px,9.4vh,110px))}}
 @media (max-width:899px){#visage .vs-hero{--st:calc(62px + env(safe-area-inset-bottom,0px))}#visage .vs-hs p{white-space:normal;font-size:14.5px;max-width:27ch}#visage .vs-hs{align-items:flex-end;gap:22px;padding-bottom:30px}#visage .vs-hs a{font-size:14.5px}#visage .vs-h1{font-size:var(--hf);bottom:var(--hb)}#visage .vs-hr{font-size:clamp(11.5px,3.15vw,15px);line-height:1.45;text-wrap:balance}
  #visage .dit.au-h{left:auto;right:var(--pad);bottom:calc(var(--hb) + var(--hf)*2.02);width:7.5em;height:auto;text-align:right;font-size:13px;line-height:1.35}}
+/* l'ouverture */
+.seuil{pointer-events:none}
+.seuil .duo,.seuil.souris .duo{margin:0 !important;font-size:clamp(30px,min(3.4vw,7svh),56px) !important;line-height:1.1;white-space:nowrap}
+.seuil-fin :is(.hd-nav,.hd-menu,.hd .btn,.hd-tel){animation:hdEntre 1.2s ease backwards}
+@keyframes hdEntre{from{opacity:0}}
+/* survols : le vert de l'aurore à la place du mauve */
+:root{--aurore:#7BEBA4}
+html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films .btn:hover{background:var(--aurore);color:var(--nuit)}
+#films .more button{padding:19px 32px;gap:12px}
+#films .more button::before{background:var(--aurore)}
+#films .more button:hover,#films .more button:hover b{color:var(--nuit)}
+/* Ludovic Pahaut : la phrase aussi grande que « Quand tout est possible », la suite comme « Ma mission » */
+#studio #mani2.st-title{font-size:clamp(38px,min(5.8vw,11.4vh),124px);line-height:1.03}
+#studio .st2-b1{grid-column:1/-1}
+#studio .st2-txt{max-width:none;padding-right:0}
+#studio .st2-txt p.duo{max-width:none;font:400 clamp(17px,1.62vw,29px)/1.46 var(--f-body)}
+#studio .st2-txt p.duo>span{max-width:27em;text-wrap:pretty}
+@media (max-width:899px){#studio #mani2.st-title{font-size:clamp(26px,9.3vw,76px)}#studio .st2-txt p.duo{font-size:clamp(15.5px,4.1vw,22px);line-height:1.45}}
 </style>
 </head>
 <body>
@@ -1332,13 +1355,13 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
     <p class="dit" id="dit"></p>
   </div>
   <div class="vs-recit">
-    <div class="vs-hero" id="top">
+    <div class="vs-hero" id="top"><div class="vs-pose">
       <h1 class="vs-h1 duo" data-encre><span class="duo-o">Éclairer, c’est<br>choisir ce que<br>l’on <em>cache.</em></span> <span class="duo-l">Éclairer, c’est<br>choisir ce que<br>l’on <em>montre.</em></span></h1>
       <div class="vs-hb" data-encre>
         <div class="vs-hs"><p>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p><a href="#films" data-dom>Mes projets ↓</a></div>
         <p class="vs-hr"><span>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</span></p>
       </div>
-    </div>
+    </div></div>
     <div class="vs-signes" id="saiki"><p class="sr">才, sai : le talent, le don. 気, ki : l’esprit, l’énergie.</p></div>
     <div class="vs-b duet" id="lede">
       <h2 class="vs-t duo" data-encre><span class="duo-o">Quand tout<br>est possible,<br>il devient facile<br>de <em>créer.</em></span> <span class="duo-l">Quand tout<br>est possible,<br>il devient difficile<br>de <em>choisir.</em></span></h2>
@@ -1505,7 +1528,7 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
       <video muted loop playsinline preload="none" data-src="assets/reveal.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sayki reveal · R&amp;D</p><span class="tc mono">13 s</span><h3 class="display">Notre logo, à l’encre</h3></div></a></article></div>
-    <div class="more" id="more"><button type="button" id="moreBtn" data-cursor="Révéler|plus"><span>Révéler plus</span><b class="mono" id="moreN">+6</b><i aria-hidden="true"></i></button></div>
+    <div class="more" id="more"><button type="button" id="moreBtn"><span>Révéler plus</span><b class="mono" id="moreN">+6</b></button></div>
   </section>
 
   <section class="manifesto pin" id="manifeste" aria-label="Ma vision">
@@ -3571,18 +3594,16 @@ function mkTex(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.tex
 function splitW(el){if(el.querySelector('.mw'))return;(function go(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \n\t]+)/).forEach(function(t){if(!t)return;if(/^[ \n\t]+$/.test(t)){f.appendChild(document.createTextNode(' '));return;}var w=document.createElement('span');w.className='mw';w.textContent=t;f.appendChild(w);});n.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=='BR')go(c);});})(el);}
 /* PREMIÈRE VISITE : le geste s'apprend en le faisant. On éclaire la phrase (au doigt : rester appuyé puis glisser ; à la souris : passer dessus), OK, et le site s'ouvre. Ce clic autorise aussi la musique.
    Une seule fois par appareil (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
-var SEUIL=0,NOIR=true,glisse=0,seuilEl=null;
-(function(){var q=new URLSearchParams(location.search).get('geste'),vu=false;try{vu=localStorage.getItem('sayki-geste')==='2';}catch(e){}
-  if(q==='0'||root.dataset.film||window!==window.top&&q!=='1')return;if(q!=='1'&&vu)return;
-  var d=document.createElement('div');d.className='seuil'+(NAT?'':' souris');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Le geste');
-  d.innerHTML='<p class="display duo" data-water><span class="duo-o">Pour découvrir<br>qui je suis,<br>révélez la <em>lumière.</em></span> <span class="duo-l">Enchanté,<br>je suis<br><em>Ludovic.</em></span></p><i class="seuil-pt" aria-hidden="true"></i><p class="seuil-dit">'+(NAT?'Restez appuyé, puis faites glisser':'Passez la souris sur la phrase')+'</p><button type="button" class="seuil-ok">OK</button><button type="button" class="seuil-non">Passer</button>';
-  document.body.appendChild(d);seuilEl=d;SEUIL=1;root.classList.add('seuil-on');
-  function sortir(){if(!SEUIL)return;SEUIL=0;VU=true;try{localStorage.setItem('sayki-geste','2');}catch(e){}d.classList.add('fini');root.classList.remove('seuil-on');setTimeout(function(){d.hidden=true;},900);}
-  /* à la souris : il faut vraiment balayer la phrase */
-  var lx=-1,ly=0;if(!NAT)addEventListener('pointermove',function(e){if(SEUIL!==1||!intro())return;var q=d.querySelector('.duo').getBoundingClientRect(),x=e.clientX,y=e.clientY,ok=x>q.left-30&&x<q.right+30&&y>q.top-20&&y<q.bottom+20;if(ok&&lx>=0)glisse+=Math.hypot(x-lx,y-ly);lx=ok?x:-1;ly=y;if(glisse>q.width*1.7){SEUIL=2;root.classList.add('seuil-pret');}},{passive:true});
-  addEventListener('keydown',function(e){if(SEUIL&&(e.key==='Escape'||e.key==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();sortir();}});
-  ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(SEUIL&&e.cancelable)e.preventDefault();},{passive:false,capture:true});});
-  d.querySelector('.seuil-ok').addEventListener('click',sortir);d.querySelector('.seuil-non').addEventListener('click',sortir);})();
+var SEUIL=0,NOIR=true,glisse=0,seuilEl=null,SORT=-1e9;
+/* L'OUVERTURE : un court message au centre, que l'encre traverse d'elle-même ; puis la tête apparaît. Un clic, une touche ou un défilement la passe. ?geste=0 l'évite. */
+var ouvre=function(){};
+(function(){var q=new URLSearchParams(location.search).get('geste');if(q==='0'||root.dataset.film||location.hash||scrollY>innerHeight*.5||window!==window.top&&q!=='1'||!document.getElementById('visage'))return;
+  var d=document.createElement('div'),M='Révélez la <em>lumière.</em>';d.className='seuil';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<p class="display duo" data-water><span class="duo-o">'+M+'</span> <span class="duo-l">'+M+'</span></p>';
+  document.body.appendChild(d);seuilEl=d;SEUIL=1;root.classList.add('seuil-on');var t=0;
+  function sortir(){if(!SEUIL||!intro())return;SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=true;},900);}
+  ouvre=function(rdt){if(!SEUIL||!intro())return;t+=rdt;var u=(t-.75)/1.15;if(u>0&&u<1){var r=bc(d.querySelector('.duo')),e=u*u*(3-2*u);pm.path.push([(r.left-r.height*.5+(r.width+r.height)*e)/CW,1-(r.top+r.height*(.52+.16*Math.sin(u*7)))/CH]);pm.moved=true;}if(t>3.1)sortir();};
+  ['pointerdown','keydown','wheel','touchmove'].forEach(function(n){addEventListener(n,sortir,{passive:true,capture:true});});})();
 var TS=[['seuil','.seuil'],['vision','#manifeste .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l'],['contact','#contact .fin-c']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
   [].slice.call(box.querySelectorAll('[data-water]')).forEach(splitW);
   return{id:d[0],box:box,duo:box.querySelector('.duo'),tex:mkTex(),cv:cv,cx:cv.getContext('2d'),words:null,dirty:true,r:[0,0,0,0],on:false,a:0,sw:0,swn:0,mur:d[0]==='refs'?box.querySelector('.mwall'):null};}).filter(Boolean);
@@ -3669,11 +3690,12 @@ function volet(raw,now){if(!NAT||!fin)return;var w=fin.querySelector('.fin-w');i
   var D=VN.im.data,R=VN.r;for(i=0;i<VNC;i++){h=houJ((i+.5)/VNC*CW/CH,PH,.075,.075);for(j=0;j<VNR;j++){var u=(.5-(j+.5)/VNR)*.27+h,q=Math.max(0,Math.min(255,Math.round((u/.12+.5)*255)))*4,o=(j*VNC+i)*4;D[o]=R[q];D[o+1]=R[q+1];D[o+2]=R[q+2];
       /* sous la vague, le liseré s'efface pour laisser lire la phrase */D[o+3]=R[q+3]*sst(-.036,-.004,u);}}
   VN.x.putImageData(VN.im,0,0);}
-function sweep(T,rdt,free){if(NAT&&performance.now()-DEF<900){if(T.sw>1.9)T.sw=1.9;return;}if(!MOB||T.id==='seuil'||!T.duo||!free||T.a<.8)return;var q=bc(T.duo),mid=(q.top+q.height/2)/CH;if(mid<.12||mid>.88){T.sw=0;return;}
+var REPOS=performance.now();if(!NAT)['pointermove','pointerdown'].forEach(function(n){addEventListener(n,function(){REPOS=performance.now();},{passive:true});});
+function sweep(T,rdt,free){if(NAT&&performance.now()-DEF<900){if(T.sw>1.9)T.sw=1.9;return;}if(T.id==='seuil'||!T.duo||!free||T.a<.8)return;/* à la souris : l'encre ne passe seule que si la main se repose ; elle s'efface dès qu'on bouge */if(!NAT&&performance.now()-REPOS<2200){T.sw=Math.min(T.sw,1.9);return;}var q=bc(T.duo),mid=(q.top+q.height/2)/CH;if(mid<.12||mid>.88){T.sw=0;return;}
   T.sw+=rdt;var n=Math.max(1,Math.ceil(q.height/(CH*.135))),d=1.25,t0=T.sw-2.6;if(t0<0)return;var i=Math.floor(t0/d);
   if(i>=n){T.swn=1;if(t0>n*d+7.5)T.sw=2.6;return;}
   var u=t0/d-i;u=u*u*(3-2*u);if(i%2)u=1-u;var x=(q.left-30+u*(q.width+60))/CW,y=1-(q.top+q.height*(i+.5)/n)/CH;
-  clean(x,y,.05*C.force*rdt*60,RR*.78);push(x,y,(i%2?-1:1)*1.2*rdt*60,(Math.random()-.5)*4,S.rayon*3);}
+  clean(x,y,(NAT?.05:.095)*C.force*rdt*60,RR*(NAT?.78:1));push(x,y,(i%2?-1:1)*1.2*rdt*60,(Math.random()-.5)*4,S.rayon*3);}
 function res(n){var a=W/H;return a>1?[Math.round(n*a),n]:[n,Math.round(n/a)];}
 /* netteté sur mobile : on part prudemment, on affine si le téléphone est à l'aise, on allège s'il peine (et on revient en arrière si ça ne change rien) */
 var QL=[2,1.6,1.3,1],qi=1,QF={n:0,s:0,p:0,up:false,fin:false,w:0,m:0};
@@ -3797,7 +3819,8 @@ function step(now){
   gl.disable(gl.BLEND);
   /* les textes : le passage de la souris lave doucement le noir et fait lire la phrase de lumière */
   var charge=!intro();NOIR=charge||!!SEUIL;
-  if(VIS&&!NOIR){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
+  ouvre(rdt);
+  if(VIS&&!NOIR&&now-SORT>1600){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
   thin();var act=[],overT=false;TS.forEach(function(T){if(NOIR&&T.id!=='seuil'){T.a=T.l=0;T.on=false;return;}var b=boite(T),tgt=1;
     if(T.id==='seuil')tgt=SEUIL&&!charge?1:0;
     if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97?1:0;
@@ -4231,7 +4254,17 @@ function fin(e){if(e.pointerType==='touch'||e.type==='pointerleave'){pm.on=false
 function use(m,o){for(var k in o){var u=m.uniforms[k];if(u.value&&u.value.set&&Array.isArray(o[k]))u.value.set.apply(u.value,o[k]);else u.value=o[k];}return m;}
 function clean(x,y,k,r){blit(use(G.clean,{uT:dye.r.texture,asp:CW/CH,pt:[x,y],k:k,r:r}),dye.w);dye.swap();}
 function push(x,y,dx,dy,r){blit(use(G.splat,{uT:vel.r.texture,asp:CW/CH,pt:[x,y],col:[dx,dy,0,0],r:r||C.rayon}),vel.w);vel.swap();}
-function geste(dt){
+var AU={t:0,q:'',d:0,y:0,m:0};
+function seul(dt){var now=performance.now(),y=sec.getBoundingClientRect().top;if(Math.abs(y-AU.y)>1)AU.m=now;AU.y=y;
+  if(CALME||pm.on||now-Math.max(pm.t,AU.m,T0)<2600){AU.t=0;AU.d=0;return null;}
+  var L=[],ar=CW/CH;if(PO.m<.05)KP.forEach(function(K){var w=K[2]*.95/ar;L.push([K[0]-w,1-K[1]-K[2]*.62,w*2,K[2]*1.24]);});
+  else{var T=TXT.filter(function(T){return T.duo&&T.a>.9&&T.el.tagName!=='P';})[0]||TXT.filter(function(T){return T.duo&&T.a>.9;})[0];if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}
+  var q=L.length+(T?TXT.indexOf(T):'s');if(!L.length||q!==AU.q){AU.q=q;AU.t=0;AU.d=0;if(!L.length)return null;}
+  AU.t+=dt;var R=[];L.forEach(function(r){var n=Math.max(1,Math.min(4,Math.ceil(r[3]/.135)));for(var i=0;i<n;i++)R.push([r,i,n]);});
+  var D=1.3,k=Math.floor(AU.t/D);if(k>=R.length){AU.d=0;if(AU.t>R.length*D+8)AU.t=0;return null;}
+  var z=R[k],r=z[0],u=AU.t/D-k;u=u*u*(3-2*u);if(z[1]%2)u=1-u;var P=[r[0]+r[2]*(-.02+1.04*u),1-(r[1]+r[3]*((z[1]+.5)/z[2]+.05*Math.sin(u*6)))],o=AU.d&&(z[1]>0||AU.k===k)?AU.d:P;AU.k=k;AU.d=P;return[o,P];}
+function geste(dt){var a=pm.path.length<2&&!pm.att&&seul(dt);if(!a){geste0(dt);return;}var o=pm.path,lu=pm.lu;pm.path=a;geste0(dt);pm.path=o;pm.lu=lu;}
+function geste0(dt){
   if(pm.att)return;
   var p=pm.path,n=p.length;if(n>9){var o=[];for(var i=0;i<9;i++)o.push(p[Math.round(i/8*(n-1))]);p=o;n=9;}
   if(n>1){for(i=1;i<n;i++){var a=p[i-1],b=p[i],dx=(b[0]-a[0])*CW/CH,dy=b[1]-a[1],L=Math.hypot(dx,dy);SEG.push({s:[a[0],a[1],b[0],b[1]],k:C.force*(.045+Math.min(1,L/.11)*.75)/Math.max(1,Math.min(3,n-1)*.6)});}while(SEG.length>12)SEG.shift();
@@ -4259,6 +4292,7 @@ var T0=0,lancee=false,yaw=0,pit=0,vy=0,vp=0,temps=0,EV=[0,0],son=[0,0],LIRE=0,AV
 var AC={her:1,dep:0,sai:0,par:0,gau:0,ext:0},HTOP=0,TXT=[],PO={x:.735,y:0,s:1,b:0,m:1};
 function rp(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
 var sgn=$('saiki'),HERO=!!sec.querySelector('.vs-hero');   /* S : l'avancée depuis les signes ; négative pendant le héros */
+var PH0=0,pose=sec.querySelector('.vs-pose');
 function recit(dt){var q=sec.getBoundingClientRect(),S=-(sgn?sgn.getBoundingClientRect().top:q.top)/CH,Sh=-q.top/CH,reste=(q.bottom-CH)/CH,por=CW/CH<.9;
   /* le défilement doux du site déplace la page par transform : sticky n'y fonctionne pas, on tient la scène nous-mêmes */
   if(root.classList.contains('is-smooth')){scn.style.position='absolute';scn.style.left=scn.style.right='0';scn.style.top=Math.max(0,Math.min(q.height-CH,-q.top))+'px';if(rec)rec.style.marginTop='0';}
@@ -4266,7 +4300,8 @@ function recit(dt){var q=sec.getBoundingClientRect(),S=-(sgn?sgn.getBoundingClie
   if(sec.hasAttribute('data-vague')){var mv=Sh<.42?Math.round(34*(1-rp(.08,.42,Sh))):0;if(mv!==recit.m){recit.m=mv;cv.style.webkitMaskImage=cv.style.maskImage=mv?'linear-gradient(transparent '+mv*.25+'%,#000 '+mv+'%)':'';}}
   if(root.classList.contains('has-flux')){var bv=Math.round(1000*rp(1.14,.97,q.bottom/CH))/1000;if(bv!==recit.b){recit.b=bv;scn.style.webkitMaskImage=scn.style.maskImage=bv?'linear-gradient(to top,transparent '+(8*bv).toFixed(1)+'%,rgba(0,0,0,.13) '+(18*bv).toFixed(1)+'%,rgba(0,0,0,.5) '+(33*bv).toFixed(1)+'%,rgba(0,0,0,.87) '+(48*bv).toFixed(1)+'%,#000 '+(60*bv).toFixed(1)+'%)':'';}}
   HTOP=cv.getBoundingClientRect().top;
-  TXT.forEach(function(T){var b=T.el.getBoundingClientRect();T.r=[(b.left-T.m)/CW,(b.top-HTOP-T.m)/CH,(b.width+2*T.m)/CW,(b.height+2*T.m)/CH];T.cy=(b.top-HTOP+b.height/2)/CH;var va=T.a;T.a=por?rp(1.02,.93,(b.top-HTOP)/CH)*rp(.48,.6,T.cy):rp(1.04,.86,(b.top-HTOP)/CH)*rp(.0,.2,T.cy);if(TACT){var na=!(temps-(T.tou===undefined?-1e9:T.tou)<(LIRE>.4?11:5)/1);if(na!==T.nat){T.nat=na;T.el.classList.toggle('vs-nat',na);}if(va!==T.a)T.el.style.opacity=na||T.bas?T.a:1;}else if(T.bas&&va!==T.a)T.el.style.opacity=T.a;});
+  var hq=PH0=-q.top/CH;if(pose&&root.classList.contains('is-smooth'))pose.style.transform='translate3d(0,'+Math.max(0,Math.min(pose.parentNode.offsetHeight-pose.offsetHeight,-q.top)).toFixed(2)+'px,0)';
+  TXT.forEach(function(T){var b=T.el.getBoundingClientRect();T.r=[(b.left-T.m)/CW,(b.top-HTOP-T.m)/CH,(b.width+2*T.m)/CW,(b.height+2*T.m)/CH];T.cy=(b.top-HTOP+b.height/2)/CH;var va=T.a;T.a=por?rp(1.02,.93,(b.top-HTOP)/CH)*rp(.48,.6,T.cy):rp(1.04,.86,(b.top-HTOP)/CH)*rp(.0,.2,T.cy);if(T.he){T.a=1-rp(.04,.4,hq);var hv=T.a<.02?'hidden':'';if(hv!==T.hv){T.hv=hv;T.el.style.visibility=hv;}}if(TACT){var na=!(temps-(T.tou===undefined?-1e9:T.tou)<(LIRE>.4?11:5)/1);if(na!==T.nat){T.nat=na;T.el.classList.toggle('vs-nat',na);}if(va!==T.a)T.el.style.opacity=na||T.bas?T.a:1;}else if(T.bas&&va!==T.a)T.el.style.opacity=T.a;});
   var RT=TXT.filter(function(T){return T.duo&&!T.he;}),c=function(i){return RT[i]?RT[i].cy:9;},o=por?.2:0;
   /* la phrase et le devoir ensemble (c0 et c1), puis la mission (c2). Chaque écran a sa pose et sa couleur.
      La tête tourne pendant que l'écran est vide entre deux textes ; elle est posée dès que le texte arrive au centre, et ne bouge plus tant qu'on le lit. */
@@ -4342,11 +4377,11 @@ function image3d(dt,now,dessine){
 /* l'image s'allège toute seule si l'appareil peine */
 var qn=0,qs=0,qw=0;
 function qualite(ms){if(ms>160||ni>=NET.length-1)return;if(qw<80){qw++;return;}qn++;qs+=ms;if(qn>=60){var m=qs/qn;qn=qs=0;if(m>23){ni++;qw=30;}}}
-function boucle(now){requestAnimationFrame(boucle);if(!lancee||document.hidden)return;if(/\b(seuil-on|is-loading|is-locked)\b/.test(root.className)){dern=0;return;}var qr=sec.getBoundingClientRect();if(qr.bottom<-innerHeight*.15||qr.top>innerHeight*1.15){dern=0;return;}if(!boucle.vu){boucle.vu=1;T0=now;}var ms=now-(dern||now-16);dern=now;qualite(ms);image3d(Math.min(ms/1000,1/28),now,true);indice(now);}
+function boucle(now){requestAnimationFrame(boucle);if(!lancee||document.hidden)return;if(/\b(seuil-on|is-loading|is-locked)\b/.test(root.className)){dern=0;T0=performance.now();return;}var qr=sec.getBoundingClientRect();if(qr.bottom<-innerHeight*.15||qr.top>innerHeight*1.15){dern=0;return;}if(!boucle.vu){boucle.vu=1;T0=now;}var ms=now-(dern||now-16);dern=now;qualite(ms);image3d(Math.min(ms/1000,1/28),now,true);indice(now);}
 /* ---------- l'invitation ---------- */
 var dit=ou('dit'),dq='';
 function indice(now){var q='';
-  if(AC.her>.9){if(now-T0>3000&&!(pm.lu>.6)&&EV[0]<.35&&EV[1]<.35&&!pm.hf)q=TACT?'Passez le doigt sur la phrase':'Passez la souris sur la phrase';else pm.hf=pm.hf||now-T0>3000;}
+  if(AC.her>.9&&PH0>.12)q='';else if(AC.her>.9){if(now-T0>3000&&!(pm.lu>.6)&&EV[0]<.35&&EV[1]<.35&&!pm.hf)q=TACT?'Passez le doigt sur la phrase':'Passez la souris sur la phrase';else pm.hf=pm.hf||now-T0>3000;}
   else if(PO.m<.05){if(EV[0]>.35||EV[1]>.35)pm.fait=true;if(now-T0>3600){if(!pm.fait)q=TACT?'Passez le doigt sur un signe ou sur un visage':'Passez la souris sur un signe ou sur un visage';else if(now-pm.t>5000)q='Faites défiler';}}
   else if(AC.dep>.9&&AC.ext<.1&&!(pm.lu>.6)){var T=TXT.filter(function(T){return T.duo&&T.a>.9;})[0];if(T&&TXT.some(function(U){if(U.a<.05)return false;var u=U.el.getBoundingClientRect();return u.bottom>CH-90&&u.top<CH;}))T=null;if(T){pm.tl=pm.tl||now;if(now-pm.tl>1500)q=TACT?'Passez le doigt sur le texte':'Passez la souris sur le texte';}}
   if(q!==dq){dq=q;if(q){dit.textContent=q;dit.classList.toggle('au-h',AC.her>.5);}dit.classList.toggle('la',!!q);}}

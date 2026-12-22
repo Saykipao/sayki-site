@@ -139,18 +139,16 @@ function mkTex(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.tex
 function splitW(el){if(el.querySelector('.mw'))return;(function go(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \n\t]+)/).forEach(function(t){if(!t)return;if(/^[ \n\t]+$/.test(t)){f.appendChild(document.createTextNode(' '));return;}var w=document.createElement('span');w.className='mw';w.textContent=t;f.appendChild(w);});n.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=='BR')go(c);});})(el);}
 /* PREMIÈRE VISITE : le geste s'apprend en le faisant. On éclaire la phrase (au doigt : rester appuyé puis glisser ; à la souris : passer dessus), OK, et le site s'ouvre. Ce clic autorise aussi la musique.
    Une seule fois par appareil (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
-var SEUIL=0,NOIR=true,glisse=0,seuilEl=null;
-(function(){var q=new URLSearchParams(location.search).get('geste'),vu=false;try{vu=localStorage.getItem('sayki-geste')==='2';}catch(e){}
-  if(q==='0'||root.dataset.film||window!==window.top&&q!=='1')return;if(q!=='1'&&vu)return;
-  var d=document.createElement('div');d.className='seuil'+(NAT?'':' souris');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Le geste');
-  d.innerHTML='<p class="display duo" data-water><span class="duo-o">Pour découvrir<br>qui je suis,<br>révélez la <em>lumière.</em></span> <span class="duo-l">Enchanté,<br>je suis<br><em>Ludovic.</em></span></p><i class="seuil-pt" aria-hidden="true"></i><p class="seuil-dit">'+(NAT?'Restez appuyé, puis faites glisser':'Passez la souris sur la phrase')+'</p><button type="button" class="seuil-ok">OK</button><button type="button" class="seuil-non">Passer</button>';
-  document.body.appendChild(d);seuilEl=d;SEUIL=1;root.classList.add('seuil-on');
-  function sortir(){if(!SEUIL)return;SEUIL=0;VU=true;try{localStorage.setItem('sayki-geste','2');}catch(e){}d.classList.add('fini');root.classList.remove('seuil-on');setTimeout(function(){d.hidden=true;},900);}
-  /* à la souris : il faut vraiment balayer la phrase */
-  var lx=-1,ly=0;if(!NAT)addEventListener('pointermove',function(e){if(SEUIL!==1||!intro())return;var q=d.querySelector('.duo').getBoundingClientRect(),x=e.clientX,y=e.clientY,ok=x>q.left-30&&x<q.right+30&&y>q.top-20&&y<q.bottom+20;if(ok&&lx>=0)glisse+=Math.hypot(x-lx,y-ly);lx=ok?x:-1;ly=y;if(glisse>q.width*1.7){SEUIL=2;root.classList.add('seuil-pret');}},{passive:true});
-  addEventListener('keydown',function(e){if(SEUIL&&(e.key==='Escape'||e.key==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();sortir();}});
-  ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(SEUIL&&e.cancelable)e.preventDefault();},{passive:false,capture:true});});
-  d.querySelector('.seuil-ok').addEventListener('click',sortir);d.querySelector('.seuil-non').addEventListener('click',sortir);})();
+var SEUIL=0,NOIR=true,glisse=0,seuilEl=null,SORT=-1e9;
+/* L'OUVERTURE : un court message au centre, que l'encre traverse d'elle-même ; puis la tête apparaît. Un clic, une touche ou un défilement la passe. ?geste=0 l'évite. */
+var ouvre=function(){};
+(function(){var q=new URLSearchParams(location.search).get('geste');if(q==='0'||root.dataset.film||location.hash||scrollY>innerHeight*.5||window!==window.top&&q!=='1'||!document.getElementById('visage'))return;
+  var d=document.createElement('div'),M='Révélez la <em>lumière.</em>';d.className='seuil';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<p class="display duo" data-water><span class="duo-o">'+M+'</span> <span class="duo-l">'+M+'</span></p>';
+  document.body.appendChild(d);seuilEl=d;SEUIL=1;root.classList.add('seuil-on');var t=0;
+  function sortir(){if(!SEUIL||!intro())return;SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=true;},900);}
+  ouvre=function(rdt){if(!SEUIL||!intro())return;t+=rdt;var u=(t-.75)/1.15;if(u>0&&u<1){var r=bc(d.querySelector('.duo')),e=u*u*(3-2*u);pm.path.push([(r.left-r.height*.5+(r.width+r.height)*e)/CW,1-(r.top+r.height*(.52+.16*Math.sin(u*7)))/CH]);pm.moved=true;}if(t>3.1)sortir();};
+  ['pointerdown','keydown','wheel','touchmove'].forEach(function(n){addEventListener(n,sortir,{passive:true,capture:true});});})();
 var TS=[['seuil','.seuil'],['vision','#manifeste .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l'],['contact','#contact .fin-c']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
   [].slice.call(box.querySelectorAll('[data-water]')).forEach(splitW);
   return{id:d[0],box:box,duo:box.querySelector('.duo'),tex:mkTex(),cv:cv,cx:cv.getContext('2d'),words:null,dirty:true,r:[0,0,0,0],on:false,a:0,sw:0,swn:0,mur:d[0]==='refs'?box.querySelector('.mwall'):null};}).filter(Boolean);
@@ -237,11 +235,12 @@ function volet(raw,now){if(!NAT||!fin)return;var w=fin.querySelector('.fin-w');i
   var D=VN.im.data,R=VN.r;for(i=0;i<VNC;i++){h=houJ((i+.5)/VNC*CW/CH,PH,.075,.075);for(j=0;j<VNR;j++){var u=(.5-(j+.5)/VNR)*.27+h,q=Math.max(0,Math.min(255,Math.round((u/.12+.5)*255)))*4,o=(j*VNC+i)*4;D[o]=R[q];D[o+1]=R[q+1];D[o+2]=R[q+2];
       /* sous la vague, le liseré s'efface pour laisser lire la phrase */D[o+3]=R[q+3]*sst(-.036,-.004,u);}}
   VN.x.putImageData(VN.im,0,0);}
-function sweep(T,rdt,free){if(NAT&&performance.now()-DEF<900){if(T.sw>1.9)T.sw=1.9;return;}if(!MOB||T.id==='seuil'||!T.duo||!free||T.a<.8)return;var q=bc(T.duo),mid=(q.top+q.height/2)/CH;if(mid<.12||mid>.88){T.sw=0;return;}
+var REPOS=performance.now();if(!NAT)['pointermove','pointerdown'].forEach(function(n){addEventListener(n,function(){REPOS=performance.now();},{passive:true});});
+function sweep(T,rdt,free){if(NAT&&performance.now()-DEF<900){if(T.sw>1.9)T.sw=1.9;return;}if(T.id==='seuil'||!T.duo||!free||T.a<.8)return;/* à la souris : l'encre ne passe seule que si la main se repose ; elle s'efface dès qu'on bouge */if(!NAT&&performance.now()-REPOS<2200){T.sw=Math.min(T.sw,1.9);return;}var q=bc(T.duo),mid=(q.top+q.height/2)/CH;if(mid<.12||mid>.88){T.sw=0;return;}
   T.sw+=rdt;var n=Math.max(1,Math.ceil(q.height/(CH*.135))),d=1.25,t0=T.sw-2.6;if(t0<0)return;var i=Math.floor(t0/d);
   if(i>=n){T.swn=1;if(t0>n*d+7.5)T.sw=2.6;return;}
   var u=t0/d-i;u=u*u*(3-2*u);if(i%2)u=1-u;var x=(q.left-30+u*(q.width+60))/CW,y=1-(q.top+q.height*(i+.5)/n)/CH;
-  clean(x,y,.05*C.force*rdt*60,RR*.78);push(x,y,(i%2?-1:1)*1.2*rdt*60,(Math.random()-.5)*4,S.rayon*3);}
+  clean(x,y,(NAT?.05:.095)*C.force*rdt*60,RR*(NAT?.78:1));push(x,y,(i%2?-1:1)*1.2*rdt*60,(Math.random()-.5)*4,S.rayon*3);}
 function res(n){var a=W/H;return a>1?[Math.round(n*a),n]:[n,Math.round(n/a)];}
 /* netteté sur mobile : on part prudemment, on affine si le téléphone est à l'aise, on allège s'il peine (et on revient en arrière si ça ne change rien) */
 var QL=[2,1.6,1.3,1],qi=1,QF={n:0,s:0,p:0,up:false,fin:false,w:0,m:0};
@@ -365,7 +364,8 @@ function step(now){
   gl.disable(gl.BLEND);
   /* les textes : le passage de la souris lave doucement le noir et fait lire la phrase de lumière */
   var charge=!intro();NOIR=charge||!!SEUIL;
-  if(VIS&&!NOIR){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
+  ouvre(rdt);
+  if(VIS&&!NOIR&&now-SORT>1600){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
   thin();var act=[],overT=false;TS.forEach(function(T){if(NOIR&&T.id!=='seuil'){T.a=T.l=0;T.on=false;return;}var b=boite(T),tgt=1;
     if(T.id==='seuil')tgt=SEUIL&&!charge?1:0;
     if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97?1:0;
