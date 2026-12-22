@@ -3336,7 +3336,7 @@ var FS={
   'void main(){vec4 d=texture2D(uDye,vUv);vec3 pg=max(d.rgb,0.);float L=max(pg.r,max(pg.g,pg.b));float ar=res.x/res.y;'+
   'float gr=vn(vUv*res/vec2(240.)+.3);vec3 c=vec3(.047);'+
   /* le papier : l'eau claire retire le noir */
-  'float n=fbm(vUv*vec2(ar,1.)*2.4+t*.02);float wm=smoothstep(.36,.62,d.a+(n-.5)*.3);float cw=wm,vz=0.;'+
+  'float n=fbm(vUv*vec2(ar,1.)*2.4+t*.02);float wm=smoothstep(.36,.62,d.a+(n-.5)*.3);float cw=smoothstep(.08,.5,d.a+(n-.5)*.12),vz=0.;'+
   /* sur la vidéo et juste autour, la lumière ne révèle pas du papier mais la couleur */
   'if(uHA>.001){vec2 bq=abs(vec2(vUv.x,1.-vUv.y)-(uHR.xy+uHR.zw*.5))-uHR.zw*.5;bq.x*=ar;vz=1.-smoothstep(-.03,.05,length(max(bq,0.))+min(max(bq.x,bq.y),0.));wm*=1.-vz;}'+
   'vec3 pap=vec3(.957,.953,.941)*(.975+.025*gr);'+
