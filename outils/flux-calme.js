@@ -69,7 +69,7 @@ var FS={
   'if(uRA>.001){float ar=res.x/res.y;vec2 P=vec2(vUv.x*ar,1.-vUv.y);vec2 B0=vec2(uRB.x*ar,uRB.y),Bs=vec2(uRB.z*ar,uRB.w);vec2 bq=abs(P-(B0+Bs*.5))-Bs*.5;float sd=length(max(bq,0.))+min(max(bq.x,bq.y),0.);'+
   'float rd=sd+(fbm(vUv*vec2(ar,1.)*9.+t*.35)-.5)*uRW*1.4;float rg=smoothstep(uRR+uRW*.5,uRR-uRW*.5,rd)*smoothstep(-.002,.006,sd)*(1.-smoothstep(0.,uRR+uRW,rd)*.55)*uRA;'+
   'float rp=clamp(1.-rd/(uRR+uRW)+(fbm(vUv*5.-t*.1)-.5)*.4,0.,1.);vec3 rC=mix(vec3(.0,.42,.52),vec3(.10,.86,.46),smoothstep(.15,.55,rp));rC=mix(rC,vec3(.72,.96,.40),smoothstep(.65,1.,rp));c=mix(c,rC,rg*.5);}'+
-  'float gA=clamp(L*1.3,0.,1.);float gp=clamp(gA*1.1+(fbm(vUv*5.+t*.1)-.5)*.3,0.,1.);vec3 gC=mix(vec3(.03,.10,.32),vec3(.0,.42,.52),smoothstep(0.,.3,gp));gC=mix(gC,vec3(.10,.86,.46),smoothstep(.25,.6,gp));gC=mix(gC,vec3(.72,.96,.40),smoothstep(.65,1.,gp));c=mix(c,gC,smoothstep(0.,.8,gA)*.8);'+
+  'float gA=clamp(L*1.3,0.,1.);float gp=clamp(gA*1.1+(fbm(vUv*5.+t*.1)-.5)*.3,0.,1.);vec3 gC=mix(vec3(.03,.10,.32),vec3(.0,.42,.52),smoothstep(0.,.3,gp));gC=mix(gC,vec3(.10,.86,.46),smoothstep(.25,.6,gp));gC=mix(gC,vec3(.72,.96,.40),smoothstep(.65,1.,gp));c=mix(c,gC,smoothstep(.14,.75,gA)*.5);'+
   /* l'aurore ne vit qu'à la jonction du noir et du blanc : un seul dégradé fondu (bleu nuit, violet, rose), jamais des taches séparées */
   'float af=fbm(vUv*vec2(res.x/res.y,1.)*1.1+vec2(t*.012,-t*.008));float hu=af*1.3+t*.008;'+
   /* vraie aurore : bleu nuit côté ombre, vert émeraude au cœur, vert-jaune contre la lumière ; le tout fondu */
@@ -175,8 +175,8 @@ function ringUpd(rdt){if(!RING){ringU.a=0;return;}var R0=RING;R0.g+=rdt;if(!R0.o
   /* l'aurore est éjectée dans l'eau depuis le bord de la vignette : elle tourbillonne comme ailleurs, puis se dissout */
   if(R0.on&&R0.g>.08&&R0.g<.6){var ka=1-Math.max(0,(R0.g-.35)/.25);for(var k=0;k<2;k++){var side=Math.random()*4|0,v=Math.random(),x,y,nx=0,ny=0;
       if(side===0){x=q.left+v*q.width;y=q.top;ny=-1;}else if(side===1){x=q.left+v*q.width;y=q.bottom;ny=1;}else if(side===2){x=q.left;y=q.top+v*q.height;nx=-1;}else{x=q.right;y=q.top+v*q.height;nx=1;}
-      var ux=x/CW,uy=1-y/CH,tg=(Math.random()-.5)*2;splatTo(dye,ux,uy,[.05*ka,.05*ka,.05*ka,0],S.rayon*(1.2+Math.random()*1.6));
-      push(ux,uy,(nx*240+(-ny)*tg*200)*ka,(-ny*240+nx*tg*200)*ka,S.rayon*1.8);}}
+      var ux=x/CW,uy=1-y/CH,tg=(Math.random()-.5)*2;splatTo(dye,ux,uy,[.09*ka,.09*ka,.09*ka,0],S.rayon*(.6+Math.random()*.9));
+      push(ux,uy,(nx*150+(-ny)*tg*130)*ka,(-ny*150+nx*tg*130)*ka,S.rayon*1.2);}}
   ringU.box=[q.left/CW,q.top/CH,q.width/CW,q.height/CH];}
 var lastY=scrollY,sv=0,lastGY=-1,BL=[],drop={x:.5,y:.5,ph:0};
 function band(y0,y1,k,t){var u=use(G.band);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
