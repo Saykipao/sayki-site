@@ -88,7 +88,16 @@ css='''<style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=%E6%89%8D%E6%B0%97&display=swap">
 </head>'''
 sub('</head>',css)
-sub('</body>','<script>\n'+js+'\n</script>\n</body>')
+sub('</body>','''<script>
+/* aperçu : trois mises en page du hero à comparer (?mise=a, b ou c) */
+(function(){var R=document.documentElement,m=(new URLSearchParams(location.search).get('mise')||(function(){try{return localStorage.getItem('sayki-mise')}catch(e){}})()||'a');if(!/^[abc]$/.test(m))m='a';
+  var d=document.createElement('div');d.className='mise';d.setAttribute('role','group');d.setAttribute('aria-label','Mise en page du hero');
+  d.innerHTML=[['a','A · Bloc'],['b','B · Affiche'],['c','C · Cinémascope']].map(function(x){return '<button type="button" data-m="'+x[0]+'">'+x[1]+'</button>';}).join('');document.body.appendChild(d);
+  function set(v){R.dataset.mise=v;try{localStorage.setItem('sayki-mise',v)}catch(e){}[].forEach.call(d.children,function(b){b.setAttribute('aria-pressed',b.dataset.m===v?'true':'false');});dispatchEvent(new Event('mise'));}
+  d.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.m);});set(m);
+  (function f(){d.classList.toggle('off',document.getElementById('top').getBoundingClientRect().bottom<innerHeight*.4);setTimeout(f,250);})();})();
+</script>
+<script>\n'''+js+'\n</script>\n</body>')
 sub('<title>','<title>[eau] ')
 # plus de halo (lentille arc-en-ciel) sur les vidéos du hero et du studio : un effet de trop avec l'eau
 sub("hero.actT=1;","hero.actT=0;")
@@ -142,12 +151,12 @@ def duo(tag,cls,o,l,attrs=''):
 # hero
 i=s.index('    <div class="hero-media" id="heroMedia">'); j=s.index('    </div>\n',i)+len('    </div>\n')
 media=s[i:j]
-bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div class="hero-tx">
-      '''+duo('h1','h1','Éclairer, c’est choisir<br>ce qu’on <em>montre.</em>','Éclairer, c’est choisir<br>ce qu’on <em>cache.</em>')+'''
-    </div>
-    <div class="hero-side">
-      <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
-      <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
+bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div class="hero-bl">
+      '''+duo('h1','h1','Éclairer, c’est choisir <br>ce qu’on <em>montre.</em>','Éclairer, c’est choisir <br>ce qu’on <em>cache.</em>')+'''
+      <div class="hero-side">
+        <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
+        <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
     <div class="hero-strip">
       <p class="hero-roles" data-water>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</p>
@@ -157,11 +166,14 @@ bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div 
   </section>
 ''')
 # section 1
-bloc('      <p class="display mani" id="mani0">','</div>\n','      '+duo('h2','display mani','Quand tout est possible,<br>il devient facile<br>de <em>créer.</em>','Quand tout est possible,<br>il devient difficile<br>de <em>choisir.</em>',' id="mani0"')+'''
-      <div class="mv-mission mv-under">
+bloc('      <p class="display mani" id="mani0">','</div>\n','      <div class="ld">\n      '+duo('h2','display mani','Quand tout est possible,<br>il devient facile <br class="bm">de <em>créer.</em>','Quand tout est possible,<br>il devient difficile <br class="bm">de <em>choisir.</em>',' id="mani0"')+'''
+      <div class="mv-mission mv-under ld-a">
         <p data-water>C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</p>
+      </div>
+      <div class="mv-mission mv-under ld-b">
         <p class="mono kicker" data-water>Ma mission</p>
         <p data-water>Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p>
+      </div>
       </div>
 ''')
 # projets
@@ -213,32 +225,63 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .flux-lede .duo:not(.sk){display:grid !important;justify-items:start}
 .flux-lede .duo:not(.sk)>span{grid-area:1/1}
 .flux-lede [data-water],.flux-lede [data-water] *{color:transparent !important;text-shadow:none !important;opacity:1 !important;border-color:transparent !important;transition:none !important}
-/* hero : tout est ancré. Le film sort de l'ombre depuis le bord droit, la phrase tient le bas de l'écran, un filet ferme la page */
-#top.hero{--in:calc(var(--hm) + clamp(0px,1.2vw,28px));display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
+/* hero : la phrase et son texte forment un seul bloc ; trois mises en page (A bloc, B affiche, C cinémascope) */
+#top.hero{--in:calc(var(--hm) + clamp(0px,1.2vw,28px));--st:clamp(58px,8.4vh,84px);display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
 #top .hero-media{position:absolute;inset:clamp(56px,7vh,96px) 0 auto auto;z-index:0;width:67vw;height:min(74svh,52vw);aspect-ratio:auto;overflow:hidden}
-#top .hero-tx{position:absolute;z-index:1;left:var(--in);bottom:clamp(104px,16vh,176px);padding:.2em 0 .1em}
-#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.9vw,12.4svh),128px) !important;align-items:start}
-#top .hero-side{position:absolute;z-index:2;right:var(--in);bottom:clamp(116px,17.4vh,194px);width:min(27ch,25vw);display:grid;justify-items:start;gap:clamp(18px,2.6vh,28px)}
-#top .hero-p{margin:0;font-size:clamp(15px,1.15vw,20px);line-height:1.48;color:var(--lum);text-wrap:balance}
-#top .down{margin:0;font-size:clamp(14px,1.05vw,17px);color:var(--lum)}
-#top .hero-strip{position:absolute;z-index:2;left:var(--in);right:var(--in);bottom:0;height:clamp(58px,8.4vh,84px);display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid color-mix(in srgb,var(--lum) 16%,transparent)}
-#top .hero-roles{margin:0;max-width:none;font-size:clamp(12px,.88vw,14.5px);line-height:1.5;color:color-mix(in srgb,var(--lum) 66%,transparent);opacity:1;transform:none}
-#top .hero-hint{display:flex;align-items:center;gap:.75em;margin:0;flex:none;font-size:clamp(12px,.88vw,14.5px);line-height:1.5;color:var(--lum);transition:opacity .9s ease}
+#top .hero-bl{position:absolute;z-index:1;left:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px));display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3.4vh,40px);padding-top:.2em}
+#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.7vw,12svh),150px) !important;align-items:start;margin:0;padding-top:.12em}
+#top .hero-side{display:flex;align-items:flex-end;gap:clamp(32px,3.6vw,72px)}
+#top .hero-p{margin:0;max-width:20.5em;font-size:clamp(15px,1.12vw,23px);line-height:1.48;color:var(--lum);text-wrap:balance}
+#top .down{margin:0;flex:none;font-size:clamp(14px,1.05vw,21px);color:var(--lum)}
+/* B : affiche, tout sur l'axe */
+[data-mise=b] #top .hero-media{inset:clamp(64px,8vh,110px) auto auto 13vw;width:74vw;height:min(66svh,48vw)}
+[data-mise=b] #top .hero-bl{left:0;right:0;align-items:center;text-align:center;bottom:calc(var(--st) + clamp(22px,4.2vh,52px));gap:clamp(18px,2.6vh,32px)}
+[data-mise=b] #top .h1.duo,[data-mise=b] #top .h1.duo>span{text-align:center !important}
+[data-mise=b] #top .h1.duo{justify-items:center;font-size:clamp(38px,min(5.2vw,10.6svh),136px) !important}
+[data-mise=b] #top .hero-side{flex-direction:column;align-items:center;gap:clamp(16px,2.4vh,28px)}
+[data-mise=b] #top .hero-p{max-width:32em}
+/* C : cinémascope, la phrase d'une seule ligne sous l'image */
+[data-mise=c] #top .hero-media{width:88vw;height:min(70svh,46vw)}
+[data-mise=c] #top .h1 br{display:none}
+[data-mise=c] #top .h1{font-size:clamp(34px,min(5.3vw,13svh),150px) !important}
+[data-mise=c] #top .hero-bl{bottom:calc(var(--st) + clamp(28px,5.4vh,64px));gap:clamp(14px,2.2vh,28px)}
+[data-mise=c] #top .hero-side{align-items:baseline}
+[data-mise=c] #top .hero-p{max-width:none;white-space:nowrap}
+@media (min-width:900px){[data-mise=b] #top .hero-strip{justify-content:center !important}}
+/* le choix, le temps de la comparaison */
+.mise{position:fixed;z-index:30;left:50%;top:clamp(20px,3vh,30px);translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(30,30,30,.82);transition:opacity .4s}
+.mise button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font:500 12.5px/1 var(--f-body);color:#d8d6d0}
+.mise button[aria-pressed=true]{background:#f4f3f0;color:#141414}
+.mise button:focus-visible{outline:2px solid #fff}
+.mise.off{opacity:0;pointer-events:none}
+@media (max-width:899px){.mise{display:none}}
+#top .hero-strip{position:absolute;z-index:2;left:var(--in);right:var(--in);bottom:0;height:var(--st);display:flex;align-items:center;justify-content:flex-start;gap:clamp(28px,3.4vw,84px);border-top:1px solid color-mix(in srgb,var(--lum) 16%,transparent)}
+#top .hero-roles{margin:0;max-width:none;font-size:clamp(12px,.88vw,18px);line-height:1.5;color:color-mix(in srgb,var(--lum) 66%,transparent);opacity:1;transform:none}
+#top .hero-hint{display:flex;align-items:center;gap:.75em;margin:0;flex:none;font-size:clamp(12px,.88vw,18px);line-height:1.5;color:var(--lum);transition:opacity .9s ease}
 #top .hero-hint i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--lum);box-shadow:0 0 14px 3px color-mix(in srgb,var(--lum) 45%,transparent);animation:hhP 2.8s ease-in-out infinite}
 @keyframes hhP{0%,100%{opacity:.25}50%{opacity:1}}
-#top .hero-side,#top .hero-strip{transition:opacity 1.4s ease 1.5s}
-.js-intro:not(.is-in) :is(#top .hero-side,#top .hero-strip){opacity:0}
+#top .hero-strip{transition:opacity 1.4s ease 1.5s}
+.js-intro:not(.is-in) #top .hero-strip{opacity:0}
 .flux-lede.a-eclaire #top .hero-hint{opacity:0}
 html:not(.flux-lede) #top .hero-hint{display:none}
 .hh-t{display:none}@media (hover:none){.hh-s{display:none}.hh-t{display:inline}}
-@media (min-width:900px) and (max-aspect-ratio:11/10){#top .hero-media{width:82vw;height:62svh}}
-html:not(.flux-lede) #top .hero-tx{bottom:96px}
+@media (min-width:900px) and (max-aspect-ratio:11/10){#top .hero-media{width:82vw;height:60svh}[data-mise=b] #top .hero-media{left:6vw;width:88vw;height:58svh}[data-mise=c] #top .hero-media{width:94vw;height:62svh}}
 /* section 1 et vision : la phrase à gauche, le texte à droite */
 .mv-under p:not(.kicker){margin:0 !important;font-size:clamp(17px,1.3vw,22px) !important;line-height:1.42 !important;max-width:36ch !important}
 .mv-under p+.kicker{margin-top:clamp(28px,4.4vh,48px) !important}
 .mv-under .kicker{margin-bottom:14px !important}
 #mani.duo,#mani0.duo{font-size:clamp(40px,min(7vw,17svh),150px);line-height:.94}
-@media (min-width:1000px){#lede .pin-in,#manifeste .pin-in{grid-template-columns:minmax(0,1fr) minmax(0,min(25rem,29vw));column-gap:clamp(40px,6vw,120px);align-items:end}}
+@media (min-width:1000px){#manifeste .pin-in{grid-template-columns:minmax(0,1fr) minmax(0,min(25rem,29vw));column-gap:clamp(40px,6vw,120px);align-items:end}}
+/* section 1 : un seul bloc au centre de l'écran. La phrase sur deux lignes, le devoir à gauche, la mission à droite, plus bas */
+@media (min-width:900px){
+  #lede .pin-in{display:flex !important;justify-content:center;align-items:center}
+  #lede .ld{--t:clamp(46px,min(5.5vw,12.5svh),160px);flex:none;width:calc(var(--t)*11.6);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);column-gap:calc(var(--t)*1.6)}
+  #lede #mani0.duo{grid-column:1/-1;justify-self:start;margin:0 !important;font-size:var(--t);line-height:.98}
+  #lede .bm{display:none}
+  #lede .ld-a{margin:clamp(34px,6vh,84px) 0 0}
+  #lede .ld-b{margin:clamp(110px,17.5vh,250px) 0 0}
+  #lede .mv-under p:not(.kicker){font-size:clamp(16px,1.28vw,29px) !important;max-width:none !important;text-wrap:pretty}
+}
 /* 才気 : seul dans le noir, en très grand ; son sens dans la lumière */
 .saiki .pin-in{justify-items:center;text-align:center}
 .saiki .kicker{margin:0 0 clamp(10px,2vh,24px)}
@@ -261,18 +304,20 @@ html:not(.flux-lede) #top .hero-tx{bottom:96px}
 .has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:175vh;min-height:175svh;pointer-events:none}
 .has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
 @media (max-width:899px){
-  #top.hero{--in:calc(var(--hm) + 4px);min-height:560px !important}
-  #top .hero-media{inset:70px 0 auto 0;width:100%;height:54svh}
-  #top .hero-tx{bottom:auto;top:calc(70px + 47svh);right:var(--in)}
-  #top .h1{font-size:clamp(33px,10vw,88px) !important}
-  #top .hero-side{right:var(--in);left:var(--in);width:auto;bottom:86px;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}
-  #top .hero-p{font-size:14.5px;max-width:27ch}
-  #top .down{font-size:14.5px;white-space:nowrap}
-  #top .hero-strip{height:66px}
+  #top.hero{--in:calc(var(--hm) + 4px);--st:66px;min-height:560px !important}
+  :root #top .hero-media{inset:70px 0 auto 0 !important;width:100%;height:56svh}
+  :root #top .hero-bl{left:var(--in);right:var(--in);bottom:calc(var(--st) + 30px);gap:22px;align-items:flex-start;text-align:left}
+  :root #top .h1.duo{font-size:clamp(33px,10vw,88px) !important;justify-items:start}
+  :root #top .h1 br{display:inline}
+  :root #top .hero-side{flex-direction:row;align-items:flex-end;gap:22px;width:100%;justify-content:space-between}
+  :root #top .hero-p{font-size:14.5px;max-width:27ch;white-space:normal}
+  :root #top .down{font-size:14.5px;white-space:nowrap}
   #top .hero-roles{display:none}
 }
-@media (max-width:899px) and (max-height:640px){#top .hero-media{height:44svh}#top .hero-tx{top:calc(76px + 34svh)}
+@media (max-width:899px) and (max-height:640px){:root #top .hero-media{height:48svh}}
+@media (max-width:899px){
   #mani.duo,#mani0.duo{font-size:clamp(30px,10.4vw,84px)}
+  #lede #mani0.duo{margin-left:0 !important;margin-right:0 !important}
   #contact .fin-h.duo{font-size:clamp(44px,15vw,120px)}
 }
 </style>
