@@ -55,14 +55,14 @@ css='''<style>
 .has-flux #studio{margin-top:clamp(110px,20vh,240px)}
 /* contact : la question reste immobile, puis s'efface quand l'adresse apparaît */
 .has-flux #contact:not(.fin-flow) .fin-q{translate:0 -50% !important}
-.has-flux #contact.fx-q .fin-q{opacity:1;filter:none}
+.has-flux #contact.fx-q .fin-q{opacity:0 !important;filter:blur(12px) !important}
 .has-flux #contact.fx-show .fin-q{opacity:0 !important;filter:blur(12px) !important}
 /* contact : les coordonnées sont dessinées dans l'eau ; le texte de la page reste pour cliquer et lire à l'écran */
 .has-flux.flux-lede #contact .fin-c .fin-m,.has-flux.flux-lede #contact .fin-c .fin-t,.has-flux.flux-lede #contact .fin-c .fin-send{color:transparent !important;border-color:transparent !important}
 .has-flux #contact .fin-w{clip-path:none !important}
 /* pied de page : une seule ligne dans le contact */
 .has-flux .ft{display:none !important}
-.fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:rgba(244,243,240,.42);pointer-events:auto;text-wrap:balance}
+.fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:color-mix(in srgb,var(--nuit) 60%,transparent);pointer-events:auto;text-wrap:balance}
 .fx-ft a,.fx-ft button{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.fx-ft a:hover,.fx-ft button:hover{border-color:currentColor}
 .fin.fin-flow .fx-ft{position:fixed}
 .has-flux #contact .fx-ft{opacity:0;transition:opacity 1s}.has-flux #contact.fx-show .fx-ft{opacity:1}
