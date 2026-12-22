@@ -41,6 +41,7 @@ css='''<style>
 @media (max-width:760px){#top.hero{padding-left:calc(var(--hm) + 30px) !important;padding-bottom:calc(var(--hm) + 44px) !important}}
 #top .hero-roles{position:relative;z-index:1;margin:0 0 clamp(18px,2.6vh,30px);font-size:clamp(14px,1.15vw,18px);line-height:1.45;color:#fff;opacity:0;transform:translateY(12px);transition:opacity 1s .2s,transform 1.2s cubic-bezier(.16,1,.3,1) .2s}
 .is-in #top .hero-roles,html:not(.js-intro) #top .hero-roles{opacity:1;transform:none}
+@media (max-width:760px){#top .hero-roles br{display:none}#top .hero-roles{font-size:13.5px;text-wrap:balance;max-width:32ch}}
 #top .hero-bot{justify-content:flex-end}
 /* du blanc après « Films de marque » */
 .has-flux #light{padding-bottom:clamp(160px,26vh,320px)}
@@ -66,7 +67,7 @@ css='''<style>
 .has-flux .ft{display:none !important}
 .fx-ft{position:absolute;left:0;right:0;bottom:clamp(18px,3.4vh,34px);margin:0;padding:0 24px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.7;color:color-mix(in srgb,var(--nuit) 60%,transparent);pointer-events:auto;text-wrap:balance}
 .fx-ft a,.fx-ft button{color:inherit;text-decoration:none;border-bottom:1px solid transparent}.fx-ft a:hover,.fx-ft button:hover{border-color:currentColor}
-.fin.fin-flow .fx-ft{position:fixed;z-index:2}
+.fin.fin-flow .fx-ft{position:fixed;z-index:2;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .has-flux #contact:not(.fx-show) .fx-ft{visibility:hidden;pointer-events:none}
 .has-flux #contact .fx-ft{opacity:0;transition:opacity 1s}.has-flux #contact.fx-show .fx-ft{opacity:1}
 /* plus d'épinglage des manifestes : le texte n'est plus révélé au défilement, il se révèle dans l'eau */

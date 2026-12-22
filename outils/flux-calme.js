@@ -235,7 +235,7 @@ function step(now){
       var cx=f.x-.5,cy=f.y-.5;if(Math.abs(cx)<.3&&Math.abs(cy)<.22){f.a+=Math.PI*.5*rdt*4;}
       if(f.x<.03||f.x>.97){f.a=Math.PI-f.a;f.x=Math.min(.97,Math.max(.03,f.x));}if(f.y<.05||f.y>.95){f.a=-f.a;f.y=Math.min(.95,Math.max(.05,f.y));}
       push(f.x,f.y,vx*900,vy*900,S.rayon*1.6);wash(f.x,f.y,-.16*kk,S.rayon*(2.2+Math.sin(f.ph)*.8));pigment(f.x,f.y,f.c,.03*kk,S.rayon*3.2);});}
-    var show=fin.classList.contains('fx-show')?cv2>.5:cv2>.6;fin.classList.toggle('fx-show',show);fin.classList.toggle('fx-q',cv2>.3);}
+    var show=fin.classList.contains('fx-show')?cv2>.5:cv2>.6;fin.classList.toggle('fx-show',show);fin.classList.toggle('fx-q',cv2>.2);}
   var u;
   u=use(G.curl);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));blit(curlF);
   u=use(G.vort);gl.uniform2f(u.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u.uV,tex(0,vel.r.t));gl.uniform1i(u.uC,tex(1,curlF.t));gl.uniform1f(u.curl,S.tourbillons);gl.uniform1f(u.dt,dt);blit(vel.w);vel.swap();
