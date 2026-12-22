@@ -146,11 +146,11 @@ bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div 
       '''+duo('h1','h1','Éclairer, c’est choisir<br>ce qu’on <em>montre.</em>','Éclairer, c’est choisir<br>ce qu’on <em>cache.</em>')+'''
     </div>
     <div class="hero-side">
-      <p class="hero-p">Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
-      <a class="down" href="#films">Mes projets <span aria-hidden="true">↓</span></a>
+      <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
+      <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
     </div>
     <div class="hero-strip">
-      <p class="hero-roles">Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</p>
+      <p class="hero-roles" data-water>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</p>
       <p class="hero-hint" aria-hidden="true"><i></i><span class="hh-s">Chaque phrase en cache une autre. Éclairez-la.</span><span class="hh-t">Chaque phrase en cache une autre. Touchez-la.</span></p>
     </div>
 '''+media+'''    <div class="hero-tc mono" aria-hidden="true" hidden><b id="heroTc">00:00:00:00</b></div>
