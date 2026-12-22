@@ -383,6 +383,13 @@ body::after{content:none !important}
 .flux-lede .natif .mwall{border-color:rgb(33,33,33)}
 .flux-lede .natif:not(#_) .mwall-r span{color:rgb(255,252,247) !important;animation:mur9 9s linear infinite !important;opacity:.17}
 @keyframes mur9{0%{opacity:.17;animation-timing-function:cubic-bezier(.37,0,.63,1)}45%{opacity:.94}55%{opacity:.94;animation-timing-function:cubic-bezier(.37,0,.63,1)}100%{opacity:.17}}
+/* mobile : le volet est un vrai papier que le téléphone déplace (voir « volet natif » dans le moteur) */
+.fin-bord{position:absolute;left:0;width:100%;z-index:5;pointer-events:none;display:none}
+#contact.papier .fin-bord{display:block}
+.has-flux #contact.fin-flow .fin-w::before{content:"";position:absolute;left:0;right:0;top:-12lvh;bottom:0;background:#f1f0ec;opacity:0;transition:opacity .4s;pointer-events:none}
+.has-flux #contact.fin-flow.papier .fin-w::before{opacity:1;transition-duration:.22s}
+.flux-lede #contact.papier:not(#_):not(#_) .fin-w :is([data-water],[data-water] *){color:#121112 !important}
+.flux-lede #contact.papier:not(#_):not(#_) .fin-w [data-ul]{border-color:#121112 !important}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
@@ -439,7 +446,8 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
   :root #top .hero-side{flex-direction:row;align-items:flex-end;gap:22px;width:100%;justify-content:space-between}
   :root #top .hero-p{font-size:14.5px;max-width:27ch;white-space:normal}
   :root #top .down{font-size:14.5px;white-space:nowrap}
-  #top .hero-roles{display:none}
+  #top .hero-roles{font-size:clamp(11.5px,3.15vw,15px);line-height:1.45;max-width:none;text-wrap:balance}
+  #top.hero{--st:calc(62px + env(safe-area-inset-bottom,0px))}#top .hero-strip{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 @media (max-width:420px){#top.hero{--in:16px}}
 @media (max-width:899px) and (max-height:640px){:root #top .hero-media{height:48svh}}
