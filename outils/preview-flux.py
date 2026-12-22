@@ -36,11 +36,19 @@ css='''<style>
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
 .fin.fin-flow .fin-q{align-content:center}
+/* hero : plus d'air à gauche et en bas dans la vidéo */
+#top.hero{padding-left:calc(var(--hm) + clamp(48px,8vw,168px)) !important;padding-bottom:calc(var(--hm) + clamp(56px,8.5vw,168px)) !important}
+@media (max-width:760px){#top.hero{padding-left:calc(var(--hm) + 30px) !important;padding-bottom:calc(var(--hm) + 44px) !important}}
+/* du blanc après « Films de marque » */
+.has-flux #light{padding-bottom:clamp(160px,26vh,320px)}
+/* Services : plus de grand titre (gardé pour la lecture d'écran) */
+.has-flux #services h2{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hero : le gros titre dans la police à empattements des manifestes */
-#top .h1{font-family:var(--f-display) !important;font-weight:400 !important;letter-spacing:-.03em !important;line-height:.9 !important;font-size:clamp(34px,min(7.6vw, calc((100svh - 440px) / 3.4)),150px) !important}
+#top .h1{font-family:var(--f-display) !important;font-weight:400 !important;letter-spacing:-.03em !important;line-height:.9 !important;font-size:clamp(34px,min(5.5vw, calc((100svh - 420px) / 2.7)),124px) !important}
+@media (max-width:760px){#top .h1{white-space:normal !important;text-wrap:balance !important;font-size:clamp(34px,10.5vw,56px) !important}#top .h1 .ln{white-space:normal}}
 #top .h1 em{font-style:italic !important}
 /* respirations : du noir sous les logos, du noir au-dessus du studio */
-.has-flux .refs{padding-bottom:clamp(110px,20vh,240px) !important}
+.has-flux .refs{padding-bottom:clamp(220px,40vh,460px) !important}
 .has-flux #studio{margin-top:clamp(110px,20vh,240px)}
 /* contact : la question reste immobile, puis s'efface quand l'adresse apparaît */
 .has-flux #contact:not(.fin-flow) .fin-q{translate:0 -50% !important}
@@ -81,7 +89,22 @@ sub("  float m=smoothstep(R,R-0.22,d+n);\n  float edge=smoothstep(0.0,0.5,m)*smo
 # révélation : depuis le curseur, l'image passe d'abord au noir (l'ombre), puis la couleur sort du noir (la lumière)
 sub("  float R=uHover*(0.25+1.6*max(asp,1.0));\n  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22;\n  float m=smoothstep(R,R-0.22,d+n);",
     "  float full=0.25+1.6*max(asp,1.0);\n  float n=noise(uv*vec2(asp,1.0)*4.0+uTime*0.25)*0.22+noise(uv*vec2(asp,1.0)*11.0-uTime*0.4)*0.08;\n  float Rd=0.0;\n  float Rc=smoothstep(0.0,1.0,uHover)*full;\n  float md=smoothstep(Rd,Rd-0.3,d+n);\n  float m=smoothstep(Rc,Rc-0.38,d+n*1.3);")
+# studio : le nom à la place de « Le studio »
+sub('<p class="mono kicker">Le studio</p>','<p class="mono kicker">Ludovic Pahaut</p>')
+# hero : le nouveau titre en trois lignes
+sub('''      <span class="ln"><span style="--d:0">Je fais vivre les univers</span></span>
+      <span class="ln"><span style="--d:1">de marques à travers</span></span>
+      <span class="ln"><span style="--d:2">le design, l’animation</span></span>
+      <span class="ln"><span style="--d:3">et la narration.</span></span>''','''      <span class="ln"><span style="--d:0">Je révèle les univers des marques</span></span>
+      <span class="ln"><span style="--d:1">à travers le design, l’animation</span></span>
+      <span class="ln"><span style="--d:2">et la narration.</span></span>''')
+# contact : sans la phrase d'introduction, la question devient « révéler »
+sub('        <p class="fin-k">J’ai créé le studio Sayki il y a maintenant plus de 5 ans, une manière pour moi de collaborer facilement, autant avec des agences que des entreprises, ou des studios.</p>\n','')
+sub('<h2 class="display fin-h">Un univers<br>à faire <em>vivre&nbsp;?</em></h2>','<h2 class="display fin-h">Un univers<br>à <em>révéler&nbsp;?</em></h2>')
 sub("it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);","it.h+=(it.ht-it.h)*(it.ht>it.h?0.035:0.05);")
+# en quittant une vignette, l'aurore continue dans l'eau autour d'elle
+sub("media.addEventListener('mouseleave',()=>{if(!it.trans&&!busy&&!filmOn) it.ht=0;});",
+    "media.addEventListener('mouseleave',()=>{if(!it.trans&&!busy&&!filmOn){it.ht=0;const q=media.getBoundingClientRect();window.dispatchEvent(new CustomEvent('flux-card',{detail:{l:q.left,t:q.top,w:q.width,h:q.height}}));}});")
 sub("it.uv+=(vt-it.uv)*0.08;","it.uv+=(vt-it.uv)*0.03;")
 sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  vec3 col=mix(duo,real,m);")
 sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,real,m);\n  float e1=0.0, e2=m*(1.0-m)*4.0;\n  float ps=clamp(0.25+0.55*e2+(noise(uv*vec2(asp,1.0)*2.5+uTime*0.12)-0.5)*0.7,0.0,1.0);\n  vec3 aur=mix(vec3(0.03,0.10,0.32),vec3(0.0,0.42,0.52),smoothstep(0.0,0.35,ps));aur=mix(aur,vec3(0.10,0.86,0.46),smoothstep(0.3,0.7,ps));aur=mix(aur,vec3(0.72,0.96,0.40),smoothstep(0.72,1.0,ps));\n  col+=aur*e2*0.9;")
