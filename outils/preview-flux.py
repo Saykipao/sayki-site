@@ -149,7 +149,7 @@ def duo(tag,cls,o,l,attrs=''):
 i=s.index('    <div class="hero-media" id="heroMedia">'); j=s.index('    </div>\n',i)+len('    </div>\n')
 media=s[i:j]
 bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div class="hero-bl">
-      '''+duo('h1','h1','Éclairer, c’est choisir <br>ce qu’on <em>montre.</em>','Éclairer, c’est choisir <br>ce qu’on <em>cache.</em>')+'''
+      '''+duo('h1','h1','Éclairer, c’est<br>choisir ce que<br>l’on <em>cache.</em>','Éclairer, c’est<br>choisir ce que<br>l’on <em>montre.</em>')+'''
       <div class="hero-side">
         <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
         <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
@@ -164,11 +164,11 @@ bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div 
 # section 1
 bloc('      <p class="display mani" id="mani0">','</div>\n','      <div class="s1">\n      '+duo('h2','display mani','Quand tout est possible,<br>il devient facile <br class="bm">de <em>créer.</em>','Quand tout est possible,<br>il devient difficile <br class="bm">de <em>choisir.</em>',' id="mani0"')+'''
       <div class="mv-mission mv-under s1-a">
-        <p data-water>C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</p>
+        <p class="duo" data-water><span class="duo-o">C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</span> <span class="duo-l">C’est mon besoin d’artiste de trouver de nouveaux mondes pour apporter aux gens plus d’émotion, de belles images et des histoires qui restent une fois la lumière éteinte.</span></p>
       </div>
       <div class="mv-mission mv-under s1-b">
         <p class="mono kicker" data-water>Ma mission</p>
-        <p data-water>Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p>
+        <p class="duo" data-water><span class="duo-o">Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</span> <span class="duo-l">Aider l’enfant que je suis resté à transformer un simple dessin en un monde à explorer, en utilisant l’IA comme accélérateur de rêves et non comme accélérateur de contenu.</span></p>
       </div>
       </div>
 ''')
@@ -179,7 +179,7 @@ bloc('      <p class="mono kicker">Ma vision</p>\n      <p class="display mani" 
 s=s.replace('sait <em>pourquoi.</em></span></h2>\n','''sait <em>pourquoi.</em></span></h2>
       <div class="mv-mission mv-under">
         <p class="mono kicker" data-water>Ma vision</p>
-        <p data-water>Je crois à une hybridation des métiers, où l’IA révèle les artistes au lieu de les remplacer, pour donner vie à des idées qui n’auraient jamais pu voir le jour autrement.</p>
+        <p class="duo" data-water><span class="duo-o">Je crois à une hybridation des métiers, où l’IA révèle les artistes au lieu de les remplacer, pour donner vie à des idées qui n’auraient jamais pu voir le jour autrement.</span> <span class="duo-l">Je crois à une hybridation des émotions, où ma part d’ombre révèle la lumière au lieu de l’éteindre, pour donner vie à des histoires qui n’auraient jamais pu voir le jour autrement.</span></p>
       </div>
 ''',1)
 sub('aria-label="Ma mission et ma vision"','aria-label="Ma vision"')
@@ -304,7 +304,7 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 #top.hero{--in:var(--gx);--st:clamp(58px,8.4vh,84px);display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
 #top .hero-media{position:absolute;inset:clamp(56px,7vh,96px) 0 auto auto;z-index:0;width:min(67vw,calc(100vw - (100vw - 1560px)/2 - 520px));height:min(74svh,52vw);aspect-ratio:auto;overflow:hidden}
 #top .hero-bl{position:absolute;z-index:1;left:var(--in);right:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px));display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3.4vh,40px);padding-top:.2em}
-#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.7vw,12svh),128px) !important;align-items:start;margin:0;padding-top:.12em}
+#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.92 !important;font-size:clamp(48px,min(9vw,17.5svh),196px) !important;align-items:start;margin:0;padding-top:.12em}
 #top .hero-side{width:100%;justify-content:space-between;display:flex;align-items:baseline;gap:clamp(32px,3.6vw,72px)}
 #top .hero-p{margin:0;white-space:nowrap;font-size:clamp(15px,1.12vw,23px);line-height:1.48;color:var(--lum)}
 #cursor:not(.big) .c{width:var(--cur,12px);height:var(--cur,12px);margin:calc(var(--cur,12px)/-2) 0 0 calc(var(--cur,12px)/-2)}
@@ -342,7 +342,14 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .seuil{position:fixed;inset:0;z-index:38;display:grid;place-items:center;text-align:center;touch-action:none;transition:opacity .5s}
 .seuil.fini{opacity:0;pointer-events:none}.seuil[hidden]{display:none}
 .is-loading:not(.is-in) .seuil{visibility:hidden}
-.seuil .duo{margin:0 0 24svh;justify-items:center;font-size:clamp(40px,13.2vw,64px);line-height:.98;letter-spacing:-.02em}
+.seuil .duo{margin:0 0 27svh;justify-items:center;font-size:clamp(36px,min(12.4vw,8.4svh),84px);line-height:.96;letter-spacing:-.022em}
+.flux-lede .seuil .duo:not(.sk){justify-items:center}
+.seuil-dit{position:absolute;left:0;right:0;top:calc(66svh + 54px);margin:0;font:400 15px/1.4 var(--f-body);color:color-mix(in srgb,var(--lum) 78%,transparent);transition:opacity .4s}
+.seuil-pret .seuil-dit{opacity:0}
+.seuil.souris{cursor:none}
+.seuil.souris .duo{margin:0 0 17svh;font-size:clamp(56px,min(8vw,16svh),170px)}.seuil.souris .seuil-pt{display:none}.seuil.souris .seuil-dit{top:auto;bottom:17svh;font-size:clamp(15px,1.15vw,20px)}
+.seuil.souris .seuil-ok{bottom:14svh}
+@media (max-height:520px){.seuil .duo{margin-bottom:34svh}.seuil-pt{top:70svh;width:46px;height:46px;margin:-23px 0 0 -23px}.seuil-dit{top:auto;bottom:max(3.4svh,14px);padding-right:46vw}.seuil .seuil-ok{bottom:20px}}
 .seuil-pt{position:absolute;left:50%;top:66svh;width:70px;height:70px;margin:-35px 0 0 -35px;border:1.5px solid var(--lum);border-radius:50%;opacity:.9;animation:seuilPt 2s cubic-bezier(.45,0,.35,1) infinite;transition:opacity .3s}
 @keyframes seuilPt{0%,100%{transform:scale(1)}50%{transform:scale(.62)}}
 .a-joue .seuil-pt,.seuil-pret .seuil-pt{opacity:0}
@@ -358,7 +365,7 @@ body::after{content:none !important}
 .pell{position:fixed;left:0;top:0;width:calc(100% + 256px);height:calc(100lvh + 256px);z-index:9;pointer-events:none;opacity:var(--pell,.14);background-size:256px 256px;will-change:transform}
 @media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
 @keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
-#studio .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
+#studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
@@ -410,7 +417,7 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
   #top.hero{--in:var(--pad);--st:66px;min-height:560px !important}
   :root #top .hero-media{inset:70px 0 auto 0 !important;width:100%;height:56svh}
   :root #top .hero-bl{left:var(--in);right:var(--in);bottom:calc(var(--st) + 30px);gap:22px;align-items:flex-start;text-align:left}
-  :root #top .h1.duo{font-size:clamp(33px,10vw,88px) !important;justify-items:start}
+  :root #top .h1.duo{font-size:clamp(46px,min(16vw,11.5svh),150px) !important;justify-items:start}
   :root #top .h1 br{display:inline}
   :root #top .hero-side{flex-direction:row;align-items:flex-end;gap:22px;width:100%;justify-content:space-between}
   :root #top .hero-p{font-size:14.5px;max-width:27ch;white-space:normal}

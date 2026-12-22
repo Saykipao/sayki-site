@@ -137,15 +137,19 @@ var gcv=document.createElement('canvas'),gx=gcv.getContext('2d'),giantDirty=true
 function mkTex(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));return t;}
 function splitW(el){if(el.querySelector('.mw'))return;(function go(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \n\t]+)/).forEach(function(t){if(!t)return;if(/^[ \n\t]+$/.test(t)){f.appendChild(document.createTextNode(' '));return;}var w=document.createElement('span');w.className='mw';w.textContent=t;f.appendChild(w);});n.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=='BR')go(c);});})(el);}
-/* PREMIÈRE VISITE AU DOIGT : le geste s'apprend en le faisant. On reste appuyé, la lumière montre la suite de la consigne, on glisse, OK, et le site s'ouvre.
-   Une seule fois par téléphone (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
+/* PREMIÈRE VISITE : le geste s'apprend en le faisant. On éclaire la phrase (au doigt : rester appuyé puis glisser ; à la souris : passer dessus), OK, et le site s'ouvre. Ce clic autorise aussi la musique.
+   Une seule fois par appareil (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
 var SEUIL=0,NOIR=true,glisse=0,seuilEl=null;
-(function(){var q=new URLSearchParams(location.search).get('geste'),vu=false;try{vu=localStorage.getItem('sayki-geste')==='1';}catch(e){}
-  if(!NAT||q==='0'||root.dataset.film||window!==window.top&&q!=='1')return;if(q!=='1'&&(vu||!('ontouchstart' in window)))return;
-  var d=document.createElement('div');d.className='seuil';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Le geste');
-  d.innerHTML='<p class="display duo" data-water><span class="duo-o">Restez appuyé<br>pour <em>révéler.</em></span> <span class="duo-l">Maintenant,<br>faites <em>glisser.</em></span></p><i class="seuil-pt" aria-hidden="true"></i><button type="button" class="seuil-ok">OK</button><button type="button" class="seuil-non">Passer</button>';
+(function(){var q=new URLSearchParams(location.search).get('geste'),vu=false;try{vu=localStorage.getItem('sayki-geste')==='2';}catch(e){}
+  if(q==='0'||root.dataset.film||window!==window.top&&q!=='1')return;if(q!=='1'&&vu)return;
+  var d=document.createElement('div');d.className='seuil'+(NAT?'':' souris');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Le geste');
+  d.innerHTML='<p class="display duo" data-water><span class="duo-o">Pour découvrir<br>qui je suis,<br>révélez la <em>lumière.</em></span> <span class="duo-l">Enchanté,<br>je suis<br><em>Ludovic.</em></span></p><i class="seuil-pt" aria-hidden="true"></i><p class="seuil-dit">'+(NAT?'Restez appuyé, puis faites glisser':'Passez la souris sur la phrase')+'</p><button type="button" class="seuil-ok">OK</button><button type="button" class="seuil-non">Passer</button>';
   document.body.appendChild(d);seuilEl=d;SEUIL=1;root.classList.add('seuil-on');
-  function sortir(){if(!SEUIL)return;SEUIL=0;VU=true;try{localStorage.setItem('sayki-geste','1');}catch(e){}d.classList.add('fini');root.classList.remove('seuil-on');setTimeout(function(){d.hidden=true;},900);}
+  function sortir(){if(!SEUIL)return;SEUIL=0;VU=true;try{localStorage.setItem('sayki-geste','2');}catch(e){}d.classList.add('fini');root.classList.remove('seuil-on');setTimeout(function(){d.hidden=true;},900);}
+  /* à la souris : il faut vraiment balayer la phrase */
+  var lx=-1,ly=0;if(!NAT)addEventListener('pointermove',function(e){if(SEUIL!==1||!intro())return;var q=d.querySelector('.duo').getBoundingClientRect(),x=e.clientX,y=e.clientY,ok=x>q.left-30&&x<q.right+30&&y>q.top-20&&y<q.bottom+20;if(ok&&lx>=0)glisse+=Math.hypot(x-lx,y-ly);lx=ok?x:-1;ly=y;if(glisse>q.width*1.7){SEUIL=2;root.classList.add('seuil-pret');}},{passive:true});
+  addEventListener('keydown',function(e){if(SEUIL&&(e.key==='Escape'||e.key==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();sortir();}});
+  ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(SEUIL&&e.cancelable)e.preventDefault();},{passive:false,capture:true});});
   d.querySelector('.seuil-ok').addEventListener('click',sortir);d.querySelector('.seuil-non').addEventListener('click',sortir);})();
 var TS=[['seuil','.seuil'],['hero','#top'],['lede','#lede .pin-in'],['vision','#manifeste .pin-in'],['saiki','#saiki .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l'],['contact','#contact .fin-c']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
   [].slice.call(box.querySelectorAll('[data-water]')).forEach(splitW);
@@ -193,7 +197,7 @@ if(NAT){
   document.addEventListener('click',function(e){if(performance.now()-TCH.fin<500){e.preventDefault();e.stopPropagation();}},true);
 }
 function touche(now,rdt){if(!TCH.on||!TCH.sg)return;var x=TCH.x/CW,y=1-(TCH.y+PAD)/CH,f=rdt*60,age=performance.now()-TCH.t0,g=TCH.sg<0?1.9:1;
-  if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<2;i++){var ly=1-(sq.top+sq.height*(.27+.48*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.24,.07*f);}return;}
+  if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<3;i++){var ly=1-(sq.top+sq.height*(.17+.33*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.18,.07*f);}return;}
   if(TCH.slide&&!SEUIL){clean(x,y,TCH.sg*.05*f,RR*.32*g);return;}
   if(age<130||TCH.slide)return;var u=Math.min(1,(age-130)/(APPUI-130));clean(x,y,TCH.sg*(.03+.05*u)*f,RR*(.15+.75*u)*g);
   if(age>=APPUI){TCH.play=true;TCH.lx=TCH.ly=0;pm.path=[[x,y]];pm.seen=true;push(x,y,0,3,S.rayon*3);root.classList.add('a-joue');try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}}
@@ -377,7 +381,7 @@ function step(now){
   }
   function adv(src,diss,ce,ad){var u2=use(G.advect);gl.uniform1f(u2.ce,ce?1:0);gl.uniform1f(u2.ad,ad||0);gl.uniform2f(u2.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u2.uV,tex(0,vel.r.t));gl.uniform1i(u2.uS,tex(1,src.r.t));gl.uniform1f(u2.dt,dt);gl.uniform1f(u2.diss,diss);gl.uniform2f(u2.shift,0,shift);blit(src.w);src.swap();}
   strokes(rdt);if(pm.path.length)pm.path=[pm.path[pm.path.length-1]];
-  if(simO)adv(vel,S.vitesse,1);/* textes longs (Ludovic Pahaut) : la lumière reste, le temps de lire */var tl=TS.filter(function(T){return T.id==='studio';})[0],lg=tl&&tl.on&&tl.r[1]+tl.r[3]*.36<.8&&tl.r[1]+tl.r[3]*.7>.25?1:0;LIRE+=(lg-LIRE)*Math.min(1,rdt*2.5);
+  if(simO)adv(vel,S.vitesse,1);/* textes longs : la lumière reste, le temps de lire */var lg=SEUIL?.7:0;TS.forEach(function(T){var m=T.on&&{studio:1,lede:.75,vision:.75}[T.id];if(m&&T.r[1]+T.r[3]*.36<.8&&T.r[1]+T.r[3]*.7>.25)lg=Math.max(lg,m);});LIRE+=(lg-LIRE)*Math.min(1,rdt*2.5);
   if(inkO)adv(dye,2.7/(Math.max(.1,C.vigDuree)*S.temps),1,AD*(1-.8*LIRE)*(1-.68*MG)*(NAT?.6+.4*MG:1));
   if((NAT?simO:hA>.001)&&RGBA.type!==gl.UNSIGNED_BYTE){var uw=use(G.warp);gl.uniform1i(uw.uV,tex(0,vel.r.t));gl.uniform1i(uw.uS,tex(1,off.r.t));gl.uniform2f(uw.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1f(uw.dt,dt);gl.uniform1f(uw.rl,Math.exp(-rdt*1.9));gl.uniform2f(uw.shift,0,shift);blit(off.w);off.swap();}
   /* après le déplacement, on repose le papier : les rangées qui entrent par le bord ne passent jamais par le noir */

@@ -1069,7 +1069,7 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 #top.hero{--in:var(--gx);--st:clamp(58px,8.4vh,84px);display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
 #top .hero-media{position:absolute;inset:clamp(56px,7vh,96px) 0 auto auto;z-index:0;width:min(67vw,calc(100vw - (100vw - 1560px)/2 - 520px));height:min(74svh,52vw);aspect-ratio:auto;overflow:hidden}
 #top .hero-bl{position:absolute;z-index:1;left:var(--in);right:var(--in);bottom:calc(var(--st) + clamp(34px,6.4vh,76px));display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3.4vh,40px);padding-top:.2em}
-#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.7vw,12svh),128px) !important;align-items:start;margin:0;padding-top:.12em}
+#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.92 !important;font-size:clamp(48px,min(9vw,17.5svh),196px) !important;align-items:start;margin:0;padding-top:.12em}
 #top .hero-side{width:100%;justify-content:space-between;display:flex;align-items:baseline;gap:clamp(32px,3.6vw,72px)}
 #top .hero-p{margin:0;white-space:nowrap;font-size:clamp(15px,1.12vw,23px);line-height:1.48;color:var(--lum)}
 #cursor:not(.big) .c{width:var(--cur,12px);height:var(--cur,12px);margin:calc(var(--cur,12px)/-2) 0 0 calc(var(--cur,12px)/-2)}
@@ -1107,7 +1107,14 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .seuil{position:fixed;inset:0;z-index:38;display:grid;place-items:center;text-align:center;touch-action:none;transition:opacity .5s}
 .seuil.fini{opacity:0;pointer-events:none}.seuil[hidden]{display:none}
 .is-loading:not(.is-in) .seuil{visibility:hidden}
-.seuil .duo{margin:0 0 24svh;justify-items:center;font-size:clamp(40px,13.2vw,64px);line-height:.98;letter-spacing:-.02em}
+.seuil .duo{margin:0 0 27svh;justify-items:center;font-size:clamp(36px,min(12.4vw,8.4svh),84px);line-height:.96;letter-spacing:-.022em}
+.flux-lede .seuil .duo:not(.sk){justify-items:center}
+.seuil-dit{position:absolute;left:0;right:0;top:calc(66svh + 54px);margin:0;font:400 15px/1.4 var(--f-body);color:color-mix(in srgb,var(--lum) 78%,transparent);transition:opacity .4s}
+.seuil-pret .seuil-dit{opacity:0}
+.seuil.souris{cursor:none}
+.seuil.souris .duo{margin:0 0 17svh;font-size:clamp(56px,min(8vw,16svh),170px)}.seuil.souris .seuil-pt{display:none}.seuil.souris .seuil-dit{top:auto;bottom:17svh;font-size:clamp(15px,1.15vw,20px)}
+.seuil.souris .seuil-ok{bottom:14svh}
+@media (max-height:520px){.seuil .duo{margin-bottom:34svh}.seuil-pt{top:70svh;width:46px;height:46px;margin:-23px 0 0 -23px}.seuil-dit{top:auto;bottom:max(3.4svh,14px);padding-right:46vw}.seuil .seuil-ok{bottom:20px}}
 .seuil-pt{position:absolute;left:50%;top:66svh;width:70px;height:70px;margin:-35px 0 0 -35px;border:1.5px solid var(--lum);border-radius:50%;opacity:.9;animation:seuilPt 2s cubic-bezier(.45,0,.35,1) infinite;transition:opacity .3s}
 @keyframes seuilPt{0%,100%{transform:scale(1)}50%{transform:scale(.62)}}
 .a-joue .seuil-pt,.seuil-pret .seuil-pt{opacity:0}
@@ -1123,7 +1130,7 @@ body::after{content:none !important}
 .pell{position:fixed;left:0;top:0;width:calc(100% + 256px);height:calc(100lvh + 256px);z-index:9;pointer-events:none;opacity:var(--pell,.14);background-size:256px 256px;will-change:transform}
 @media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
 @keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
-#studio .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
+#studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
@@ -1175,7 +1182,7 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
   #top.hero{--in:var(--pad);--st:66px;min-height:560px !important}
   :root #top .hero-media{inset:70px 0 auto 0 !important;width:100%;height:56svh}
   :root #top .hero-bl{left:var(--in);right:var(--in);bottom:calc(var(--st) + 30px);gap:22px;align-items:flex-start;text-align:left}
-  :root #top .h1.duo{font-size:clamp(33px,10vw,88px) !important;justify-items:start}
+  :root #top .h1.duo{font-size:clamp(46px,min(16vw,11.5svh),150px) !important;justify-items:start}
   :root #top .h1 br{display:inline}
   :root #top .hero-side{flex-direction:row;align-items:flex-end;gap:22px;width:100%;justify-content:space-between}
   :root #top .hero-p{font-size:14.5px;max-width:27ch;white-space:normal}
@@ -1242,7 +1249,7 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
 <main id="smooth">
   <section class="hero wrap" id="top" aria-label="Sayki Studio">
     <div class="hero-bl">
-      <h1 class="h1 duo" data-water><span class="duo-o">Éclairer, c’est choisir <br>ce qu’on <em>montre.</em></span> <span class="duo-l">Éclairer, c’est choisir <br>ce qu’on <em>cache.</em></span></h1>
+      <h1 class="h1 duo" data-water><span class="duo-o">Éclairer, c’est<br>choisir ce que<br>l’on <em>cache.</em></span> <span class="duo-l">Éclairer, c’est<br>choisir ce que<br>l’on <em>montre.</em></span></h1>
       <div class="hero-side">
         <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
         <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
@@ -1262,11 +1269,11 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
       <div class="s1">
       <h2 class="display mani duo" data-water id="mani0"><span class="duo-o">Quand tout est possible,<br>il devient facile <br class="bm">de <em>créer.</em></span> <span class="duo-l">Quand tout est possible,<br>il devient difficile <br class="bm">de <em>choisir.</em></span></h2>
       <div class="mv-mission mv-under s1-a">
-        <p data-water>C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</p>
+        <p class="duo" data-water><span class="duo-o">C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</span> <span class="duo-l">C’est mon besoin d’artiste de trouver de nouveaux mondes pour apporter aux gens plus d’émotion, de belles images et des histoires qui restent une fois la lumière éteinte.</span></p>
       </div>
       <div class="mv-mission mv-under s1-b">
         <p class="mono kicker" data-water>Ma mission</p>
-        <p data-water>Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p>
+        <p class="duo" data-water><span class="duo-o">Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</span> <span class="duo-l">Aider l’enfant que je suis resté à transformer un simple dessin en un monde à explorer, en utilisant l’IA comme accélérateur de rêves et non comme accélérateur de contenu.</span></p>
       </div>
       </div>
     </div>
@@ -1433,7 +1440,7 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
       <h2 class="display mani duo" data-water id="mani"><span class="duo-o">La machine<br>sait <em>comment.</em></span> <span class="duo-l">L’artiste<br>sait <em>pourquoi.</em></span></h2>
       <div class="mv-mission mv-under">
         <p class="mono kicker" data-water>Ma vision</p>
-        <p data-water>Je crois à une hybridation des métiers, où l’IA révèle les artistes au lieu de les remplacer, pour donner vie à des idées qui n’auraient jamais pu voir le jour autrement.</p>
+        <p class="duo" data-water><span class="duo-o">Je crois à une hybridation des métiers, où l’IA révèle les artistes au lieu de les remplacer, pour donner vie à des idées qui n’auraient jamais pu voir le jour autrement.</span> <span class="duo-l">Je crois à une hybridation des émotions, où ma part d’ombre révèle la lumière au lieu de l’éteindre, pour donner vie à des histoires qui n’auraient jamais pu voir le jour autrement.</span></p>
       </div>
     </div>
   </section>
@@ -3495,15 +3502,19 @@ var gcv=document.createElement('canvas'),gx=gcv.getContext('2d'),giantDirty=true
 function mkTex(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));return t;}
 function splitW(el){if(el.querySelector('.mw'))return;(function go(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/([ \n\t]+)/).forEach(function(t){if(!t)return;if(/^[ \n\t]+$/.test(t)){f.appendChild(document.createTextNode(' '));return;}var w=document.createElement('span');w.className='mw';w.textContent=t;f.appendChild(w);});n.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=='BR')go(c);});})(el);}
-/* PREMIÈRE VISITE AU DOIGT : le geste s'apprend en le faisant. On reste appuyé, la lumière montre la suite de la consigne, on glisse, OK, et le site s'ouvre.
-   Une seule fois par téléphone (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
+/* PREMIÈRE VISITE : le geste s'apprend en le faisant. On éclaire la phrase (au doigt : rester appuyé puis glisser ; à la souris : passer dessus), OK, et le site s'ouvre. Ce clic autorise aussi la musique.
+   Une seule fois par appareil (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
 var SEUIL=0,NOIR=true,glisse=0,seuilEl=null;
-(function(){var q=new URLSearchParams(location.search).get('geste'),vu=false;try{vu=localStorage.getItem('sayki-geste')==='1';}catch(e){}
-  if(!NAT||q==='0'||root.dataset.film||window!==window.top&&q!=='1')return;if(q!=='1'&&(vu||!('ontouchstart' in window)))return;
-  var d=document.createElement('div');d.className='seuil';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Le geste');
-  d.innerHTML='<p class="display duo" data-water><span class="duo-o">Restez appuyé<br>pour <em>révéler.</em></span> <span class="duo-l">Maintenant,<br>faites <em>glisser.</em></span></p><i class="seuil-pt" aria-hidden="true"></i><button type="button" class="seuil-ok">OK</button><button type="button" class="seuil-non">Passer</button>';
+(function(){var q=new URLSearchParams(location.search).get('geste'),vu=false;try{vu=localStorage.getItem('sayki-geste')==='2';}catch(e){}
+  if(q==='0'||root.dataset.film||window!==window.top&&q!=='1')return;if(q!=='1'&&vu)return;
+  var d=document.createElement('div');d.className='seuil'+(NAT?'':' souris');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Le geste');
+  d.innerHTML='<p class="display duo" data-water><span class="duo-o">Pour découvrir<br>qui je suis,<br>révélez la <em>lumière.</em></span> <span class="duo-l">Enchanté,<br>je suis<br><em>Ludovic.</em></span></p><i class="seuil-pt" aria-hidden="true"></i><p class="seuil-dit">'+(NAT?'Restez appuyé, puis faites glisser':'Passez la souris sur la phrase')+'</p><button type="button" class="seuil-ok">OK</button><button type="button" class="seuil-non">Passer</button>';
   document.body.appendChild(d);seuilEl=d;SEUIL=1;root.classList.add('seuil-on');
-  function sortir(){if(!SEUIL)return;SEUIL=0;VU=true;try{localStorage.setItem('sayki-geste','1');}catch(e){}d.classList.add('fini');root.classList.remove('seuil-on');setTimeout(function(){d.hidden=true;},900);}
+  function sortir(){if(!SEUIL)return;SEUIL=0;VU=true;try{localStorage.setItem('sayki-geste','2');}catch(e){}d.classList.add('fini');root.classList.remove('seuil-on');setTimeout(function(){d.hidden=true;},900);}
+  /* à la souris : il faut vraiment balayer la phrase */
+  var lx=-1,ly=0;if(!NAT)addEventListener('pointermove',function(e){if(SEUIL!==1||!intro())return;var q=d.querySelector('.duo').getBoundingClientRect(),x=e.clientX,y=e.clientY,ok=x>q.left-30&&x<q.right+30&&y>q.top-20&&y<q.bottom+20;if(ok&&lx>=0)glisse+=Math.hypot(x-lx,y-ly);lx=ok?x:-1;ly=y;if(glisse>q.width*1.7){SEUIL=2;root.classList.add('seuil-pret');}},{passive:true});
+  addEventListener('keydown',function(e){if(SEUIL&&(e.key==='Escape'||e.key==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();sortir();}});
+  ['wheel','touchmove'].forEach(function(n){addEventListener(n,function(e){if(SEUIL&&e.cancelable)e.preventDefault();},{passive:false,capture:true});});
   d.querySelector('.seuil-ok').addEventListener('click',sortir);d.querySelector('.seuil-non').addEventListener('click',sortir);})();
 var TS=[['seuil','.seuil'],['hero','#top'],['lede','#lede .pin-in'],['vision','#manifeste .pin-in'],['saiki','#saiki .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l'],['contact','#contact .fin-c']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
   [].slice.call(box.querySelectorAll('[data-water]')).forEach(splitW);
@@ -3551,7 +3562,7 @@ if(NAT){
   document.addEventListener('click',function(e){if(performance.now()-TCH.fin<500){e.preventDefault();e.stopPropagation();}},true);
 }
 function touche(now,rdt){if(!TCH.on||!TCH.sg)return;var x=TCH.x/CW,y=1-(TCH.y+PAD)/CH,f=rdt*60,age=performance.now()-TCH.t0,g=TCH.sg<0?1.9:1;
-  if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<2;i++){var ly=1-(sq.top+sq.height*(.27+.48*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.24,.07*f);}return;}
+  if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<3;i++){var ly=1-(sq.top+sq.height*(.17+.33*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.18,.07*f);}return;}
   if(TCH.slide&&!SEUIL){clean(x,y,TCH.sg*.05*f,RR*.32*g);return;}
   if(age<130||TCH.slide)return;var u=Math.min(1,(age-130)/(APPUI-130));clean(x,y,TCH.sg*(.03+.05*u)*f,RR*(.15+.75*u)*g);
   if(age>=APPUI){TCH.play=true;TCH.lx=TCH.ly=0;pm.path=[[x,y]];pm.seen=true;push(x,y,0,3,S.rayon*3);root.classList.add('a-joue');try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}}
@@ -3735,7 +3746,7 @@ function step(now){
   }
   function adv(src,diss,ce,ad){var u2=use(G.advect);gl.uniform1f(u2.ce,ce?1:0);gl.uniform1f(u2.ad,ad||0);gl.uniform2f(u2.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u2.uV,tex(0,vel.r.t));gl.uniform1i(u2.uS,tex(1,src.r.t));gl.uniform1f(u2.dt,dt);gl.uniform1f(u2.diss,diss);gl.uniform2f(u2.shift,0,shift);blit(src.w);src.swap();}
   strokes(rdt);if(pm.path.length)pm.path=[pm.path[pm.path.length-1]];
-  if(simO)adv(vel,S.vitesse,1);/* textes longs (Ludovic Pahaut) : la lumière reste, le temps de lire */var tl=TS.filter(function(T){return T.id==='studio';})[0],lg=tl&&tl.on&&tl.r[1]+tl.r[3]*.36<.8&&tl.r[1]+tl.r[3]*.7>.25?1:0;LIRE+=(lg-LIRE)*Math.min(1,rdt*2.5);
+  if(simO)adv(vel,S.vitesse,1);/* textes longs : la lumière reste, le temps de lire */var lg=SEUIL?.7:0;TS.forEach(function(T){var m=T.on&&{studio:1,lede:.75,vision:.75}[T.id];if(m&&T.r[1]+T.r[3]*.36<.8&&T.r[1]+T.r[3]*.7>.25)lg=Math.max(lg,m);});LIRE+=(lg-LIRE)*Math.min(1,rdt*2.5);
   if(inkO)adv(dye,2.7/(Math.max(.1,C.vigDuree)*S.temps),1,AD*(1-.8*LIRE)*(1-.68*MG)*(NAT?.6+.4*MG:1));
   if((NAT?simO:hA>.001)&&RGBA.type!==gl.UNSIGNED_BYTE){var uw=use(G.warp);gl.uniform1i(uw.uV,tex(0,vel.r.t));gl.uniform1i(uw.uS,tex(1,off.r.t));gl.uniform2f(uw.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1f(uw.dt,dt);gl.uniform1f(uw.rl,Math.exp(-rdt*1.9));gl.uniform2f(uw.shift,0,shift);blit(off.w);off.swap();}
   /* après le déplacement, on repose le papier : les rangées qui entrent par le bord ne passent jamais par le noir */
