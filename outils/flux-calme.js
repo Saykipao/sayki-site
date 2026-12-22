@@ -198,7 +198,7 @@ if(NAT){
 }
 function touche(now,rdt){if(!TCH.on||!TCH.sg)return;var x=TCH.x/CW,y=1-(TCH.y+PAD)/CH,f=rdt*60,age=performance.now()-TCH.t0,g=TCH.sg<0?1.9:1;
   if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<3;i++){var ly=1-(sq.top+sq.height*(.17+.33*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.18,.07*f);}return;}
-  if(TCH.slide&&!SEUIL){if(TCH.sg<0)clean(x,y,TCH.sg*.05*f,RR*.32*g);return;}
+  if(TCH.slide&&!SEUIL)return;
   if(age<130||TCH.slide)return;var u=Math.min(1,(age-130)/(APPUI-130));clean(x,y,TCH.sg*(.03+.05*u)*f,RR*(.15+.75*u)*g);
   if(age>=APPUI){TCH.play=true;TCH.lx=TCH.ly=0;pm.path=[[x,y]];pm.seen=true;push(x,y,0,3,S.rayon*3);root.classList.add('a-joue');try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}}
 /* TEXTES NATIFS (mobile). Un texte dessiné dans l'encre suit la page avec une image de retard : ça se voit dès qu'on défile vite.
@@ -211,7 +211,7 @@ function natif(T,now){if(!NAT||!NATI[T.id])return;var ok=T.a>.985&&!NOIR&&!inkA&
   T.cache=T.nv&&T.nc>=3;if(!T.nv&&T.nc===3)T.box.classList.remove('natif');}
 /* le mur de clients : l'animation native reprend exactement la respiration du dessin */
 function caler(T){if(!document.timeline)return;requestAnimationFrame(function(){var n=0;[].forEach.call(T.mur.querySelectorAll('.mwall-r span'),function(w){var a=w.getAnimations&&w.getAnimations()[0];if(!a)return;n++;a.startTime=-(parseFloat(w.style.getPropertyValue('--k'))||0)*410;});T.cale=n>0;});}
-function sweep(T,rdt,free){if(NAT&&performance.now()-DEF<450){if(T.sw>1.9)T.sw=1.9;return;}if(!MOB||T.id==='seuil'||!T.duo||!free||T.a<.8)return;var q=bc(T.duo),mid=(q.top+q.height/2)/CH;if(mid<.12||mid>.88){T.sw=0;return;}
+function sweep(T,rdt,free){if(NAT&&performance.now()-DEF<900){if(T.sw>1.9)T.sw=1.9;return;}if(!MOB||T.id==='seuil'||!T.duo||!free||T.a<.8)return;var q=bc(T.duo),mid=(q.top+q.height/2)/CH;if(mid<.12||mid>.88){T.sw=0;return;}
   T.sw+=rdt;var n=Math.max(1,Math.ceil(q.height/(CH*.135))),d=1.25,t0=T.sw-2.6;if(t0<0)return;var i=Math.floor(t0/d);
   if(i>=n){T.swn=1;if(t0>n*d+7.5)T.sw=2.6;return;}
   var u=t0/d-i;u=u*u*(3-2*u);if(i%2)u=1-u;var x=(q.left-30+u*(q.width+60))/CW,y=1-(q.top+q.height*(i+.5)/n)/CH;
@@ -331,7 +331,7 @@ function vY(){var sm=document.getElementById('smooth');if(root.classList.contain
 function step(now){
   var t=now/1000;qualite(now-(step.p||now));resize();poser();BL.length=0;BE.length=0;FA.length=0;var pmv=pm.moved;
   RDT=Math.min((now-(step.p||now))/1000,.4)||1/60;var rdt=Math.min(RDT,1/30);step.p=now;var dt=rdt*S.temps;
-  var y=vY(),dy=y-lastY;lastY=y;if(NAT){if(Math.abs(dy)>1.5&&!TCH.play&&!SEUIL){DEF=now;if(CV<.02&&inkA)INK=Math.min(INK,now-4300-LIRE*18000);}if(Math.abs(dy)>(CV>.02?.4:CH*.0065)&&!TCH.play&&!SEUIL)VT=now;/* on remonte : les couleurs s'éteignent pendant que le texte redescend, le volet se ferme sur un papier propre */if(dy<-.4&&CV>.02&&!TCH.play)REM=now;VITE=now-VT<130&&!!fin&&fin['getBoundingClientRect']().top<HT*.6;}sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
+  var y=vY(),dy=y-lastY;lastY=y;if(NAT){if(Math.abs(dy)>1.5&&!TCH.play&&!SEUIL){DEF=now;if(CV<.02&&inkA)INK=Math.min(INK,now-4300-LIRE*18000);}if(Math.abs(dy)>(CV>.02?.4:CH*.0065)&&!TCH.play&&!SEUIL)VT=now;/* on remonte : les couleurs s'éteignent pendant que le texte redescend, le volet se ferme sur un papier propre */if(dy<-.4&&CV>.02&&!TCH.play)REM=now;VITE=now-VT<(CV>.02?900:130)&&!!fin&&fin['getBoundingClientRect']().top<HT*.6;}sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
   /* le noir traîne derrière la page : un ressort amorti, sans à-coup, qui s'étire dans le sens du défilement puis revient */
   var lt=.2*Math.tanh(dy/CH/RDT*.45)*C.finScroll;for(var ls=Math.max(1,Math.ceil(RDT*60)),li=0;li<ls;li++){var ld=RDT/ls;LV+=((lt-LAG)*16-LV*8)*ld;LAG+=LV*ld;}PH+=RDT*(.22+Math.min(1.2,Math.abs(LAG)*5));
   gl.disable(gl.BLEND);
@@ -376,7 +376,7 @@ function step(now){
   /* la fin : le papier monte depuis le bas par l'eau, sans ligne droite ; le contact apparaît quand il a tout recouvert */
   if(NOIR)CV=0;if(fin&&!NOIR){var cv2=0,raw=0,showC=false,outQ=false,fq=bc(fin);
     if(fin.classList.contains('fin-flow')){var fw=fin.querySelector('.fin-w');if(fw){var wr=bc(fw);raw=1-(wr.top-PAD)/VH;cv2=Math.min(1.2,Math.max(0,raw));outQ=raw>1.16;}}
-    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,fq.height-CH);outQ=raw>.6;}CV=cv2;MG+=((cv2>=.97?1:0)-MG)*Math.min(1,RDT*(NAT&&cv2<.97?18:5));if(NAT&&cv2<.97&&cv2>.02&&inkA&&!TCH.play&&INK>-1e8&&now-REM<400)INK=-1e9;if(MG<.002)MG=0;MP+=RDT*.035;
+    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,fq.height-CH);outQ=raw>.6;}CV=cv2;if(NAT){if(cv2<.97)MG=0;else if(!VITE)MG+=(1-MG)*Math.min(1,RDT*3);}else MG+=((cv2>=.97?1:0)-MG)*Math.min(1,RDT*5);if(NAT&&cv2<.97&&cv2>.02&&inkA&&!TCH.play&&INK>-1e8)INK=-1e9;if(MG<.002)MG=0;MP+=RDT*.035;
     /* contact : le papier se lève par l'eau et fait lire la phrase de lumière ; une fois blanc, la souris y révèle du noir (le négatif) */
     if(cv2>.01){var kc=1-Math.pow(cv2>.97?.955:.6,RDT*60),yc=cv2*1.16,Lc=[.075,.075,.02,.02];if(NAT){yc=1-(PAD+VH*(1-yc))/CH;zoneM(-.6,yc,Lc);FA.push(yc);}else{FA.push(yc);BL.push([-.3,yc,kc,Lc]);band(-.3,yc,kc,t,Lc);}
       if(!NAT&&Math.random()<.2){var xx=Math.random();push(xx,Math.min(1,cv2),(Math.random()-.5)*40,20,S.rayon*10);}
@@ -410,5 +410,5 @@ for(var j=0;j<6;j++){var c0=PAL[j%PAL.length],x0=Math.random(),y0=.2+Math.random
 requestAnimationFrame(step);
 /* y a-t-il de l'encre à cet endroit de l'écran ? dans le noir, sur le contact blanc, ou autour d'une vignette survolée ; jamais sur le papier */
 function encreIci(cy){if(!intro())return false;if(SEUIL||CV>=.97)return true;if(CV>.02||cy<70)return false;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]&&Y<ZR[i][1])return false;return true;}
-window.FLUX={encre:encreIci,cfg:C,def:D,etat:function(){return{nat:NAT,net:QL[qi],ms:QF.m,sim:simA,encre:inkA,joue:TCH.play,W:W,H:H,PAD:PAD,PIN:PIN};},set:function(o){lire(o);appliquer();if('txtTitre' in o||'txtCorps' in o)redraw();if(window.SON)SON.maj();}};
+window.FLUX={vol:function(){return{cv:CV,mg:MG,vite:VITE,natif:TS.filter(function(T){return T.nv;}).length};},encre:encreIci,cfg:C,def:D,etat:function(){return{nat:NAT,net:QL[qi],ms:QF.m,sim:simA,encre:inkA,joue:TCH.play,W:W,H:H,PAD:PAD,PIN:PIN};},set:function(o){lire(o);appliquer();if('txtTitre' in o||'txtCorps' in o)redraw();if(window.SON)SON.maj();}};
 })();

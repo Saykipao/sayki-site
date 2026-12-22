@@ -86,7 +86,7 @@ css='''<style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=%E6%89%8D%E6%B0%97&display=swap">
 </head>'''
 sub('</head>',css)
-sub('</body>','''<script>\n'''+js+'\n</script>\n<script>\n'+(R/'outils/grain.js').read_text(encoding='utf-8')+'\n</script>\n<script>\n'+(R/'outils/son.js').read_text(encoding='utf-8')+'\n</script>\n</body>')
+sub('</body>','''<script>\n'''+js+'\n</script>\n<script>\n'+(R/'outils/mesure.js').read_text(encoding='utf-8')+'\n</script>\n<script>\n'+(R/'outils/grain.js').read_text(encoding='utf-8')+'\n</script>\n<script>\n'+(R/'outils/son.js').read_text(encoding='utf-8')+'\n</script>\n</body>')
 # le son : un bouton dans l'en-tête, avant le menu
 sub('  <button class="hd-menu mono" id="menuBtn"','  <button class="hd-son" id="sonBtn" type="button" aria-pressed="false" aria-label="Mettre la musique"><span class="hd-son-t">Son</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M-14 7q3.5-6 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0" vector-effect="non-scaling-stroke"/></svg></button>\n  <button class="hd-menu mono" id="menuBtn"')
 sub('<title>','<title>[eau] ')
@@ -267,6 +267,8 @@ s=s.replace('<p data-water><span class="duo-o">','<p class="duo" data-water><spa
 sub('id="svDuo" src="assets/studio.mp4" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"></video>','id="svDuo" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"><source src="assets/studio-m.mp4" type="video/mp4" media="(max-width: 600px)"><source src="assets/studio-t.mp4" type="video/mp4" media="(max-width: 1024px)"><source src="assets/studio.mp4" type="video/mp4"></video>')
 # la couleur du navigateur (barre d'adresse, fond) change une fois le geste terminé, pas en plein milieu du volet
 sub("function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState) return; sayChromeState=k;","var sayChromeT=0,sayChromeV=null; addEventListener('scroll',function(){ sayChromeT=performance.now(); },{passive:true});\nfunction sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState||performance.now()-sayChromeT<350) return; sayChromeState=k;")
+# une vidéo sortie de l'écran ne s'arrête qu'après quelques secondes : la relancer coûte cher au téléphone quand on fait des va-et-vient
+sub("if(v.paused&&!v.dataset.hold) v.play().catch(()=>{});} else if(!v.paused) v.pause();})","clearTimeout(v._zz); if(v.paused&&!v.dataset.hold) v.play().catch(()=>{});} else {clearTimeout(v._zz); v._zz=setTimeout(()=>{if(!v.paused) v.pause();},6000);}})")
 # services : quatre métiers, trois exemples chacun, rien d'autre
 SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
  ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
