@@ -144,14 +144,16 @@ i=s.index('    <div class="hero-media" id="heroMedia">'); j=s.index('    </div>\
 media=s[i:j]
 bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div class="hero-tx">
       '''+duo('h1','h1','Éclairer, c’est choisir<br>ce qu’on <em>montre.</em>','Éclairer, c’est choisir<br>ce qu’on <em>cache.</em>')+'''
-      <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
-      <p class="hero-hint mono" aria-hidden="true"><i></i>Chaque phrase en cache une autre. <span class="hh-s">Passez la souris.</span><span class="hh-t">Touchez-la.</span></p>
     </div>
-'''+media+'''    <div class="hero-ft">
-      <p class="hero-roles" data-water>Art &amp; Creative director, Multidisciplinary designer, <br>Creative technologist, AI Filmmaker</p>
-      <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
+    <div class="hero-side">
+      <p class="hero-p">Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
+      <a class="down" href="#films">Mes projets <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="hero-tc mono" aria-hidden="true" hidden><b id="heroTc">00:00:00:00</b></div>
+    <div class="hero-strip">
+      <p class="hero-roles">Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</p>
+      <p class="hero-hint" aria-hidden="true"><i></i><span class="hh-s">Chaque phrase en cache une autre. Éclairez-la.</span><span class="hh-t">Chaque phrase en cache une autre. Touchez-la.</span></p>
+    </div>
+'''+media+'''    <div class="hero-tc mono" aria-hidden="true" hidden><b id="heroTc">00:00:00:00</b></div>
   </section>
 ''')
 # section 1
@@ -211,22 +213,25 @@ html:not(.flux-lede) .duo .duo-o em{color:inherit}
 .flux-lede .duo:not(.sk){display:grid !important;justify-items:start}
 .flux-lede .duo:not(.sk)>span{grid-area:1/1}
 .flux-lede [data-water],.flux-lede [data-water] *{color:transparent !important;text-shadow:none !important;opacity:1 !important;border-color:transparent !important;transition:none !important}
-/* hero : épuré. La phrase, une ligne de texte, le showreel fondu dans le noir ; le reste en bas, petit */
-#top.hero{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,40vw);align-items:center;justify-content:stretch;column-gap:clamp(32px,6vw,140px);padding:calc(var(--ht) + 20px) calc(var(--hm) + clamp(0px,4.5vw,110px)) clamp(110px,15vh,170px) calc(var(--hm) + clamp(0px,4.5vw,110px)) !important}
-#top .hero-tx{position:relative;z-index:1;min-width:0;padding-top:16px}
-#top .hero-media{position:relative;inset:auto;z-index:0;width:100%;aspect-ratio:16/10;max-height:56svh;overflow:hidden}
-#top .h1{display:block;text-transform:none;letter-spacing:-.02em !important;line-height:1 !important;font-size:clamp(32px,min(3.7vw,8svh),76px) !important;align-items:start}
-#top .hero-p{margin:clamp(20px,3.2vh,32px) 0 0;max-width:36ch;font-size:clamp(15px,1.06vw,18px);line-height:1.55;color:var(--lum);text-wrap:balance}
-#top .hero-hint{display:flex;align-items:center;gap:.7em;margin:clamp(34px,6vh,64px) 0 0;font-family:var(--f-body);text-transform:none;font-size:13px;letter-spacing:0;line-height:1.5;color:color-mix(in srgb,var(--lum) 60%,transparent);opacity:0;transition:opacity 1.2s ease 1.6s}
-#top .hero-hint i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lum);animation:hhP 2.8s ease-in-out infinite}
-@keyframes hhP{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-.flux-lede.is-in #top .hero-hint{opacity:1}
-.flux-lede.a-eclaire #top .hero-hint{opacity:0;transition:opacity .8s ease}
+/* hero : tout est ancré. Le film sort de l'ombre depuis le bord droit, la phrase tient le bas de l'écran, un filet ferme la page */
+#top.hero{--in:calc(var(--hm) + clamp(0px,1.2vw,28px));display:block !important;height:100svh;min-height:600px !important;padding:0 !important;text-align:left}
+#top .hero-media{position:absolute;inset:clamp(56px,7vh,96px) 0 auto auto;z-index:0;width:67vw;height:min(74svh,52vw);aspect-ratio:auto;overflow:hidden}
+#top .hero-tx{position:absolute;z-index:1;left:var(--in);bottom:clamp(104px,16vh,176px);padding:.2em 0 .1em}
+#top .h1{display:block;text-transform:none;letter-spacing:-.028em !important;line-height:.98 !important;font-size:clamp(40px,min(5.9vw,12.4svh),128px) !important;align-items:start}
+#top .hero-side{position:absolute;z-index:2;right:var(--in);bottom:clamp(116px,17.4vh,194px);width:min(27ch,25vw);display:grid;justify-items:start;gap:clamp(18px,2.6vh,28px)}
+#top .hero-p{margin:0;font-size:clamp(15px,1.15vw,20px);line-height:1.48;color:var(--lum);text-wrap:balance}
+#top .down{margin:0;font-size:clamp(14px,1.05vw,17px);color:var(--lum)}
+#top .hero-strip{position:absolute;z-index:2;left:var(--in);right:var(--in);bottom:0;height:clamp(58px,8.4vh,84px);display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid color-mix(in srgb,var(--lum) 16%,transparent)}
+#top .hero-roles{margin:0;max-width:none;font-size:clamp(12px,.88vw,14.5px);line-height:1.5;color:color-mix(in srgb,var(--lum) 66%,transparent);opacity:1;transform:none}
+#top .hero-hint{display:flex;align-items:center;gap:.75em;margin:0;flex:none;font-size:clamp(12px,.88vw,14.5px);line-height:1.5;color:var(--lum);transition:opacity .9s ease}
+#top .hero-hint i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--lum);box-shadow:0 0 14px 3px color-mix(in srgb,var(--lum) 45%,transparent);animation:hhP 2.8s ease-in-out infinite}
+@keyframes hhP{0%,100%{opacity:.25}50%{opacity:1}}
+#top .hero-side,#top .hero-strip{transition:opacity 1.4s ease 1.5s}
+.js-intro:not(.is-in) :is(#top .hero-side,#top .hero-strip){opacity:0}
+.flux-lede.a-eclaire #top .hero-hint{opacity:0}
 html:not(.flux-lede) #top .hero-hint{display:none}
 .hh-t{display:none}@media (hover:none){.hh-s{display:none}.hh-t{display:inline}}
-#top .hero-ft{position:absolute;z-index:1;left:calc(var(--hm) + clamp(0px,4.5vw,110px));right:calc(var(--hm) + clamp(0px,4.5vw,110px));bottom:clamp(28px,5vh,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
-#top .hero-roles{margin:0;max-width:none;font-size:clamp(12px,.86vw,14px);line-height:1.55;opacity:1;transform:none}
-#top .down{margin:0;flex:none;font-size:clamp(13px,.95vw,15px)}
+html:not(.flux-lede) #top .hero-tx{bottom:96px}
 /* section 1 et vision : la phrase à gauche, le texte à droite */
 .mv-under p:not(.kicker){margin:0 !important;font-size:clamp(17px,1.3vw,22px) !important;line-height:1.42 !important;max-width:36ch !important}
 .mv-under p+.kicker{margin-top:clamp(28px,4.4vh,48px) !important}
@@ -255,13 +260,17 @@ html:not(.flux-lede) #top .hero-hint{display:none}
 .has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:175vh;min-height:175svh;pointer-events:none}
 .has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
 @media (max-width:899px){
-  #top.hero{grid-template-columns:minmax(0,1fr);align-content:center;row-gap:clamp(34px,6vh,60px);padding:calc(var(--ht) + 24px) calc(var(--hm) + 6px) 128px !important}
-  #top .hero-roles br{display:none}
-  #top .hero-roles{max-width:30ch;font-size:11.5px}
-  #top .h1{font-size:clamp(28px,8.6vw,64px) !important}
-  #top .hero-p{font-size:15.5px}
-  #top .hero-hint{margin-top:26px;transition-delay:.8s}
-  #top .hero-ft{left:calc(var(--hm) + 6px);right:calc(var(--hm) + 6px);bottom:36px;gap:20px}
+  #top.hero{--in:calc(var(--hm) + 4px);min-height:560px !important}
+  #top .hero-media{inset:70px 0 auto 0;width:100%;height:54svh}
+  #top .hero-tx{bottom:auto;top:calc(70px + 47svh);right:var(--in)}
+  #top .h1{font-size:clamp(33px,10vw,88px) !important}
+  #top .hero-side{right:var(--in);left:var(--in);width:auto;bottom:86px;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}
+  #top .hero-p{font-size:14.5px;max-width:27ch}
+  #top .down{font-size:14.5px;white-space:nowrap}
+  #top .hero-strip{height:66px}
+  #top .hero-roles{display:none}
+}
+@media (max-width:899px) and (max-height:640px){#top .hero-media{height:44svh}#top .hero-tx{top:calc(76px + 34svh)}
   #mani.duo,#mani0.duo{font-size:clamp(30px,10.4vw,84px)}
   #contact .fin-h.duo{font-size:clamp(44px,15vw,120px)}
 }
