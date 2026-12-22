@@ -34,8 +34,12 @@ css='''<style>
 .is-washed .mani,.is-washed .mani em .mw,.is-washed .kicker,.is-washed p{color:#141414 !important;text-shadow:none !important}
 .is-washed .studio-veil{opacity:.15}
 .fin.fin-flow .fin-q{align-content:center}
+/* plus d'épinglage des manifestes : le texte n'est plus révélé au défilement, il se révèle dans l'eau */
+.has-flux .manifesto{height:auto !important}
+.has-flux .manifesto .pin-in{height:auto !important;min-height:100svh;position:relative !important;top:auto !important;transform:none !important;padding-block:var(--sec)}
+@supports (height:100dvh){.has-flux .manifesto .pin-in{min-height:100dvh}}
 /* premier manifeste : le texte vit dans l'eau (dessiné par le moteur) ; le texte de la page reste pour la lecture d'écran et la sélection */
-.flux-lede #lede .mani,.flux-lede #lede .mani em,.flux-lede #lede .mani .mw,.flux-lede #lede .mv-under,.flux-lede #lede .mv-under p,.flux-lede #lede .mv-under .mw,.flux-lede #lede .kicker{color:transparent !important;text-shadow:none !important;opacity:1 !important}
+.flux-lede :is(#lede,#manifeste) .mani,.flux-lede :is(#lede,#manifeste) .mani em,.flux-lede :is(#lede,#manifeste) .mani .mw,.flux-lede #lede .mv-under,.flux-lede #lede .mv-under p,.flux-lede #lede .mv-under .mw,.flux-lede :is(#lede,#manifeste) .kicker{color:transparent !important;text-shadow:none !important;opacity:1 !important}
 .has-flux #contact.fx-q .fin-q{opacity:0;filter:blur(12px)}
 /* la fin : plus de volet à bord droit, c'est l'eau qui monte (le papier vient du fluide) */
 .has-flux #contact.fin,.has-flux #contact.fin.is-white,.has-flux #contact.fin.fin-flow{background:transparent !important}
@@ -63,7 +67,7 @@ sub("  float R=uHover*(0.25+1.6*max(asp,1.0));\n  float n=noise(uv*vec2(asp,1.0)
 sub("it.h+=(it.ht-it.h)*(it.ht>it.h?0.045:0.06);","it.h+=(it.ht-it.h)*(it.ht>it.h?0.028:0.05);")
 sub("it.uv+=(vt-it.uv)*0.08;","it.uv+=(vt-it.uv)*0.03;")
 sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  vec3 col=mix(duo,real,m);")
-sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,vec3(0.018,0.017,0.02),md);\n  col=mix(col,real*mix(0.35,1.0,m),m);")
+sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,vec3(0.018,0.017,0.02),md);\n  col=mix(col,real*mix(0.35,1.0,m),m);\n  float e1=md*(1.0-md)*4.0, e2=m*(1.0-m)*4.0;\n  float ps=clamp(0.25+0.55*e2+(noise(uv*vec2(asp,1.0)*2.5+uTime*0.12)-0.5)*0.7,0.0,1.0);\n  vec3 aur=mix(vec3(0.03,0.10,0.32),vec3(0.0,0.42,0.52),smoothstep(0.0,0.35,ps));aur=mix(aur,vec3(0.10,0.86,0.46),smoothstep(0.3,0.7,ps));aur=mix(aur,vec3(0.72,0.96,0.40),smoothstep(0.72,1.0,ps));\n  col+=aur*(e1*0.5+e2*0.85);")
 # la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
 sub("hero.mesh.visible=hr.bottom>0&&hr.width>0;","hero.mesh.visible=hr.bottom>0&&hr.width>0&&!document.documentElement.classList.contains('flux-hero');")
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
