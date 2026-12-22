@@ -258,7 +258,8 @@ def paire(o,l,attrs=''):
     global s
     i=s.index(o); assert s.count(o)==1,o[:60]
     s=s.replace(o,'<span class="duo-o">'+o+'</span> <span class="duo-l">'+l+'</span>')
-paire('Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em>','Depuis toujours, je mets mon cœur et mon temps <em>au service de ceux que j’aime.</em>')
+paire('Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em>','Depuis toujours, je mets<br>mon cœur et mon temps<br><em>au service de ceux que j’aime.</em>')
+s=s.replace('Depuis 20 ans, je mets mon talent et mon esprit <em>','Depuis 20 ans, je mets<br>mon talent et mon esprit<br><em>')
 paire('Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.','Je suis un mari et le père de deux enfants, mon parcours me mène aujourd’hui du footing du dimanche au film du soir, avec de la musique entre les deux.')
 paire('J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.','J’éteins l’IA pour apporter à ma femme et à mes enfants ma présence et une combinaison entre bons petits plats et jeux vidéo. Ils me permettent de vivre des moments remarquables, sans budget ni délai, loin de toutes nos nouvelles réalités.')
 sub('<h2 class="display mani st-title" id="mani2" data-water><span class="duo-o">','<h2 class="display mani st-title duo" id="mani2" data-water><span class="duo-o">')
@@ -270,14 +271,14 @@ sub("function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChrom
 # une vidéo sortie de l'écran ne s'arrête qu'après quelques secondes : la relancer coûte cher au téléphone quand on fait des va-et-vient
 sub("if(v.paused&&!v.dataset.hold) v.play().catch(()=>{});} else if(!v.paused) v.pause();})","clearTimeout(v._zz); if(v.paused&&!v.dataset.hold) v.play().catch(()=>{});} else {clearTimeout(v._zz); v._zz=setTimeout(()=>{if(!v.paused) v.pause();},6000);}})")
 # mobile, bas de page : la phrase puis les infos défilent comme une vraie page (rien n'est déplacé par calcul) ; le fond du navigateur suit le papier
-sub("    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');","    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');\n    var lA=rlE.querySelector('.fin-l'), lB=lA.cloneNode(true), suite=document.createElement('div'), s1=document.createElement('div'), s2=document.createElement('div'), fond=null;\n    lB.className='fin-l2'; lB.setAttribute('aria-hidden','true'); lB.querySelectorAll('[data-water]').forEach(function(e){e.removeAttribute('data-water');}); suite.className='fin-suite'; s1.className='fin-s1'; s2.className='fin-s2'; s1.appendChild(lB); s2.appendChild(rlE.querySelector('.fin-p')); suite.appendChild(s1); suite.appendChild(s2); fw.appendChild(suite); window.__fondNat=true;")
-sub("      window.__finLight=w.top<H*.1;","      var h0=rlE.offsetHeight||H; sec.classList.toggle('lA0',w.top<-h0*.12); sec.classList.toggle('lB1',w.top<-h0*.02);\n      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; }\n      window.__finLight=w.top<H*.1;")
+sub("    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');","    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w'), fond=null; fw.appendChild(fw.querySelector('.fx-ft')); window.__fondNat=true;")
+sub("      window.__finLight=w.top<H*.1;","      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; document.documentElement.style.overscrollBehaviorY=fd?'none':''; }\n      window.__finLight=w.top<H*.1;")
 sub("  document.documentElement.style.backgroundColor=end?","  if(window.__fondNat) return;\n  document.documentElement.style.backgroundColor=end?")
 # services : quatre métiers, trois exemples chacun, rien d'autre
 SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
- ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
- ('Personnages',['Mascotte','Personnage animé','Série animée']),
- ('Sites et jeux',['Site immersif','Mini-jeu','Application'])]
+ ('Films et publicités',['Publicité narrative','Film publicitaire','Film de marque']),
+ ('Personnages',['Mascotte','Personnage animé','Teaser film d’animation']),
+ ('Sites et gamification',['Site immersif','Mini-jeu','Application'])]
 i=s.index('  <div class="svc wrap"'); j=s.index('</p>\n  </div>',s.index('<p class="svc-incl',i))+len('</p>\n  </div>')
 s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n'+''.join('    <article class="svc-row"><h3 class="display svc-name"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
 # chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
@@ -290,9 +291,9 @@ bloc('        <h2 class="display fin-h">','</h2>\n','        <h2 class="display 
 # le volet découvre la suite de la phrase ; les coordonnées arrivent en continuant à défiler
 sub('        <div class="fin-c">','        <div class="fin-roll"><div class="fin-l"><p class="display fin-h duo" data-water><span>et prend vie<br>dans la <em>lumière.</em></span></p></div><div class="fin-p">\n        <div class="fin-c">')
 sub('<a href="/mentions-legales/">Mentions légales</a></p>\n      </div>\n      <p class="fin-crumb','<a href="/mentions-legales/">Mentions légales</a></p>\n        </div></div>\n      </div>\n      <p class="fin-crumb')
-sub("run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=off/run;","run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=Math.min(1,off/(IH0*2.3)); rouler((off/IH0-2.05)/1);")
-sub("(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;","(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight; rouler(-w.top/(rlE.offsetHeight||H)-.35);")
-sub("  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia","  var rlE=sec.querySelector('.fin-roll'); function rouler(v){v=Math.min(1,Math.max(0,v));window.__finRoll=v;rlE.style.transform='translate3d(0,'+(-v*100).toFixed(3)+'%,0)';}\n  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia")
+sub("run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=off/run;","run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=Math.min(1,off/(IH0*2.3));")
+sub("(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;","(function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;")
+sub("  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia","  window.__finRoll=1;\n  var eS=0;\n  if(!root.classList.contains('is-smooth')&&matchMedia")
 sub('<a class="fin-m" ','<a class="fin-m" data-water ')
 sub('<a class="fin-t" ','<a class="fin-t" data-water ')
 sub('<a class="btn mag fin-send" ','<a class="btn fin-send" data-water data-ul ')
@@ -375,7 +376,7 @@ body::after{content:none !important}
 .pell{position:fixed;left:0;top:0;width:calc(100% + 256px);height:calc(100lvh + 256px);z-index:9;pointer-events:none;opacity:var(--pell,.14);background-size:256px 256px;will-change:transform}
 @media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
 @keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
-#studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
+#studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:none;white-space:nowrap}@media (max-width:899px){#studio #mani2.st-title{font-size:clamp(20px,8.1vw,64px)}}#studio p.duo>span{max-width:38ch}
 /* la hauteur des sections ne suit pas la barre d'adresse du téléphone : sinon toute la page se décale dès qu'on change de sens */
 @supports (height:100svh){.has-flux .pin-in{height:100svh}.has-flux .manifesto .pin-in{height:auto !important;min-height:100svh}}
 /* mobile : dans le noir, le vrai texte (voir « textes natifs » dans le moteur) */
@@ -393,17 +394,19 @@ body::after{content:none !important}
 .has-flux #contact.fin-flow .fin-w::before{content:"";position:absolute;left:0;right:0;top:-12lvh;bottom:0;background:#f1f0ec;opacity:0;transition:opacity .4s;pointer-events:none}
 .has-flux #contact.fin-flow.papier .fin-w::before{opacity:1;transition-duration:.22s}
 .flux-lede #contact.papier:not(#_):not(#_) .fin-w :is([data-water],[data-water] *){color:#121112 !important}
-.fin-suite{position:relative;z-index:1}.fin-s1{height:135vh;height:135svh}.fin-s2{height:107vh;height:107svh}
-.fin-flow .fin-l2,.fin-flow .fin-s2 .fin-p{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center}
-.fin-l2{color:#121112;visibility:hidden;pointer-events:none}.fin-l2 .fin-h{color:inherit}
-#contact.lB1 .fin-l2{visibility:visible}.has-flux #contact:not(.papier) .fin-l2{visibility:hidden}
-#contact.lA0 .fin-roll .fin-l{visibility:hidden}
+/* le footer est la fin : rien à défiler après, pas de rebond ; le bouton WhatsApp s'efface, le contact est déjà là */
+@media (hover:hover) and (pointer:fine){html{overscroll-behavior-y:none}}
+.has-flux .fin.fin-flow .fx-ft{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+html:has(#contact.fx-show) .wa-btn{opacity:0 !important;pointer-events:none !important}
 .flux-lede #contact.papier:not(#_):not(#_) .fin-w [data-ul]{border-color:#121112 !important}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
-.svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
+.svc .svc-row{grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
-.svc-l{list-style:none;margin:0;padding:clamp(4px,.75vw,14px) 0 0;display:grid;gap:.22em;font-size:clamp(19px,1.72vw,31px);line-height:1.28;letter-spacing:-.012em}
-@media (max-width:860px){.svc .svc-row{grid-template-columns:minmax(0,1fr);padding-block:34px 36px}.svc .svc-name{font-size:clamp(40px,13.4vw,92px)}.svc-l{padding:0;font-size:clamp(18px,4.9vw,26px)}}
+.svc-l{list-style:none;margin:0;text-align:right;white-space:nowrap;padding:clamp(4px,.75vw,14px) 0 0;display:grid;gap:.22em;font-size:clamp(19px,1.72vw,31px);line-height:1.28;letter-spacing:-.012em}
+@media (max-width:860px){.svc .svc-row{grid-template-columns:minmax(0,1fr);padding-block:34px 36px}.svc .svc-name{font-size:clamp(40px,13.4vw,92px)}.svc-l{padding:0;text-align:left;white-space:normal;font-size:clamp(18px,4.9vw,26px)}}
+.is-smooth #contact .fin-in{will-change:transform}
+/* téléphone couché : tout l'écran de fin tient sans se toucher */
+@media (max-height:520px){#contact .fin-roll .fin-h.duo{font-size:clamp(30px,14svh,64px) !important}.fin-roll{gap:14px;padding:26px 20px 58px}.fin.fin-flow .fin-roll{height:100svh}#contact .fin-send{margin-top:14px}#contact .fin-m{font-size:22px}.has-flux .fin.fin-flow .fx-ft{bottom:10px}}
 /* le bouton du son : une petite houle, plate quand la musique est coupée */
 .hd-son{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;font-weight:500;line-height:1;padding:12px 4px;margin-left:8px;-webkit-tap-highlight-color:transparent}
 .hd-son svg{width:28px;height:14px;flex:none;overflow:hidden}
@@ -434,17 +437,20 @@ body::after{content:none !important}
 /* contact : la question devient une affirmation que le papier vient éclairer */
 #contact .fin-h.duo{width:auto;font-size:clamp(56px,8.4vw,150px);line-height:.94}
 .flux-lede #contact .fin-h.duo{justify-items:center;justify-content:center}
-#contact.fin:not(.fin-flow){height:408vh !important}
-#contact .fin.fin-flow .fin-w,.fin.fin-flow .fin-w{min-height:242vh;min-height:242svh}
+#contact.fin:not(.fin-flow){height:260vh !important}
+#contact .fin.fin-flow .fin-w,.fin.fin-flow .fin-w{min-height:117vh;min-height:117lvh}
 html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
-.fin-roll{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;will-change:transform}
-.fin-l,.fin-p{position:absolute;left:0;right:0;top:0;height:100%;display:grid;place-items:center;text-align:center}
-.fin-l{pointer-events:none}.fin-l .fin-h{color:var(--nuit)}.fin-p{top:100%}
+/* la fin : la phrase et, juste dessous, les coordonnées ; l'ensemble est centré, le footer ferme la page */
+.fin-roll{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(34px,6vh,72px);text-align:center;box-sizing:border-box;padding:0 20px}
+.fin-l{pointer-events:none}.fin-l .fin-h{color:var(--nuit)}.fin-p{position:static}
+.fin-roll .fin-c{position:static !important;height:auto !important;padding:0 !important}
+.fin.fin-flow .fin-roll{height:100vh;height:100lvh}
+.fin.fin-flow .fin-w>.fx-ft{z-index:2}
 .fin.fin-flow .fin-roll{position:fixed;z-index:1}.fin.fin-flow .fin-c{position:static;height:auto;padding:0}
 .has-flux #contact.fx-q .fin-q,.has-flux #contact.fx-show .fin-q{opacity:1 !important;filter:none !important}
 .has-flux #contact.fx-show .fin-q{pointer-events:none}
-.has-flux .fin.fin-flow .fin-qb{height:275vh;height:275svh}
-.has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:242vh;min-height:242svh;pointer-events:none}
+.has-flux .fin.fin-flow .fin-qb{height:252vh;height:calc(135svh + 117lvh)}
+.has-flux .fin.fin-flow .fin-w{margin-top:-117vh;margin-top:-117lvh;min-height:117vh;min-height:117lvh;pointer-events:none}
 .has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
 @media (max-width:899px){
   #top.hero{--in:var(--pad);--st:66px;min-height:560px !important}

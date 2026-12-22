@@ -1130,7 +1130,7 @@ body::after{content:none !important}
 .pell{position:fixed;left:0;top:0;width:calc(100% + 256px);height:calc(100lvh + 256px);z-index:9;pointer-events:none;opacity:var(--pell,.14);background-size:256px 256px;will-change:transform}
 @media (hover:hover) and (min-width:900px) and (prefers-reduced-motion:no-preference){.pell{animation:pell .8s step-end infinite}}
 @keyframes pell{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-97px,-41px,0)}25%{transform:translate3d(-23px,-173px,0)}37.5%{transform:translate3d(-201px,-88px,0)}50%{transform:translate3d(-64px,-231px,0)}62.5%{transform:translate3d(-158px,-12px,0)}75%{transform:translate3d(-239px,-139px,0)}87.5%{transform:translate3d(-117px,-196px,0)}}
-#studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:24ch}#studio p.duo>span{max-width:38ch}
+#studio .duo>span,.mv-under .duo>span{white-space:normal}#studio #mani2.duo>span{max-width:none;white-space:nowrap}@media (max-width:899px){#studio #mani2.st-title{font-size:clamp(20px,8.1vw,64px)}}#studio p.duo>span{max-width:38ch}
 /* la hauteur des sections ne suit pas la barre d'adresse du téléphone : sinon toute la page se décale dès qu'on change de sens */
 @supports (height:100svh){.has-flux .pin-in{height:100svh}.has-flux .manifesto .pin-in{height:auto !important;min-height:100svh}}
 /* mobile : dans le noir, le vrai texte (voir « textes natifs » dans le moteur) */
@@ -1148,17 +1148,19 @@ body::after{content:none !important}
 .has-flux #contact.fin-flow .fin-w::before{content:"";position:absolute;left:0;right:0;top:-12lvh;bottom:0;background:#f1f0ec;opacity:0;transition:opacity .4s;pointer-events:none}
 .has-flux #contact.fin-flow.papier .fin-w::before{opacity:1;transition-duration:.22s}
 .flux-lede #contact.papier:not(#_):not(#_) .fin-w :is([data-water],[data-water] *){color:#121112 !important}
-.fin-suite{position:relative;z-index:1}.fin-s1{height:135vh;height:135svh}.fin-s2{height:107vh;height:107svh}
-.fin-flow .fin-l2,.fin-flow .fin-s2 .fin-p{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center}
-.fin-l2{color:#121112;visibility:hidden;pointer-events:none}.fin-l2 .fin-h{color:inherit}
-#contact.lB1 .fin-l2{visibility:visible}.has-flux #contact:not(.papier) .fin-l2{visibility:hidden}
-#contact.lA0 .fin-roll .fin-l{visibility:hidden}
+/* le footer est la fin : rien à défiler après, pas de rebond ; le bouton WhatsApp s'efface, le contact est déjà là */
+@media (hover:hover) and (pointer:fine){html{overscroll-behavior-y:none}}
+.has-flux .fin.fin-flow .fx-ft{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+html:has(#contact.fx-show) .wa-btn{opacity:0 !important;pointer-events:none !important}
 .flux-lede #contact.papier:not(#_):not(#_) .fin-w [data-ul]{border-color:#121112 !important}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
-.svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
+.svc .svc-row{grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
 .svc .svc-name{font-size:clamp(46px,6.9vw,128px);line-height:.95;letter-spacing:-.025em;margin:0;white-space:nowrap}
-.svc-l{list-style:none;margin:0;padding:clamp(4px,.75vw,14px) 0 0;display:grid;gap:.22em;font-size:clamp(19px,1.72vw,31px);line-height:1.28;letter-spacing:-.012em}
-@media (max-width:860px){.svc .svc-row{grid-template-columns:minmax(0,1fr);padding-block:34px 36px}.svc .svc-name{font-size:clamp(40px,13.4vw,92px)}.svc-l{padding:0;font-size:clamp(18px,4.9vw,26px)}}
+.svc-l{list-style:none;margin:0;text-align:right;white-space:nowrap;padding:clamp(4px,.75vw,14px) 0 0;display:grid;gap:.22em;font-size:clamp(19px,1.72vw,31px);line-height:1.28;letter-spacing:-.012em}
+@media (max-width:860px){.svc .svc-row{grid-template-columns:minmax(0,1fr);padding-block:34px 36px}.svc .svc-name{font-size:clamp(40px,13.4vw,92px)}.svc-l{padding:0;text-align:left;white-space:normal;font-size:clamp(18px,4.9vw,26px)}}
+.is-smooth #contact .fin-in{will-change:transform}
+/* téléphone couché : tout l'écran de fin tient sans se toucher */
+@media (max-height:520px){#contact .fin-roll .fin-h.duo{font-size:clamp(30px,14svh,64px) !important}.fin-roll{gap:14px;padding:26px 20px 58px}.fin.fin-flow .fin-roll{height:100svh}#contact .fin-send{margin-top:14px}#contact .fin-m{font-size:22px}.has-flux .fin.fin-flow .fx-ft{bottom:10px}}
 /* le bouton du son : une petite houle, plate quand la musique est coupée */
 .hd-son{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;font-weight:500;line-height:1;padding:12px 4px;margin-left:8px;-webkit-tap-highlight-color:transparent}
 .hd-son svg{width:28px;height:14px;flex:none;overflow:hidden}
@@ -1189,17 +1191,20 @@ body::after{content:none !important}
 /* contact : la question devient une affirmation que le papier vient éclairer */
 #contact .fin-h.duo{width:auto;font-size:clamp(56px,8.4vw,150px);line-height:.94}
 .flux-lede #contact .fin-h.duo{justify-items:center;justify-content:center}
-#contact.fin:not(.fin-flow){height:408vh !important}
-#contact .fin.fin-flow .fin-w,.fin.fin-flow .fin-w{min-height:242vh;min-height:242svh}
+#contact.fin:not(.fin-flow){height:260vh !important}
+#contact .fin.fin-flow .fin-w,.fin.fin-flow .fin-w{min-height:117vh;min-height:117lvh}
 html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
-.fin-roll{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;will-change:transform}
-.fin-l,.fin-p{position:absolute;left:0;right:0;top:0;height:100%;display:grid;place-items:center;text-align:center}
-.fin-l{pointer-events:none}.fin-l .fin-h{color:var(--nuit)}.fin-p{top:100%}
+/* la fin : la phrase et, juste dessous, les coordonnées ; l'ensemble est centré, le footer ferme la page */
+.fin-roll{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(34px,6vh,72px);text-align:center;box-sizing:border-box;padding:0 20px}
+.fin-l{pointer-events:none}.fin-l .fin-h{color:var(--nuit)}.fin-p{position:static}
+.fin-roll .fin-c{position:static !important;height:auto !important;padding:0 !important}
+.fin.fin-flow .fin-roll{height:100vh;height:100lvh}
+.fin.fin-flow .fin-w>.fx-ft{z-index:2}
 .fin.fin-flow .fin-roll{position:fixed;z-index:1}.fin.fin-flow .fin-c{position:static;height:auto;padding:0}
 .has-flux #contact.fx-q .fin-q,.has-flux #contact.fx-show .fin-q{opacity:1 !important;filter:none !important}
 .has-flux #contact.fx-show .fin-q{pointer-events:none}
-.has-flux .fin.fin-flow .fin-qb{height:275vh;height:275svh}
-.has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:242vh;min-height:242svh;pointer-events:none}
+.has-flux .fin.fin-flow .fin-qb{height:252vh;height:calc(135svh + 117lvh)}
+.has-flux .fin.fin-flow .fin-w{margin-top:-117vh;margin-top:-117lvh;min-height:117vh;min-height:117lvh;pointer-events:none}
 .has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
 @media (max-width:899px){
   #top.hero{--in:var(--pad);--st:66px;min-height:560px !important}
@@ -1478,9 +1483,9 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
   <div class="light" id="light" data-flux-paper data-flux-from="services">
   <div class="svc wrap" aria-label="Services">
     <article class="svc-row"><h3 class="display svc-name"><span>Direction artistique</span></h3><ul class="svc-l"><li>Concept créatif</li><li>Univers de marque</li><li>Identité animée</li></ul></article>
-    <article class="svc-row"><h3 class="display svc-name"><span>Films et publicités</span></h3><ul class="svc-l"><li>Campagne</li><li>Film publicitaire</li><li>Film de marque</li></ul></article>
-    <article class="svc-row"><h3 class="display svc-name"><span>Personnages</span></h3><ul class="svc-l"><li>Mascotte</li><li>Personnage animé</li><li>Série animée</li></ul></article>
-    <article class="svc-row"><h3 class="display svc-name"><span>Sites et jeux</span></h3><ul class="svc-l"><li>Site immersif</li><li>Mini-jeu</li><li>Application</li></ul></article>
+    <article class="svc-row"><h3 class="display svc-name"><span>Films et publicités</span></h3><ul class="svc-l"><li>Publicité narrative</li><li>Film publicitaire</li><li>Film de marque</li></ul></article>
+    <article class="svc-row"><h3 class="display svc-name"><span>Personnages</span></h3><ul class="svc-l"><li>Mascotte</li><li>Personnage animé</li><li>Teaser film d’animation</li></ul></article>
+    <article class="svc-row"><h3 class="display svc-name"><span>Sites et gamification</span></h3><ul class="svc-l"><li>Site immersif</li><li>Mini-jeu</li><li>Application</li></ul></article>
   </div>
 
 
@@ -1520,7 +1525,7 @@ html:not(.has-flux) #contact :is(.fin-gl,.fin-gl2){display:none !important}
     <div class="studio-in st2 wrap">
       <div class="st2-b st2-b1" id="agences">
         <p class="mono kicker" data-water>Ludovic Pahaut</p>
-        <h2 class="display mani st-title duo" id="mani2" data-water><span class="duo-o">Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em></span> <span class="duo-l">Depuis toujours, je mets mon cœur et mon temps <em>au service de ceux que j’aime.</em></span></h2>
+        <h2 class="display mani st-title duo" id="mani2" data-water><span class="duo-o">Depuis 20 ans, je mets<br>mon talent et mon esprit<br><em>au service des bonnes idées.</em></span> <span class="duo-l">Depuis toujours, je mets<br>mon cœur et mon temps<br><em>au service de ceux que j’aime.</em></span></h2>
         <div class="st2-txt">
           <p class="duo" data-water><span class="duo-o">Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.</span> <span class="duo-l">Je suis un mari et le père de deux enfants, mon parcours me mène aujourd’hui du footing du dimanche au film du soir, avec de la musique entre les deux.</span></p>
           <p class="duo" data-water><span class="duo-o">J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.</span> <span class="duo-l">J’éteins l’IA pour apporter à ma femme et à mes enfants ma présence et une combinaison entre bons petits plats et jeux vidéo. Ils me permettent de vivre des moments remarquables, sans budget ni délai, loin de toutes nos nouvelles réalités.</span></p>
@@ -3190,17 +3195,14 @@ function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeStat
 (function(){ var sec=document.querySelector('#contact.fin'); if(!sec) return;
   var inn=sec.querySelector('.fin-in'), cv=sec.querySelector('.fin-gl'), root=document.documentElement;
   function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
-  var rlE=sec.querySelector('.fin-roll'); function rouler(v){v=Math.min(1,Math.max(0,v));window.__finRoll=v;rlE.style.transform='translate3d(0,'+(-v*100).toFixed(3)+'%,0)';}
+  window.__finRoll=1;
   var eS=0;
   if(!root.classList.contains('is-smooth')&&matchMedia('(hover:none),(max-width:899px)').matches){
-    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');
-    var lA=rlE.querySelector('.fin-l'), lB=lA.cloneNode(true), suite=document.createElement('div'), s1=document.createElement('div'), s2=document.createElement('div'), fond=null;
-    lB.className='fin-l2'; lB.setAttribute('aria-hidden','true'); lB.querySelectorAll('[data-water]').forEach(function(e){e.removeAttribute('data-water');}); suite.className='fin-suite'; s1.className='fin-s1'; s2.className='fin-s2'; s1.appendChild(lB); s2.appendChild(rlE.querySelector('.fin-p')); suite.appendChild(s1); suite.appendChild(s2); fw.appendChild(suite); window.__fondNat=true;
+    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w'), fond=null; fw.appendChild(fw.querySelector('.fx-ft')); window.__fondNat=true;
     var cv2=document.createElement('canvas'); cv2.className='fin-gl2'; cv2.setAttribute('aria-hidden','true'); fw.insertBefore(cv2,fw.firstChild);
     var ov=null, ov2=null; if(!ov&&cv) cv.style.display='none'; if(!ov2) cv2.style.display='none';
-    (function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight; rouler(-w.top/(rlE.offsetHeight||H)-.35);
-      var h0=rlE.offsetHeight||H; sec.classList.toggle('lA0',w.top<-h0*.12); sec.classList.toggle('lB1',w.top<-h0*.02);
-      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; }
+    (function g(t){ var w=fw.getBoundingClientRect(), H=innerHeight;
+      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; document.documentElement.style.overscrollBehaviorY=fd?'none':''; }
       window.__finLight=w.top<H*.1;
       if(ov){ var c=cv.getBoundingClientRect(); if(c.bottom>0&&c.top<H&&w.top>0) ov(t||0,-1); }   /* la vague sur le noir */
       if(ov2&&w.top<H&&w.bottom>0) ov2(t||0,2);                                                /* la même vague sur le papier, sous le masque */
@@ -3208,7 +3210,7 @@ function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeStat
     return; }
   var draw=null; if(!draw&&cv) cv.style.display='none';
   function f(t){
-    var r=sec.getBoundingClientRect(), H=innerHeight, IH0=inn.clientHeight||H, run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=Math.min(1,off/(IH0*2.3)); rouler((off/IH0-2.05)/1);
+    var r=sec.getBoundingClientRect(), H=innerHeight, IH0=inn.clientHeight||H, run=Math.max(1,r.height-IH0), off=Math.min(Math.max(-r.top,0),run), p=Math.min(1,off/(IH0*2.3));
     inn.style.transform=root.classList.contains('is-smooth')?'translate3d(0,'+off.toFixed(1)+'px,0)':'';
     var et=Math.min(1,ss(0.2,0.68,p)*1.04-0.02); eS+=(et-eS)*0.16; if(Math.abs(et-eS)<0.002||eS>0.985&&et>=1) eS=et; var e=eS, IH=IH0;
     sec.style.setProperty('--e',Math.max(0,e).toFixed(4)); sec.style.setProperty('--qy',(Math.max(0,e)*IH).toFixed(1)+'px');
@@ -3466,7 +3468,7 @@ var FS={
   'if(fa.x>.5){top-=houle(vUv.x,vUv.y-yb.y,fa.w,lim.xy);bas-=houle(vUv.x,vUv.y-yb.x,fa.w*.9+3.4,lim.zw);s=.05;na=0.;}'+
   'float m=smoothstep(bas-s,bas+s,vUv.y+n*na)*smoothstep(top+s,top-s,vUv.y+n*na);vec4 o=texture2D(uT,vUv);float lib=fa.x>.5?smoothstep(.08,.5,o.b):0.;float ed=1.-smoothstep(.0,.05,min(vUv.y,1.-vUv.y));float neuf=en>0.?1.-smoothstep(en,en+.03,vUv.y):en<0.?smoothstep(1.+en-.03,1.+en,vUv.y):0.;float kk=max(max(k*(1.-lib*.94),ed),neuf);o.a=max(o.a,min(o.a+m*1.25*kk,m*1.25));'+
   'if(fa.x>.5)o.a=mix(o.a,min(o.a,m*1.25),max(kd*(1.-lib)*(1.-lib),neuf)*smoothstep(yb.y+lim.y+.12,yb.y+lim.y+.04,vUv.y)*smoothstep(yb.x-lim.z-.12,yb.x-lim.z-.04,vUv.y));gl_FragColor=o;}',
- advect:P+'varying vec2 vUv;uniform sampler2D uV,uS;uniform vec2 texel;uniform float dt,diss,ce,ad;uniform vec2 shift;void main(){vec2 c=vUv-dt*texture2D(uV,vUv).xy*texel-shift;vec4 r=texture2D(uS,clamp(c,vec2(0.),vec2(1.)));float e=step(0.,c.y)*step(c.y,1.);if(ce>.5)r.a*=e;else r*=e;float kb=r.b;r.rgb/=(1.+diss*dt);r.a/=(1.+(ad>0.?ad:diss)*dt);if(ad>0.)r.b=kb/(1.+ad*dt);gl_FragColor=r;}',
+ advect:P+'varying vec2 vUv;uniform sampler2D uV,uS;uniform vec2 texel;uniform float dt,diss,ce,ad;uniform vec2 shift;void main(){vec2 c=vUv-dt*texture2D(uV,vUv).xy*texel-shift;vec4 r=texture2D(uS,clamp(c,vec2(0.),vec2(1.)));float e=step(0.,c.y)*step(c.y,1.);if(ce>.5)r.a*=e;else r*=e;float kb=r.b;r.rgb/=(1.+diss*dt);r.a/=(1.+(ad>0.?ad:diss)*dt);if(ad>0.)r.b=kb/(1.+ad*dt);/* garde-fou : une valeur folle ne se propage jamais */if(!(abs(r.x)<1500.)||!(abs(r.y)<1500.)||!(abs(r.z)<1500.)||!(abs(r.w)<1500.))r=vec4(0.);gl_FragColor=r;}',
  warp:P+'varying vec2 vUv;uniform sampler2D uV,uS;uniform vec2 texel;uniform float dt,rl;uniform vec2 shift;void main(){vec2 m=dt*texture2D(uV,vUv).xy*texel;vec2 o=texture2D(uS,clamp(vUv-m-shift,vec2(0.),vec2(1.))).xy-m*.2;float l=length(o);o*=rl/(1.+max(0.,l-.012)*14.);gl_FragColor=vec4(o,0.,1.);}',
  div:P+'varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uV;void main(){float L=texture2D(uV,vL).x,R=texture2D(uV,vR).x,T=texture2D(uV,vT).y,B=texture2D(uV,vB).y;vec2 C=texture2D(uV,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}',
  curl:P+'varying vec2 vUv,vL,vR,vT,vB;uniform sampler2D uV;void main(){float L=texture2D(uV,vL).y,R=texture2D(uV,vR).y,T=texture2D(uV,vT).x,B=texture2D(uV,vB).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}',
@@ -3618,12 +3620,13 @@ function rampe(){var R=new Uint8ClampedArray(256*4),K=.047,P=[.945,.941,.927],tz
     for(var c=0;c<3;c++){var F=K+(P[c]-K)*wm;F+=(A[c]*(.75+.25*wm)-F)*jm;R[i*4+c]=a>.002?(F-K*(1-a))/a*255:0;}R[i*4+3]=a*255;}return R;}
 function volet(raw,now){if(!NAT||!fin)return;var w=fin.querySelector('.fin-w');if(!w)return;
   if(!VN.b){var b=VN.b=document.createElement('canvas');b.className='fin-bord';b.width=VNC;b.height=VNR;b.setAttribute('aria-hidden','true');w.parentNode.insertBefore(b,w.nextSibling);VN.x=b.getContext('2d');VN.im=VN.x.createImageData(VNC,VNR);VN.w=w;}
-  var veut=raw>-1.4&&(VITE||raw<1.15);
+  var veut=raw>-1.4&&(VITE||raw<1.1);
   if(veut!==VN.on){VN.on=veut;VN.t=now;VN.n=0;VU=true;if(veut)fin.classList.add('papier');}
   if(!veut&&VN.n<5){VN.n++;VU=true;if(VN.n===4)fin.classList.remove('papier');}
   var seul=VN.on&&now-VN.t>300;if(seul!==VN.seul){VN.seul=seul;VU=true;}
   var hb=CH*.27,top=VN.w.offsetTop-hb/2;if(VN.top!==top){VN.top=top;VN.b.style.top=top.toFixed(1)+'px';VN.b.style.height=hb.toFixed(1)+'px';}
-  if(!VN.on||raw<-.15||raw>1.3){if(raw>1.3&&VN.cl!==1){VN.cl=1;w.style.removeProperty('clip-path');}return;}VN.cl=0;
+  /* le papier encore sous l'écran garde sa découpe (sinon la phrase de fin, fixe, se verrait par-dessus la section d'avant) */
+  if(raw>1.3){if(VN.cl!==1){VN.cl=1;w.style.removeProperty('clip-path');}return;}if(raw<-.15&&VN.cl===2)return;VN.cl=raw<-.15?2:0;
   /* la houle : le même calcul que dans l'encre, en découpe pour le papier et en liseré pour l'aurore */
   if(!VN.r||VN.rk!==C.transition+'|'+C.auLargeur+'|'+C.auForce+'|'+COL[4]){VN.r=rampe();VN.rk=C.transition+'|'+C.auLargeur+'|'+C.auForce+'|'+COL[4];}
   var pts=[],N=26,x,i,j,h;for(i=0;i<=N;i++){x=i/N;h=houJ(x*CW/CH,PH,.075,.075);pts.push((x*100).toFixed(1)+'% '+((h+.004)*CH).toFixed(1)+'px');}
@@ -3751,7 +3754,7 @@ function vY(){var sm=document.getElementById('smooth');if(root.classList.contain
 function step(now){
   var t=now/1000;qualite(now-(step.p||now));resize();poser();BL.length=0;BE.length=0;FA.length=0;var pmv=pm.moved;
   RDT=Math.min((now-(step.p||now))/1000,.4)||1/60;var rdt=Math.min(RDT,1/30);step.p=now;var dt=rdt*S.temps;
-  var y=vY(),dy=y-lastY;lastY=y;if(NAT){if(Math.abs(dy)>1.5&&!TCH.play&&!SEUIL){DEF=now;if(CV<.02&&inkA)INK=Math.min(INK,now-4300-LIRE*18000);}if(Math.abs(dy)>(CV>.02?.4:CH*.0065)&&!TCH.play&&!SEUIL)VT=now;/* on remonte : les couleurs s'éteignent pendant que le texte redescend, le volet se ferme sur un papier propre */if(dy<-.4&&CV>.02&&!TCH.play)REM=now;VITE=!TCH.play&&now-VT<(CV>.02?900:130)&&!!fin&&fin['getBoundingClientRect']().top<HT*.6;}sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
+  var y=vY(),dy=y-lastY;lastY=y;if(NAT){if(Math.abs(dy)>1.5&&!TCH.play&&!SEUIL){DEF=now;if(CV<.02&&inkA)INK=Math.min(INK,now-4300-LIRE*18000);}if(Math.abs(dy)>(CV>.02?.4:CH*.0065)&&!TCH.play&&!SEUIL)VT=now;/* on remonte : les couleurs s'éteignent pendant que le texte redescend, le volet se ferme sur un papier propre */if(dy<-.4&&CV>.02&&!TCH.play)REM=now;VITE=!TCH.play&&now-VT<(CV>.02?900:130)&&!!fin&&fin['getBoundingClientRect']().top<HT*.6;}sv+=(Math.max(-160,Math.min(160,dy))-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
   /* le noir traîne derrière la page : un ressort amorti, sans à-coup, qui s'étire dans le sens du défilement puis revient */
   var lt=.2*Math.tanh(dy/CH/RDT*.45)*C.finScroll;for(var ls=Math.max(1,Math.ceil(RDT*60)),li=0;li<ls;li++){var ld=RDT/ls;LV+=((lt-LAG)*16-LV*8)*ld;LAG+=LV*ld;}PH+=RDT*(.22+Math.min(1.2,Math.abs(LAG)*5));
   gl.disable(gl.BLEND);
