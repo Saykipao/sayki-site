@@ -269,6 +269,10 @@ sub('id="svDuo" src="assets/studio.mp4" poster="assets/studio.jpg" autoplay mute
 sub("function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState) return; sayChromeState=k;","var sayChromeT=0,sayChromeV=null; addEventListener('scroll',function(){ sayChromeT=performance.now(); },{passive:true});\nfunction sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState||performance.now()-sayChromeT<350) return; sayChromeState=k;")
 # une vidéo sortie de l'écran ne s'arrête qu'après quelques secondes : la relancer coûte cher au téléphone quand on fait des va-et-vient
 sub("if(v.paused&&!v.dataset.hold) v.play().catch(()=>{});} else if(!v.paused) v.pause();})","clearTimeout(v._zz); if(v.paused&&!v.dataset.hold) v.play().catch(()=>{});} else {clearTimeout(v._zz); v._zz=setTimeout(()=>{if(!v.paused) v.pause();},6000);}})")
+# mobile, bas de page : la phrase puis les infos défilent comme une vraie page (rien n'est déplacé par calcul) ; le fond du navigateur suit le papier
+sub("    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');","    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-w');\n    var lA=rlE.querySelector('.fin-l'), lB=lA.cloneNode(true), suite=document.createElement('div'), s1=document.createElement('div'), s2=document.createElement('div'), fond=null;\n    lB.className='fin-l2'; lB.setAttribute('aria-hidden','true'); lB.querySelectorAll('[data-water]').forEach(function(e){e.removeAttribute('data-water');}); suite.className='fin-suite'; s1.className='fin-s1'; s2.className='fin-s2'; s1.appendChild(lB); s2.appendChild(rlE.querySelector('.fin-p')); suite.appendChild(s1); suite.appendChild(s2); fw.appendChild(suite); window.__fondNat=true;")
+sub("      window.__finLight=w.top<H*.1;","      var h0=rlE.offsetHeight||H; sec.classList.toggle('lA0',w.top<-h0*.12); sec.classList.toggle('lB1',w.top<-h0*.02);\n      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; }\n      window.__finLight=w.top<H*.1;")
+sub("  document.documentElement.style.backgroundColor=end?","  if(window.__fondNat) return;\n  document.documentElement.style.backgroundColor=end?")
 # services : quatre métiers, trois exemples chacun, rien d'autre
 SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
  ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
@@ -389,6 +393,11 @@ body::after{content:none !important}
 .has-flux #contact.fin-flow .fin-w::before{content:"";position:absolute;left:0;right:0;top:-12lvh;bottom:0;background:#f1f0ec;opacity:0;transition:opacity .4s;pointer-events:none}
 .has-flux #contact.fin-flow.papier .fin-w::before{opacity:1;transition-duration:.22s}
 .flux-lede #contact.papier:not(#_):not(#_) .fin-w :is([data-water],[data-water] *){color:#121112 !important}
+.fin-suite{position:relative;z-index:1}.fin-s1{height:135vh;height:135svh}.fin-s2{height:107vh;height:107svh}
+.fin-flow .fin-l2,.fin-flow .fin-s2 .fin-p{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center}
+.fin-l2{color:#121112;visibility:hidden;pointer-events:none}.fin-l2 .fin-h{color:inherit}
+#contact.lB1 .fin-l2{visibility:visible}.has-flux #contact:not(.papier) .fin-l2{visibility:hidden}
+#contact.lA0 .fin-roll .fin-l{visibility:hidden}
 .flux-lede #contact.papier:not(#_):not(#_) .fin-w [data-ul]{border-color:#121112 !important}
 /* services : le métier en grand, ses exemples en face, sur la colonne de droite */
 .svc .svc-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:start;padding-block:clamp(34px,3.5vw,64px)}
