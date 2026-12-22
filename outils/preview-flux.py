@@ -207,9 +207,45 @@ sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
 sub("var ov=sayAuroraOv(cv), ov2=sayAuroraOv(cv2);","var ov=null, ov2=null;")
 sub("var draw=sayAurora(cv,true); if(!draw&&cv)","var draw=null; if(!draw&&cv)")
 sub("    else { var ep=(Math.max(0,e)*100)","    else if(!root.classList.contains('has-flux')) { var ep=(Math.max(0,e)*100)")
-# vignettes mobiles : toile plus petite, et une vidéo n'est redessinée que quand elle a une nouvelle image
-sub("    var M=110;\n","    var M=64;\n")
-sub("        if(!(moving||live||d||","        var neuve=live&&m._vid.currentTime!==m._ct; if(live) m._ct=m._vid.currentTime;\n        if(!(moving||neuve||(live&&m._live<.98)||d||")
+# vignettes mobiles : une seule toile collée à la page, dessinée directement (avant : une toile par vignette, recopiée à chaque image)
+def entre(a,b,neuf):
+    global s
+    if s.count(a)!=1: sys.exit('introuvable (%d) : %s'%(s.count(a),a[:80]))
+    i=s.index(a); j=s.index(b,i); s=s[:i]+neuf+s[j:]
+sub("var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,depth:false,stencil:false,preserveDrawingBuffer:true});","var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});")
+sub("float Z=0.;vec2 C=uV*.5;","float Z=0.;vec2 C=uR.xy+uR.zw*.5;")
+sub("O3.step(v*.003+acc*.07);","O3.step(v*.003+acc*.07); if(mode===4){")
+sub("gl.bufferSubData(gl.ARRAY_BUFFER,0,SB);","gl.bufferSubData(gl.ARRAY_BUFFER,0,SB); }")
+entre("      var c=document.createElement('canvas'); c.className='flag-cv';","    var dirty=true;","""    });
+    cv.className='flag-cv'; cv.setAttribute('aria-hidden','true'); var fxc=document.getElementById('flux'), HT=0, PD=0, CWf=0;
+    if(fxc) fxc.parentNode.insertBefore(cv,fxc.nextSibling); else document.body.insertBefore(cv,document.body.firstChild);
+    function cadre(){ cv.style.cssText='position:fixed;top:0;height:100vh;height:100lvh'; HT=cv.offsetHeight||innerHeight; PD=Math.round(HT*.12); CWf=innerWidth;
+      cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:'+(HT+2*PD)+'px;z-index:0;pointer-events:none;will-change:transform;visibility:hidden'; cv.width=Math.round(CWf*dpr); cv.height=Math.round((HT+2*PD)*dpr); vu=false; }
+    var vu=false;
+""")
+sub("    var last=scrollY, vel=0, pvel=0, amp=0,","    cadre();\n    var last=scrollY, vel=0, pvel=0, amp=0,")
+entre("      for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue;","      requestAnimationFrame(f);}\n    addEventListener('resize'","""      var CHf=HT+2*PD, ici=fr.bottom>-PD&&fr.top<H+PD;
+      if(ici!==vu){ vu=ici; cv.style.visibility=ici?'visible':'hidden'; d=true; }
+      if(ici){ var liste=[], bouge=moving||d, sg='';
+        for(var i=0;i<medias.length;i++){ var m=medias[i]; if(!m._src) continue; var r=m.getBoundingClientRect(); if(r.bottom<-PD-60||r.top>H+PD+60||!r.width) continue;
+          load(m); if(!m._ok) continue;
+          var live=m._film.classList.contains('is-live')&&m._vid&&m._vid.readyState>=2&&m._vid.videoWidth>0;
+          m._live+=((live?1:0)-m._live)*0.12; m._neuve=live&&m._vid.currentTime!==m._ct; if(live) m._ct=m._vid.currentTime;
+          if(m._neuve||(live&&m._live<.98)||(!live&&m._live>.02)||!m._on) bouge=true; m._islive=live; sg+=i+':'+Math.round(r.top+y)+'x'+Math.round(r.width)+' '; liste.push([m,r]); }
+        if(sg!==f.sg){ f.sg=sg; bouge=true; }
+        if(bouge){ cv.style.transform='translate3d(0,'+(y-PD)+'px,0)'; gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform2f(U.uV,CWf,CHf); gl.uniform1f(U.uD,H*1.25); gl.uniform1f(U.uAmp,amp); gl.uniform1f(U.uT,T); gl.uniform1f(U.uTy,Ty); gl.uniform1f(U.uMode,mode); gl.uniform1f(U.uSv,sv); gl.uniform1f(U.uVH,H); gl.uniform1f(U.uOff,-PD); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U.uTex,0); gl.uniform1f(U.uAl,1);
+          liste.forEach(function(e){ var m=e[0], r=e[1], live=m._islive;
+            if(live){ if(!m._vt){m._vt=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,m._vt); texParams(); m._neuve=true;} gl.bindTexture(gl.TEXTURE_2D,m._vt);
+              if(m._neuve){ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m._vid);}catch(x){live=false;} } }
+            if(!live) gl.bindTexture(gl.TEXTURE_2D,m._tex);
+            if(m._rad==null) m._rad=parseFloat(getComputedStyle(m).borderTopLeftRadius)||0;
+            gl.uniform4f(U.uR,r.left,r.top+PD,r.width,r.height); gl.uniform2f(U.uSz,r.width,r.height); gl.uniform1f(U.uSeed,m._seed); gl.uniform1f(U.uRad,m._rad); gl.uniform1f(U.uPosY,m._py);
+            gl.uniform2f(U.uTexRes,live?m._vid.videoWidth:m._w,live?m._vid.videoHeight:m._h); gl.uniform1f(U.uLive,live?Math.max(m._live,.0001):0);
+            gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);
+            if(!m._on){ m._on=1; m.classList.add('gl-on'); } }); } }
+""")
+sub("    addEventListener('resize',function(){dirty=true;});\n    requestAnimationFrame(f);","    addEventListener('resize',function(){dirty=true; if(innerWidth!==CWf) cadre();});\n    requestAnimationFrame(f);")
 # le bouton Contact mène aux coordonnées, tout au bout
 sub("  window.scrollTo({top:Math.max(0,y),behavior:","  window.scrollTo({top:sel==='#contact'?document.documentElement.scrollHeight:Math.max(0,y),behavior:")
 # contact
