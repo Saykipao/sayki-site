@@ -3407,7 +3407,7 @@ var FS={
   'vec3 mc=mix(mag(hu),mag(hu+.17),smoothstep(.28,.72,vl));mc=mix(mc,vec3(1.,.985,.97),li*.42)*(.94+.14*vl);c=mix(c,mc,uMg.x);enc=mix(enc,vec3(.05),smoothstep(.5,.6,dot(mc,vec3(.3,.59,.11)))*uMg.x);pap=mix(pap,mag(hu+.07),smoothstep(1.18,.5,ja)*.34*uMg.x);}'+
   'vec3 tm=txt(vec2(vUv.x,1.-vUv.y));vec3 c0=c,p0=pap;c=c*(1.-tm.b)+mix(tm.r,tm.b,uMg.x)*enc;pap=mix(pap,vec3(.07,.068,.072),tm.g);'+
   'c=mix(c,pap,wm);'+
-  'if(uMg.x>.001){vec3 f0=mix(c0,p0,wm);c=mix(c,mix(f0,mix(vec3(1.),vec3(.07,.068,.072),smoothstep(.36,.46,dot(f0,vec3(.3,.59,.11)))),max(tm.g,tm.b)),uMg.x);}'+
+  'if(uMg.x>.001){vec3 f0=mix(c0,p0,wm);c=mix(c,mix(f0,mix(vec3(1.),vec3(.07,.068,.072),smoothstep(.36,.46,dot(f0,vec3(.3,.59,.11)))),tm.g),uMg.x);}'+
   /* l encre noire éjectée (vignettes, défilement) : noire au coeur, l aurore sur tout son contour, portée par l eau */
   'if(d.r>.01){float gA=clamp(d.r*1.3+(vn(pv*vec2(ar,1.)*7.+t*.1)-.5)*.05,0.,1.);float k1=smoothstep(.07,.2,gA),k2=smoothstep(.09,.09+.21/uNo,gA);vec3 ic=mix(aurG(1.-k2*.95),vec3(.047),smoothstep(.42,.95,k2));c=mix(c,ic,k1*mix(.8,1.,k2));}'+
   /* l aurore à la jonction de l ombre et de la lumière : bleu nuit côté ombre, vert émeraude, vert-jaune contre le papier ; jamais sur les bords horizontaux des sections */
@@ -3564,7 +3564,8 @@ function step(now){
   thin();var act=[],overT=false;TS.forEach(function(T){var b=boite(T),tgt=1;
     if(T.id==='hero')tgt=intro()?1:0;
     if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97?1:0;
-    T.a+=(tgt-T.a)*Math.min(1,rdt*3);T.l=T.id==='fin'?T.a*(1-Math.min(1,CV/.05)):pap?Math.min(1,CV/.05):T.a;T.on=b.top<CH&&b.bottom>0&&b.width>0&&Math.max(T.a,T.l)>.01;if(!T.on)return;
+    /* au contact, la phrase d'ombre et celle de lumière ne se croisent jamais : le changement est immédiat, caché sous le papier */
+    if(T.id==='fin'||pap)T.a=tgt;else T.a+=(tgt-T.a)*Math.min(1,rdt*3);T.l=T.id==='fin'?T.a*(1-Math.min(1,CV/.05)):pap?Math.min(1,CV/.05):T.a;T.on=b.top<CH&&b.bottom>0&&b.width>0&&Math.max(T.a,T.l)>.01;if(!T.on)return;
     T.r=[b.left/CW,b.top/CH,b.width/CW,b.height/CH];if(T.dirty||T.mur)drawSec(T,now);if(act.length<3)act.push(T);
     if(pap)return;var free=T.id!=='fin'||CV<.02;
     sweep(T,rdt,free);});
