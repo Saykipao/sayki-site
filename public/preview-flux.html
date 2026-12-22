@@ -3168,7 +3168,8 @@ function sayAuroraOv(cv,o){ o=o||{};
   setTimeout(tick,600); })();
 /* Safari teinte sa barre d'adresse et le rebond de fin de page avec la couleur de la page : on la suit (noir ou papier) */
 var sayChromeState=null;
-function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState) return; sayChromeState=k;
+var sayChromeT=0,sayChromeV=null; addEventListener('scroll',function(){ sayChromeT=performance.now(); },{passive:true});
+function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState||performance.now()-sayChromeT<350) return; sayChromeState=k;
   var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',light?'#F4F3F0':'#0C0C0C');
   document.documentElement.style.backgroundColor=end?'#F4F3F0':''; document.body.style.backgroundColor=end?'#F4F3F0':''; }
 /* la fin : épinglée ; une question sur le noir, puis le volet se lève et découvre le contact sur le papier */
@@ -3477,7 +3478,7 @@ var FS={
   'if(al>.002){float ba=uHR.z*ar/uHR.w,va=uVS.x/uVS.y;vec2 sc=ba<va?vec2(ba/va,1.):vec2(1.,va/ba);vec3 v=texture2D(uVid,(q-.5)*sc+.5).rgb;float g=dot(v,vec3(.299,.587,.114));c=mix(c,mix(v,vec3(pow(g,uFi.y)*uFi.x),uMono),al);pap=mix(pap,v,smoothstep(0.,.8,al));}'+
   /* les textes dessinés dans l eau : gris sur le noir, encre sur le papier */
   /* la toute fin : sur le papier, la main ne ramène plus le noir mais l'aurore, dont les couleurs tournent avec le temps et le geste */
-  'float hu=0.;vec3 enc=vec3(1.,.99,.97);if(uMg.x>.001){float wv=fbm(vUv*vec2(ar,1.)*1.25+vec2(t*.03,-t*.045));hu=uMg.y+wv*.85+clamp((.6-ja)/.7,0.,1.)*.2;float vl=fbm(vec2(vUv.x*ar*4.2+wv*5.,vUv.y*.9-t*.08));float li=smoothstep(.42,.78,fbm(vUv*vec2(ar*2.,1.1)+vec2(-t*.05,t*.06)+wv*2.2));'+
+  'float hu=0.;vec3 enc=vec3(1.,.99,.97);if(uMg.x>.001&&ja<1.19){float wv=fbm(vUv*vec2(ar,1.)*1.25+vec2(t*.03,-t*.045));hu=uMg.y+wv*.85+clamp((.6-ja)/.7,0.,1.)*.2;float vl=fbm(vec2(vUv.x*ar*4.2+wv*5.,vUv.y*.9-t*.08));float li=smoothstep(.42,.78,fbm(vUv*vec2(ar*2.,1.1)+vec2(-t*.05,t*.06)+wv*2.2));'+
   'vec3 mc=mix(mag(hu),mag(hu+.17),smoothstep(.28,.72,vl));mc=mix(mc,vec3(1.,.985,.97),li*.42)*(.94+.14*vl);c=mix(c,mc,uMg.x);enc=mix(enc,vec3(.05),smoothstep(.5,.6,dot(mc,vec3(.3,.59,.11)))*uMg.x);pap=mix(pap,mag(hu+.07),smoothstep(1.18,.5,ja)*.34*uMg.x);}'+
   'vec3 tm=txt(vec2(vUv.x,1.-vUv.y));vec3 c0=c,p0=pap;c=c*(1.-tm.b)+mix(tm.r,tm.b,uMg.x)*enc;pap=mix(pap,vec3(.07,.068,.072),tm.g);'+
   'c=mix(c,pap,wm);'+
@@ -3580,7 +3581,7 @@ function touche(now,rdt){if(!TCH.on||!TCH.sg)return;var x=TCH.x/CW,y=1-(TCH.y+PA
 /* TEXTES NATIFS (mobile). Un texte dessiné dans l'encre suit la page avec une image de retard : ça se voit dès qu'on défile vite.
    Tant qu'aucune lumière n'est là, le téléphone affiche donc le vrai texte, qui suit le doigt tout seul ; le dessin prend le relais quand l'encre arrive.
    Les deux se chevauchent trois images pour que l'échange ne se voie pas. */
-var DEF=-1e9,NATI={hero:1,lede:1,vision:1,saiki:1,refs:1,studio:1,fin:1};
+var DEF=-1e9,REM=-1e9,NATI={hero:1,lede:1,vision:1,saiki:1,refs:1,studio:1,fin:1};
 function natif(T,now){if(!NAT||!NATI[T.id])return;var ok=T.a>.985&&!NOIR&&!inkA&&!TCH.play&&!(TCH.on&&TCH.sg&&!TCH.slide&&performance.now()-TCH.t0>90)&&MG<.01&&(T.id!=='fin'||CV<=.01);
   if(ok!==!!T.nv){T.nv=ok;T.nc=0;VU=true;if(ok){T.box.classList.add('natif');if(T.mur&&!T.cale)caler(T);}}
   else if(T.nc<4){T.nc++;VU=true;}
@@ -3707,7 +3708,7 @@ function vY(){var sm=document.getElementById('smooth');if(root.classList.contain
 function step(now){
   var t=now/1000;qualite(now-(step.p||now));resize();poser();BL.length=0;BE.length=0;FA.length=0;var pmv=pm.moved;
   RDT=Math.min((now-(step.p||now))/1000,.4)||1/60;var rdt=Math.min(RDT,1/30);step.p=now;var dt=rdt*S.temps;
-  var y=vY(),dy=y-lastY;lastY=y;if(NAT){if(Math.abs(dy)>1.5&&!TCH.play&&!SEUIL){DEF=now;if(CV<.02&&inkA)INK=Math.min(INK,now-4300-LIRE*18000);}if(Math.abs(dy)>CH*.0065&&!TCH.play&&!SEUIL)VT=now;VITE=now-VT<130&&!!fin&&fin['getBoundingClientRect']().top<HT*.6;}sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
+  var y=vY(),dy=y-lastY;lastY=y;if(NAT){if(Math.abs(dy)>1.5&&!TCH.play&&!SEUIL){DEF=now;if(CV<.02&&inkA)INK=Math.min(INK,now-4300-LIRE*18000);}if(Math.abs(dy)>(CV>.02?.4:CH*.0065)&&!TCH.play&&!SEUIL)VT=now;/* on remonte : les couleurs s'éteignent pendant que le texte redescend, le volet se ferme sur un papier propre */if(dy<-.4&&CV>.02&&!TCH.play)REM=now;VITE=now-VT<130&&!!fin&&fin['getBoundingClientRect']().top<HT*.6;}sv+=(dy-sv)*.15;var shift=dy/CH*S.suivi;EN=Math.max(-1,Math.min(1,shift*1.04));
   /* le noir traîne derrière la page : un ressort amorti, sans à-coup, qui s'étire dans le sens du défilement puis revient */
   var lt=.2*Math.tanh(dy/CH/RDT*.45)*C.finScroll;for(var ls=Math.max(1,Math.ceil(RDT*60)),li=0;li<ls;li++){var ld=RDT/ls;LV+=((lt-LAG)*16-LV*8)*ld;LAG+=LV*ld;}PH+=RDT*(.22+Math.min(1.2,Math.abs(LAG)*5));
   gl.disable(gl.BLEND);
@@ -3752,7 +3753,7 @@ function step(now){
   /* la fin : le papier monte depuis le bas par l'eau, sans ligne droite ; le contact apparaît quand il a tout recouvert */
   if(NOIR)CV=0;if(fin&&!NOIR){var cv2=0,raw=0,showC=false,outQ=false,fq=bc(fin);
     if(fin.classList.contains('fin-flow')){var fw=fin.querySelector('.fin-w');if(fw){var wr=bc(fw);raw=1-(wr.top-PAD)/VH;cv2=Math.min(1.2,Math.max(0,raw));outQ=raw>1.16;}}
-    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,fq.height-CH);outQ=raw>.6;}CV=cv2;MG+=((cv2>=.97?1:0)-MG)*Math.min(1,RDT*5);if(MG<.002)MG=0;MP+=RDT*.035;
+    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,fq.height-CH);outQ=raw>.6;}CV=cv2;MG+=((cv2>=.97?1:0)-MG)*Math.min(1,RDT*(NAT&&cv2<.97?18:5));if(NAT&&cv2<.97&&cv2>.02&&inkA&&!TCH.play&&INK>-1e8&&now-REM<400)INK=-1e9;if(MG<.002)MG=0;MP+=RDT*.035;
     /* contact : le papier se lève par l'eau et fait lire la phrase de lumière ; une fois blanc, la souris y révèle du noir (le négatif) */
     if(cv2>.01){var kc=1-Math.pow(cv2>.97?.955:.6,RDT*60),yc=cv2*1.16,Lc=[.075,.075,.02,.02];if(NAT){yc=1-(PAD+VH*(1-yc))/CH;zoneM(-.6,yc,Lc);FA.push(yc);}else{FA.push(yc);BL.push([-.3,yc,kc,Lc]);band(-.3,yc,kc,t,Lc);}
       if(!NAT&&Math.random()<.2){var xx=Math.random();push(xx,Math.min(1,cv2),(Math.random()-.5)*40,20,S.rayon*10);}
@@ -3773,7 +3774,7 @@ function step(now){
   function adv(src,diss,ce,ad){var u2=use(G.advect);gl.uniform1f(u2.ce,ce?1:0);gl.uniform1f(u2.ad,ad||0);gl.uniform2f(u2.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1i(u2.uV,tex(0,vel.r.t));gl.uniform1i(u2.uS,tex(1,src.r.t));gl.uniform1f(u2.dt,dt);gl.uniform1f(u2.diss,diss);gl.uniform2f(u2.shift,0,shift);blit(src.w);src.swap();}
   strokes(rdt);if(pm.path.length)pm.path=[pm.path[pm.path.length-1]];
   if(simO)adv(vel,S.vitesse,1);/* textes longs : la lumière reste, le temps de lire */var lg=SEUIL?.7:0;TS.forEach(function(T){var m=T.on&&{studio:1,lede:.75,vision:.75}[T.id];if(m&&T.r[1]+T.r[3]*.36<.8&&T.r[1]+T.r[3]*.7>.25)lg=Math.max(lg,m);});LIRE+=(lg-LIRE)*Math.min(1,rdt*2.5);
-  if(inkO)adv(dye,2.7/(Math.max(.1,C.vigDuree)*S.temps),1,AD*(NAT&&now-DEF<800&&CV<.02?6:1-.8*LIRE)*(1-.68*MG)*(NAT?.6+.4*MG:1));
+  if(inkO)adv(dye,2.7/(Math.max(.1,C.vigDuree)*S.temps),1,AD*(NAT&&(now-DEF<800&&CV<.02||now-REM<400)?6:1-.8*LIRE)*(1-.68*MG)*(NAT?.6+.4*MG:1));
   if((NAT?simO:hA>.001)&&RGBA.type!==gl.UNSIGNED_BYTE){var uw=use(G.warp);gl.uniform1i(uw.uV,tex(0,vel.r.t));gl.uniform1i(uw.uS,tex(1,off.r.t));gl.uniform2f(uw.texel,vel.r.tx[0],vel.r.tx[1]);gl.uniform1f(uw.dt,dt);gl.uniform1f(uw.rl,Math.exp(-rdt*1.9));gl.uniform2f(uw.shift,0,shift);blit(off.w);off.swap();}
   /* après le déplacement, on repose le papier : les rangées qui entrent par le bord ne passent jamais par le noir */
   BL.forEach(function(b){band(b[0],b[1],b[2],t,b[3]);});

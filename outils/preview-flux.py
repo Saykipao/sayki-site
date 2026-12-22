@@ -265,6 +265,8 @@ sub('<h2 class="display mani st-title" id="mani2" data-water><span class="duo-o"
 s=s.replace('<p data-water><span class="duo-o">','<p class="duo" data-water><span class="duo-o">')
 # le portrait : une version légère sur téléphone et tablette (l'original en 1920 px était renvoyé à la carte graphique à chaque image)
 sub('id="svDuo" src="assets/studio.mp4" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"></video>','id="svDuo" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"><source src="assets/studio-m.mp4" type="video/mp4" media="(max-width: 600px)"><source src="assets/studio-t.mp4" type="video/mp4" media="(max-width: 1024px)"><source src="assets/studio.mp4" type="video/mp4"></video>')
+# la couleur du navigateur (barre d'adresse, fond) change une fois le geste terminé, pas en plein milieu du volet
+sub("function sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState) return; sayChromeState=k;","var sayChromeT=0,sayChromeV=null; addEventListener('scroll',function(){ sayChromeT=performance.now(); },{passive:true});\nfunction sayChrome(light,end){ var k=(light?1:0)+(end?2:0); if(k===sayChromeState||performance.now()-sayChromeT<350) return; sayChromeState=k;")
 # services : quatre métiers, trois exemples chacun, rien d'autre
 SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
  ('Films et publicités',['Campagne','Film publicitaire','Film de marque']),
