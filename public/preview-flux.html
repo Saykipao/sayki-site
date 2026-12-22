@@ -3390,7 +3390,7 @@ function sweep(T,rdt,free){if(!T.duo||!free||T.a<.8)return;var q=T.duo.getBoundi
   T.sw+=rdt;var n=Math.max(1,Math.ceil(q.height/(CH*.135))),d=MOB?1.25:1.15,t0=T.sw-(MOB?.9:1.1);if(t0<0)return;var i=Math.floor(t0/d);
   if(i>=n){T.swn=1;if(t0>n*d+6.5)T.sw=.9;return;}
   var u=t0/d-i;u=u*u*(3-2*u);if(i%2)u=1-u;var x=(q.left-30+u*(q.width+60))/CW,y=1-(q.top+q.height*(i+.5)/n)/CH;
-  clean(x,y,.05*rdt*60,S.rayon*3.6);push(x,y,(i%2?-1:1)*5*rdt*60,(Math.random()-.5)*8,S.rayon*3);}
+  clean(x,y,.05*rdt*60,S.rayon*3.6);push(x,y,(i%2?-1:1)*1.2*rdt*60,(Math.random()-.5)*4,S.rayon*3);}
 function res(n){var a=W/H;return a>1?[Math.round(n*a),n]:[n,Math.round(n/a)];}
 function resize(){var dpr=Math.min(devicePixelRatio||1,MOB?1.25:1.15);CW=canvas.clientWidth||innerWidth;CH=canvas.clientHeight||innerHeight;var w=Math.round(CW*dpr),h=Math.round(CH*dpr);
   if(w===W&&h===H)return;W=w;H=h;canvas.width=W;canvas.height=H;var s=res(Q.sim),d=res(Q.dye);
