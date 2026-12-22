@@ -85,7 +85,7 @@ css='''<style>
 .has-flux #contact .fin-q{transition:opacity .55s,filter .55s}
 .has-flux #contact.fx-show .fin-q{opacity:0;filter:blur(12px)}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pathway+Extreme:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=%E6%89%8D%E6%B0%97&display=swap">
 </head>'''
 sub('</head>',css)
 sub('</body>','<script>\n'+js+'\n</script>\n</body>')
@@ -127,5 +127,134 @@ sub("  vec3 col=mix(duo,real,m);\n  col+=irid(d*2.5-uTime*0.35)*edge*0.55;","  v
 sub("  vec3 col=mix(duo,real,m);","  vec3 col=mix(duo,real,m);\n  float e1=0.0, e2=m*(1.0-m)*4.0;\n  float ps=clamp(0.25+0.55*e2+(noise(uv*vec2(asp,1.0)*2.5+uTime*0.12)-0.5)*0.7,0.0,1.0);\n  vec3 aur=mix(vec3(0.03,0.10,0.32),vec3(0.0,0.42,0.52),smoothstep(0.0,0.35,ps));aur=mix(aur,vec3(0.10,0.86,0.46),smoothstep(0.3,0.7,ps));aur=mix(aur,vec3(0.72,0.96,0.40),smoothstep(0.72,1.0,ps));\n  col+=aur*e2*0.9;")
 # la vidéo du hero est dessinée par l'eau (ses bords s'y mélangent) : on éteint l'autre rendu
 sub("hero.mesh.visible=hr.bottom>0&&hr.width>0;","hero.mesh.visible=hr.bottom>0&&hr.width>0&&!document.documentElement.classList.contains('flux-hero');")
+# =====================================================================
+# Textes « ombre et lumière » (document de Ludovic, 22 déc. 2026)
+# Chaque grande phrase est écrite deux fois : .duo-o se lit sur le noir, .duo-l sur le papier.
+# Le dernier mot (celui qui bascule) est en italique.
+# =====================================================================
+import re
+def bloc(debut,fin,neuf):
+    global s
+    if s.count(debut)!=1: sys.exit('bloc introuvable (%d) : %s'%(s.count(debut),debut[:80]))
+    i=s.index(debut); j=s.index(fin,i)+len(fin); s=s[:i]+neuf+s[j:]
+def duo(tag,cls,o,l,attrs=''):
+    return '<%s class="%s duo" data-water%s><span class="duo-o">%s</span> <span class="duo-l">%s</span></%s>'%(tag,cls,attrs,o,l,tag)
+# hero
+i=s.index('    <div class="hero-media" id="heroMedia">'); j=s.index('    </div>\n',i)+len('    </div>\n')
+media=s[i:j]
+bloc('    <div class="hero-media" id="heroMedia">','  </section>\n','''    <div class="hero-tx">
+      <p class="hero-roles" data-water>Art &amp; Creative director, Multidisciplinary designer, <br>Creative technologist, AI Filmmaker</p>
+      '''+duo('h1','h1','Éclairer,<br>c’est choisir<br>ce qu’on <em>montre.</em>','Éclairer,<br>c’est choisir<br>ce qu’on <em>cache.</em>')+'''
+      <p class="hero-p" data-water>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p>
+      <a class="down" href="#films" data-water data-ul><span>Mes projets</span> <span aria-hidden="true">↓</span></a>
+    </div>
+'''+media+'''    <div class="hero-tc mono" aria-hidden="true" hidden><b id="heroTc">00:00:00:00</b></div>
+  </section>
+''')
+# section 1
+bloc('      <p class="display mani" id="mani0">','</div>\n','      '+duo('h2','display mani','Quand tout est possible,<br>il devient facile<br>de <em>créer.</em>','Quand tout est possible,<br>il devient difficile<br>de <em>choisir.</em>',' id="mani0"')+'''
+      <div class="mv-mission mv-under">
+        <p data-water>C’est notre devoir de créatifs de trouver de nouveaux chemins pour apporter aux marques plus de goût, de meilleures idées et des histoires qui restent une fois la magie éteinte.</p>
+        <p class="mono kicker" data-water>Ma mission</p>
+        <p data-water>Aider les métiers créatifs et les marques à sublimer une simple idée en une création mémorable, en utilisant l’IA comme accélérateur de talent et non comme accélérateur de contenu.</p>
+      </div>
+''')
+# projets
+sub('data-cursor="Voir|plus"><span>Voir plus</span>','data-cursor="Révéler|plus"><span>Révéler plus</span>')
+# vision
+bloc('      <p class="mono kicker">Ma vision</p>\n      <p class="display mani" id="mani">','jamais pu voir le jour autrement.</em></p>\n','      '+duo('h2','display mani','La machine<br>sait <em>comment.</em>','L’artiste<br>sait <em>pourquoi.</em>',' id="mani"')+'\n')
+s=s.replace('sait <em>pourquoi.</em></span></h2>\n','''sait <em>pourquoi.</em></span></h2>
+      <div class="mv-mission mv-under">
+        <p class="mono kicker" data-water>Ma vision</p>
+        <p data-water>Je crois à une hybridation des métiers, où l’IA révèle les artistes au lieu de les remplacer, pour donner vie à des idées qui n’auraient jamais pu voir le jour autrement.</p>
+      </div>
+''',1)
+sub('aria-label="Ma mission et ma vision"','aria-label="Ma vision"')
+# Sayki Studio : 才気 seul dans le noir ; la lumière en donne le sens
+sub('  <section class="studio-sec" id="studio">','''  <section class="manifesto saiki" id="saiki" aria-label="Sayki Studio">
+    <div class="pin-in wrap">
+      <p class="mono kicker" data-water>Sayki Studio</p>
+      <div class="sk duo" data-water>
+        <span class="sk-c"><span class="duo-o" lang="ja" aria-hidden="true">才</span><span class="duo-l"><b><i class="ja" lang="ja">才</i> <em>sai</em></b> le talent, le don</span></span>
+        <span class="sk-c"><span class="duo-o" lang="ja" aria-hidden="true">気</span><span class="duo-l"><b><i class="ja" lang="ja">気</i> <em>ki</em></b> l’esprit, l’énergie</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-sec" id="studio">''')
+bloc('        <h2 class="display mani st-title" id="mani2">','        </div>\n','''        <h2 class="display mani st-title" id="mani2">Depuis 20 ans, je mets mon talent et mon esprit <em>au service des bonnes idées.</em></h2>
+        <div class="st2-txt">
+          <p>Je suis directeur artistique et designer multidisciplinaire, mon parcours me mène aujourd’hui à la réalisation vidéo et à la création d’univers de marques.</p>
+          <p>J’utilise l’IA pour apporter aux marques et aux agences ma sensibilité et une combinaison entre technicité et direction artistique. Elle me permet de livrer des projets remarquables, dans des budgets et des délais adaptés à nos nouvelles réalités.</p>
+        </div>
+''')
+s=s.replace('class="roll" href="#studio"','class="roll" href="#saiki"').replace('class="big" href="#studio"','class="big" href="#saiki"')
+sub("['#studio','Studio'],['#contact','Contact']]\n","['#saiki','Studio'],['#studio','Studio'],['#contact','Contact']]\n")
+# le menu passe au noir quand le papier l'atteint
+sub('window.__finLight=w.top<40;','window.__finLight=w.top<H*.1;')
+# contact
+bloc('        <h2 class="display fin-h">','</h2>\n','        '+duo('h2','display fin-h','Tout projet<br>commence<br>dans le <em>noir.</em>','Tout projet<br>finit<br>dans la <em>lumière.</em>')+'\n')
+sub('<a class="fin-m" ','<a class="fin-m" data-water ')
+sub('<a class="fin-t" ','<a class="fin-t" data-water ')
+sub('<a class="btn mag fin-send" ','<a class="btn fin-send" data-water data-ul ')
+sub('</head>',"""<style>
+/* ===== ombre et lumière : deux phrases au même endroit ===== */
+.duo{text-wrap:wrap !important;max-width:none !important}
+.duo>span{display:block;white-space:nowrap}
+.duo .duo-l{color:var(--ecran)}
+html:not(.flux-lede) .duo .duo-o{color:color-mix(in srgb,var(--lum) 56%,transparent)}
+html:not(.flux-lede) .duo>.duo-l{margin-top:.35em}
+html:not(.flux-lede) .duo .duo-o em{color:inherit}
+.flux-lede .duo:not(.sk){display:grid !important;justify-items:start}
+.flux-lede .duo:not(.sk)>span{grid-area:1/1}
+.flux-lede [data-water],.flux-lede [data-water] *{color:transparent !important;text-shadow:none !important;opacity:1 !important;border-color:transparent !important;transition:none !important}
+/* hero : la phrase à gauche, le showreel à droite */
+#top.hero{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,51vw);align-items:center;justify-content:stretch;column-gap:clamp(24px,3.4vw,72px);padding:calc(var(--ht) + 8px) max(var(--hm),env(safe-area-inset-right,0px)) clamp(36px,6vh,84px) max(var(--hm),env(safe-area-inset-left,0px)) !important}
+#top .hero-tx{position:relative;z-index:1;min-width:0}
+#top .hero-media{position:relative;inset:auto;z-index:0;width:100%;aspect-ratio:16/10;max-height:70svh;overflow:hidden}
+#top .hero-roles{margin:0 0 clamp(20px,3.4vh,40px);font-size:clamp(13px,.95vw,16px);opacity:1;transform:none}
+#top .h1{display:block;text-transform:none;letter-spacing:-.03em !important;line-height:.9 !important;font-size:clamp(44px,min(7.3vw,17svh),168px) !important;align-items:start}
+#top .h1 .duo-o,#top .h1 .duo-l{padding-bottom:.08em}
+#top .hero-p{margin:clamp(24px,4vh,46px) 0 0;max-width:30ch;font-size:clamp(17px,1.4vw,24px);line-height:1.36;color:var(--lum);text-wrap:balance}
+#top .down{margin-top:clamp(26px,4.4vh,50px)}
+/* section 1 et vision : la phrase à gauche, le texte à droite */
+.mv-under p:not(.kicker){margin:0 !important;font-size:clamp(17px,1.3vw,22px) !important;line-height:1.42 !important;max-width:36ch !important}
+.mv-under p+.kicker{margin-top:clamp(28px,4.4vh,48px) !important}
+.mv-under .kicker{margin-bottom:14px !important}
+#mani.duo,#mani0.duo{font-size:clamp(40px,min(7vw,17svh),150px);line-height:.94}
+@media (min-width:1000px){#lede .pin-in,#manifeste .pin-in{grid-template-columns:minmax(0,1fr) minmax(0,min(25rem,29vw));column-gap:clamp(40px,6vw,120px);align-items:end}}
+/* 才気 : seul dans le noir, en très grand ; son sens dans la lumière */
+.saiki .pin-in{justify-items:center;text-align:center}
+.saiki .kicker{margin:0 0 clamp(10px,2vh,24px)}
+.sk{display:flex;justify-content:center;gap:clamp(0px,1.4vw,28px)}
+.sk .sk-c{display:grid;place-items:center;white-space:normal}
+.sk .sk-c>span{display:block}
+.flux-lede .sk .sk-c>span{grid-area:1/1}
+.sk .duo-o{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;font-size:min(43vw,30rem,62svh);line-height:1.1}
+.sk .duo-l{font-family:var(--f-display);font-size:clamp(21px,2.3vw,44px);line-height:1.12;letter-spacing:-.015em;text-align:center}
+.sk .duo-l b{display:block;font-weight:400;font-size:1.5em;line-height:1.15}
+.sk .duo-l .ja{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-style:normal;font-weight:500;font-size:.86em}
+.has-flux #studio{margin-top:0 !important}
+/* contact : la question devient une affirmation que le papier vient éclairer */
+#contact .fin-h.duo{width:auto;font-size:clamp(56px,8.4vw,150px);line-height:.94}
+.flux-lede #contact .fin-h.duo{justify-items:center;justify-content:center}
+.has-flux #contact.fin:not(.fin-flow){height:330vh !important}
+.has-flux #contact.fx-q .fin-q,.has-flux #contact.fx-show .fin-q{opacity:1 !important;filter:none !important}
+.has-flux #contact.fx-show .fin-q{pointer-events:none}
+.has-flux .fin.fin-flow .fin-qb{height:275vh;height:275svh}
+.has-flux .fin.fin-flow .fin-w{margin-top:-140vh;margin-top:-140svh;min-height:175vh;min-height:175svh;pointer-events:none}
+.has-flux .fin.fin-flow.fx-show .fin-w{pointer-events:auto}
+@media (max-width:899px){
+  #top.hero{grid-template-columns:minmax(0,1fr);align-content:center;row-gap:clamp(26px,4.4vh,40px);padding-top:calc(var(--ht) + 14px) !important}
+  #top .hero-roles br{display:none}
+  #top .h1{font-size:clamp(40px,13.4vw,104px) !important}
+  #top .hero-p{margin-top:20px;font-size:17px}
+  #top .down{margin-top:22px}
+  #mani.duo,#mani0.duo{font-size:clamp(30px,10.4vw,84px)}
+  #contact .fin-h.duo{font-size:clamp(44px,15vw,120px)}
+}
+</style>
+</head>""")
+# rappel sans WebGL ni animation : les deux phrases s'affichent l'une sous l'autre
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))
