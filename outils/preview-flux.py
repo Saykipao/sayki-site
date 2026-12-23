@@ -583,6 +583,13 @@ vs("if(Z[0]<0||Z[0]>1||Z[1]<0||Z[1]>1)return;pm.ec=temps;","if(Z[0]<0||Z[0]>1||Z
 vs("uf.uTa.value.set(vus[0]?vus[0].a:0,vus[1]?vus[1].a:0,vus[2]?vus[2].a:0)","uf.uTa.value.set(vus[0]&&!vus[0].nat?vus[0].a:0,vus[1]&&!vus[1].nat?vus[1].a:0,vus[2]&&!vus[2].nat?vus[2].a:0)")
 vs("pm.t0=e.timeStamp;pm.p0=p;SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);}});","pm.t0=e.timeStamp;pm.p0=p;pm.att=function(){pm.att=null;clearTimeout(pm.ti);SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);};clearTimeout(pm.ti);pm.ti=setTimeout(function(){if(pm.att)pm.att();},130);}});\nsec.addEventListener('pointercancel',function(){clearTimeout(pm.ti);pm.att=null;});sec.addEventListener('pointerup',function(){if(pm.att)pm.att();});")
 
+# le chargement attend vraiment la tête (30 s au plus) et sa barre avance avec ce qui arrive ; rien de lourd ne lui prend le réseau
+sub("(done/jobs.length)*0.9+Math.min(e/2600,1)*0.1)","((done+(window.__tete||0))/(jobs.length+1))*0.9+Math.min(e/2600,1)*0.1)")
+sub("(done>=jobs.length&&e>1300)||e>7000?1:","(done>=jobs.length&&e>1300)||(e>9000&&/vs-(pret|sans)/.test(document.documentElement.className))||e>30000?1:")
+sub('id="svDuo" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"','id="svDuo" poster="assets/studio.jpg" muted loop playsinline preload="none"')
+vs("function plus(){nb++;","function plus(){nb++;window.__tete=Math.min(1,nb/NBT);")
+vs("function maillage(){return fetch('assets/visage-tete.json').then(","function maillage(n){return fetch('assets/visage-tete.json').then(")
+i=v.index("function charger(){Promise.all([maillage(),"); v=v[:i]+v[i:].replace("maillage()","maillage().catch(function(){return new Promise(function(r){setTimeout(r,800);}).then(maillage);})",1).replace("fontes])","Promise.race([fontes,new Promise(function(r){setTimeout(r,5000);})])])",1)
 # ===== MOBILE : la tête =====
 # le doigt est géré par le site (appui long ou geste horizontal = la page se fige et on joue ; sinon elle défile)
 i=v.index("sec.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'){"); j=v.index("sec.addEventListener('pointermove',",i); v=v[:i]+v[j:]

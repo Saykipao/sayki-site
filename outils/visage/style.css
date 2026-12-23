@@ -101,3 +101,5 @@ html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films 
 .has-flux .fin.fin-flow .fin-w{min-height:186vh;min-height:186lvh}
 .has-flux .fin.fin-flow .fin-roll{height:100vh;height:100svh}
 .has-flux .fin.fin-flow .fx-ft{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));opacity:var(--gi,0);z-index:2}
+/* si la tête tarde malgré tout, les textes restent lisibles : jamais d'écran noir */
+.is-in:not(.vs-pret) #visage [data-encre] :is(.duo-o,.duo-o *),.is-in:not(.vs-pret) #visage .kicker,.is-in:not(.vs-pret) #visage .kicker *{color:#bdbcb9}

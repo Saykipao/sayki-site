@@ -359,6 +359,7 @@ var ZMy=new Float32Array(4).fill(-9),ZMl=new Float32Array(8),ZMn=0;
 function zoneM(a,b,L){if(ZMn>1||b<-.4||a>1.4)return;ZMy[ZMn*2]=a;ZMy[ZMn*2+1]=b;ZMl.set(L,ZMn*4);ZMn++;}
 function band(y0,y1,k,t,fr){var u=use(G.band);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.kd,1-Math.pow(.7,RDT*60));gl.uniform1f(u.en,EN);gl.uniform4f(u.fa,fr?1:0,C.finVague/100,LAG,PH);var Lz=fr||LIM;gl.uniform4f(u.lim,Lz[0],Lz[1],Lz[2],Lz[3]);gl.uniform1i(u.uT,tex(0,dye.r.t));gl.uniform2f(u.yb,y0,y1);gl.uniform1f(u.k,k);gl.uniform1f(u.t,t);blit(dye.w);dye.swap();}
 function vY(){var sm=document.getElementById('smooth');if(root.classList.contains('is-smooth')&&sm){var m=getComputedStyle(sm).transform;if(m&&m!=='none'){var p=m.split(',');return -parseFloat(p[5]||p[13]||0);}}return scrollY;}
+var DORT=false;
 function step(now){
   var t=now/1000;qualite(now-(step.p||now));resize();poser();BL.length=0;BE.length=0;FA.length=0;var pmv=pm.moved;
   RDT=Math.min((now-(step.p||now))/1000,.4)||1/60;var rdt=Math.min(RDT,1/30);step.p=now;var dt=rdt*S.temps;
@@ -369,7 +370,8 @@ function step(now){
   /* les textes : le passage de la souris lave doucement le noir et fait lire la phrase de lumière */
   var charge=!intro();NOIR=charge||!!SEUIL;
   ouvre(rdt);
-  if(VIS&&!NOIR&&now-SORT>1600){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);touche(now,rdt);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
+  if(DORT&&VIS){DORT=false;canvas.style.visibility='';}
+  if(VIS&&!NOIR&&now-SORT>1600&&(root.classList.contains('vs-pret')||root.classList.contains('vs-sans'))){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);touche(now,rdt);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;/* endormie, l'encre du site ne laisse aucune image figée derrière la tête */DORT=true;if(root.classList.contains('vs-pret'))canvas.style.visibility='hidden';requestAnimationFrame(step);return;}}
   thin();var act=[],overT=false;TS.forEach(function(T){if(NOIR&&T.id!=='seuil'){T.a=T.l=0;T.on=false;return;}var b=boite(T),tgt=1;
     if(T.id==='seuil')tgt=SEUIL&&!charge?1:0;
     if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97&&!window.__bout?1:0;/* quand la tête est là, ces textes sont de vrais textes, posés devant elle */

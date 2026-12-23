@@ -10,7 +10,7 @@ function cfg(k,d){var c=window.FLUX&&FLUX.cfg;return c&&c[k]!=null?+c[k]:d;}
 function va(p,v,tau){p.setTargetAtTime(v,ctx.currentTime,tau);}
 /* le fichier est préparé en silence une fois la page chargée */
 function charger(){return brut||(brut=fetch(URL_).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){brut=null;throw e;}));}
-addEventListener('load',function(){var c=navigator.connection;if(veut&&!(c&&c.saveData))setTimeout(function(){charger().catch(function(){});},2500);});
+addEventListener('load',function(){var c=navigator.connection;if(veut&&!(c&&c.saveData))(function att(){if(document.getElementById('visage')&&!/vs-(pret|sans)/.test(document.documentElement.className)){setTimeout(att,500);return;}setTimeout(function(){charger().catch(function(){});},2500);})();});
 function noeuds(){
   N.mas=ctx.createGain();N.mas.gain.value=0;var lim=ctx.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;N.mas.connect(lim);lim.connect(ctx.destination);
   N.duck=ctx.createGain();N.duck.connect(N.mas);
