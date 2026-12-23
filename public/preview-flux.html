@@ -2923,7 +2923,7 @@ if(!RM){
   (function tick(n){
     const e=n-t0, target=Math.min(1,((done+(window.__tete||0))/(jobs.length+1))*0.9+Math.min(e/2600,1)*0.1);
     const goal=(done>=jobs.length&&e>1300)||(e>9000&&/vs-(pret|sans)/.test(document.documentElement.className))||e>30000?1:Math.min(target,0.96);
-    shown+=(goal-shown)*0.08; if(goal===1&&shown>0.995) shown=1;
+    shown+=(goal-shown)*(1-Math.pow(0.92,Math.max(1,(n-(tick.d||n))/16.7))); tick.d=n; if(goal===1&&shown>0.995) shown=1;
     ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;
     if(shown<1) requestAnimationFrame(tick); else if(!leaving){leaving=true; leave();}
   })(t0);

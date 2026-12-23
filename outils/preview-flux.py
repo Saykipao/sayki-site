@@ -665,6 +665,8 @@ vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.7,(motFin?motFin.offsetTop:CH*.6
 vs("o=v>.9?rp(.12,.55,window.__gFin||0):0;","o=v>.9?rp(.02,.34,window.__gFin||0):0;"); vs("BA+=(1-BA)*.05;","BA=Math.min(1,BA+DTR/.35);")
 # statistiques : une section compte comme vue quand elle passe au milieu de l'écran (les sections plus hautes que trois écrans, Projets et Contact, n'atteignaient jamais 35 %)
 sub("{threshold:.35});\n    SECS.forEach","{rootMargin:'-49% 0px -49% 0px',threshold:0});\n    SECS.forEach")
+# chargement : la barre avance selon le temps réel, pas selon le nombre d'images (appareils lents, onglet en arrière-plan)
+sub("shown+=(goal-shown)*0.08; if(goal===1&&shown>0.995) shown=1;","shown+=(goal-shown)*(1-Math.pow(0.92,Math.max(1,(n-(tick.d||n))/16.7))); tick.d=n; if(goal===1&&shown>0.995) shown=1;")
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))
