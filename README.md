@@ -15,4 +15,4 @@ Les sources sont sur la branche `staging`, dossier `outils/`. On ne modifie jama
 2. `python3 outils/mise-en-ligne.py travail` met à jour la version de travail (sans statistiques, non indexée).
 3. `python3 outils/mise-en-ligne.py ligne <copie de main>` fabrique les pages de sayki.studio : domaine, indexation, Leadfeeder et PostHog, liés au bandeau cookies. Copier aussi les nouveaux fichiers de `public/assets/`.
 
-L'ancien site (avant le 23 décembre 2026) est gardé sous l'étiquette git `ancien-site-2026-12-23`.
+L'ancien site (avant le 23 décembre 2026) reste dans l'historique de `main` : dernier commit de l'ancienne version `93da416`.
