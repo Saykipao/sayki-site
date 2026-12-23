@@ -1379,6 +1379,12 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .hd .btn{transition:background-color .7s cubic-bezier(.4,0,.2,1),color .7s cubic-bezier(.4,0,.2,1)}
 .hd .btn:hover{transition-duration:.3s}
 @media (prefers-reduced-motion:reduce){.hd,.hd::before,.hd::after,.hd .hd-logo,.hd .hd-sec,.hd .btn{transition:none !important}}
+/* page projet : mur d'images, une grande puis deux côte à côte */
+.st-mur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,16px);margin:clamp(20px,3vw,40px) 0 clamp(56px,7vw,110px)}
+.st-mur .st-img{margin:0}.st-mur .st-img:nth-child(3n+1){grid-column:1/-1}.st-mur+.st-sec{border-top:0;padding-top:0}
+@media (max-width:760px){.st-mur{gap:8px}}
+/* services sur mobile : le nom le plus long (« Personnages et univers ») tient dans la largeur */
+@media (max-width:860px){.svc .svc-name{font-size:clamp(30px,12.4vw,92px)}}
 </style>
 <script>location.replace("/")</script>
 </head>
@@ -1460,13 +1466,13 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 
   <section class="sec wrap" id="films" data-flux-paper>
     <div class="sec-hd">
-      <h2 class="display t-xl split" data-glow>Projets<sup id="filmCount">13</sup></h2>
+      <h2 class="display t-xl split" data-glow>Projets<sup id="filmCount">14</sup></h2>
       <div class="filters" role="group" aria-label="Filtrer les films">
         <button aria-pressed="true" data-f="all">Tous</button>
-        <button aria-pressed="false" data-f="pub">Publicité narrative</button>
-        <button aria-pressed="false" data-f="marque">Films de marque</button>
-        <button aria-pressed="false" data-f="perso">Personnages et univers</button>
         <button aria-pressed="false" data-f="da">Direction artistique</button>
+        <button aria-pressed="false" data-f="film">Films et publicités</button>
+        <button aria-pressed="false" data-f="perso">Personnages et univers</button>
+        <button aria-pressed="false" data-f="web">Sites et gamification</button>
         <span class="f-sep" aria-hidden="true"></span>
         <button aria-pressed="false" data-f="labo" class="f-labo"><i aria-hidden="true"></i>Labo<sup>08</sup></button>
       </div>
@@ -1513,49 +1519,56 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
       <video muted loop playsinline preload="none" data-src="assets/fid.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">FID-Manager · Film pour événement</p><span class="tc mono">6 min</span><h3 class="display">La comptabilité, version blockbuster</h3></div></a></article>
-<article class="film p7" data-film="loophole"><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
+<article class="film p7" data-film="mona"><a href="/films/the-mona/" data-open="mona" aria-label="The Mona, Museum Experience">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/mona.jpg" alt="The Mona, site immersif" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/mona.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/mona.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">The Mona · Site immersif</p><span class="tc mono">1 min 31</span><h3 class="display">Museum Experience</h3></div></a></article>
+<article class="film p1" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/loophole.jpg" alt="The Loop Hole Project, ip originale" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/loophole.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/loophole.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">The Loop Hole Project · IP originale</p><span class="tc mono">20 s</span><h3 class="display">Une créature venue des abysses</h3></div></a></article>
-<article class="film p1" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
+<article class="film p2" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
     <div class="media v" data-cursor="Voir|le film">
       <img class="m-color" src="assets/smits.jpg" alt="Pharmacie Smits, personnage de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/smits.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/smits.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Pharmacie Smits · Personnage de marque</p><span class="tc mono">45 s</span><h3 class="display">L’ours qui tient la pharmacie</h3></div></a></article>
-<article class="film p2" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
+<article class="film p3" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/arkopharma.jpg" alt="Arkopharma, film pour séminaire" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/arkopharma.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/arkopharma.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Arkopharma · Film pour séminaire</p><span class="tc mono">4 min 30</span><h3 class="display">Réveiller l’âme des pharmaciens</h3></div></a></article>
-<article class="film p3" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
+<article class="film p4" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/baudouin.jpg" alt="Invitation privée, film d’invitation" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/baudouin.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/baudouin.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Invitation privée · Film d’invitation</p><span class="tc mono">1 min 45</span><h3 class="display">Une invitation qui prend de la hauteur</h3></div></a></article>
-<article class="film p4" data-film="rall" hidden><a href="/films/rall/" data-open="rall" aria-label="RALL, La mascotte entre sur le terrain">
+<article class="film p5" data-film="rall" hidden><a href="/films/rall/" data-open="rall" aria-label="RALL, La mascotte entre sur le terrain">
     <div class="media v" data-cursor="Voir|le film">
       <img class="m-color" src="assets/rall.jpg" alt="RALL, personnage de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/rall.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/rall.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">RALL · Personnage de marque</p><span class="tc mono">8 s</span><h3 class="display">La mascotte entre sur le terrain</h3></div></a></article>
-<article class="film p5" data-film="sorcery" hidden><a href="/films/sorcery-systems/" data-open="sorcery" aria-label="Sorcery Systems, La magie, version charte graphique">
+<article class="film p6" data-film="sorcery" hidden><a href="/films/sorcery-systems/" data-open="sorcery" aria-label="Sorcery Systems, La magie, version charte graphique">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sorcery.jpg" alt="Sorcery Systems, identité visuelle" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sorcery.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sorcery.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sorcery Systems · Identité visuelle</p><span class="tc mono">60 s</span><h3 class="display">La magie, version charte graphique</h3></div></a></article>
-<article class="film p6" data-film="laforge" hidden><a href="/films/la-forge/" data-open="laforge" aria-label="La Forge, Une identité qui transpire">
+<article class="film p7" data-film="laforge" hidden><a href="/films/la-forge/" data-open="laforge" aria-label="La Forge, Une identité qui transpire">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/laforge.jpg" alt="La Forge, identité visuelle" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/laforge.jpg" alt="" loading="lazy" decoding="async">
@@ -1611,7 +1624,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
       <video muted loop playsinline preload="none" data-src="assets/reveal.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sayki reveal · R&amp;D</p><span class="tc mono">13 s</span><h3 class="display">Notre logo, à l’encre</h3></div></a></article></div>
-    <div class="more" id="more"><button type="button" id="moreBtn"><span>Révéler plus</span><b class="mono" id="moreN">+6</b></button></div>
+    <div class="more" id="more"><button type="button" id="moreBtn"><span>Révéler plus</span><b class="mono" id="moreN">+7</b></button></div>
   </section>
 
   <section class="manifesto pin" id="manifeste" aria-label="Ma vision">
@@ -1634,7 +1647,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
   <div class="svc wrap" aria-label="Services">
     <article class="svc-row"><h3 class="display svc-name"><span>Direction artistique</span></h3><ul class="svc-l"><li>Concept créatif</li><li>Univers de marque</li><li>Identité animée</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Films et publicités</span></h3><ul class="svc-l"><li>Publicité narrative</li><li>Film publicitaire</li><li>Film de marque</li></ul></article>
-    <article class="svc-row"><h3 class="display svc-name"><span>Personnages</span></h3><ul class="svc-l"><li>Mascotte</li><li>Personnage animé</li><li>Teaser film d’animation</li></ul></article>
+    <article class="svc-row"><h3 class="display svc-name"><span>Personnages et univers</span></h3><ul class="svc-l"><li>Mascotte</li><li>Personnage animé</li><li>Teaser film d’animation</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Sites et gamification</span></h3><ul class="svc-l"><li>Site immersif</li><li>Mini-jeu</li><li>Application</li></ul></article>
   </div>
 
@@ -1750,6 +1763,33 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
   </div>
 </div>
 
+<template id="st-mona">
+<section class="st-sec"><h3 class="mono">Mona Studio</h3><div>
+<p>La startup Mona Studio est un studio web basé au Canada et en Belgique, créant des sites web immersifs en 3D pour les marques, le secteur culturel et les industries. Ils valorisent le temps que les utilisateurs passent sur leurs sites en créant une connexion émotionnelle profonde, assurant ainsi une expérience mémorable et significative.</p>
+</div></section>
+<div class="st-mur">
+<figure class="st-img"><img src="/assets/cas-mona-1.jpg" alt="Salle circulaire du musée virtuel, sphères bleues suspendues au-dessus d’un bassin" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<figure class="st-img"><img src="/assets/cas-mona-2.jpg" alt="Le studio du musée : un bureau, un escalier suspendu et des rochers" loading="lazy" decoding="async" width="1200" height="675"></figure>
+<figure class="st-img"><img src="/assets/cas-mona-3.jpg" alt="Murs courbes et escalier blancs du musée virtuel" loading="lazy" decoding="async" width="1200" height="675"></figure>
+</div>
+<section class="st-sec"><h3 class="mono">Direction artistique</h3><div>
+<p>Dans le cadre du lancement de leur activité, j’ai travaillé avec Mona sur la direction artistique du site ainsi que l’expérience 3D.</p>
+</div></section>
+<div class="st-mur">
+<figure class="st-img"><img src="/assets/cas-mona-4.jpg" alt="Hall d’entrée du musée ouvert sur le ciel, avec son bassin et ses arbres bleus" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<figure class="st-img"><img src="/assets/cas-mona-5.jpg" alt="Un rocher posé au centre d’une salle ronde, un visiteur devant" loading="lazy" decoding="async" width="1200" height="675"></figure>
+<figure class="st-img"><img src="/assets/cas-mona-6.jpg" alt="La salle des projets : chaque sphère bleue ouvre un projet" loading="lazy" decoding="async" width="1200" height="675"></figure>
+</div>
+<section class="st-sec"><h3 class="mono">Le résultat</h3><div>
+<p class="st-q display">Un site entièrement en 3D qui permet d’explorer les services du Studio à la manière d’un musée virtuel.</p>
+</div></section>
+<div class="st-mur">
+<figure class="st-img"><img src="/assets/cas-mona-7.jpg" alt="L’écran « The Studio » : le bâtiment flotte au-dessus des nuages" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<figure class="st-img"><img src="/assets/cas-mona-8.jpg" alt="L’écran de présentation du studio, un arbre au centre du bassin" loading="lazy" decoding="async" width="1200" height="675"></figure>
+<figure class="st-img"><img src="/assets/cas-mona-9.jpg" alt="L’écran « Where we are headed », bureau ouvert sur l’horizon" loading="lazy" decoding="async" width="1200" height="675"></figure>
+</div>
+</template>
+
 <template id="st-vocli">
 <p class="st-lede display">Ce film ne cherche pas à plaire à tout le monde. Il cherche à convaincre <em>une seule personne, dans une seule réunion, au moment où elle décide.</em></p>
 <section class="st-sec"><h3 class="mono">Le défi</h3><div>
@@ -1804,36 +1844,38 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ================= Données ================= */
 const FILMS={
-  aurobindo:{year:'2026',t:'Aurobindo',bunny:'788157/6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',hook:'Le géant discret des génériques',type:'Film de notoriété',sect:'Pharma',client:'Aurobindo Belgique',agence:'Nikita Concept',tc:'60 s',fmt:'16:9',fps:'24 i/s',tags:['marque'],v:false,
+  aurobindo:{year:'2026',t:'Aurobindo',bunny:'788157/6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',hook:'Le géant discret des génériques',type:'Film de notoriété',sect:'Pharma',client:'Aurobindo Belgique',agence:'Nikita Concept',tc:'60 s',fmt:'16:9',fps:'24 i/s',tags:['film'],v:false,
     defi:'Faire connaître en Belgique un des plus grands fabricants de génériques au monde. Laboratoires et lignes de production reconstitués sans tournage, à partir du rapport annuel.'},
-  nikita:{year:'2026',date:'Novembre 2026',t:'Nikita Concept',hook:'Une agence, pour quoi faire ?',type:'Film d’animation explicatif',sect:'Communication',client:'Nikita Concept',agence:'En direct',tc:'90 s',fmt:'21:9',fps:'30 i/s',lang:'Français',tags:['marque'],v:false,
+  nikita:{year:'2026',date:'Novembre 2026',t:'Nikita Concept',hook:'Une agence, pour quoi faire ?',type:'Film d’animation explicatif',sect:'Communication',client:'Nikita Concept',agence:'En direct',tc:'90 s',fmt:'21:9',fps:'30 i/s',lang:'Français',tags:['film'],v:false,
     defi:'Une agence de communication qui devait expliquer à quoi elle sert, quand tout le monde produit des images avec l’IA. Toute l’équipe joue son propre rôle, dans ses propres bureaux.'},
-  vocli:{year:'2026',date:'Septembre 2026',t:'Mint Dentistes',hook:'Le dentiste noyé sous la paperasse',type:'Film d’animation explicatif',sect:'Santé',client:'Mint Dentistes · Vocli Dental',agence:'En direct',tc:'90 s',fmt:'16:9 · 1920×1080',fps:'60 i/s',lang:'Français',brief:'30 jours',tools:['Midjourney','GPT Image','ElevenLabs','Epidemic Sound','Seedance','Adobe Premiere','Adobe After Effects'],tags:['marque'],v:false,
+  vocli:{year:'2026',date:'Septembre 2026',t:'Mint Dentistes',hook:'Le dentiste noyé sous la paperasse',type:'Film d’animation explicatif',sect:'Santé',client:'Mint Dentistes · Vocli Dental',agence:'En direct',tc:'90 s',fmt:'16:9 · 1920×1080',fps:'60 i/s',lang:'Français',brief:'30 jours',tools:['Midjourney','GPT Image','ElevenLabs','Epidemic Sound','Seedance','Adobe Premiere','Adobe After Effects'],tags:['film'],v:false,
     defi:'Ce film ne cherche pas à plaire à tout le monde. Il cherche à convaincre une seule personne, dans une seule réunion, au moment où elle décide.'},
-  supercan:{year:'2026',t:'Supercan',hook:'La canette qui rêvait d’être plus grande',type:'Publicité narrative · démo',sect:'Boisson',client:'Aucun · film de démonstration',agence:'—',tc:'38 s',fmt:'16:9 · 3840×2160',fps:'24 i/s',tags:['pub'],v:false,demo:true,
+  supercan:{year:'2026',t:'Supercan',hook:'La canette qui rêvait d’être plus grande',type:'Publicité narrative · démo',sect:'Boisson',client:'Aucun · film de démonstration',agence:'—',tc:'38 s',fmt:'16:9 · 3840×2160',fps:'24 i/s',tags:['film'],v:false,demo:true,
     defi:'Dans le frigo d’un night shop, une canette rêve d’être plus grande que sa légende. Une publicité narrative imaginée et réalisée sans tournage, pour montrer ce qu’un récit peut faire d’un produit du quotidien.',
     note:'Film de démonstration réalisé à titre personnel, sans commande ni validation de la marque. Coca-Cola est une marque déposée de The Coca-Cola Company, qui n’est ni cliente ni partenaire de Sayki Studio. « Supercan » est un produit imaginaire.'},
-  bwplus:{year:'2026',t:'BW+',hook:'Cinquante ans de télé en une minute',type:'Identité de marque',sect:'Média',client:'TV COM devient BW+',agence:'Nikita Concept',tc:'60 s',fmt:'16:9 · 3840×2160',fps:'30 i/s',tags:['marque'],v:false,
+  bwplus:{year:'2026',t:'BW+',hook:'Cinquante ans de télé en une minute',type:'Identité de marque',sect:'Média',client:'TV COM devient BW+',agence:'Nikita Concept',tc:'60 s',fmt:'16:9 · 3840×2160',fps:'30 i/s',tags:['film'],v:false,
     defi:'TV COM change de nom et devient BW+. Cinquante ans de télévision régionale condensés dans un reveal de logo.'},
-  elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
+  elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['film'],v:false,
     defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.'},
   smits:{year:'2026',t:'Pharmacie Smits',hook:'L’ours qui tient la pharmacie',type:'Personnage de marque',sect:'Pharmacie',client:'Pharmacie Smits, Wavre',agence:'—',tc:'45 s',fmt:'9:16 · 1080×1920',fps:'24 i/s',tags:['perso'],v:true,
     defi:'Donner un visage à une pharmacie de quartier. Smithy, l’ours en blouse, accompagne les familles de Wavre au fil des saisons.'},
-  arkopharma:{year:'2026',t:'Arkopharma',hook:'Réveiller l’âme des pharmaciens',type:'Film pour séminaire',sect:'Pharma',client:'Arkopharma · Le pharmacien',agence:'Nikita Concept',tc:'4 min 30',fmt:'16:9 · 1280×720',fps:'24 i/s',tags:['marque'],v:false,
+  arkopharma:{year:'2026',t:'Arkopharma',hook:'Réveiller l’âme des pharmaciens',type:'Film pour séminaire',sect:'Pharma',client:'Arkopharma · Le pharmacien',agence:'Nikita Concept',tc:'4 min 30',fmt:'16:9 · 1280×720',fps:'24 i/s',tags:['film'],v:false,
     defi:'Montrer l’action des plantes sur le corps à des pharmaciens qui en ont tout vu. Nous l’avons racontée comme un conte.'},
-  fid:{year:'2026',t:'FID-Manager',hook:'La comptabilité, version blockbuster',type:'Film pour événement',sect:'Expertise comptable',client:'FID-Manager · Tech-Day',agence:'BeeSight',tc:'6 min',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
+  fid:{year:'2026',t:'FID-Manager',hook:'La comptabilité, version blockbuster',type:'Film pour événement',sect:'Expertise comptable',client:'FID-Manager · Tech-Day',agence:'BeeSight',tc:'6 min',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['film'],v:false,
     defi:'Rendre le métier de comptable héroïque, le temps d’une projection au Kinepolis devant 400 professionnels. Suspense, humour, et des personnages animés qui croisent de vrais acteurs.'},
-  delforge:{year:'2026',t:'Guy Delforge',hook:'Faire sentir un parfum à travers un écran',type:'Publicité narrative · démo',sect:'Parfumerie',client:'Aucun · film de démonstration',demo:true,note:'Film de démonstration réalisé à titre personnel, sans commande ni validation de la marque. Guy Delforge et Carré Blanc sont des marques des Parfums de Namur, qui ne sont ni clients ni partenaires de Sayki Studio.',tc:'15 s',fmt:'9:16 · 1080×1920',fps:'60 i/s',tags:['pub'],v:true,
+  delforge:{year:'2026',t:'Guy Delforge',hook:'Faire sentir un parfum à travers un écran',type:'Publicité narrative · démo',sect:'Parfumerie',client:'Aucun · film de démonstration',demo:true,note:'Film de démonstration réalisé à titre personnel, sans commande ni validation de la marque. Guy Delforge et Carré Blanc sont des marques des Parfums de Namur, qui ne sont ni clients ni partenaires de Sayki Studio.',tc:'15 s',fmt:'9:16 · 1080×1920',fps:'60 i/s',tags:['film'],v:true,
     defi:'Un parfum ne se filme pas, il se respire. Pour Carré Blanc, nous avons remplacé l’odeur par des images : une forêt, une fleur qui s’ouvre, une goutte sur la peau. Quinze secondes, à la verticale.'},
+  mona:{year:'2024',t:'The Mona',hook:'Museum Experience',type:'Site immersif',sect:'Web · 3D',client:'Mona Studio',tc:'1 min 31',fmt:'Site web 3D',tags:['web'],v:false,
+    defi:'Mona Studio est un studio web basé au Canada et en Belgique, qui crée des sites immersifs en 3D. Pour son lancement, j’ai travaillé sur la direction artistique du site et l’expérience 3D : un site qui se visite comme un musée virtuel.'},
   laforge:{year:'2026',t:'La Forge',hook:'Une identité qui transpire',type:'Identité visuelle',sect:'Sport',client:'La Forge',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['da'],v:false,
     defi:'Présenter l’identité d’une salle de sport sans l’endormir : logo, couleurs et images de campagne, montés au rythme d’un entraînement.'},
-  arkoesp:{year:'2026',t:'Arkopharma Espagne',hook:'La pharmacienne qui a toujours une plante d’avance',type:'Film de notoriété',sect:'Pharma',client:'Arkopharma Espagne',tc:'60 s',fmt:'16:9 · 3840×2160',fps:'24 i/s',tags:['marque'],v:false,
+  arkoesp:{year:'2026',t:'Arkopharma Espagne',hook:'La pharmacienne qui a toujours une plante d’avance',type:'Film de notoriété',sect:'Pharma',client:'Arkopharma Espagne',tc:'60 s',fmt:'16:9 · 3840×2160',fps:'24 i/s',tags:['film'],v:false,
     defi:'Faire connaître Arkopharma en Espagne sans sortir les graphiques. Une rue au soleil, une pharmacie de quartier, et une pharmacienne qui a toujours la bonne plante à conseiller.'},
   sorcery:{year:'2026',t:'Sorcery Systems',hook:'La magie, version charte graphique',type:'Identité visuelle',sect:'Tech · Santé',client:'Sorcery Systems',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'25 i/s',tags:['da'],v:false,
     defi:'Sorcery Systems fait du sur-mesure digital pour la santé. Son identité devait être aussi rigoureuse qu’un dossier médical et aussi vivante que son nom : logo, couleurs, typographie et formes, mis en mouvement.'},
   rall:{year:'2026',t:'RALL',hook:'La mascotte entre sur le terrain',type:'Personnage de marque',sect:'Football',client:'RALL',tc:'8 s',fmt:'9:16 · 1080×1920',fps:'24 i/s',tags:['perso'],v:true,
     defi:'Une mascotte de club, c’est souvent un costume qu’on sort le dimanche. Celle du RALL est devenue un personnage d’animation : elle dribble, elle regarde la caméra, et elle joue toute la semaine.'},
-  baudouin:{year:'2026',t:'Invitation privée',hook:'Une invitation qui prend de la hauteur',type:'Film d’invitation',sect:'Événement privé',client:'Baudouin',tc:'1 min 45',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
+  baudouin:{year:'2026',t:'Invitation privée',hook:'Une invitation qui prend de la hauteur',type:'Film d’invitation',sect:'Événement privé',client:'Baudouin',tc:'1 min 45',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['film'],v:false,
     defi:'Pour inviter ses proches à sa fête de fin de carrière, un dirigeant voulait mieux qu’un e-mail. L’invitation est devenue un film : il range la cravate et s’envole en montgolfière.'},
   sayki:{year:'2026',t:'Sayki',hook:'Limal City, 23 mai 1998',type:'Série originale',sect:'IP',client:'Sayki Studio',tc:'1 min 39',fmt:'9:16 · 1440×2560',fps:'24 i/s',tags:['labo','ip','perso'],v:true,
     defi:'Notre série d’animation. Un ado, une cassette, une ville sous la pluie. Premier épisode en préparation.'},
@@ -1852,13 +1894,13 @@ const FILMS={
   reveal:{year:'2026',t:'Sayki reveal',hook:'Notre logo, à l’encre',type:'R&D',sect:'Motion design',client:'Sayki Studio',tc:'13 s',fmt:'16:9 · 1280×720',fps:'24 i/s',tags:['labo','rd'],v:false,
     defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.'}
 };
-const ORDER=['nikita','supercan','elba','delforge','vocli','fid', 'loophole','smits','arkopharma','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
+const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'loophole','smits','arkopharma','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
 const PAGE=7;
 /* films complets sur Bunny Stream (lecteur maison) */
-const BUNNY={nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'f05d871b-2a08-4b34-b772-ed1eed9d90ad',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
+const BUNNY={mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'f05d871b-2a08-4b34-b772-ed1eed9d90ad',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
 for(const k in BUNNY) if(FILMS[k]) FILMS[k].bunny='788157/'+BUNNY[k];
 /* vignettes : les films verticaux ont une version horizontale sur mobile */
-const SLUG={nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
+const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
 const BYSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 const MOB=matchMedia('(max-width:899px)').matches;
 const th=id=>id+(FILMS[id].v&&!FILMS[id].ht&&MOB?'-h':'');
@@ -2877,7 +2919,7 @@ if(!RM){
   (function tick(n){
     const e=n-t0, target=Math.min(1,((done+(window.__tete||0))/(jobs.length+1))*0.9+Math.min(e/2600,1)*0.1);
     const goal=(done>=jobs.length&&e>1300)||(e>9000&&/vs-(pret|sans)/.test(document.documentElement.className))||e>30000?1:Math.min(target,0.96);
-    shown+=(goal-shown)*0.08; if(goal===1&&shown>0.995) shown=1;
+    shown+=(goal-shown)*(1-Math.pow(0.92,Math.max(1,(n-(tick.d||n))/16.7))); tick.d=n; if(goal===1&&shown>0.995) shown=1;
     ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;
     if(shown<1) requestAnimationFrame(tick); else if(!leaving){leaving=true; leave();}
   })(t0);
