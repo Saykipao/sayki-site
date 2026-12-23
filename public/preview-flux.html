@@ -2874,7 +2874,7 @@ if(!RM){
   root.classList.add('js-intro','is-loading');
   /* ce qui compte vraiment avant d'entrer : polices, showreel, page */
   const jobs=[document.fonts?document.fonts.ready:Promise.resolve(),
-    new Promise(r=>{window.__visagePret=r; if(document.documentElement.classList.contains('vs-pret')||document.documentElement.classList.contains('vs-sans')) r();}),
+    new Promise(r=>{window.__visagePret=r; if(document.documentElement.dataset.film||document.documentElement.classList.contains('vs-pret')||document.documentElement.classList.contains('vs-sans')) r();}),
     new Promise(r=>{if(document.readyState==='complete') r(); else addEventListener('load',r,{once:true});})];
   let done=0; jobs.forEach(j=>j.then(()=>{done++;}).catch(()=>{done++;}));
   const t0=performance.now(); let shown=0, leaving=false;
@@ -3025,7 +3025,7 @@ function sk(n,p,beacon){ try{ if(window.posthog&&PH_KEY.indexOf('phc_')===0) pos
   document.addEventListener('mouseover',e=>{ const el=e.target.closest('#grid .film,.pr-film'); if(el===hvEl) return; hvEl=el; clearTimeout(hvT); if(!el) return;
     hvT=setTimeout(()=>{ if(el.classList.contains('pr-film')) sk('temoignage_film_survol',{film:el.dataset.open}); else sk('vignette_survol',{film:el.dataset.film}); },700); },{passive:true});
   /* sections vues, une fois par visite : donne la profondeur de lecture */
-  if('IntersectionObserver' in window){ const vu={}; const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ const n=en.target.dataset.skSec; if(!vu[n]){vu[n]=1; sk('section_vue',{section:n});} } }),{threshold:.35});
+  if('IntersectionObserver' in window){ const vu={}; const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ const n=en.target.dataset.skSec; if(!vu[n]){vu[n]=1; sk('section_vue',{section:n});} } }),{rootMargin:'-49% 0px -49% 0px',threshold:0});
     SECS.forEach(([el,name])=>{ if(el){el.dataset.skSec=name; io.observe(el);}}); }
 })();
 

@@ -485,7 +485,7 @@ sub("['#lede','Conviction'],","['#saiki','Studio'],['#lede','Conviction'],['#vis
 # ce que les anciens scripts du site cherchent encore : des éléments vides, hors de la page
 sub('</main>','</main>\n<div id="anciens" hidden><div id="heroMedia"><video id="heroVid" muted></video></div><b id="heroTc"></b><div id="lede0"><div class="pin-in"><p id="mani0"></p></div></div></div>')
 sub("ledeSec=$('#lede')","ledeSec=$('#lede0')")
-sub("    new Promise(r=>{if(heroVid.readyState>=3) r(); else {heroVid.addEventListener('canplay',r,{once:true}); heroVid.addEventListener('error',r,{once:true});}}),\n","    new Promise(r=>{window.__visagePret=r; if(document.documentElement.classList.contains('vs-pret')||document.documentElement.classList.contains('vs-sans')) r();}),\n")
+sub("    new Promise(r=>{if(heroVid.readyState>=3) r(); else {heroVid.addEventListener('canplay',r,{once:true}); heroVid.addEventListener('error',r,{once:true});}}),\n","    new Promise(r=>{window.__visagePret=r; if(document.documentElement.dataset.film||document.documentElement.classList.contains('vs-pret')||document.documentElement.classList.contains('vs-sans')) r();}),\n")
 sub('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori','<link rel="preload" href="assets/visage-tete.json" as="fetch" crossorigin>\n<link rel="preload" href="assets/visage-peau.webp" as="image" crossorigin>\n<link rel="preload" href="assets/visage-grain.webp" as="image" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori')
 k=s.rindex('</style>\n</head>'); s=s[:k]+V.joinpath('style.css').read_text(encoding='utf-8')+s[k:]
 v=V.joinpath('visage.js').read_text(encoding='utf-8')
@@ -663,6 +663,8 @@ vs("  var IN=Math.min(1,(now-T0)/3400+AVA);","  if(lancee)AVA=Math.min(1,AVA+dt*
 vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.7,(motFin?motFin.offsetTop:CH*.6)/CH-.072)):0;P.s=p?lib*HV/1.52:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.118-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
 # la fin : la tête entre avec la phrase, sans attendre
 vs("o=v>.9?rp(.12,.55,window.__gFin||0):0;","o=v>.9?rp(.02,.34,window.__gFin||0):0;"); vs("BA+=(1-BA)*.05;","BA=Math.min(1,BA+DTR/.35);")
+# statistiques : une section compte comme vue quand elle passe au milieu de l'écran (les sections plus hautes que trois écrans, Projets et Contact, n'atteignaient jamais 35 %)
+sub("{threshold:.35});\n    SECS.forEach","{rootMargin:'-49% 0px -49% 0px',threshold:0});\n    SECS.forEach")
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))

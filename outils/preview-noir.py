@@ -23,7 +23,7 @@ Le fichier n'est écrit qu'à la fin, quand toutes les transformations ont réus
 import re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / 'public' / 'index.html'
+SRC = ROOT / 'outils' / 'base-accueil.html'
 DST = ROOT / 'public' / 'preview-noir.html'
 
 s = SRC.read_text(encoding='utf-8')

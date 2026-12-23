@@ -6,3 +6,13 @@ Les films complets sont hébergés sur Bunny Stream.
 Mise en ligne : Cloudflare (Workers, contenu statique), configuré dans `wrangler.jsonc`.
 Chaque envoi sur la branche `main` remet le site en ligne automatiquement.
 Les modifications passent par Claude.
+
+## Fabriquer et mettre en ligne le site (depuis le 23 décembre 2026)
+
+Les sources sont sur la branche `staging`, dossier `outils/`. On ne modifie jamais à la main `public/index.html`, `public/films/*/index.html` ni `public/404.html` : ils sont fabriqués.
+
+1. `python3 outils/preview-flux.py` fabrique `public/preview-flux.html` (la page).
+2. `python3 outils/mise-en-ligne.py travail` met à jour la version de travail (sans statistiques, non indexée).
+3. `python3 outils/mise-en-ligne.py ligne <copie de main>` fabrique les pages de sayki.studio : domaine, indexation, Leadfeeder et PostHog, liés au bandeau cookies. Copier aussi les nouveaux fichiers de `public/assets/`.
+
+L'ancien site (avant le 23 décembre 2026) est gardé sous l'étiquette git `ancien-site-2026-12-23`.
