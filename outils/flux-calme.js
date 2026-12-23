@@ -368,9 +368,9 @@ function step(now){
   if(VIS&&!NOIR&&now-SORT>1600){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
   thin();var act=[],overT=false;TS.forEach(function(T){if(NOIR&&T.id!=='seuil'){T.a=T.l=0;T.on=false;return;}var b=boite(T),tgt=1;
     if(T.id==='seuil')tgt=SEUIL&&!charge?1:0;
-    if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97?1:0;
+    if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97&&!window.__bout?1:0;/* quand la tête est là, ces textes sont de vrais textes, posés devant elle */
     /* au contact, la phrase d'ombre et celle de lumière ne se croisent jamais : le changement est immédiat, caché sous le papier */
-    if(T.id==='fin'||pap)T.a=tgt;else{if(Math.abs(tgt-T.a)>.004)VU=true;T.a+=(tgt-T.a)*Math.min(1,rdt*3);}T.l=T.id==='fin'?T.a*(1-Math.min(1,CV/.05)):pap?Math.min(1,CV/.05):T.a;T.on=b.top<CH&&b.bottom>0&&b.width>0&&Math.max(T.a,T.l)>.01;if(!T.on){if(T.nv||T.nc<4)natif(T,now);return;}
+    if(T.id==='fin'||pap)T.a=tgt;else{if(Math.abs(tgt-T.a)>.004)VU=true;T.a+=(tgt-T.a)*Math.min(1,rdt*3);}T.l=T.id==='fin'?T.a*(1-Math.min(1,CV/.05)):pap?(window.__bout?0:Math.min(1,CV/.05)):T.a;T.on=b.top<CH&&b.bottom>0&&b.width>0&&Math.max(T.a,T.l)>.01;if(!T.on){if(T.nv||T.nc<4)natif(T,now);return;}
     T.r=[b.left/CW,b.top/CH,b.width/CW,b.height/CH];if(T.dirty||T.mur&&!T.cache&&(!NAT||(step.k=(step.k||0)+1)%2))drawSec(T,now);if(act.length<3)act.push(T);
     natif(T,now);if(pap)return;var free=!VITE&&(T.id!=='fin'||CV<.02);
     sweep(T,rdt,free);});

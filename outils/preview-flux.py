@@ -523,12 +523,13 @@ vs("{alpha:false,antialias:true","{alpha:true,antialias:true"); vs("canvas:cv,co
 vs("uRv:{value:1},uCam:{value:new V3()},\n","uRv:{value:1},uBl:{value:0},uCam:{value:new V3()},\n")
 vs("uniform float uDep,uTnt,uCours,uFa,uRv,uGp,uPw,uNk;","uniform float uDep,uTnt,uCours,uFa,uRv,uGp,uPw,uNk,uBl;")
 vs("E=ouvre(jaA);","E=mix(ouvre(jaA),1.,uBl);")
-vs("  float wv=fbm(vP.xy*1.25","  clay=mix(clay,vec3(1.,.994,.982)*pow(clamp(lum,0.,1.),1.25)*.99+coat*.35,uBl);\n  float wv=fbm(vP.xy*1.25")
+vs("*mix(1.5,.35,wm)*(1.-.62*uGp)","*mix(mix(1.5,2.1,uBl),mix(1.45,.35,k),wm)*(1.-.62*uGp*(1.-uBl))")
+vs("  float wv=fbm(vP.xy*1.25","  /* le grain de la peau, aussi lisible sur le blanc que sur le noir : le relief des pores et des plis, éclairé en lumière rasante */\n  vec3 rz=normalize(vec3(L.x*1.2,L.y*1.2,L.z*.35));float pore=(dot(Nd,rz)-dot(N,rz))*plat,creux=gr-.5;float pb=clamp(1.+pore*1.15+creux*.16,.35,1.4);lum*=mix(1.,pb,mix((1.-k)*.75,1.,uBl));float eclP=pow(nh,42.)*.5*sh*uIn*step(0.,nl)*ao;\n  clay=mix(clay,vec3(1.,.994,.982)*pow(clamp(lum*.97,0.,1.),1.45)*.97+coat*.4+eclP*.35,uBl);\n  float wv=fbm(vP.xy*1.25")
 vs("function image3d(dt,now,dessine){\n  temps+=dt;U.t.value=temps%4000;taille();recit(dt);","""var BT=false,BA=0,bout=document.createElement('div');bout.id='bout';bout.setAttribute('aria-hidden','true');document.body.appendChild(bout);
-function finBlanche(){var v=window.FLUX&&FLUX.vol&&root.classList.contains('has-flux')?FLUX.vol().cv:0,o=rp(.93,1,v);if(o>0&&!BT){BT=true;BA=0;bout.appendChild(cv);H.uBl.value=1;pm.path=[];SEG=[];MS=[];TXT.forEach(function(T){T.a=0;});dye&&[dye.r,dye.w,peau.r,peau.w].forEach(function(x){R.setRenderTarget(x);R.setClearColor(0,0);R.clear();});yaw=-.1;vy=0;PTS.forEach(function(L){L.forEach(function(p){p.c=0;});});}
-  else if(o<=0&&BT){BT=false;scn.insertBefore(cv,scn.firstChild);H.uBl.value=0;pm.path=[];SEG=[];MS=[];[dye.r,dye.w,peau.r,peau.w].forEach(function(x){R.setRenderTarget(x);R.setClearColor(0,0);R.clear();});}
+function finBlanche(){var v=window.FLUX&&FLUX.vol&&root.classList.contains('has-flux')?FLUX.vol().cv:0,o=rp(.93,1,v);if(o>0&&!BT){BT=true;BA=0;window.__bout=true;root.classList.add('bout-la');bout.appendChild(cv);H.uBl.value=1;pm.path=[];SEG=[];MS=[];TXT.forEach(function(T){T.a=0;});dye&&[dye.r,dye.w,peau.r,peau.w].forEach(function(x){R.setRenderTarget(x);R.setClearColor(0,0);R.clear();});yaw=-.1;vy=0;PTS.forEach(function(L){L.forEach(function(p){p.c=0;});});}
+  else if(o<=0&&BT){BT=false;window.__bout=false;root.classList.remove('bout-la');scn.insertBefore(cv,scn.firstChild);H.uBl.value=0;pm.path=[];SEG=[];MS=[];[dye.r,dye.w,peau.r,peau.w].forEach(function(x){R.setRenderTarget(x);R.setClearColor(0,0);R.clear();});}
   if(BT){BA+=(1-BA)*.05;bout.style.opacity=(o*BA).toFixed(3);}return BT;}
-function poseFin(){HTOP=0;AC.her=AC.sai=AC.par=AC.gau=AC.ext=0;AC.dep=1;LIRE=.8;var P=PO,p=CW/CH<.9;P.m=1;P.g=.4;P.b=p?-.42:-.5;P.p=p?-.42:-.34;P.s=p?1.02:Math.min(1.66,1.66*CW/CH/1.6);P.x=p?.7:1.0;P.y=(p?.395:.02)*HV-dec*(1-(p?.6:0))*P.s;P.t=.12+.5*(.5+.5*Math.sin(temps*.09));}
+function poseFin(){HTOP=0;AC.her=AC.sai=AC.par=AC.gau=AC.ext=0;AC.dep=1;LIRE=.8;var P=PO,p=CW/CH<.9;P.m=1;P.g=.8;P.b=-.3;P.p=p?-.3:-.27;P.s=p?1.14:Math.min(1.02,.74*CW/CH);P.x=.5;P.y=(p?.0:.0)*HV-dec*(1-(p?.6:0))*P.s;P.t=.12+.5*(.5+.5*Math.sin(temps*.09));}
 function doigt(x,y){if(!BT)return;var q=[x/CW,1-y/CH];pm.path.push(q);pm.x=q[0];pm.y=q[1];pm.vu=true;pm.t=performance.now();}
 addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(BT&&!pm.path.length)doigt(e.clientX,e.clientY);doigt(e.clientX,e.clientY);},{passive:true});
 addEventListener('touchstart',function(e){if(BT){pm.path=[];doigt(e.touches[0].clientX,e.touches[0].clientY);}},{passive:true});
@@ -541,12 +542,28 @@ vs("var qr=sec.getBoundingClientRect();if(qr.bottom","var qr=sec.getBoundingClie
 vs("qualite(ms);image3d(Math.min(ms/1000,1/28),now,true);indice(now);","if(!BT||!MOB)qualite(ms);image3d(Math.min(ms/1000,BT?1/20:1/28),now,true);if(!BT)indice(now);")
 vs("if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}","if(BT){var b=BO[2],x0=Math.max(.02,b[0]),x1=Math.min(.98,b[2]),y0=Math.max(.02,1-b[3]),y1=Math.min(.95,1-b[1]);T=0;if(x1>x0&&y1>y0)L.push([x0,y0,x1-x0,y1-y0]);}else if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}")
 # « Quand tout est possible » et la mission : un des deux visages est entièrement éclairé ; dès qu'on joue avec la lumière, c'est l'autre qui s'allume et le premier s'éteint
-vs("uBl:{value:0},","uBl:{value:0},uPl:{value:new V3()},"); vs("uPw,uNk,uBl;","uPw,uNk,uBl;uniform vec3 uPl;")
+vs("uBl:{value:0},","uBl:{value:0},uTxt:{value:null},uTy:{value:0},uPl:{value:new V3()},"); vs("uPw,uNk,uBl;","uPw,uNk,uBl,uTy;uniform vec3 uPl;uniform sampler2D uTxt;")
 vs("float jb0=max(jaA,bordE(pe.r,nP)),wm=ouvre(jb0);","float jb0=max(jaA,bordE(pe.r,nP));float hp=clamp((vP.y+.95)/1.95,0.,1.)+(nP-.5)*.34,pn=clamp((uPl.x*1.55-hp-.1)*2.6,0.,1.1),po=clamp((uPl.y*1.55-hp-.1)*2.6,0.,1.1);jb0*=1.-uPl.z*k;jb0=max(jb0,mix(po,pn,k));E=max(E,.72*smoothstep(.3,1.,mix(po,pn,k)));float wm=ouvre(jb0);")
 vs("EV[s]+=(Math.min(1,n/Math.max(1,L.length)*2.2)-EV[s])","EV[s]+=(Math.max(s?H.uPl.value.y:H.uPl.value.x,Math.min(1,n/Math.max(1,L.length)*2.2))-EV[s])")
 vs("son[s]=1;if(window.SONV)","son[s]=1;if(window.SONV&&(H.uPl.value.x+H.uPl.value.y<.05||performance.now()-pm.t<4000))")
 vs("  geste(dt);histoire(dt);encre(dt);","  geste(dt);var pv=BT?0:rp(.5,.95,AC.dep),jx=pm.ec!==undefined&&temps-pm.ec<4.5?1:0;PX+=Math.max(-dt/1.5,Math.min(dt/1.1,jx-PX));if(pv<.01)PX=jx;var px=PX*PX*(3-2*PX);H.uPl.value.set(pv*(1-px),pv*px,pv*px);histoire(dt);encre(dt);")
 vs("var PH0=0,pose=","var PH0=0,PX=0,pose=")
+# les deux grandes phrases ont échangé leur place ; les paragraphes restent où ils étaient
+sub('<span class="duo-o">Depuis 20 ans, je mets<br>mon talent et mon esprit<br><em>au service des bonnes idées.</em></span> <span class="duo-l">Depuis toujours, je mets<br>mon cœur et mon temps<br><em>au service de ceux que j’aime.</em></span></h2>\n        <div class="st2-txt">','<span class="duo-o">Quand tout est possible,<br>il devient facile<br>de <em>créer.</em></span> <span class="duo-l">Quand tout est possible,<br>il devient difficile<br>de <em>choisir.</em></span></h2>\n        <div class="st2-txt">')
+# contact : l'ancien fond noir pouvait rester si la page démarrait avant l'encre ; il s'efface dès qu'elle est là
+sub("+'%,var(--nuit) '+ep+'%)'; }","+'%,var(--nuit) '+ep+'%)'; } else if(inn.style.background) inn.style.background='';")
+# le texte du contact fusionne avec le visage : il s'assombrit sur les zones claires, s'éclaire sur les zones sombres ; il reste donc toujours lisible
+vs("  /* le cou se fond","  if(uBl>.5){float tm=texture2D(uTxt,vec2(s.x,1.-s.y+uTy)).r;float ha=smoothstep(.015,.2,max(texture2D(uTxt,vec2(s.x,1.-s.y+uTy),4.5).r,texture2D(uTxt,vec2(s.x,1.-s.y+uTy),3.).r*.8));vec3 cl=c*.55+.40*mix(vec3(1.),c/max(dot(c,vec3(.333)),.05),.25);c=mix(c,max(c,cl),ha*.8);if(tm>.004)c=mix(c,c*.09,tm);}\n  /* le cou se fond")
+vs("function poseFin(){","""var MT=document.createElement('canvas'),MX=null,MR=null,ME=[].slice.call(document.querySelectorAll('#contact .fin-l .fin-h,#contact .fin-m,#contact .fin-t,#contact .fin-send,#contact .fx-ft'));
+function motsFin(){if(!ME.length)return;var y0=ME[0].getBoundingClientRect().top;
+  if(MR&&MR.w===CW&&MR.h===CH&&MR.n===motsFin.n){H.uTy.value=-(y0-MR.y)/CH;return;}
+  var d=Math.min(2,Math.max(1.25,devicePixelRatio||1)),x=MT.getContext('2d');MT.width=Math.round(CW*d);MT.height=Math.round(CH*d);x.scale(d,d);x.fillStyle='#000';x.fillRect(0,0,CW,CH);x.fillStyle='#fff';x.textBaseline='alphabetic';
+  ME.forEach(function(el){var w=document.createTreeWalker(el,4),n;while(n=w.nextNode()){var k=getComputedStyle(n.parentElement),re=/\\S+/g,m;while(m=re.exec(n.data)){var g=document.createRange();g.setStart(n,m.index);g.setEnd(n,m.index+m[0].length);var b=g.getClientRects()[0];if(!b||!b.width)continue;
+      x.font=k.fontStyle+' '+k.fontWeight+' '+k.fontSize+' '+k.fontFamily;if('letterSpacing' in x)x.letterSpacing=k.letterSpacing==='normal'?'0px':k.letterSpacing;var t=k.textTransform==='uppercase'?m[0].toUpperCase():m[0],q=x.measureText(t);x.fillText(t,b.left,b.top+b.height/2+((q.fontBoundingBoxAscent||0)-(q.fontBoundingBoxDescent||0))/2);}}
+    if(el.classList.contains('fin-send')){var r=el.getBoundingClientRect();x.fillRect(r.left,r.bottom+3,r.width,1);}});
+  if(MX)MX.dispose();MX=new THREE.CanvasTexture(MT);MX.flipY=false;MX.generateMipmaps=true;MX.minFilter=THREE.LinearMipmapLinearFilter;MX.magFilter=THREE.LinearFilter;H.uTxt.value=MX;H.uTy.value=0;MR={w:CW,h:CH,y:y0,n:motsFin.n};}
+motsFin.n=0;if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){motsFin.n++;});
+function poseFin(){motsFin();""")
 # « Révéler plus » : un seul bouton, sans disque au curseur ni rond
 sub(' data-cursor="Révéler|plus"',''); sub('id="moreN">+6</b><i aria-hidden="true"></i>','id="moreN">+6</b>')
 # l'invitation ne se pose jamais sur un texte
