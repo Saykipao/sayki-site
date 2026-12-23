@@ -4,13 +4,13 @@
 (function(){
 var root=document.documentElement,b=document.getElementById('sonBtn'),AC=window.AudioContext||window.webkitAudioContext;
 if(!b)return;if(!AC||!window.fetch){b.hidden=true;return;}
-var URL_='assets/son-ambiance.mp3',L0=.12,L=82.48827,veut=true,ctx=null,brut=null,buf=null,src=null,N={},pret=false,parti=false,audible=false,raf=0,t0=0;
-try{veut=localStorage.getItem('sayki-son')!=='0';}catch(e){}
+var URL_='assets/son-ambiance.mp3',L0=.12,L=82.48827,veut=false,ctx=null,brut=null,buf=null,src=null,N={},pret=false,parti=false,audible=false,raf=0,t0=0;
+try{veut=localStorage.getItem('sayki-son')==='1';}catch(e){}
 function cfg(k,d){var c=window.FLUX&&FLUX.cfg;return c&&c[k]!=null?+c[k]:d;}
 function va(p,v,tau){p.setTargetAtTime(v,ctx.currentTime,tau);}
 /* le fichier est préparé en silence une fois la page chargée */
 function charger(){return brut||(brut=fetch(URL_).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){brut=null;throw e;}));}
-addEventListener('load',function(){var c=navigator.connection;if(veut&&!(c&&c.saveData))(function att(){if(document.getElementById('visage')&&!/vs-(pret|sans)/.test(document.documentElement.className)){setTimeout(att,500);return;}setTimeout(function(){charger().catch(function(){});},2500);})();});
+addEventListener('load',function(){var c=navigator.connection;if(!(c&&c.saveData))(function att(){if(document.getElementById('visage')&&!/vs-(pret|sans)/.test(document.documentElement.className)){setTimeout(att,500);return;}setTimeout(function(){charger().catch(function(){});},2500);})();});
 function noeuds(){
   N.mas=ctx.createGain();N.mas.gain.value=0;var lim=ctx.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;N.mas.connect(lim);lim.connect(ctx.destination);
   N.duck=ctx.createGain();N.duck.connect(N.mas);
@@ -39,7 +39,7 @@ function memo(){try{localStorage.setItem('sayki-son',veut?'1':'0');}catch(e){}}
 function peindre(){root.classList.toggle('son-on',audible);b.setAttribute('aria-pressed',audible);var t=audible?'Couper la musique':'Mettre la musique';b.setAttribute('aria-label',t);b.title=t;}
 b.addEventListener('click',function(){if(audible){couper();return;}veut=true;memo();b.classList.add('attend');setTimeout(function(){b.classList.remove('attend');},4000);demarrer();});
 /* les navigateurs n'autorisent le son qu'après un premier clic ou toucher : la musique entre à ce moment-là */
-function geste(e){if(!veut||audible||(e.target.closest&&e.target.closest('#sonBtn')))return;demarrer();}
+function geste(e){if(!veut||audible||(e.target.closest&&e.target.closest('#sonBtn,.seuil-son')))return;demarrer();}
 ['pointerup','touchend','click'].forEach(function(n){document.addEventListener(n,geste,{capture:true,passive:true});});
 document.addEventListener('visibilitychange',function(){if(!ctx||!veut||!audible)return;if(document.hidden)ctx.suspend();else ctx.resume();});
 /* un film avec le son : la musique s'efface */
