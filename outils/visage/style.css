@@ -123,3 +123,11 @@ html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.
 #visage #scene{transition:opacity .6s}#visage .vs-recit{transition:opacity .8s}
 .seuil2 .seuil-go{visibility:hidden}
 .seuil3{mix-blend-mode:normal;pointer-events:none;z-index:39}.seuil3 .seuil-in>*{visibility:hidden}.seuil3 button.seuil-go{visibility:visible;pointer-events:auto}
+/* téléphone : la page n'est jamais verrouillée ni masquée en bloc (Safari y perd les éléments collés) ; le doigt est bloqué par le script */
+@media (hover:none){
+ html,html.is-loading,html.is-locked,html.seuil-on{overflow:visible}
+ body,html.is-loading body,html.is-locked body{overflow:visible;overflow-x:hidden}
+ @supports (overflow:clip){body,html.is-loading body,html.is-locked body{overflow-x:clip;overflow-y:visible}}
+ html.seuil-on main{visibility:visible !important}
+ :is(.fp,.menu,#menu){overscroll-behavior:contain}
+}

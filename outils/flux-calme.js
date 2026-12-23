@@ -140,6 +140,14 @@ function splitW(el){if(el.querySelector('.mw'))return;(function go(n){[].slice.c
 /* PREMIÈRE VISITE : le geste s'apprend en le faisant. On éclaire la phrase (au doigt : rester appuyé puis glisser ; à la souris : passer dessus), OK, et le site s'ouvre. Ce clic autorise aussi la musique.
    Une seule fois par appareil (?geste=1 pour la revoir, ?geste=0 pour l'éviter). */
 var SEUIL=0,NOIR=true,glisse=0,seuilEl=null,SORT=-1e9;
+/* TÉLÉPHONE : on bloque le défilement au niveau du doigt, jamais en verrouillant la page (overflow:hidden).
+   Dans Safari, ce verrou détache les éléments collés à l'écran (la tête, l'encre) : ils partaient ensuite avec la page et ne laissaient que du noir. */
+if(matchMedia('(hover:none)').matches){
+  addEventListener('touchmove',function(e){if(!e.cancelable)return;if(root.classList.contains('is-loading')||root.classList.contains('seuil-on')){e.preventDefault();return;}
+    if(root.classList.contains('is-locked')||e.target.closest&&e.target.closest('.menu,#menu')){var n=e.target;while(n&&n!==document.body){if(n.scrollHeight>n.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(n).overflowY)||n.scrollWidth>n.clientWidth+1&&/(auto|scroll)/.test(getComputedStyle(n).overflowX)||n.tagName==='INPUT'||n.tagName==='VIDEO')return;n=n.parentElement;}e.preventDefault();}},{passive:false,capture:true});
+}
+/* on fait recalculer la place des éléments collés */
+function recoller(){var s=document.querySelector('.vs-scene');if(s){s.style.position='relative';void s.offsetTop;s.style.position='';void s.offsetTop;}if(NAT&&canvas.style.position==='sticky'){canvas.style.position='relative';void canvas.offsetTop;canvas.style.position='sticky';void canvas.offsetTop;}}
 /* L'OUVERTURE : une phrase à double sens, la façon de la révéler (au doigt ou à la souris), et le bouton qui fait entrer dans le site et lance la musique. ?geste=0 l'évite. */
 var ouvre=function(){},FINI=false;
 (function(){var q=new URLSearchParams(location.search).get('geste');if(q==='0'||root.dataset.film||location.hash||scrollY>innerHeight*.5||window!==window.top&&q!=='1'||!document.getElementById('visage'))return;
@@ -148,7 +156,7 @@ var ouvre=function(){},FINI=false;
   document.body.appendChild(d);
   /* le bouton vit sur un calque à part : sa couleur reste pure même quand l'encre passe dessous */
   var d2=d.cloneNode(true);d2.className='seuil seuil2 seuil3';d2.removeAttribute('role');document.body.appendChild(d2);d.querySelector('.seuil-go').tabIndex=-1;d2.querySelector('.duo').removeAttribute('data-water');seuilEl=d;SEUIL=1;root.classList.add('seuil-on');var t=0,main=-1e9,go=d2.querySelector('.seuil-go');
-  function sortir(){if(!SEUIL||!intro())return;SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');d2.classList.add('fini');root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=d2.hidden=true;FINI=true;},700);}
+  function sortir(){if(!SEUIL||!intro())return;SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');d2.classList.add('fini');recoller();root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=d2.hidden=true;FINI=true;},700);}
   ['pointermove','touchmove'].forEach(function(n){addEventListener(n,function(){if(SEUIL)main=performance.now();},{passive:true});});
   /* tant que personne n'essaie, l'encre montre le geste toute seule, une ligne après l'autre */
   ouvre=function(rdt){if(!SEUIL||!intro())return;t+=rdt;if(TCH.on||performance.now()-main<2500){t=Math.min(t,-.5);return;}var k=(t-1)/1.5,n=Math.floor(k),u=k-n;if(k<0)return;if(n>1){if(t>10)t=0;return;}
