@@ -88,3 +88,6 @@ html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films 
 .has-flux .fin.fin-flow .fin-w{min-height:205vh;min-height:205lvh}
 @media (max-width:899px){#contact .fin-roll{justify-content:flex-end;gap:26px;padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}}
 #contact .fin-l,#contact .fin-l .fin-h,#contact .fin-l .fin-h>span{text-align:left !important}
+/* Ludovic Pahaut : une vraie respiration sous la vague avant la phrase */
+#studio .st2{padding-top:clamp(320px,62vh,680px)}
+@media (max-width:899px){#studio .st2{padding-top:46vh;padding-top:46svh}}
