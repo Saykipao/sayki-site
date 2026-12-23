@@ -134,3 +134,10 @@ html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.
 /* contact sur téléphone : le texte descend, la tête prend la place */
 @media (max-width:899px){.has-flux #contact.fin-flow .fin-roll{gap:20px;padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}.has-flux #contact.fin-flow .fin-c{gap:0}}
 @media (max-width:350px){.has-flux #contact.fin-flow .fin-roll{padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}}
+/* contact sur téléphone : tout est accroché au vrai bas de l'écran, que la barre de Safari soit dépliée ou non */
+@media (max-width:899px){
+ .has-flux #contact.fin.fin-flow .fin-w .fin-roll{top:0;bottom:0;height:auto;gap:14px;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .has-flux #contact.fin.fin-flow .fin-w .fx-ft{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .has-flux #contact.fin-flow .fin-c .fin-send{margin-top:16px}
+}
+@media (max-width:350px){.has-flux #contact.fin.fin-flow .fin-w .fin-roll{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}}

@@ -660,7 +660,7 @@ vs("!AU.hop&&(SG?","!AU.hop&&(BT?now-pm.t<1200:SG?"); vs("(SG?3.5:11)","(BT?3:SG
 # la tête s'éclaire vite, et tout de suite si on défile : jamais noire sur noir
 vs("  var IN=Math.min(1,(now-T0)/3400+AVA);","  if(lancee)AVA=Math.min(1,AVA+dt*(PH0>.012?3.5:.55));var IN=Math.min(1,(now-T0)/3400+AVA);")
 # la fin : la tête tient toujours entre le menu et la phrase
-vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.62,(motFin?motFin.offsetTop:CH*.6)/CH-.072)):0;P.s=p?lib*HV/1.52:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.118-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
+vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.7,(motFin?motFin.offsetTop:CH*.6)/CH-.072)):0;P.s=p?lib*HV/1.52:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.118-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
 # la fin : la tête entre avec la phrase, sans attendre
 vs("o=v>.9?rp(.12,.55,window.__gFin||0):0;","o=v>.9?rp(.02,.34,window.__gFin||0):0;"); vs("BA+=(1-BA)*.05;","BA=Math.min(1,BA+DTR/.35);")
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0

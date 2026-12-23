@@ -1364,6 +1364,13 @@ html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.
 /* contact sur téléphone : le texte descend, la tête prend la place */
 @media (max-width:899px){.has-flux #contact.fin-flow .fin-roll{gap:20px;padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}.has-flux #contact.fin-flow .fin-c{gap:0}}
 @media (max-width:350px){.has-flux #contact.fin-flow .fin-roll{padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}}
+/* contact sur téléphone : tout est accroché au vrai bas de l'écran, que la barre de Safari soit dépliée ou non */
+@media (max-width:899px){
+ .has-flux #contact.fin.fin-flow .fin-w .fin-roll{top:0;bottom:0;height:auto;gap:14px;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .has-flux #contact.fin.fin-flow .fin-w .fx-ft{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .has-flux #contact.fin-flow .fin-c .fin-send{margin-top:16px}
+}
+@media (max-width:350px){.has-flux #contact.fin.fin-flow .fin-w .fin-roll{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -4453,7 +4460,7 @@ function finBlanche(){var v=window.FLUX&&FLUX.vol&&root.classList.contains('has-
   else if(o<=0&&BT){BT=false;window.__bout=false;root.classList.remove('bout-la');scn.insertBefore(cv,scn.firstChild);H.uBl.value=0;pm.path=[];SEG=[];MS=[];[dye.r,dye.w,peau.r,peau.w].forEach(function(x){R.setRenderTarget(x);R.setClearColor(0,0);R.clear();});}
   if(BT){BA=Math.min(1,BA+DTR/.35);bout.style.opacity=(o*BA).toFixed(3);}return BT;}
 var motFin=document.querySelector('#contact .fin-l');
-function poseFin(){HTOP=0;AC.her=AC.sai=AC.par=AC.gau=AC.ext=0;AC.dep=1;LIRE=.8;var P=PO,p=CW/CH<.9;P.m=1;var gf=window.__gFin||0;gf=1-Math.pow(1-gf,3);P.g=.8;P.b=p?-.34:-.36;P.p=p?-.26:-.25;var lib=p?Math.max(.3,Math.min(.62,(motFin?motFin.offsetTop:CH*.6)/CH-.072)):0;P.s=p?lib*HV/1.52:Math.min(.94,.64*CW/CH);P.x=(p?.62:.745)+(1-gf)*(p?.55:.32);P.y=(p?.5-.118-lib*.5:-.045)*HV-dec*(1-(p?.6:0))*P.s;P.t=.12+.5*(.5+.5*Math.sin(temps*.09));}
+function poseFin(){HTOP=0;AC.her=AC.sai=AC.par=AC.gau=AC.ext=0;AC.dep=1;LIRE=.8;var P=PO,p=CW/CH<.9;P.m=1;var gf=window.__gFin||0;gf=1-Math.pow(1-gf,3);P.g=.8;P.b=p?-.34:-.36;P.p=p?-.26:-.25;var lib=p?Math.max(.3,Math.min(.7,(motFin?motFin.offsetTop:CH*.6)/CH-.072)):0;P.s=p?lib*HV/1.52:Math.min(.94,.64*CW/CH);P.x=(p?.62:.745)+(1-gf)*(p?.55:.32);P.y=(p?.5-.118-lib*.5:-.045)*HV-dec*(1-(p?.6:0))*P.s;P.t=.12+.5*(.5+.5*Math.sin(temps*.09));}
 function doigt(x,y){if(!BT)return;var q=[x/CW,1-y/CH];pm.path.push(q);pm.x=q[0];pm.y=q[1];pm.vu=true;pm.t=performance.now();}
 addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(BT&&!pm.path.length)doigt(e.clientX,e.clientY);doigt(e.clientX,e.clientY);},{passive:true});
 function tactile(q,x,y,u){var p=[x/CW,1-(y-HTOP)/CH];
