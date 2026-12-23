@@ -131,3 +131,6 @@ html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.
  html.seuil-on main{visibility:visible !important}
  :is(.fp,.menu,#menu){overscroll-behavior:contain}
 }
+/* contact sur téléphone : le texte descend, la tête prend la place */
+@media (max-width:899px){.has-flux #contact.fin-flow .fin-roll{gap:20px;padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}.has-flux #contact.fin-flow .fin-c{gap:0}}
+@media (max-width:350px){.has-flux #contact.fin-flow .fin-roll{padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}}

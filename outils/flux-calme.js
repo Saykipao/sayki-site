@@ -428,12 +428,12 @@ function step(now){if(FINI){/* l'ouverture est finie : il n'en reste rien */FINI
   TS.forEach(function(T){if(T.id==='finl'||T.id==='contact')T.cache=VN.on;});
   if(NOIR)CV=0;if(fin&&!NOIR){var cv2=0,raw=0,showC=false,outQ=false,fq=bc(fin);
     if(fin.classList.contains('fin-flow')){var fw=fin.querySelector('.fin-w');if(fw){var wr=bc(fw);raw=1-(wr.top-PAD)/VH;cv2=Math.min(1.2,Math.max(0,raw));outQ=raw>1.16;volet(raw,now);}}
-    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,CH*1.6);outQ=raw>.6;}CV=cv2;if(NAT){if(cv2<.97)MG=0;else if(!VITE)MG+=(1-MG)*Math.min(1,RDT*3);}else MG+=((cv2>=.97?1:0)-MG)*Math.min(1,RDT*5);if(NAT&&cv2<.97&&cv2>.02&&inkA&&!TCH.play&&INK>-1e8)INK=-1e9;if(MG<.002)MG=0;MP+=RDT*.035;
+    else{cv2=parseFloat(fin.style.getPropertyValue('--e'))||0;if(fq.bottom<0||fq.top>CH)cv2=0;raw=-fq.top/Math.max(1,CH*1.6);outQ=raw>.6;}CV=cv2;if(NAT){if(cv2<.97)MG=0;else if(!VITE||(window.__gFin||0)>.35)MG+=(1-MG)*Math.min(1,RDT*3);}else MG+=((cv2>=.97?1:0)-MG)*Math.min(1,RDT*5);if(NAT&&cv2<.97&&cv2>.02&&inkA&&!TCH.play&&INK>-1e8)INK=-1e9;if(MG<.002)MG=0;MP+=RDT*.035;
     /* contact : le papier se lève par l'eau et fait lire la phrase de lumière ; une fois blanc, la souris y révèle du noir (le négatif) */
     if(cv2>.01){var kc=1-Math.pow(cv2>.97?.955:.6,RDT*60),yc=cv2*1.16,Lc=[.075,.075,.02,.02];if(NAT){yc=1-(PAD+VH*(1-yc))/CH;if(!VN.seul){zoneM(-.6,yc,Lc);FA.push(yc);}}else{FA.push(yc);BL.push([-.3,yc,kc,Lc]);band(-.3,yc,kc,t,Lc);}
       if(!NAT&&Math.random()<.2){var xx=Math.random();push(xx,Math.min(1,cv2),(Math.random()-.5)*40,20,S.rayon*10);}
       if(cv2>.97&&pmv){var pn=pm.path.length;if(pn>1){var pa=pm.path[0],pz=pm.path[pn-1];MP+=Math.min(.03,Math.hypot((pz[0]-pa[0])*CW/CH,pz[1]-pa[1])*.16);}trace(-1,function(){return true;});}
-      if(cv2>.97&&MOB&&!VITE){drop.ph+=rdt*.22;var dx2=.5+.34*Math.sin(drop.ph*1.1),dy2=.5+.3*Math.sin(drop.ph*.7);clean(dx2,dy2,-.06,S.rayon*8);push(dx2,dy2,Math.cos(drop.ph*1.1)*50,Math.cos(drop.ph*.7)*40,S.rayon*5);}}
+      if(cv2>.97&&MOB&&(!VITE||(window.__gFin||0)>.35)){drop.ph+=rdt*.22;var dx2=.5+.34*Math.sin(drop.ph*1.1),dy2=.5+.3*Math.sin(drop.ph*.7);clean(dx2,dy2,-.06,S.rayon*8);push(dx2,dy2,Math.cos(drop.ph*1.1)*50,Math.cos(drop.ph*.7)*40,S.rayon*5);}}
     showC=cv2>.97&&(window.__finRoll||0)>.45;fin.classList.toggle('fx-show',showC);fin.classList.toggle('fx-q',outQ);}
   var u;
   var nw=performance.now(),actif=!NAT||nw-ACT<1500,simO=actif&&!VITE,inkO=!NAT||nw-INK<5000+LIRE*18000;

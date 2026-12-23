@@ -541,7 +541,7 @@ vs("H.uDep.value=AC.dep;","H.uDep.value=BT?.12:AC.dep;")
 vs("R.setRenderTarget(null);R.clear();blit(G.fond,null);","R.setRenderTarget(null);R.setClearColor(0,0);R.clear();if(!BT)blit(G.fond,null);")
 vs("var qr=sec.getBoundingClientRect();if(qr.bottom","var qr=sec.getBoundingClientRect();finBlanche();if(BT&&(MOB&&(boucle.p=!boucle.p)))return;if(!BT)if(qr.bottom")
 vs("qualite(ms);image3d(Math.min(ms/1000,1/28),now,true);indice(now);","if(!BT||!MOB)qualite(ms);image3d(Math.min(ms/1000,BT?1/20:1/28),now,true);if(!BT)indice(now);")
-vs("if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}","if(BT&&!(window.__gFin>.93)){T=0;}else if(BT){var b=BO[2],x0=Math.max(.02,b[0]),x1=Math.min(.98,b[2]),y0=Math.max(.02,1-b[3]),y1=Math.min(.95,1-b[1]);T=0;if(x1>x0&&y1>y0)L.push([x0,y0,x1-x0,y1-y0]);}else if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}")
+vs("if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}","if(BT&&!(window.__gFin>.55)){T=0;}else if(BT){var b=BO[2],x0=Math.max(.02,b[0]),x1=Math.min(.98,b[2]),y0=Math.max(.02,1-b[3]),y1=Math.min(.95,1-b[1]);T=0;if(CW/CH<.9){var hh=y1-y0;y1=y0+hh*.86;y0+=hh*.36;}if(x1>x0&&y1>y0)L.push([x0,y0,x1-x0,y1-y0]);}else if(T)L.push([T.r[0],T.r[1]+.02,T.r[2],T.r[3]-.04]);}")
 # « Quand tout est possible » et la mission : un des deux visages est entièrement éclairé ; dès qu'on joue avec la lumière, c'est l'autre qui s'allume et le premier s'éteint
 vs("uBl:{value:0},","uBl:{value:0},uPl:{value:new V3()},"); vs("uPw,uNk,uBl;","uPw,uNk,uBl;uniform vec3 uPl;")
 vs("float jb0=max(jaA,bordE(pe.r,nP)),wm=ouvre(jb0);","float jb0=max(jaA,bordE(pe.r,nP));float hp=clamp((vP.y+.95)/1.95,0.,1.)+(nP-.5)*.34,pn=clamp((uPl.x*1.55-hp-.1)*2.6,0.,1.1),po=clamp((uPl.y*1.55-hp-.1)*2.6,0.,1.1);jb0*=1.-uPl.z*k;jb0=max(jb0,mix(po,pn,k));E=max(E,.72*smoothstep(.3,1.,mix(po,pn,k)));float wm=ouvre(jb0);")
@@ -655,10 +655,12 @@ vs("vec3 clay=vec3(1.,.99,.975)*(arg","vec3 clay=vec3(0.);if(wm<.997)clay=vec3(1
 vs("float coat=studio(Rf,E,kl)*(.045+.75*fr);","float coat=0.;if(wm>.003)coat=studio(Rf,E,kl)*(.045+.75*fr);")
 vs("  if(k<.999){\n","  if(k<.999&&wm>.003){\n"); vs("  if(k>.001){\n","  if(k>.001&&wm>.003){\n")
 vs("float vo=0.;for(int i=0;i<6;i++){","float vo=0.;if(k<.999&&E<.99)for(int i=0;i<6;i++){")
+# contact : les couleurs arrivent d'elles-mêmes dès que la tête est là, et reviennent régulièrement
+vs("!AU.hop&&(SG?","!AU.hop&&(BT?now-pm.t<1200:SG?"); vs("(SG?3.5:11)","(BT?3:SG?3.5:11)")
 # la tête s'éclaire vite, et tout de suite si on défile : jamais noire sur noir
 vs("  var IN=Math.min(1,(now-T0)/3400+AVA);","  if(lancee)AVA=Math.min(1,AVA+dt*(PH0>.012?3.5:.55));var IN=Math.min(1,(now-T0)/3400+AVA);")
 # la fin : la tête tient toujours entre le menu et la phrase
-vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.5,(motFin?motFin.offsetTop:CH*.6)/CH-.085)):0;P.s=p?lib*HV/1.6:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.1-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
+vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.62,(motFin?motFin.offsetTop:CH*.6)/CH-.072)):0;P.s=p?lib*HV/1.52:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.118-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
 # la fin : la tête entre avec la phrase, sans attendre
 vs("o=v>.9?rp(.12,.55,window.__gFin||0):0;","o=v>.9?rp(.02,.34,window.__gFin||0):0;"); vs("BA+=(1-BA)*.05;","BA=Math.min(1,BA+DTR/.35);")
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
