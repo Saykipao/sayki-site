@@ -47,6 +47,6 @@ for f in sorted(PUB.glob('films/*/index.html')):
     sortie[str(f.relative_to(PUB))] = p
 n = rx(s, TETE, '<title>Page introuvable · Sayki Studio</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/favicon.ico" sizes="48x48">\n')
 sortie['404.html'] = un(n, '</head>', '<script>location.replace("/")</script>\n</head>') if n.count('</head>') == 1 else n
-assert len(sortie) == 24, len(sortie)
+assert len(sortie) == 25, len(sortie)
 for k, t in sortie.items(): (PUB / k).write_text(t, encoding='utf-8')
 print(mode, ':', len(sortie), 'pages écrites dans', PUB)
