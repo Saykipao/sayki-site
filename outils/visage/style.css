@@ -103,3 +103,7 @@ html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films 
 .has-flux .fin.fin-flow .fx-ft{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));opacity:var(--gi,0);z-index:2}
 /* si la tête tarde malgré tout, les textes restent lisibles : jamais d'écran noir */
 .is-in:not(.vs-pret) #visage [data-encre] :is(.duo-o,.duo-o *),.is-in:not(.vs-pret) #visage .kicker,.is-in:not(.vs-pret) #visage .kicker *{color:#bdbcb9}
+/* téléphone, tout en bas : si le navigateur laisse voir un bord (rebond, barre d'adresse), il est de la couleur du papier */
+html.fin-blanche,html.fin-blanche body{background:#f1f0ec}
+/* la phrase de lumière reste le même vrai texte du début à la fin : pas de clignotement quand le papier se retire */
+html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.fin-h *){color:#121112 !important;transition:none !important}
