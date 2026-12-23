@@ -148,22 +148,22 @@ if(matchMedia('(hover:none)').matches){
 }
 /* on fait recalculer la place des éléments collés */
 function recoller(){var s=document.querySelector('.vs-scene');if(s){s.style.position='relative';void s.offsetTop;s.style.position='';void s.offsetTop;}if(NAT&&canvas.style.position==='sticky'){canvas.style.position='relative';void canvas.offsetTop;canvas.style.position='sticky';void canvas.offsetTop;}}
-/* L'OUVERTURE : une phrase à double sens, la façon de la révéler (au doigt ou à la souris), et l'invitation à mettre le son. On entre en défilant. ?geste=0 l'évite. */
+/* L'OUVERTURE : une phrase à double sens, la façon de la révéler (au doigt ou à la souris), et le bouton « Entrer avec le son » ; en défilant, on entre sans le son. ?geste=0 l'évite. */
 var ouvre=function(){},FINI=false;
 (function(){var q=new URLSearchParams(location.search).get('geste');if(q==='0'||root.dataset.film||location.hash||scrollY>innerHeight*.5||window!==window.top&&q!=='1'||!document.getElementById('visage'))return;
   var d=document.createElement('div'),tac=matchMedia('(hover:none)').matches;d.className='seuil seuil2';d.setAttribute('role','dialog');d.setAttribute('aria-label','Comment lire ce site');
-  d.innerHTML='<div class="seuil-in"><p class="display duo" data-water><span class="duo-o">Ici, chaque phrase<br>a <em>un sens.</em></span> <span class="duo-l">Ici, chaque phrase<br>en a <em>deux.</em></span></p><p class="seuil-txt">'+(tac?'Laissez votre doigt appuyé une seconde dans l’ombre, puis glissez-le sur les mots pour révéler leur double sens.':'Passez la souris dans l’ombre, sur les mots, pour révéler leur double sens.')+'</p><button type="button" class="seuil-son" aria-pressed="false"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M-14 7q3.5-6 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0" vector-effect="non-scaling-stroke"/></svg><span class="s-non">L’expérience est meilleure avec le son</span><span class="s-oui">Le son est activé</span></button></div><button type="button" class="seuil-go">'+(tac?'Glissez vers le haut pour entrer':'Défilez pour entrer')+' ↓</button>';
+  d.innerHTML='<div class="seuil-in"><p class="display duo" data-water><span class="duo-o">Ici, chaque phrase<br>a <em>un sens.</em></span> <span class="duo-l">Ici, chaque phrase<br>en a <em>deux.</em></span></p><p class="seuil-txt">'+(tac?'Laissez votre doigt appuyé une seconde dans l’ombre, puis glissez-le sur les mots pour révéler leur double sens.':'Passez la souris dans l’ombre, sur les mots, pour révéler leur double sens.')+'</p><button type="button" class="seuil-son"><span>Entrer avec le son</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M-14 7q3.5-6 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0" vector-effect="non-scaling-stroke"/></svg></button></div><button type="button" class="seuil-go">'+(tac?'Ou glissez vers le haut pour entrer sans le son ↑':'Ou défilez pour entrer sans le son ↓')+'</button>';
   document.body.appendChild(d);
   seuilEl=d;SEUIL=1;root.classList.add('seuil-on');var t=0,main=-1e9,go=d.querySelector('.seuil-go'),sb=d.querySelector('.seuil-son');
-  function sortir(){if(!SEUIL||!intro())return;SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');recoller();root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=true;FINI=true;},700);}
+  function sortir(){if(!SEUIL||!intro())return;if(window.SON&&SON.muet)SON.muet();SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');recoller();root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=true;FINI=true;},700);}
   ['pointermove','touchmove'].forEach(function(n){addEventListener(n,function(){if(SEUIL)main=performance.now();},{passive:true});});
   /* tant que personne n'essaie, l'encre montre le geste toute seule, une ligne après l'autre */
   ouvre=function(rdt){if(!SEUIL||!intro())return;t+=rdt;if(TCH.on||performance.now()-main<2500){t=Math.min(t,-.5);return;}var k=(t-1)/1.5,n=Math.floor(k),u=k-n;if(k<0)return;if(n>1){if(t>10)t=0;return;}
     var r=bc(d.querySelector('.duo')),e=u*u*(3-2*u);if(n%2)e=1-e;clean((r.left+r.width*(-.04+1.08*e))/CW,1-(r.top+r.height*(.25+.5*n))/CH,(NAT?.075:.1)*C.force*rdt*60,RR*(NAT?.5:.8));};
   go.addEventListener('click',sortir);
-  /* le son est un choix : l'icône passe par le bouton Son du menu */
-  if(!(window.AudioContext||window.webkitAudioContext)||!window.fetch)sb.style.display='none';
-  sb.addEventListener('click',function(){var b=document.getElementById('sonBtn');if(!b)return;b.click();sb.classList.add('attend');setTimeout(function(){sb.classList.remove('attend');},4000);sb.setAttribute('aria-pressed',b.getAttribute('aria-pressed'));});
+  /* le bouton entre et lance la musique (par le bouton Son du menu) ; le défilement entre sans elle */
+  if(!(window.AudioContext||window.webkitAudioContext)||!window.fetch){sb.firstChild.textContent='Entrer';sb.lastChild.style.display='none';}
+  sb.addEventListener('click',function(){if(!SEUIL||!intro())return;var b=document.getElementById('sonBtn');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();sortir();});
   /* on entre en défilant ; l'élan de ce premier geste ne doit pas emporter la page */
   var wt=0,w0=0;addEventListener('wheel',function(e){var suite=e.timeStamp-wt<170;wt=e.timeStamp;if(SEUIL)w0=wt;else if(!w0)return;else if(!suite||wt-w0>1700){w0=0;return;}if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();if(SEUIL&&performance.now()-VUE>900&&Math.abs(e.deltaY)>3)sortir();},{passive:false,capture:true});
   addEventListener('touchmove',function(e){if(SEUIL&&TCH.on&&!TCH.play&&TCH.y0-e.touches[0].clientY>56)sortir();},{passive:true});
