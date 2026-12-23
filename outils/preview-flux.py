@@ -275,12 +275,12 @@ sub("    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-
 sub("      window.__finLight=w.top<H*.1;","      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; document.documentElement.style.overscrollBehaviorY=fd?'none':''; }\n      window.__finLight=w.top<H*.1;")
 sub("  document.documentElement.style.backgroundColor=end?","  if(window.__fondNat) return;\n  document.documentElement.style.backgroundColor=end?")
 # services : quatre métiers, trois exemples chacun, rien d'autre
-SERV=[('Direction artistique',['Concept créatif','Univers de marque','Identité animée']),
+SERV=[('Identité',['Concept créatif','Univers de marque','Identité animée']),
  ('Films et publicités',['Publicité narrative','Film publicitaire','Film de marque']),
  ('Personnages et univers',['Mascotte','Personnage animé','Teaser film d’animation']),
  ('Sites et gamification',['Site immersif','Mini-jeu','Application'])]
 i=s.index('  <div class="svc wrap"'); j=s.index('</p>\n  </div>',s.index('<p class="svc-incl',i))+len('</p>\n  </div>')
-s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n'+''.join('    <article class="svc-row"><h3 class="display svc-name"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
+s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n    <p class="display svc-qui"><span>Art &amp; Creative director,</span> <span>Multidisciplinary designer,</span> <br><span>Creative technologist,</span> <span>AI Filmmaker</span></p>\n'+''.join('    <article class="svc-row"><h3 class="display svc-name"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
 # chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
 sub("ldBar.style.setProperty('--p',shown.toFixed(4));","ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;")
 sub("    setTimeout(()=>{ intro(true);\n","    if(root.classList.contains('has-flux')){ setTimeout(()=>{ intro(true); ld.classList.add('gone'); setTimeout(()=>{ld.hidden=true; root.classList.remove('is-loading');},700); },260); return; }\n    setTimeout(()=>{ intro(true);\n")
@@ -667,6 +667,8 @@ vs("o=v>.9?rp(.12,.55,window.__gFin||0):0;","o=v>.9?rp(.02,.34,window.__gFin||0)
 sub("{threshold:.35});\n    SECS.forEach","{rootMargin:'-49% 0px -49% 0px',threshold:0});\n    SECS.forEach")
 # chargement : la barre avance selon le temps réel, pas selon le nombre d'images (appareils lents, onglet en arrière-plan)
 sub("shown+=(goal-shown)*0.08; if(goal===1&&shown>0.995) shown=1;","shown+=(goal-shown)*(1-Math.pow(0.92,Math.max(1,(n-(tick.d||n))/16.7))); tick.d=n; if(goal===1&&shown>0.995) shown=1;")
+# en-tête : version claire dès que le papier des services arrive dessous (le bord du papier suit le haut de la section, pas celui du calque)
+sub("let hl=r.top<=56&&r.bottom>56;","let hl=(light._sv||(light._sv=$('#services'))).getBoundingClientRect().top<=14&&r.bottom>56;")
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))

@@ -173,3 +173,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 @media (max-width:599px){#visage{--hb:calc(62px + env(safe-area-inset-bottom,0px) + 128px)}}
 @media (min-width:600px) and (max-width:899px){#visage .vs-br{display:inline}#visage .vs-hs p{font-size:20px;line-height:1.36;white-space:nowrap;max-width:none}}
 @media (prefers-reduced-motion:reduce){.seuil-son path{animation:none}}
+/* au-dessus des services : qui je suis */
+.svc .svc-qui{margin:0 0 clamp(44px,5.6vw,104px);font-size:clamp(27px,3.05vw,58px);line-height:1.12;letter-spacing:-.018em;color:inherit;text-wrap:balance}
+@media (max-width:860px){.svc .svc-qui br{display:none}.svc .svc-qui{font-size:clamp(26px,7.4vw,44px);margin-bottom:44px}}
+.svc .svc-qui span{white-space:nowrap}@media (max-width:599px){.svc .svc-qui{text-wrap:wrap}.svc .svc-qui span{display:block}}

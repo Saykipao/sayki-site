@@ -1403,6 +1403,10 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 @media (max-width:599px){#visage{--hb:calc(62px + env(safe-area-inset-bottom,0px) + 128px)}}
 @media (min-width:600px) and (max-width:899px){#visage .vs-br{display:inline}#visage .vs-hs p{font-size:20px;line-height:1.36;white-space:nowrap;max-width:none}}
 @media (prefers-reduced-motion:reduce){.seuil-son path{animation:none}}
+/* au-dessus des services : qui je suis */
+.svc .svc-qui{margin:0 0 clamp(44px,5.6vw,104px);font-size:clamp(27px,3.05vw,58px);line-height:1.12;letter-spacing:-.018em;color:inherit;text-wrap:balance}
+@media (max-width:860px){.svc .svc-qui br{display:none}.svc .svc-qui{font-size:clamp(26px,7.4vw,44px);margin-bottom:44px}}
+.svc .svc-qui span{white-space:nowrap}@media (max-width:599px){.svc .svc-qui{text-wrap:wrap}.svc .svc-qui span{display:block}}
 </style>
 </head>
 <body>
@@ -1662,7 +1666,8 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
   <section class="sec wrap svc-hd light" id="services"><h2 class="display t-xl split" data-glow>Services</h2></section>
   <div class="light" id="light" data-flux-paper data-flux-from="services">
   <div class="svc wrap" aria-label="Services">
-    <article class="svc-row"><h3 class="display svc-name"><span>Direction artistique</span></h3><ul class="svc-l"><li>Concept créatif</li><li>Univers de marque</li><li>Identité animée</li></ul></article>
+    <p class="display svc-qui"><span>Art &amp; Creative director,</span> <span>Multidisciplinary designer,</span> <br><span>Creative technologist,</span> <span>AI Filmmaker</span></p>
+    <article class="svc-row"><h3 class="display svc-name"><span>Identité</span></h3><ul class="svc-l"><li>Concept créatif</li><li>Univers de marque</li><li>Identité animée</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Films et publicités</span></h3><ul class="svc-l"><li>Publicité narrative</li><li>Film publicitaire</li><li>Film de marque</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Personnages et univers</span></h3><ul class="svc-l"><li>Mascotte</li><li>Personnage animé</li><li>Teaser film d’animation</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Sites et gamification</span></h3><ul class="svc-l"><li>Site immersif</li><li>Mini-jeu</li><li>Application</li></ul></article>
@@ -3028,7 +3033,7 @@ const light=$('#light'), studioSec=$('#studio'), studioMedia=$('#studioMedia');
 function layerClip(el,r){const e=1-clamp(1-r.top/innerHeight,0,1); el.style.clipPath=e>0.001?`inset(0 ${(e*3).toFixed(2)}vw 0 ${(e*3).toFixed(2)}vw round ${(e*56).toFixed(1)}px ${(e*56).toFixed(1)}px 0 0)`:'none';}
 function layerUpdate(){
   const r=light.getBoundingClientRect();
-  let hl=r.top<=56&&r.bottom>56;
+  let hl=(light._sv||(light._sv=$('#services'))).getBoundingClientRect().top<=14&&r.bottom>56;
   if(hl&&!H_ON&&innerWidth<900){const m=meth.getBoundingClientRect(); if(m.top<=56&&m.bottom>56) hl=false;}
   root.classList.toggle('hd-light',hl||!!window.__finLight||!!window.__filmLight); window.sayChrome&&sayChrome(hl||!!window.__finLight||!!window.__filmLight,!!window.__finLight);
   const s=studioSec.getBoundingClientRect();
