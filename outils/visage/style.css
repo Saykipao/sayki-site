@@ -91,3 +91,13 @@ html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films 
 /* Ludovic Pahaut : une vraie respiration sous la vague avant la phrase */
 #studio .st2{padding-top:clamp(320px,62vh,680px)}
 @media (max-width:899px){#studio .st2{padding-top:46vh;padding-top:46svh}}
+/* ===== téléphone : la lecture ===== */
+@media (max-aspect-ratio:9/10){
+ #visage .vs-signes{height:205vh;height:205svh}
+ #visage .vs-b.duet{min-height:118vh;min-height:118svh}
+ #visage .vs-b.der{min-height:114vh;min-height:114svh;padding-bottom:27vh;padding-bottom:27svh}
+}
+/* la fin : tout tient dans l'écran, le pied de page est posé en bas et n'arrive plus par-dessus les coordonnées */
+.has-flux .fin.fin-flow .fin-w{min-height:186vh;min-height:186lvh}
+.has-flux .fin.fin-flow .fin-roll{height:100vh;height:100svh}
+.has-flux .fin.fin-flow .fx-ft{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));opacity:var(--gi,0);z-index:2}

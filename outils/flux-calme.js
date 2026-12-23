@@ -180,25 +180,29 @@ function drawSec(T,now){if(!T.mur)VU=true;var b=boite(T);if(!b.width||!b.height)
 function toucher(cy){TS.forEach(function(T){if(!T.duo||!T.on)return;var q=bc(T.duo);if(cy+PAD>q.top-20&&cy+PAD<q.bottom+20)T.sw=2.6;});}
 /* LE DOIGT. Glisser = la page défile, comme partout ; une petite trace reste là où il s'est posé, attachée au contenu.
    Rester appuyé une demi-seconde = l'encre s'ouvre sous le doigt, la page se fige et on joue ; on lâche, elle repart. */
-var TCH={on:false,play:false,slide:false,sg:0,x:0,y:0,x0:0,y0:0,t0:0,fin:0},APPUI=500;
+var TCH={on:false,play:false,slide:false,sg:0,x:0,y:0,x0:0,y0:0,t0:0,fin:0,v:false},APPUI=360;
+function jouer(x,y){TCH.play=true;TCH.lx=TCH.ly=0;pm.path=[[x/CW,1-(y+PAD)/CH]];pm.seen=true;root.classList.add('a-joue');try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}if(window.VISAGE&&VISAGE.doigt)VISAGE.doigt('debut',x,y);}
+function surTete(cy){return !SEUIL&&surVis(cy)&&!!(window.VISAGE&&VISAGE.doigt)&&root.classList.contains('vs-pret');}
 function jouable(cy){if(!intro())return 0;if(SEUIL)return 1;if(CV>=.97)return -1;if(CV>.02||cy<70||surVis(cy))return 0;var Y=cy+PAD;for(var i=0;i<ZR.length;i++)if(Y>ZR[i][0]+CH*.08&&Y<ZR[i][1]-CH*.08)return 0;return 1;}
 if(NAT){
   var DOC={passive:true};
   addEventListener('touchstart',function(e){if(e.touches.length>1||e.target.closest&&e.target.closest('.hd,.menu,#menu,.wa-btn,.fp,.ck,button,.btn,input,textarea')){TCH.on=TCH.play=false;return;}
-    var o=e.touches[0];TCH.on=true;TCH.play=TCH.slide=false;TCH.x=TCH.x0=o.clientX;TCH.y=TCH.y0=o.clientY;TCH.t0=performance.now();TCH.sg=jouable(o.clientY);},DOC);
+    var o=e.touches[0];TCH.on=true;TCH.play=TCH.slide=false;TCH.x=TCH.x0=o.clientX;TCH.y=TCH.y0=o.clientY;TCH.t0=performance.now();TCH.im=0;TCH.v=surTete(o.clientY);TCH.sg=TCH.v?1:jouable(o.clientY);},DOC);
   addEventListener('touchmove',function(e){if(SEUIL&&e.cancelable)e.preventDefault();if(!TCH.on)return;var o=e.touches[0];TCH.x=o.clientX;TCH.y=o.clientY;
-    if(TCH.play){if(e.cancelable)e.preventDefault();if(SEUIL===1){glisse+=Math.hypot(o.clientX-(TCH.lx||o.clientX),o.clientY-(TCH.ly||o.clientY));TCH.lx=o.clientX;TCH.ly=o.clientY;if(glisse>CW*.9){SEUIL=2;root.classList.add('seuil-pret');try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}}}pm.path.push([o.clientX/CW,1-(o.clientY+PAD)/CH]);pm.moved=true;return;}
+    /* un geste franchement horizontal joue tout de suite : la page ne défile pas dans ce sens */
+    if(!TCH.play&&!TCH.slide&&TCH.sg&&Math.abs(TCH.x-TCH.x0)>10&&Math.abs(TCH.x-TCH.x0)>1.7*Math.abs(TCH.y-TCH.y0))jouer(TCH.x,TCH.y);
+    if(TCH.play){if(e.cancelable)e.preventDefault();if(window.VISAGE&&VISAGE.doigt)VISAGE.doigt('bouge',o.clientX,o.clientY);if(TCH.v)return;if(SEUIL===1){glisse+=Math.hypot(o.clientX-(TCH.lx||o.clientX),o.clientY-(TCH.ly||o.clientY));TCH.lx=o.clientX;TCH.ly=o.clientY;if(glisse>CW*.9){SEUIL=2;root.classList.add('seuil-pret');try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}}}pm.path.push([o.clientX/CW,1-(o.clientY+PAD)/CH]);pm.moved=true;return;}
     if(!TCH.slide&&Math.abs(TCH.x-TCH.x0)+Math.abs(TCH.y-TCH.y0)>9)TCH.slide=true;},{passive:false});
-  var lache=function(e){if(TCH.on&&!TCH.play&&!TCH.slide&&e.type==='touchend'&&performance.now()-TCH.t0<350)toucher(TCH.y0);if(TCH.play)TCH.fin=performance.now();TCH.on=TCH.play=false;pm.path=[];pm.moved=false;pm.seen=false;root.classList.remove('a-joue');};
+  var lache=function(e){if(TCH.on&&!TCH.play&&!TCH.slide&&e.type==='touchend'&&performance.now()-TCH.t0<350){if(TCH.v)VISAGE.doigt('tape',TCH.x0,TCH.y0);else toucher(TCH.y0);}if(TCH.play&&window.VISAGE&&VISAGE.doigt)VISAGE.doigt('fin');if(TCH.play)TCH.fin=performance.now();TCH.on=TCH.play=false;pm.path=[];pm.moved=false;pm.seen=false;root.classList.remove('a-joue');};
   addEventListener('touchend',lache,DOC);addEventListener('touchcancel',lache,DOC);
   addEventListener('contextmenu',function(e){if(TCH.on&&TCH.sg)e.preventDefault();});
   document.addEventListener('click',function(e){if(performance.now()-TCH.fin<500){e.preventDefault();e.stopPropagation();}},true);
 }
-function touche(now,rdt){if(!TCH.on||!TCH.sg)return;var x=TCH.x/CW,y=1-(TCH.y+PAD)/CH,f=rdt*60,age=performance.now()-TCH.t0,g=TCH.sg<0?1.9:1;
+function touche(now,rdt){if(!TCH.on||!TCH.sg)return;TCH.im++;if(TCH.v){if(!TCH.play&&!TCH.slide){var ag=performance.now()-TCH.t0;if(ag>=APPUI&&TCH.im>4)jouer(TCH.x,TCH.y);else if(ag>150)VISAGE.doigt('monte',TCH.x,TCH.y,(ag-150)/(APPUI-150));}return;}var x=TCH.x/CW,y=1-(TCH.y+PAD)/CH,f=rdt*60,age=performance.now()-TCH.t0,g=TCH.sg<0?1.9:1;
   if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<3;i++){var ly=1-(sq.top+sq.height*(.17+.33*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.18,.07*f);}return;}
   if(TCH.slide&&!SEUIL)return;
   if(age<130||TCH.slide)return;var u=Math.min(1,(age-130)/(APPUI-130));clean(x,y,TCH.sg*(.03+.05*u)*f,RR*(.15+.75*u)*g);
-  if(age>=APPUI){TCH.play=true;TCH.lx=TCH.ly=0;pm.path=[[x,y]];pm.seen=true;push(x,y,0,3,S.rayon*3);root.classList.add('a-joue');try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}}
+  if(age>=APPUI&&TCH.im>4){jouer(TCH.x,TCH.y);push(x,y,0,3,S.rayon*3);}}
 /* TEXTES NATIFS (mobile). Un texte dessiné dans l'encre suit la page avec une image de retard : ça se voit dès qu'on défile vite.
    Tant qu'aucune lumière n'est là, le téléphone affiche donc le vrai texte, qui suit le doigt tout seul ; le dessin prend le relais quand l'encre arrive.
    Les deux se chevauchent trois images pour que l'échange ne se voie pas. */
@@ -365,7 +369,7 @@ function step(now){
   /* les textes : le passage de la souris lave doucement le noir et fait lire la phrase de lumière */
   var charge=!intro();NOIR=charge||!!SEUIL;
   ouvre(rdt);
-  if(VIS&&!NOIR&&now-SORT>1600){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
+  if(VIS&&!NOIR&&now-SORT>1600){var qv=VIS['getBoundingClientRect']();if(qv.top<=0&&qv.bottom>innerHeight*1.2){barre(rdt,t,charge);touche(now,rdt);pm.moved=false;pm.path=[];TS.forEach(function(T){if(T.id==='seuil')T.a=T.l=0;});CV=0;requestAnimationFrame(step);return;}}
   thin();var act=[],overT=false;TS.forEach(function(T){if(NOIR&&T.id!=='seuil'){T.a=T.l=0;T.on=false;return;}var b=boite(T),tgt=1;
     if(T.id==='seuil')tgt=SEUIL&&!charge?1:0;
     if(T.id==='fin')tgt=CV>=.97?0:1;var pap=T.id==='contact'||T.id==='finl';if(pap)tgt=CV>=.97&&!window.__bout?1:0;/* quand la tête est là, ces textes sont de vrais textes, posés devant elle */

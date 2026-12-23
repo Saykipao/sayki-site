@@ -558,7 +558,7 @@ sub('<span>et prend vie<br>dans la <em>lumière.</em></span>','<span><span class
 sub('/* la même vague au bas des deux manifestes (conviction et « Ma vision ») */','''(function(){ var root=document.documentElement,sec=document.querySelector('#contact'),roll=sec&&sec.querySelector('.fin-roll'); if(!roll) return;
   var L=roll.querySelector('.fin-l'),I=roll.querySelector('.fin-c'),li=[].slice.call(L.querySelectorAll('.li')),w=sec.querySelector('.fin-w'),g=0,cle=''; window.__gFin=0;
   (function f(){ requestAnimationFrame(f); if(!root.classList.contains('has-flux')) return; var r=sec.getBoundingClientRect(),H=innerHeight; if(r.top>H*1.5&&cle&&!g) return;
-    var flow=sec.classList.contains('fin-flow'),t=flow?(-w.getBoundingClientRect().top/H-.2)/.62:(-r.top/H-1.72)/.72; t=Math.min(1,Math.max(0,t)); g+=(t-g)*.14; if(Math.abs(t-g)<.0015) g=t; window.__gFin=g;
+    var flow=sec.classList.contains('fin-flow'),t=flow?(-w.getBoundingClientRect().top/H-.2)/.62:(-r.top/H-1.72)/.72; t=Math.min(1,Math.max(0,t)); var nt=performance.now();g+=(t-g)*(1-Math.exp(-Math.min(.2,(nt-(f.t||nt-16))/1000)*9));f.t=nt; if(Math.abs(t-g)<.0015) g=t; window.__gFin=g;
     var k=[g.toFixed(4),roll.clientWidth,roll.clientHeight,L.offsetWidth,L.offsetTop,li[1].offsetWidth].join(); if(k===cle) return; cle=k;
     var e=g*g*(3-2*g),u=1-e,tw=Math.max.apply(0,li.map(function(x){return x.offsetWidth;}));
     L.style.transform='translate3d('+((roll.clientWidth/2-L.offsetLeft-tw/2)*u).toFixed(1)+'px,'+((roll.clientHeight/2-L.offsetTop-L.offsetHeight/2)*u).toFixed(1)+'px,0)';
@@ -583,6 +583,75 @@ vs("if(Z[0]<0||Z[0]>1||Z[1]<0||Z[1]>1)return;pm.ec=temps;","if(Z[0]<0||Z[0]>1||Z
 vs("uf.uTa.value.set(vus[0]?vus[0].a:0,vus[1]?vus[1].a:0,vus[2]?vus[2].a:0)","uf.uTa.value.set(vus[0]&&!vus[0].nat?vus[0].a:0,vus[1]&&!vus[1].nat?vus[1].a:0,vus[2]&&!vus[2].nat?vus[2].a:0)")
 vs("pm.t0=e.timeStamp;pm.p0=p;SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);}});","pm.t0=e.timeStamp;pm.p0=p;pm.att=function(){pm.att=null;clearTimeout(pm.ti);SEG.push({s:[p[0],p[1],p[0],p[1]],k:.6});touche([p,[p[0]+.001,p[1]]]);};clearTimeout(pm.ti);pm.ti=setTimeout(function(){if(pm.att)pm.att();},130);}});\nsec.addEventListener('pointercancel',function(){clearTimeout(pm.ti);pm.att=null;});sec.addEventListener('pointerup',function(){if(pm.att)pm.att();});")
 
+# ===== MOBILE : la tête =====
+# le doigt est géré par le site (appui long ou geste horizontal = la page se fige et on joue ; sinon elle défile)
+i=v.index("sec.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'){"); j=v.index("sec.addEventListener('pointermove',",i); v=v[:i]+v[j:]
+vs("if(e.pointerType==='touch'&&!pm.on)return;","if(e.pointerType==='touch')return;")
+vs("function fin(e){if(e.pointerType==='touch'||e.type==='pointerleave')","function fin(e){if(e.pointerType==='touch')return;if(e.type==='pointerleave')")
+i=v.index("addEventListener('touchstart',function(e){if(BT)"); j=v.index("function image3d(",i); v=v[:i]+"""function tactile(q,x,y,u){var p=[x/CW,1-(y-HTOP)/CH];
+  if(q==='fin'){pm.on=false;pm.path=[];pm.t=performance.now();return;}
+  if(q==='tape'){pm.t=AU.m=-1e9;AU.t=0;AU.d=0;AU.hop=true;return;}
+  pm.x=p[0];pm.y=p[1];pm.vu=true;pm.t=performance.now();
+  if(q==='monte'){SEG.push({s:[p[0],p[1],p[0],p[1]],k:.05+.05*u});return;}
+  if(q==='debut'){pm.on=true;pm.path=[p];SEG.push({s:[p[0],p[1],p[0],p[1]],k:.5});touche([p,[p[0]+.001,p[1]]]);return;}
+  pm.path.push(p);}
+"""+v[j:]
+vs("window.VISAGE={montre:montre,","window.VISAGE={doigt:tactile,montre:montre,")
+vs("if(CALME||pm.on||(SG?","if(CALME||pm.on||!AU.hop&&(SG?"); vs("now-Math.max(pm.t,AU.m,T0)<3000))","now-Math.max(pm.t,AU.m,T0)<(TACT?2200:3000)))")
+vs("if(k>=R.length){AU.d=0;","if(k>=R.length){AU.d=0;AU.hop=false;")
+s=s.replace("Passez le doigt sur la phrase","Appuyez et glissez sur la phrase")
+v=v.replace("'Passez le doigt sur la phrase'","'Appuyez et glissez sur la phrase'").replace("'Passez le doigt sur un signe ou sur un visage'","'Appuyez et glissez sur un signe'").replace("'Passez le doigt sur le texte'","'Appuyez et glissez sur le texte'")
+# le passage automatique pousse moins l'encre : plus de taches qui dérivent sur le bord
+vs("push(a[0]+ex*q,a[1]+ey*q,ex*c*C.elan,ey*c*C.elan,C.rayon*C.courant);","push(a[0]+ex*q,a[1]+ey*q,ex*c*C.elan*DOUX,ey*c*C.elan*DOUX,C.rayon*C.courant);")
+vs("pm.path=a;geste0(dt);","pm.path=a;DOUX=TACT?.12:.45;geste0(dt);DOUX=1;"); vs("var AU={t:0,","var DOUX=1,AU={hop:false,t:0,")
+# tout est préparé pendant le chargement : la première image de chaque scène ne saute plus
+vs("root.classList.add('vs-pret');if(window.__visagePret)__visagePret();T0=performance.now();","T0=performance.now()-9e3;try{SEG.push({s:[.5,.5,.6,.6],k:.5});MS.push({s:[.4,.4,.6,.6],q:2,t:0});image3d(1/60,performance.now(),true);H.uBl.value=1;R.setRenderTarget(null);R.render(scene,cam);H.uBl.value=0;image3d(1/60,performance.now(),true);var pxl=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pxl);nettoie();}catch(e){}root.classList.add('vs-pret');if(window.__visagePret)__visagePret();T0=performance.now();")
+vs("var DOUX=1,","function nettoie(){SEG=[];MS=[];pm.path=[];[dye.r,dye.w,vel.r,vel.w,pr.r,pr.w,peau.r,peau.w].forEach(function(x){R.setRenderTarget(x);R.setClearColor(0,0);R.clear();});R.setRenderTarget(null);PTS.forEach(function(L){L.forEach(function(p){p.c=0;});});}\nvar DOUX=1,")
+# au repos (aucune encre), la simulation s'arrête : c'est là qu'on défile, tout le calcul va à la tête
+vs("  geste(dt);var pv=","  geste(dt);if(SEG.length||MS.length||pm.path.length>1){VIF=temps;PROPRE=false;}var actif3=temps-VIF<14;if(!actif3&&!PROPRE){PROPRE=true;nettoie();}var pv=")
+vs("histoire(dt);encre(dt);","histoire(dt);if(actif3)encre(dt);")
+vs("while(reste>=1/61){","if(!actif3)reste=0;while(reste>=1/61){"); vs("var PH0=0,","var VIF=-1e9,PROPRE=true,OMB=0,PH0=0,")
+# l'ombre portée, une image sur deux sur téléphone
+vs("H.uOmb.value=null;mesh.material=ombreM;","if(!MOB||(OMB=(OMB+1)%2)===1||OMB2){OMB2=false;H.uOmb.value=null;mesh.material=ombreM;"); vs("H.uOmb.value=om.depthTexture;mesh.material=tete;\n","H.uOmb.value=om.depthTexture;mesh.material=tete;OM2=H.uOM.value.clone();}else H.uOM.value.copy(OM2);\n"); vs("OMB=0,PH0","OMB=0,OM2=null,OMB2=true,PH0")
+if v.count("MOB?768:1024")==2: v=v.replace("MOB?768:1024","MOB?640:1024")
+v=v.replace("for(int i=0;i<8;i++){float r=sqrt((float(i)+.5)/8.)*.011;","for(int i=0;i<NOM;i++){float r=sqrt((float(i)+.5)/float(NOM))*.011;").replace("return s/8.;}","return s/float(NOM);}")
+vs("fragmentShader:'varying vec3 vP,vN,vW;","fragmentShader:'#define NOM '+(MOB?4:8)+'\\nvarying vec3 vP,vN,vW;")
+# netteté : on part plus léger, et on n'allège encore que si ça sert (en économie d'énergie, l'iPhone plafonne à 30 images : inutile de baisser la qualité)
+vs("NET=MOB?[1.6,1.3,1.05,.85]","NET=MOB?[1.4,1.15,.95,.8]")
+i=v.index("function qualite(ms){"); j=v.index("\n",i); v=v[:i]+"var QP=0,QF=false;function qualite(ms){if(ms>160||QF)return;if(qw<50){qw++;return;}qn++;qs+=ms;if(qn<40)return;var m=qs/qn;qn=qs=0;if(QP){if(m>QP*.9){ni--;QF=true;return;}QP=0;}if(m>21.5&&ni<NET.length-1){QP=m;ni++;qw=25;}}"+v[j:]
+# la tête suit le défilement en temps réel, même quand l'appareil peine
+vs("function recit(dt){","function recit(dt){dt=Math.min(.2,Math.max(dt,DTR));"); vs("OMB=0,OM2","DTR=0,OMB=0,OM2"); vs("var ms=now-(dern||now-16);dern=now;","var ms=now-(dern||now-16);dern=now;DTR=ms/1000;")
+# lectures de la page d'abord, écritures ensuite : pas de recalcul de mise en page à chaque image
+vs("  TXT.forEach(function(T){var b=T.el.getBoundingClientRect();T.r=","  TXT.forEach(function(T){T.b=T.el.getBoundingClientRect();});\n  TXT.forEach(function(T){var b=T.b;T.r=")
+# le fondu du bas se fait dans l'image, plus par un masque de la page
+i=v.index("scn.style.webkitMaskImage=scn.style.maskImage="); j=v.index(":'';}}",i)+5; v=v[:i]+"G.voile.uniforms.b.value=bv;}"+v[j:]
+vs(" /* la peau : l'encre qui passe"," voile:pass(P+'uniform float b;void main(){float y=vUv.y;float a=y<.18*b?mix(0.,.13,smoothstep(.08*b,.18*b,y)):y<.33*b?mix(.13,.5,(y-.18*b)/(.15*b)):y<.48*b?mix(.5,.87,(y-.33*b)/(.15*b)):mix(.87,1.,smoothstep(.48*b,.6*b,y));gl_FragColor=vec4(0.,0.,0.,a);}',{b:0}),\n /* la peau : l'encre qui passe")
+# le texte passe toujours devant la tête
+vs(" voile:pass("," sur:pass(P+'uniform sampler2D uDye,uT0,uT1,uT2;uniform float t;uniform vec2 res;uniform vec3 uTa,uTe;uniform vec4 uR0,uR1,uR2;'+NOISE+COUL+'vec2 tx(sampler2D T,vec4 r,vec2 s){if(r.z<=0.)return vec2(0.);vec2 q=(s-r.xy)/r.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return vec2(0.);return texture2D(T,q).rg;}void main(){vec2 s0=vec2(vUv.x,1.-vUv.y);vec2 w0=tx(uT0,uR0,s0)*uTa.x+tx(uT1,uR1,s0)*uTa.y+tx(uT2,uR2,s0)*uTa.z;if(w0.r+w0.g<.004)discard;float a=texture2D(uDye,vUv).a,ar=res.x/res.y;vec2 v=vUv*vec2(ar,1.);float n=(a>.02&&a<1.2)?fbm(v*uTr.z+t*.02):.5;float wm=ouvre(bordE(a,n));gl_FragColor=vec4(mix(vec3(1.,.99,.97),vec3(.07,.068,.072),wm),mix(min(1.,w0.r)*uTe.x,min(1.,w0.g),wm));}',{uDye:U.uDye,uT0:null,uT1:null,uT2:null,uR0:new V4(),uR1:new V4(),uR2:new V4(),uTa:new V3(),uTe:new V3(1,1,0),t:U.t,res:U.res,uN:U.uN,uCo:U.uCo,uAu:U.uAu,uTr:U.uTr}),\n voile:pass(")
+vs("/* ---------- la tête ---------- */","[G.sur,G.voile].forEach(function(m){m.transparent=true;m.blending=THREE.CustomBlending;m.blendEquation=THREE.AddEquation;});G.sur.blendSrc=THREE.SrcAlphaFactor;G.sur.blendDst=THREE.OneMinusSrcAlphaFactor;G.sur.blendSrcAlpha=THREE.OneFactor;G.sur.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;G.voile.blendSrc=THREE.ZeroFactor;G.voile.blendDst=THREE.SrcAlphaFactor;G.voile.blendSrcAlpha=THREE.ZeroFactor;G.voile.blendDstAlpha=THREE.SrcAlphaFactor;\n/* ---------- la tête ---------- */")
+vs("if(!BT)blit(G.fond,null);R.render(scene,cam);","var tx3=!BT&&uf.uTa.value.x+uf.uTa.value.y+uf.uTa.value.z>.01;if(tx3){var sg=G.sur.uniforms;['uT0','uT1','uT2'].forEach(function(n){sg[n].value=uf[n].value;});['uR0','uR1','uR2','uTa','uTe'].forEach(function(n){sg[n].value.copy(uf[n].value);});uf.uTa.value.set(0,0,0);}if(!BT)blit(G.fond,null);R.render(scene,cam);if(!BT&&G.voile.uniforms.b.value>.001)blit(G.voile,null);if(tx3)blit(G.sur,null);")
+# les signes, sous le menu et non dessous ; la tête un peu plus haute quand un texte l'accompagne
+vs("po=por?[[.3,.215],[.7,.8]]","po=por?[[.31,Math.max(.265,(96+fs*.5)/CH)],[.69,.79]]")
+vs("P.s=1;P.y=por?.2*HV*M:0;","var fp=por?Math.min(1,HV/3.1):1;P.s=por?fp*(.8+.06*AC.dep):1;P.y=por?.225*HV*M:0;")
+vs("Y=i?CH*.8:CH*.145;","Y=i?CH*.8:Math.max(CH*.145,78+b*1.9);")
+vs("P.s+=(k[2]-P.s)*g;","P.s+=(k[2]*fp-P.s)*g;")
+vs("*rp(.48,.6,T.cy)","*rp(.3,.42,T.cy)")
+# vrai texte tant qu'il n'y a pas d'encre à l'écran ; dès qu'on défile, l'encre s'efface vite et le vrai texte reprend la main
+vs("var na=!(temps-(T.tou===undefined?-1e9:T.tou)<(LIRE>.4?11:5)/1);","var na=!(temps-VIF<14);")
+vs("ad:1.9*(1-.8*LIRE)}","ad:1.9*(1-.8*LIRE)*FUITE}"); vs("var DOUX=1,","var FUITE=1,DEFY=null,DEFT=-1e9;\nvar DOUX=1,")
+vs("  geste(dt);if(SEG.length||","  var yy=sec.getBoundingClientRect().top;if(TACT&&!BT){if(DEFY!==null&&Math.abs(yy-DEFY)>1.5&&!pm.on&&PO.m>=.3){DEFT=temps;if(PO.m>=.3)VIF=Math.min(VIF,temps-12.9);}DEFY=yy;}FUITE=temps-DEFT<1.2?7:1;\n  geste(dt);if(SEG.length||")
+# l'invitation ne s'écrit plus sur la vague
+vs("function indice(now){var q='';","function indice(now){var q='';if(sec.getBoundingClientRect().bottom<CH*1.12){if(dq){dq='';dit.classList.remove('la');}return;}")
+# la matière de la tête ne calcule que ce qui se voit : l'argile là où c'est l'ombre, les couleurs là où c'est la lumière (même image, bien moins de travail)
+vs("sh=ombre(),dif=","sh=nl>0.?ombre():1.,dif=")
+vs("vec3 clay=vec3(1.,.99,.975)*(arg","vec3 clay=vec3(0.);if(wm<.997)clay=vec3(1.,.99,.975)*(arg")
+vs("float coat=studio(Rf,E,kl)*(.045+.75*fr);","float coat=0.;if(wm>.003)coat=studio(Rf,E,kl)*(.045+.75*fr);")
+vs("  if(k<.999){\n","  if(k<.999&&wm>.003){\n"); vs("  if(k>.001){\n","  if(k>.001&&wm>.003){\n")
+vs("float vo=0.;for(int i=0;i<6;i++){","float vo=0.;if(k<.999&&E<.99)for(int i=0;i<6;i++){")
+# la fin : la tête tient toujours entre le menu et la phrase
+vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.5,(motFin?motFin.offsetTop:CH*.6)/CH-.085)):0;P.s=p?lib*HV/1.6:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.1-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
+# la fin : la tête entre avec la phrase, sans attendre
+vs("o=v>.9?rp(.12,.55,window.__gFin||0):0;","o=v>.9?rp(.02,.34,window.__gFin||0):0;"); vs("BA+=(1-BA)*.05;","BA=Math.min(1,BA+DTR/.35);")
 s=s.replace('</body>','<script>\n'+v+'\n</script>\n</body>',1) if s.count('</body>')==1 else 1/0
 (R/'public/preview-flux.html').write_text(s,encoding='utf-8')
 print('écrit : public/preview-flux.html (%d Ko)'%(len(s.encode())//1024))
