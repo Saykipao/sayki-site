@@ -160,3 +160,13 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 @media (max-width:760px){.st-mur{gap:8px}}
 /* services sur mobile : le nom le plus long (« Personnages et univers ») tient dans la largeur */
 @media (max-width:860px){.svc .svc-name{font-size:clamp(30px,12.4vw,92px)}}
+/* accueil : phrase plus grande, sur deux lignes ; titre et phrase remontés */
+@media (min-width:900px){
+ #visage .vs-hero{--ph:clamp(19px,min(1.75vw,3.5svh),36px);--pb:clamp(44px,9.4svh,112px)}
+ #visage .vs-hs{align-items:flex-end;padding-bottom:var(--pb)}
+ #visage .vs-hs p{font-size:var(--ph);line-height:1.36;letter-spacing:-.012em;white-space:nowrap;max-width:none}
+ #visage .vs-h1{bottom:calc(var(--st) + var(--pb) + var(--ph)*2.72 + clamp(26px,4.6svh,58px))}
+}
+@media (max-width:899px){#visage .vs-br{display:none}#visage .vs-hs p{font-size:16px;line-height:1.42}}
+@media (max-width:359px){#visage .vs-hs p{font-size:14px}}
+@media (min-width:600px) and (max-width:899px){#visage .vs-br{display:inline}#visage .vs-hs p{font-size:20px;line-height:1.36;white-space:nowrap;max-width:none}}
