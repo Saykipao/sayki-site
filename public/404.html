@@ -1338,16 +1338,17 @@ html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.
 .seuil2 .seuil-in{display:flex;flex-direction:column;align-items:center;padding:60px 24px 0}
 .seuil2 .duo{font-size:clamp(38px,min(6.2vw,13svh),118px) !important;line-height:1 !important}
 .seuil2 .seuil-txt{margin:clamp(26px,4.6svh,48px) 0 0;max-width:27em;font:400 clamp(16px,1.25vw,21px)/1.5 var(--f-body);color:#cfcdc8;text-wrap:balance}
-.seuil2 button.seuil-go{position:static;translate:none;margin:clamp(30px,5.4svh,56px) 0 0;padding:19px 34px;border-radius:999px;background:#eeedea !important;color:#0b0b0b;font:500 17px/1 var(--f-body);cursor:pointer;transition:scale .5s cubic-bezier(.16,1,.3,1)}
-.seuil2 button.seuil-go:active{scale:.96}
-@media (hover:hover){.seuil2{cursor:none}.seuil2 button.seuil-go{cursor:none}.seuil2 button.seuil-go:hover{scale:1.05}}
-.is-in .seuil2 :is(.seuil-txt,.seuil-go){animation:seuilE 1s .9s ease backwards}.is-in .seuil2 .seuil-go{animation-delay:1.4s}
+.seuil2 button.seuil-son{position:static;translate:none;display:inline-flex;align-items:center;gap:16px;margin:clamp(30px,5.4svh,56px) 0 0;padding:19px 32px;border:1.5px solid #eeedea;border-radius:999px;background:transparent !important;font:500 clamp(16px,1.15vw,20px)/1 var(--f-body);color:#eeedea;white-space:nowrap;cursor:pointer;transition:background-color .45s cubic-bezier(.16,1,.3,1),color .45s cubic-bezier(.16,1,.3,1),scale .5s cubic-bezier(.16,1,.3,1)}
+.seuil2 button.seuil-son:is(:active,:focus-visible){background:#eeedea !important;color:#0b0b0b}.seuil2 button.seuil-son:active{scale:.97}
+.seuil-son svg{width:30px;height:15px;flex:none;overflow:hidden}
+.seuil-son path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;transform-origin:0 7px;scale:1 .5;transition:scale .7s cubic-bezier(.16,1,.3,1);animation:sonHoule 1.9s linear infinite}
+.seuil2 button.seuil-go{position:absolute;left:50%;translate:-50% 0;bottom:calc(max(4.4svh,24px) + env(safe-area-inset-bottom,0px));padding:12px 16px;font:400 clamp(13px,.95vw,16px)/1 var(--f-body);color:#a9a7a2;white-space:nowrap;cursor:pointer}
+@media (hover:hover){.seuil2,.seuil2 button.seuil-go,.seuil2 button.seuil-son{cursor:none}.seuil2 button.seuil-son:hover{background:#eeedea !important;color:#0b0b0b}.seuil-son:hover path{scale:1 .95}.seuil2 .seuil-go:hover{color:#eeedea}}
+.is-in .seuil2 :is(.seuil-txt,.seuil-son,.seuil-go){animation:seuilE 1s .9s ease backwards}.is-in .seuil2 .seuil-son{animation-delay:1.4s}.is-in .seuil2 .seuil-go{animation-delay:2.2s}
 @keyframes seuilE{from{opacity:0}}
 @media (max-width:899px){.seuil2 .duo{font-size:clamp(34px,min(11.9vw,8.6svh),84px) !important}}
-@media (max-height:520px){.seuil2 .seuil-in{padding-top:36px}.seuil2 .seuil-txt{margin-top:14px;font-size:15px}.seuil2 button.seuil-go{margin-top:18px;padding:14px 26px}}
+@media (max-height:520px){.seuil2 .seuil-in{padding-top:36px}.seuil2 .seuil-txt{margin-top:14px;font-size:15px}.seuil2 button.seuil-son{margin-top:16px;padding:13px 24px}}
 #visage #scene{transition:opacity .6s}#visage .vs-recit{transition:opacity .8s}
-.seuil2 .seuil-go{visibility:hidden}
-.seuil3{mix-blend-mode:normal;pointer-events:none;z-index:39}.seuil3 .seuil-in>*{visibility:hidden}.seuil3 button.seuil-go{visibility:visible;pointer-events:auto}
 /* téléphone : la page n'est jamais verrouillée ni masquée en bloc (Safari y perd les éléments collés) ; le doigt est bloqué par le script */
 @media (hover:none){
  html,html.is-loading,html.is-locked,html.seuil-on{overflow:visible}
@@ -1385,6 +1386,22 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 @media (max-width:760px){.st-mur{gap:8px}}
 /* services sur mobile : le nom le plus long (« Personnages et univers ») tient dans la largeur */
 @media (max-width:860px){.svc .svc-name{font-size:clamp(30px,12.4vw,92px)}}
+/* accueil : phrase plus grande, sur deux lignes ; titre et phrase remontés */
+@media (min-width:900px){
+ #visage .vs-hero{--ph:clamp(19px,min(1.75vw,3.5svh),36px);--pb:clamp(44px,9.4svh,112px)}
+ #visage .vs-hs{align-items:flex-end;padding-bottom:var(--pb)}
+ #visage .vs-hs p{font-size:var(--ph);line-height:1.36;letter-spacing:-.012em;white-space:nowrap;max-width:none}
+ #visage .vs-h1{bottom:calc(var(--st) + var(--pb) + var(--ph)*2.72 + clamp(26px,4.6svh,58px))}
+}
+@media (max-width:899px){#visage .vs-br{display:none}#visage .vs-hs p{font-size:16px;line-height:1.42}}
+@media (max-width:379px){#visage .vs-hs p{font-size:14px}}
+@media (max-width:599px){#visage{--hb:calc(62px + env(safe-area-inset-bottom,0px) + 128px)}}
+@media (min-width:600px) and (max-width:899px){#visage .vs-br{display:inline}#visage .vs-hs p{font-size:20px;line-height:1.36;white-space:nowrap;max-width:none}}
+@media (prefers-reduced-motion:reduce){.seuil-son path{animation:none}}
+/* au-dessus des services : qui je suis */
+.svc .svc-qui{margin:0 0 clamp(44px,5.6vw,104px);font-size:clamp(27px,3.05vw,58px);line-height:1.12;letter-spacing:-.018em;color:inherit;text-wrap:balance}
+@media (max-width:860px){.svc .svc-qui br{display:none}.svc .svc-qui{font-size:clamp(26px,7.4vw,44px);margin-bottom:44px}}
+.svc .svc-qui span{white-space:nowrap}@media (max-width:599px){.svc .svc-qui{text-wrap:wrap}.svc .svc-qui span{display:block}}
 </style>
 <script>location.replace("/")</script>
 </head>
@@ -1447,7 +1464,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
     <div class="vs-hero" id="top"><div class="vs-pose">
       <h1 class="vs-h1 duo" data-encre><span class="duo-o">Éclairer, c’est<br>choisir ce que<br>l’on <em>cache.</em></span> <span class="duo-l">Éclairer, c’est<br>choisir ce que<br>l’on <em>montre.</em></span></h1>
       <div class="vs-hb" data-encre>
-        <div class="vs-hs"><p>Je révèle les univers des marques à travers le design, la narration et le mouvement.</p><a href="#films" data-dom>Mes projets ↓</a></div>
+        <div class="vs-hs"><p>Je révèle les univers des marques à travers <br class="vs-br">le design, la narration et le mouvement.</p><a href="#films" data-dom>Mes projets ↓</a></div>
         <p class="vs-hr"><span>Art &amp; Creative director, Multidisciplinary designer, Creative technologist, AI Filmmaker</span></p>
       </div>
     </div></div>
@@ -1645,7 +1662,8 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
   <section class="sec wrap svc-hd light" id="services"><h2 class="display t-xl split" data-glow>Services</h2></section>
   <div class="light" id="light" data-flux-paper data-flux-from="services">
   <div class="svc wrap" aria-label="Services">
-    <article class="svc-row"><h3 class="display svc-name"><span>Direction artistique</span></h3><ul class="svc-l"><li>Concept créatif</li><li>Univers de marque</li><li>Identité animée</li></ul></article>
+    <p class="display svc-qui"><span>Art &amp; Creative director,</span> <span>Multidisciplinary designer,</span> <br><span>Creative technologist,</span> <span>AI Filmmaker</span></p>
+    <article class="svc-row"><h3 class="display svc-name"><span>Identité</span></h3><ul class="svc-l"><li>Concept créatif</li><li>Univers de marque</li><li>Identité animée</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Films et publicités</span></h3><ul class="svc-l"><li>Publicité narrative</li><li>Film publicitaire</li><li>Film de marque</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Personnages et univers</span></h3><ul class="svc-l"><li>Mascotte</li><li>Personnage animé</li><li>Teaser film d’animation</li></ul></article>
     <article class="svc-row"><h3 class="display svc-name"><span>Sites et gamification</span></h3><ul class="svc-l"><li>Site immersif</li><li>Mini-jeu</li><li>Application</li></ul></article>
@@ -3011,7 +3029,7 @@ const light=$('#light'), studioSec=$('#studio'), studioMedia=$('#studioMedia');
 function layerClip(el,r){const e=1-clamp(1-r.top/innerHeight,0,1); el.style.clipPath=e>0.001?`inset(0 ${(e*3).toFixed(2)}vw 0 ${(e*3).toFixed(2)}vw round ${(e*56).toFixed(1)}px ${(e*56).toFixed(1)}px 0 0)`:'none';}
 function layerUpdate(){
   const r=light.getBoundingClientRect();
-  let hl=r.top<=56&&r.bottom>56;
+  let hl=(light._sv||(light._sv=$('#services'))).getBoundingClientRect().top<=14&&r.bottom>56;
   if(hl&&!H_ON&&innerWidth<900){const m=meth.getBoundingClientRect(); if(m.top<=56&&m.bottom>56) hl=false;}
   root.classList.toggle('hd-light',hl||!!window.__finLight||!!window.__filmLight); window.sayChrome&&sayChrome(hl||!!window.__finLight||!!window.__filmLight,!!window.__finLight);
   const s=studioSec.getBoundingClientRect();
@@ -3738,22 +3756,27 @@ if(matchMedia('(hover:none)').matches){
 }
 /* on fait recalculer la place des éléments collés */
 function recoller(){var s=document.querySelector('.vs-scene');if(s){s.style.position='relative';void s.offsetTop;s.style.position='';void s.offsetTop;}if(NAT&&canvas.style.position==='sticky'){canvas.style.position='relative';void canvas.offsetTop;canvas.style.position='sticky';void canvas.offsetTop;}}
-/* L'OUVERTURE : une phrase à double sens, la façon de la révéler (au doigt ou à la souris), et le bouton qui fait entrer dans le site et lance la musique. ?geste=0 l'évite. */
+/* L'OUVERTURE : une phrase à double sens, la façon de la révéler (au doigt ou à la souris), et le bouton « Entrer avec le son » ; en défilant, on entre sans le son. ?geste=0 l'évite. */
 var ouvre=function(){},FINI=false;
 (function(){var q=new URLSearchParams(location.search).get('geste');if(q==='0'||root.dataset.film||location.hash||scrollY>innerHeight*.5||window!==window.top&&q!=='1'||!document.getElementById('visage'))return;
   var d=document.createElement('div'),tac=matchMedia('(hover:none)').matches;d.className='seuil seuil2';d.setAttribute('role','dialog');d.setAttribute('aria-label','Comment lire ce site');
-  d.innerHTML='<div class="seuil-in"><p class="display duo" data-water><span class="duo-o">Ici, chaque phrase<br>a <em>un sens.</em></span> <span class="duo-l">Ici, chaque phrase<br>en a <em>deux.</em></span></p><p class="seuil-txt">'+(tac?'Laissez votre doigt appuyé une seconde dans l’ombre, puis glissez-le sur les mots pour révéler leur double sens.':'Passez la souris dans l’ombre, sur les mots, pour révéler leur double sens.')+'</p><button type="button" class="seuil-go">Révéler la lumière</button></div>';
+  d.innerHTML='<div class="seuil-in"><p class="display duo" data-water><span class="duo-o">Ici, chaque phrase<br>a <em>un sens.</em></span> <span class="duo-l">Ici, chaque phrase<br>en a <em>deux.</em></span></p><p class="seuil-txt">'+(tac?'Laissez votre doigt appuyé une seconde dans l’ombre, puis glissez-le sur les mots pour révéler leur double sens.':'Passez la souris dans l’ombre, sur les mots, pour révéler leur double sens.')+'</p><button type="button" class="seuil-son"><span>Entrer avec le son</span><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M-14 7q3.5-6 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0" vector-effect="non-scaling-stroke"/></svg></button></div><button type="button" class="seuil-go">'+(tac?'Ou glissez vers le haut pour entrer sans le son ↑':'Ou défilez pour entrer sans le son ↓')+'</button>';
   document.body.appendChild(d);
-  /* le bouton vit sur un calque à part : sa couleur reste pure même quand l'encre passe dessous */
-  var d2=d.cloneNode(true);d2.className='seuil seuil2 seuil3';d2.removeAttribute('role');document.body.appendChild(d2);d.querySelector('.seuil-go').tabIndex=-1;d2.querySelector('.duo').removeAttribute('data-water');seuilEl=d;SEUIL=1;root.classList.add('seuil-on');var t=0,main=-1e9,go=d2.querySelector('.seuil-go');
-  function sortir(){if(!SEUIL||!intro())return;SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');d2.classList.add('fini');recoller();root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=d2.hidden=true;FINI=true;},700);}
+  seuilEl=d;SEUIL=1;root.classList.add('seuil-on');var t=0,main=-1e9,go=d.querySelector('.seuil-go'),sb=d.querySelector('.seuil-son');
+  function sortir(){if(!SEUIL||!intro())return;if(window.SON&&SON.muet)SON.muet();SEUIL=0;VU=true;SORT=performance.now();d.classList.add('fini');recoller();root.classList.remove('seuil-on');root.classList.add('seuil-fin');setTimeout(function(){d.hidden=true;FINI=true;},700);}
   ['pointermove','touchmove'].forEach(function(n){addEventListener(n,function(){if(SEUIL)main=performance.now();},{passive:true});});
   /* tant que personne n'essaie, l'encre montre le geste toute seule, une ligne après l'autre */
   ouvre=function(rdt){if(!SEUIL||!intro())return;t+=rdt;if(TCH.on||performance.now()-main<2500){t=Math.min(t,-.5);return;}var k=(t-1)/1.5,n=Math.floor(k),u=k-n;if(k<0)return;if(n>1){if(t>10)t=0;return;}
     var r=bc(d.querySelector('.duo')),e=u*u*(3-2*u);if(n%2)e=1-e;clean((r.left+r.width*(-.04+1.08*e))/CW,1-(r.top+r.height*(.25+.5*n))/CH,(NAT?.075:.1)*C.force*rdt*60,RR*(NAT?.5:.8));};
   go.addEventListener('click',sortir);
-  addEventListener('keydown',function(e){if(!SEUIL)return;if(e.key==='Escape')sortir();else if(/^(Arrow(Up|Down)|Page|Home|End| )/.test(e.key)&&e.target!==go)e.preventDefault();});
-  addEventListener('wheel',function(e){if(SEUIL&&e.cancelable)e.preventDefault();},{passive:false});})();
+  /* le bouton entre et lance la musique (par le bouton Son du menu) ; le défilement entre sans elle */
+  if(!(window.AudioContext||window.webkitAudioContext)||!window.fetch){sb.firstChild.textContent='Entrer';sb.lastChild.style.display='none';}
+  sb.addEventListener('click',function(){if(!SEUIL||!intro())return;var b=document.getElementById('sonBtn');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();sortir();});
+  /* on entre en défilant ; l'élan de ce premier geste ne doit pas emporter la page */
+  var wt=0,w0=0;addEventListener('wheel',function(e){var suite=e.timeStamp-wt<170;wt=e.timeStamp;if(SEUIL)w0=wt;else if(!w0)return;else if(!suite||wt-w0>1700){w0=0;return;}if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();if(SEUIL&&performance.now()-VUE>900&&Math.abs(e.deltaY)>3)sortir();},{passive:false,capture:true});
+  addEventListener('touchmove',function(e){if(SEUIL&&TCH.on&&!TCH.play&&TCH.y0-e.touches[0].clientY>56)sortir();},{passive:true});
+  var VUE=1e12;(function vu(){if(intro())VUE=performance.now();else setTimeout(vu,100);})();
+  addEventListener('keydown',function(e){if(!SEUIL)return;if(e.key==='Escape')sortir();else if(/^(Arrow(Up|Down)|Page|Home|End| )/.test(e.key)&&!(e.target.closest&&e.target.closest('.seuil button'))){e.preventDefault();sortir();}});})();
 var TS=[['seuil','.seuil'],['vision','#manifeste .pin-in'],['refs','.refs'],['studio','#studio .studio-in'],['fin','#contact .fin-q'],['finl','#contact .fin-l']].map(function(d){var box=document.querySelector(d[1]);if(!box)return null;var cv=document.createElement('canvas');
   [].slice.call(box.querySelectorAll('[data-water]')).forEach(splitW);
   return{id:d[0],box:box,duo:box.querySelector('.duo'),tex:mkTex(),cv:cv,cx:cv.getContext('2d'),words:null,dirty:true,r:[0,0,0,0],on:false,a:0,sw:0,swn:0,mur:d[0]==='refs'?box.querySelector('.mwall'):null};}).filter(Boolean);
@@ -3805,7 +3828,7 @@ if(NAT){
 }
 function touche(now,rdt){if(!TCH.on||!TCH.sg)return;TCH.im++;if(TCH.v){if(!TCH.play&&!TCH.slide){var ag=performance.now()-TCH.t0;if(ag>=APPUI&&TCH.im>4)jouer(TCH.x,TCH.y);else if(ag>150)VISAGE.doigt('monte',TCH.x,TCH.y,(ag-150)/(APPUI-150));}return;}var x=TCH.x/CW,y=1-(TCH.y+PAD)/CH,f=rdt*60,age=performance.now()-TCH.t0,g=TCH.sg<0?1.9:1;
   if(TCH.play){clean(x,y,TCH.sg*.06*f,RR*g);if(SEUIL&&seuilEl){var sq=bc(seuilEl.querySelector('.duo')),L2=[];for(var i=0;i<3;i++){var ly=1-(sq.top+sq.height*(.17+.33*i))/CH;L2.push([(sq.left+6)/CW,ly,(sq.right-6)/CW,ly]);}filet(L2,sq.height*.18,.07*f);}return;}
-  if(TCH.slide&&!SEUIL)return;
+  if(TCH.slide&&(!SEUIL||TCH.y0-TCH.y>14&&TCH.y0-TCH.y>1.3*Math.abs(TCH.x-TCH.x0)))return;
   if(age<130||TCH.slide)return;var u=Math.min(1,(age-130)/(APPUI-130));clean(x,y,TCH.sg*(.03+.05*u)*f,RR*(.15+.75*u)*g);
   if(age>=APPUI&&TCH.im>4){jouer(TCH.x,TCH.y);push(x,y,0,3,S.rayon*3);}}
 /* TEXTES NATIFS (mobile). Un texte dessiné dans l'encre suit la page avec une image de retard : ça se voit dès qu'on défile vite.
@@ -4090,13 +4113,13 @@ if(window.requestIdleCallback)requestIdleCallback(faire,{timeout:1500});else set
 (function(){
 var root=document.documentElement,b=document.getElementById('sonBtn'),AC=window.AudioContext||window.webkitAudioContext;
 if(!b)return;if(!AC||!window.fetch){b.hidden=true;return;}
-var URL_='assets/son-ambiance.mp3',L0=.12,L=82.48827,veut=true,ctx=null,brut=null,buf=null,src=null,N={},pret=false,parti=false,audible=false,raf=0,t0=0;
-try{veut=localStorage.getItem('sayki-son')!=='0';}catch(e){}
+var URL_='assets/son-ambiance.mp3',L0=.12,L=82.48827,veut=false,ctx=null,brut=null,buf=null,src=null,N={},pret=false,parti=false,audible=false,raf=0,t0=0;
+try{veut=localStorage.getItem('sayki-son')==='1';}catch(e){}
 function cfg(k,d){var c=window.FLUX&&FLUX.cfg;return c&&c[k]!=null?+c[k]:d;}
 function va(p,v,tau){p.setTargetAtTime(v,ctx.currentTime,tau);}
 /* le fichier est préparé en silence une fois la page chargée */
 function charger(){return brut||(brut=fetch(URL_).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){brut=null;throw e;}));}
-addEventListener('load',function(){var c=navigator.connection;if(veut&&!(c&&c.saveData))(function att(){if(document.getElementById('visage')&&!/vs-(pret|sans)/.test(document.documentElement.className)){setTimeout(att,500);return;}setTimeout(function(){charger().catch(function(){});},2500);})();});
+addEventListener('load',function(){var c=navigator.connection;if(!(c&&c.saveData))(function att(){if(document.getElementById('visage')&&!/vs-(pret|sans)/.test(document.documentElement.className)){setTimeout(att,500);return;}setTimeout(function(){charger().catch(function(){});},2500);})();});
 function noeuds(){
   N.mas=ctx.createGain();N.mas.gain.value=0;var lim=ctx.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;N.mas.connect(lim);lim.connect(ctx.destination);
   N.duck=ctx.createGain();N.duck.connect(N.mas);
@@ -4123,9 +4146,10 @@ function entrer(){if(!veut||parti||!ctx||ctx.state!=='running')return;if(!buf)re
 function couper(){veut=false;parti=false;audible=false;memo();peindre();if(!ctx)return;va(N.mas.gain,0,.35);setTimeout(function(){if(!veut&&ctx)ctx.suspend();},1900);}
 function memo(){try{localStorage.setItem('sayki-son',veut?'1':'0');}catch(e){}}
 function peindre(){root.classList.toggle('son-on',audible);b.setAttribute('aria-pressed',audible);var t=audible?'Couper la musique':'Mettre la musique';b.setAttribute('aria-label',t);b.title=t;}
-b.addEventListener('click',function(){if(audible){couper();return;}veut=true;memo();b.classList.add('attend');setTimeout(function(){b.classList.remove('attend');},4000);demarrer();});
+var lance=false;
+b.addEventListener('click',function(){if(audible){lance=false;couper();return;}lance=true;veut=true;memo();b.classList.add('attend');setTimeout(function(){b.classList.remove('attend');},4000);demarrer();});
 /* les navigateurs n'autorisent le son qu'après un premier clic ou toucher : la musique entre à ce moment-là */
-function geste(e){if(!veut||audible||(e.target.closest&&e.target.closest('#sonBtn')))return;demarrer();}
+function geste(e){if(!veut||audible||root.classList.contains('seuil-on')||(e.target.closest&&e.target.closest('#sonBtn,.seuil-son')))return;demarrer();}
 ['pointerup','touchend','click'].forEach(function(n){document.addEventListener(n,geste,{capture:true,passive:true});});
 document.addEventListener('visibilitychange',function(){if(!ctx||!veut||!audible)return;if(document.hidden)ctx.suspend();else ctx.resume();});
 /* un film avec le son : la musique s'efface */
@@ -4161,7 +4185,7 @@ function eclat(x,y,oct,f){if(!buf||!audible)return;var t=ctx.currentTime+Math.ra
 var vsE=document.getElementById('visage'),porte=true;
 setInterval(function(){if(!ctx||!audible||!window.VISAGE||!vsE)return;var r=vsE.getBoundingClientRect(),la=r.bottom>innerHeight*.55&&!root.classList.contains('vs-sans');if(!la){if(!porte){porte=true;va(N.lp.frequency,18000,.5);va(N.ki.gain,0,.4);}return;}porte=false;var S=VISAGE.etat(),o=Math.max(S.f[0]*.72,S.f[1]*.72,Math.max(S.touche[0],S.touche[1])*.5)+.28*Math.min(S.f[0],S.f[1]);va(N.lp.frequency,420*Math.pow(43,Math.min(1,o)),.25);va(N.ki.gain,.55*S.f[1],.4);},60);
 window.SONV={eveil:function(s){var n=0,h=setInterval(function(){if(++n>20){clearInterval(h);return;}eclat(s?.75:.25,s?.15:.9,s?.5:2,.75*(1-n/24));},105);}};
-window.SON={voix:function(){return N.enc;},etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value,lp:N.lp&&N.lp.frequency.value,ki:N.ki&&N.ki.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
+window.SON={muet:function(){if(!audible&&!lance)veut=false;},voix:function(){return N.enc;},etat:function(){return{ctx:ctx&&ctx.state,audible:audible,tampon:!!buf,e:e,rate:src&&src.playbackRate.value,duck:N.duck&&N.duck.gain.value,vol:N.mas&&N.mas.gain.value,lp:N.lp&&N.lp.frequency.value,ki:N.ki&&N.ki.gain.value};},noeud:function(){return{ctx:ctx,mas:N.mas};},maj:function(){if(audible&&!raf)boucle();}};
 peindre();
 })();
 
