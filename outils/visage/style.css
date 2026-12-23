@@ -68,11 +68,23 @@ html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films 
 #studio .st2-txt p.duo>span{max-width:27em;text-wrap:pretty}
 @media (max-width:899px){#studio #mani2.st-title{font-size:clamp(26px,9.3vw,76px)}#studio .st2-txt p.duo{font-size:clamp(15.5px,4.1vw,22px);line-height:1.45}}
 /* la fin : la tête sur le papier, à côté des coordonnées */
-#bout{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;z-index:3;pointer-events:none;opacity:0}
+#bout{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;z-index:1;pointer-events:none;opacity:0}
 #bout:empty{display:none}#bout #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-aspect-ratio:9/10){#visage .duet .vs-t{font-size:clamp(28px,min(10vw,6.4svh),76px)}}
-.bout-la #contact :is(.fin-l,.fin-c) :is(.fin-h,.fin-h *,.fin-m,.fin-m *,.fin-t,.fin-t *,.fin-send,.fin-send *){color:var(--nuit) !important;opacity:1;transition:none}
-.bout-la #contact .fx-ft,.bout-la #contact .fx-ft *{color:var(--nuit) !important}
 /* « Ma vision » : le texte de droite descend, en décalage avec la phrase */
 @media (min-width:900px){#manifeste .mv-under{position:relative;top:clamp(90px,17vh,190px)}}
 .bout-la #contact .fin-send{position:relative}.bout-la #contact .fin-send::after{content:"" !important;position:absolute;left:0;right:0;top:calc(100% + 3px);bottom:auto;width:auto;height:1px;background:var(--nuit) !important;transform:none !important;opacity:1}
+/* contact, disposition finale : la phrase et les coordonnées à gauche, la tête à droite (le script part de la phrase seule, au centre) */
+#contact.fin:not(.fin-flow){height:368vh !important}
+#contact .fin-roll{align-items:flex-start;text-align:left;padding-left:max(var(--pad),calc((100vw - 1560px)/2));padding-right:max(var(--pad),calc((100vw - 1560px)/2))}
+#contact .fin-roll .fin-c{justify-items:start;text-align:left;width:auto}
+#contact .fin-l{position:relative}#contact .fin-l .li{display:inline-block;white-space:nowrap;will-change:transform}
+.flux-lede #contact .fin-l .fin-h.duo{justify-items:start;justify-content:start}
+.has-flux.flux-lede #contact .fin-c :is(.fin-m,.fin-t,.fin-send){color:var(--nuit) !important;opacity:1}
+.has-flux.flux-lede #contact .fin-c .fin-send{border-color:transparent !important}
+.has-flux.flux-lede #contact .fin-c :is(.fin-m,.fin-t,.fin-send) *{color:inherit !important}
+.has-flux #contact:not(.fin-flow) .fx-ft{opacity:var(--gi,1)}
+.bout-la.has-flux.flux-lede #contact .fin-l :is(.fin-h,.fin-h *){color:var(--nuit) !important}
+.has-flux .fin.fin-flow .fin-w{min-height:205vh;min-height:205lvh}
+@media (max-width:899px){#contact .fin-roll{justify-content:flex-end;gap:26px;padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}}
+#contact .fin-l,#contact .fin-l .fin-h,#contact .fin-l .fin-h>span{text-align:left !important}
