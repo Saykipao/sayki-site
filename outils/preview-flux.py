@@ -655,6 +655,8 @@ vs("vec3 clay=vec3(1.,.99,.975)*(arg","vec3 clay=vec3(0.);if(wm<.997)clay=vec3(1
 vs("float coat=studio(Rf,E,kl)*(.045+.75*fr);","float coat=0.;if(wm>.003)coat=studio(Rf,E,kl)*(.045+.75*fr);")
 vs("  if(k<.999){\n","  if(k<.999&&wm>.003){\n"); vs("  if(k>.001){\n","  if(k>.001&&wm>.003){\n")
 vs("float vo=0.;for(int i=0;i<6;i++){","float vo=0.;if(k<.999&&E<.99)for(int i=0;i<6;i++){")
+# la tête s'éclaire vite, et tout de suite si on défile : jamais noire sur noir
+vs("  var IN=Math.min(1,(now-T0)/3400+AVA);","  if(lancee)AVA=Math.min(1,AVA+dt*(PH0>.012?3.5:.55));var IN=Math.min(1,(now-T0)/3400+AVA);")
 # la fin : la tête tient toujours entre le menu et la phrase
 vs("P.s=p?.8:","var lib=p?Math.max(.3,Math.min(.5,(motFin?motFin.offsetTop:CH*.6)/CH-.085)):0;P.s=p?lib*HV/1.6:"); vs("P.y=(p?.185:-.045)*HV","P.y=(p?.5-.1-lib*.5:-.045)*HV"); vs("function poseFin(){","var motFin=document.querySelector('#contact .fin-l');\nfunction poseFin(){")
 # la fin : la tête entre avec la phrase, sans attendre

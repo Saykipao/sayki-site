@@ -107,3 +107,19 @@ html .btn:hover,html.hd-light .hd .btn:hover,html .light .btn:hover,html #films 
 html.fin-blanche,html.fin-blanche body{background:#f1f0ec}
 /* la phrase de lumière reste le même vrai texte du début à la fin : pas de clignotement quand le papier se retire */
 html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.fin-h *){color:#121112 !important;transition:none !important}
+/* l'ouverture : phrase, mode d'emploi, bouton */
+.seuil2{pointer-events:auto;mix-blend-mode:difference;touch-action:none}
+.seuil2.fini{pointer-events:none}
+.seuil2 .seuil-in{display:flex;flex-direction:column;align-items:center;padding:60px 24px 0}
+.seuil2 .duo{font-size:clamp(38px,min(6.2vw,13svh),118px) !important;line-height:1 !important}
+.seuil2 .seuil-txt{margin:clamp(26px,4.6svh,48px) 0 0;max-width:27em;font:400 clamp(16px,1.25vw,21px)/1.5 var(--f-body);color:#cfcdc8;text-wrap:balance}
+.seuil2 button.seuil-go{position:static;translate:none;margin:clamp(30px,5.4svh,56px) 0 0;padding:19px 34px;border-radius:999px;background:#eeedea !important;color:#0b0b0b;font:500 17px/1 var(--f-body);cursor:pointer;transition:scale .5s cubic-bezier(.16,1,.3,1)}
+.seuil2 button.seuil-go:active{scale:.96}
+@media (hover:hover){.seuil2{cursor:none}.seuil2 button.seuil-go{cursor:none}.seuil2 button.seuil-go:hover{scale:1.05}}
+.is-in .seuil2 :is(.seuil-txt,.seuil-go){animation:seuilE 1s .9s ease backwards}.is-in .seuil2 .seuil-go{animation-delay:1.4s}
+@keyframes seuilE{from{opacity:0}}
+@media (max-width:899px){.seuil2 .duo{font-size:clamp(34px,min(11.9vw,8.6svh),84px) !important}}
+@media (max-height:520px){.seuil2 .seuil-in{padding-top:36px}.seuil2 .seuil-txt{margin-top:14px;font-size:15px}.seuil2 button.seuil-go{margin-top:18px;padding:14px 26px}}
+#visage #scene{transition:opacity .6s}#visage .vs-recit{transition:opacity .8s}
+.seuil2 .seuil-go{visibility:hidden}
+.seuil3{mix-blend-mode:normal;pointer-events:none;z-index:39}.seuil3 .seuil-in>*{visibility:hidden}.seuil3 button.seuil-go{visibility:visible;pointer-events:auto}
