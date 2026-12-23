@@ -141,3 +141,16 @@ html.fin-blanche.flux-lede #contact.fin-flow:not(#_):not(#_) .fin-l :is(.fin-h,.
  .has-flux #contact.fin-flow .fin-c .fin-send{margin-top:16px}
 }
 @media (max-width:350px){.has-flux #contact.fin.fin-flow .fin-w .fin-roll{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+/* réticule : il prend toujours l'inverse de ce qu'il survole (papier, encre, boutons, visage), au pixel près */
+#cursor:not(.big){mix-blend-mode:difference}
+html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #cursor:not(.big) .c{border-color:#fff}
+/* en-tête : le passage du noir au blanc (et retour) se fait en fondu, fond, logo, liens et bouton ensemble */
+.hd,.hd-light .hd{background:none;transition:color .7s cubic-bezier(.4,0,.2,1)}
+.hd::before,.hd::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+.hd::before{background:linear-gradient(color-mix(in srgb,var(--nuit) 85%,transparent) 0%,color-mix(in srgb,var(--nuit) 0%,transparent) 100%)}
+.hd::after{background:linear-gradient(color-mix(in srgb,var(--papier) 94%,transparent) 0%,color-mix(in srgb,var(--papier) 0%,transparent) 100%);opacity:0}
+.hd-light .hd::before{opacity:0}.hd-light .hd::after{opacity:1}
+.hd .hd-logo,.hd .hd-sec{transition:color .7s cubic-bezier(.4,0,.2,1)}
+.hd .btn{transition:background-color .7s cubic-bezier(.4,0,.2,1),color .7s cubic-bezier(.4,0,.2,1)}
+.hd .btn:hover{transition-duration:.3s}
+@media (prefers-reduced-motion:reduce){.hd,.hd::before,.hd::after,.hd .hd-logo,.hd .hd-sec,.hd .btn{transition:none !important}}
