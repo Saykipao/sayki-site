@@ -29,6 +29,7 @@ def x(p, c):
     global v; v, n = re.subn(p, lambda _: c, v, count=1, flags=re.S); assert n == 1, p
 cas = re.search(r"cas:\{titre:'((?:[^'\\]|\\.)*)'", b)
 infos = re.findall(r"\['([^']*)','([^']*)'\]", b[b.index('infos:'):]) if cas else [('Client', cli), ('Année', g('year'))]
+if g('agence') not in ('', '—', 'En direct'): infos = [infos[0], ('Agence', g('agence'))] + [i for i in infos[1:] if i[0] != 'Agence']
 x(r'<span id="fpCrumb">.*?</span>', f'<span id="fpCrumb">{g("t")}</span>')
 x(r'<div class="fp-head">.*?</div>', f'<div class="fp-head"><p class="kicker mono" id="fpKicker">{"" if cas else g("t") + " · " + typ}</p><h1 class="display t-xl" id="fpTitle">{cas[1] if cas else g("hook")}</h1></div>')
 x(r'<dl class="fp-meta mono" id="fpMeta">.*?</dl>', '<dl class="fp-meta mono" id="fpMeta">' + ''.join(f'<div><dt>{a}</dt><dd>{c}</dd></div>' for a, c in infos) + '</dl>')
