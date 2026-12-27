@@ -193,6 +193,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .fp.is-case .fp-meta>div{grid-column:span 3;display:flex;flex-direction:column;gap:6px}
 .fp.is-case .fp-meta :is(dt,dd){font-size:clamp(14px,1vw,17px);line-height:1.45;letter-spacing:0;text-transform:none}
 .fp.is-case .fp-meta dd{max-width:30ch}
+@media (min-width:861px){.fp.is-case .fp-meta[data-n="5"]>div:nth-child(-n+2){grid-column:span 2}.fp.is-case .fp-meta[data-n="5"]>div:nth-child(3){grid-column:span 4}.fp.is-case .fp-meta[data-n="5"]>div:nth-child(5){grid-column:span 1}}
 .cs-t{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.6vw,28px);padding-block:clamp(110px,13vw,250px) clamp(80px,8.6vw,170px)}
 .cs-t h3{grid-column:1/span 5;margin:0;font-size:clamp(34px,3.5vw,66px);line-height:1;letter-spacing:-.025em}
 .cs-t>div{grid-column:7/-1}

@@ -1423,6 +1423,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .fp.is-case .fp-meta>div{grid-column:span 3;display:flex;flex-direction:column;gap:6px}
 .fp.is-case .fp-meta :is(dt,dd){font-size:clamp(14px,1vw,17px);line-height:1.45;letter-spacing:0;text-transform:none}
 .fp.is-case .fp-meta dd{max-width:30ch}
+@media (min-width:861px){.fp.is-case .fp-meta[data-n="5"]>div:nth-child(-n+2){grid-column:span 2}.fp.is-case .fp-meta[data-n="5"]>div:nth-child(3){grid-column:span 4}.fp.is-case .fp-meta[data-n="5"]>div:nth-child(5){grid-column:span 1}}
 .cs-t{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,1.6vw,28px);padding-block:clamp(110px,13vw,250px) clamp(80px,8.6vw,170px)}
 .cs-t h3{grid-column:1/span 5;margin:0;font-size:clamp(34px,3.5vw,66px);line-height:1;letter-spacing:-.025em}
 .cs-t>div{grid-column:7/-1}
@@ -2779,7 +2780,8 @@ let casIO=null;
 function casFill(f){
   const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} if(!c) return;
   $('#fpTitle').innerHTML=c.titre; $('#fpKicker').textContent='';
-  $('#fpMeta').innerHTML=c.infos.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  {const inf=c.infos.filter(([k])=>k!=='Agence'); if(f.agence&&!['—','En direct'].includes(f.agence)) inf.splice(1,0,['Agence',f.agence]); $('#fpMeta').dataset.n=inf.length;
+  $('#fpMeta').innerHTML=inf.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');}
   const vs=[...$('#fpStory').querySelectorAll('video[data-cas]')];
   if(!('IntersectionObserver' in window)||RM){vs.forEach(v=>{v.src=v.dataset.cas; v.controls=true;}); return;}
   casIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){if(!v.src) v.src=v.dataset.cas; v.play().catch(()=>{});} else v.pause();}),{root:fp,rootMargin:'25% 0px'});
@@ -2919,9 +2921,10 @@ let hls=null, plIdle=0;
 const fmtT=s=>{s=Math.max(0,Math.floor(s||0)); return pad(Math.floor(s/60))+':'+pad(s%60);};
 function loadHls(){return window.Hls?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js'; s.onload=ok; s.onerror=ko; document.head.appendChild(s);});}
 function hlsAttach(src){ if(window.Hls&&Hls.isSupported()){hls=new Hls({capLevelToPlayerSize:true,startLevel:-1}); hls.loadSource(src); hls.attachMedia(fpVid);} else fpVid.src=src; }
+let direct=false; /* vrai tant que l'écran de chargement couvre une page film ouverte par son lien */
 async function startFilm(){
   VW={film:curFilm,vu:0,last:null,max:0,marks:{},started:false,sent:false};
-  const b=fpMedia.dataset.bunny; if(!b) {fpVid.play().catch(()=>{}); return;}
+  const b=fpMedia.dataset.bunny; if(!b) {if(!direct) fpVid.play().catch(()=>{}); return;}
   const id=b.split('/')[1], src=BUNNY_CDN+id+'/playlist.m3u8';
   pl.hidden=false; pl.classList.remove('playing','muted'); fpVid.pause();
   fpVid.loop=false; fpVid.muted=false; fpVid.poster=fp.dataset.poster||BUNNY_CDN+id+'/thumbnail.jpg';
@@ -2929,7 +2932,7 @@ async function startFilm(){
   if(native&&!(window.MediaSource||window.ManagedMediaSource)) fpVid.src=src;
   else if(window.Hls) hlsAttach(src);
   else{ try{await loadHls();}catch(e){} hlsAttach(src); }
-  fpVid.play().catch(()=>{/* le navigateur veut un clic : le gros bouton lecture reste affiché */});
+  if(!direct) fpVid.play().catch(()=>{/* le navigateur veut un clic : le gros bouton lecture reste affiché */});
 }
 /* hls.js préchargé discrètement une fois le site chargé, si au moins un film a un lien Bunny */
 addEventListener('load',()=>setTimeout(()=>{ if(Object.values(FILMS).some(f=>f.bunny)) loadHls().catch(()=>{}); },2500),{once:true});
@@ -2995,14 +2998,14 @@ addEventListener('popstate',()=>{
 });
 /* arrivée directe sur /films/…/ : la page du film est déjà ouverte derrière l'écran de chargement */
 {const id=document.documentElement.dataset.film;
- if(id&&FILMS[id]){ fillFp(id); fp.hidden=false; fp.classList.add('is-open'); root.classList.add('is-locked'); filmOn=true; document.title=filmTitle(id); startFilm(); history.replaceState({film:id},'',location.pathname); }}
+ if(id&&FILMS[id]){ fillFp(id); fp.hidden=false; fp.classList.add('is-open'); root.classList.add('is-locked'); filmOn=true; document.title=filmTitle(id); curFilm=id; direct=true; startFilm(); history.replaceState({film:id},'',location.pathname); }}
 $('#fpClose').addEventListener('click',closeFilm);
 addEventListener('keydown',e=>{if(e.key==='Escape'){ if(!fp.hidden) closeFilm(); else if(!menu.hidden){menu.hidden=true;menuBtn.focus();} }});
 
 /* ================= Amorce + intro ================= */
 const ld=$('#ld'), ldBar=$('#ldBar');
 {const SAY=["Silence sur le plateau… Ah non, il n’y a pas de plateau.", "Moteur… Ça tourne. Enfin, ça charge.", "Bienvenue. On allume les projecteurs.", "On cherche la bonne prise. Toutes sont bonnes, il n’y a pas de tournage.", "Bienvenue. Mettez-vous à l’aise, on installe les histoires.", "Le café coule. Les films aussi.", "Chargement de bonnes idées en cours.", "Bienvenue. Ici, personne ne crie « coupez »."]; $('#ldSay').textContent=SAY[Math.floor(Math.random()*SAY.length)];}
-function intro(viaWave){root.classList.add('is-in'); if(GL){const u=GL.hero.mat.uniforms; if(viaWave) u.uIntro.value=1; else tween(1600,p=>{u.uIntro.value=p;});}}
+function intro(viaWave){root.classList.add('is-in'); if(direct) setTimeout(()=>{direct=false; if(!fp.hidden) fpVid.play().catch(()=>{});},700); if(GL){const u=GL.hero.mat.uniforms; if(viaWave) u.uIntro.value=1; else tween(1600,p=>{u.uIntro.value=p;});}}
 if(!RM){
   root.classList.add('js-intro','is-loading');
   /* ce qui compte vraiment avant d'entrer : polices, showreel, page */
