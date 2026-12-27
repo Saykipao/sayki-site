@@ -1662,12 +1662,12 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
     </div>
     <div class="cap"><p class="mono cap-k">The Loop Hole Project · IP originale</p><span class="tc mono">20 s</span><h3 class="display">Une créature venue des abysses</h3></div></a></article>
 <article class="film p3" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
-    <div class="media v" data-cursor="Voir|le film">
+    <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/smits.jpg" alt="Pharmacie Smits, personnage de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/smits.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/smits.mp4"></video>
     </div>
-    <div class="cap"><p class="mono cap-k">Pharmacie Smits · Personnage de marque</p><span class="tc mono">45 s</span><h3 class="display">L’ours qui tient la pharmacie</h3></div></a></article>
+    <div class="cap"><p class="mono cap-k">Pharmacie Smits · Personnage de marque</p><span class="tc mono">47 s</span><h3 class="display">L’ours qui tient la pharmacie</h3></div></a></article>
 <article class="film p4" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/arkopharma.jpg" alt="Arkopharma, film pour séminaire" loading="lazy" decoding="async">
@@ -2227,7 +2227,7 @@ const FILMS={
   elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
     defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.',
     cas:{titre:'Elba <em>Film de marque</em>',infos:[['Client','Elba Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
-  smits:{year:'2026',t:'Pharmacie Smits',hook:'L’ours qui tient la pharmacie',type:'Personnage de marque',sect:'Pharmacie',client:'Pharmacie Smits, Wavre',agence:'—',tc:'45 s',fmt:'9:16 · 1080×1920',fps:'24 i/s',tags:['anim'],v:true,
+  smits:{year:'2026',t:'Pharmacie Smits',hook:'L’ours qui tient la pharmacie',type:'Personnage de marque',sect:'Pharmacie',client:'Pharmacie Smits, Wavre',agence:'—',tc:'47 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['anim'],v:false,
     defi:'Donner un visage à une pharmacie de quartier. Smithy, l’ours en blouse, accompagne les familles de Wavre au fil des saisons.',
     cas:{titre:'Pharmacie Smits <em>Mascotte</em>',infos:[['Client','Pharmacie Smits, Wavre'],['Travail','Personnage de marque, direction artistique, film d’animation'],['Année','2026']]}},
   arkopharma:{year:'2026',t:'Arkopharma',hook:'Réveiller l’âme des pharmaciens',type:'Film pour séminaire',sect:'Pharma',client:'Arkopharma · Le pharmacien',agence:'Nikita Concept',tc:'4 min 30',fmt:'16:9 · 1280×720',fps:'24 i/s',tags:['anim'],v:false,
@@ -3100,7 +3100,7 @@ function fillFp(id){
   $('#fpMeta').innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')
     +((f.tools&&f.tools.length)?`<div class="m-tools"><dt>Outils</dt><dd class="fp-tools">${f.tools.map(x=>`<span>${x}</span>`).join('')}</dd></div>`:'');
   const tpl=document.getElementById('st-'+id); $('#fpStory').innerHTML=tpl?tpl.innerHTML:''; fp.classList.toggle('has-story',!!tpl);
-  fp.classList.toggle('is-v',f.v);
+  fp.classList.toggle('is-v',!!f.v);
   fpVid.poster='assets/'+id+'.jpg'; fpVid.src='assets/'+id+'.mp4';
   casFill(f);
 
