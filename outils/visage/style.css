@@ -215,3 +215,6 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 @media (max-width:860px){.fp.is-case.is-v .fp-media{height:auto;width:min(100%,calc(78svh*9/16))}}
 .fp.is-case .fp-story:has(>.cs-t:last-child)~.btn{margin-top:0}.fp.is-case .fp-story:has(>.cs-t:last-child)+.fp-note:not([hidden]){margin-bottom:clamp(48px,5vw,90px)}
 .fp.is-case #fpTitle em{display:inline-block;max-width:100%}.fp.is-case .fp-text .fp-note{opacity:1}
+/* une image haute à gauche, deux images larges empilées à droite */
+@media (min-width:861px){.cs-haut .cs-h{grid-row:span 2;aspect-ratio:auto;position:relative}.cs-haut .cs-h img{position:absolute;inset:0}}
+@media (max-width:860px){.cs-haut .cs-h{aspect-ratio:4/5}}
