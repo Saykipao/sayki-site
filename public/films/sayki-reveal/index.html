@@ -1442,32 +1442,24 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .fp.is-case.is-v .fp-media{width:auto;height:min(82svh,1000px);max-width:100%;margin-inline:auto}
 .fp.is-case .fp-note{max-width:62ch;margin:0;padding-top:0;border:0;color:#7a7872;font-family:var(--f-body);font-size:14px;line-height:1.5;letter-spacing:0;text-transform:none}
 @media (max-width:860px){.fp.is-case.is-v .fp-media{height:auto;width:min(100%,calc(78svh*9/16))}}
-.fp.is-case .fp-story:has(>.cs-t:last-child)~.btn{margin-top:0}.fp.is-case .fp-story:has(>.cs-t:last-child)+.fp-note:not([hidden]){margin-bottom:clamp(48px,5vw,90px)}
+.fp.is-case .fp-story:has(>.cs-t:last-child)~.fp-actions .btn{margin-top:0}.fp.is-case .fp-story:has(>.cs-t:last-child)+.fp-note:not([hidden]){margin-bottom:clamp(48px,5vw,90px)}
 .fp.is-case #fpTitle em{display:inline-block;max-width:100%}.fp.is-case .fp-text .fp-note{opacity:1}
 /* une image haute à gauche, deux images larges empilées à droite */
 @media (min-width:861px){.cs-haut .cs-h{grid-row:span 2;aspect-ratio:auto;position:relative}.cs-haut .cs-h img{position:absolute;inset:0}}
 @media (max-width:860px){.cs-haut .cs-h{aspect-ratio:4/5}}
-/* démo interactive : image et bouton, ouverts dans un nouvel onglet */
-.cs-demo a{display:block;position:relative;width:100%;height:100%;color:inherit;text-decoration:none}
-.cs-demo span{position:absolute;left:50%;bottom:clamp(14px,3.2%,44px);transform:translateX(-50%);padding:clamp(11px,1vw,16px) clamp(20px,1.9vw,30px);border-radius:99px;background:#0c0c0c;color:#fff;font:500 clamp(13px,1.05vw,16px)/1.2 var(--f-body);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
-.cs-demo a:hover span,.cs-demo a:focus-visible span{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}.cs-demo a:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
-@media (max-width:860px){.cs-demo{aspect-ratio:auto;background:none;overflow:visible}.cs-demo a{height:auto}.cs-demo img{height:auto;aspect-ratio:16/9;border-radius:4px}.cs-demo span{position:static;display:block;width:max-content;margin:16px 0 20px;transform:none}}
 /* trois images 4:3 côte à côte */
 .cs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,28px)}.cs-3 .cs-m{aspect-ratio:4/3}
 @media (max-width:860px){.cs-3{grid-template-columns:minmax(0,1fr)}}
 /* étapes numérotées dans un texte de case */
 .cs-t ol{list-style:none;counter-reset:e;margin:1.4em 0;padding:0}.cs-t ol li{counter-increment:e;position:relative;padding-left:2em}.cs-t ol li+li{margin-top:.9em}.cs-t ol li::before{content:counter(e);position:absolute;left:0;color:#7a7872}.cs-t ol b{font-weight:600}
 .fp-text .cs-t ol{max-width:44ch;font-size:clamp(18px,1.5vw,28px);line-height:1.5;letter-spacing:-.008em;color:#0c0c0c}
-/* bouton de démo clair, à droite : pour les images sombres dont le centre est occupé */
-@media (min-width:861px){.cs-demo.is-clair span{left:auto;right:clamp(14px,2.4%,34px);transform:none;background:#fff;color:#0c0c0c}.cs-demo.is-clair a:hover span,.cs-demo.is-clair a:focus-visible span{background:#0c0c0c;color:#fff;box-shadow:inset 0 0 0 1px #fff}}
-/* bouton de démo d'un case : sous le titre, puis en pleine largeur tout en bas */
+/* bouton de démo d'un case : sous le titre, puis à côté de « Un projet comparable » */
 .cs-cta{display:inline-block;margin-top:clamp(26px,2.6vw,48px);padding:clamp(17px,1.35vw,24px) clamp(30px,2.6vw,46px);border-radius:99px;background:#0c0c0c;color:#fff;font:500 clamp(17px,1.35vw,24px)/1.2 var(--f-body);letter-spacing:-.01em;text-decoration:none;transition:background .3s,color .3s}
 .cs-cta[hidden]{display:none}.cs-cta:hover,.cs-cta:focus-visible{background:var(--aurore);color:#0c0c0c}.cs-cta:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
-.cs-cta.is-large{display:block;margin-top:clamp(28px,1.6vw,28px);padding:clamp(34px,4.2vw,76px) 24px;border-radius:4px;text-align:center;font:400 clamp(30px,3.9vw,72px)/1.05 var(--f-display);letter-spacing:-.02em}
-.cs-t+.cs-cta.is-large{margin-top:0}
-.fp.is-case .fp-story:has(>.cs-cta:last-child)~.btn{margin-top:clamp(40px,4vw,72px);background:none;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}
-.cs-demo span{font-size:clamp(15px,1.25vw,20px);padding:clamp(14px,1.15vw,20px) clamp(24px,2.1vw,36px)}
 @media (max-width:860px){.cs-cta:not(.is-large){display:block;text-align:center}.cs-cta[hidden]{display:none}}
+.fp-actions{order:3;display:flex;flex-wrap:wrap;gap:12px}.fp-actions .btn[hidden]{display:none}
+.fp.is-case.a-demo .fp-actions .btn:not([data-demo]){background:none;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}
+@media (max-width:860px){.fp.a-demo .fp-actions .btn:not([hidden])+.btn{margin-top:0!important}}
 </style>
 </head>
 <body>
@@ -1889,7 +1881,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
         <p id="fpDefi">Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.</p>
         <div class="fp-story" id="fpStory"></div>
         <p class="fp-note mono" id="fpNote" hidden></p>
-        <a class="btn" href="mailto:ludovic@sayki.studio?subject=Un%20projet%20comparable">Un projet comparable ? Écrivez-moi</a>
+        <div class="fp-actions"><a class="btn" id="fpDemoBas" target="_blank" rel="noopener" data-demo="bas" hidden></a><a class="btn" href="mailto:ludovic@sayki.studio?subject=Un%20projet%20comparable">Un projet comparable ? Écrivez-moi</a></div>
       </div>
     </div>
   </div>
@@ -2027,7 +2019,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>J’ai réalisé le design et l’expérience de ce concours quand j’étais gérant et lead designer au sein de l’équipe d’Hilarious.</p><p>L’idée : cacher trente DJs dans un chalet, et laisser les joueurs les retrouver.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo is-clair"><a href="/tomorrowland-winter/" data-demo="image" target="_blank" rel="noopener"><img src="/assets/cas-tw-entree.jpg" alt="L’écran d’entrée du jeu : 30 DJs se cachent dans ce chalet" loading="lazy" decoding="async" width="2000" height="1125"><span>Jouer à la démo 3D ↗</span></a></figure>
+<figure class="cs-m"><img src="/assets/cas-tw-entree.jpg" alt="L’écran d’entrée du jeu : 30 DJs se cachent dans ce chalet" loading="lazy" decoding="async" width="2000" height="1125"></figure>
 <div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tw-objets3d.jpg" data-cas="/assets/cas-tw-objets3d.mp4" aria-label="Les objets du jeu en 3D : masques, portrait, statue"></video></figure><figure class="cs-m"><img src="/assets/cas-tw-objets.jpg" alt="Six objets du jeu, du maillage 3D au rendu final" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Le jeu</h3><div><p>On ne voit aucun DJ dans la pièce, seulement des objets. Chacun fait référence à un artiste : son logo, son masque, une pochette d’album, un détail que les fans reconnaissent. Un smiley pour Fatboy Slim, une tête de souris pour Deadmau5, un portrait sans visage pour Steve Aoki.</p><ol><li><b>Chercher.</b> On se déplace dans le chalet et on repère un objet. Certains sautent aux yeux, d’autres ne se voient qu’en changeant d’angle.</li><li><b>Deviner.</b> On s’approche, on réfléchit, on tape le nom du DJ.</li><li><b>Révéler.</b> Si c’est le bon, son portrait apparaît avec une explication sur l’objet, et il rejoint le line-up. Si c’est raté, on réessaie autant de fois qu’on veut.</li></ol><p>Un indice aide ceux qui sont bloqués. Le but : compléter le line-up et retrouver les trente.</p></div></section>
@@ -2115,7 +2107,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous avons conçu un configurateur 3D intégré à l’e-shop de Rayon Belge. On choisit une hauteur, on ajoute des modules, on y place ses éléments. L’étagère prend forme à l’écran et le prix suit à chaque ajout.</p><p>L’interface est claire et sobre, pour laisser la place au produit. L’orange signale l’élément en cours, le reste s’efface derrière l’aluminium.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo"><a href="/rayon-belge-configurateur/" data-demo="image" target="_blank" rel="noopener"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"><span>Essayer le configurateur 3D ↗</span></a></figure>
+<figure class="cs-m"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"></figure>
 <div class="cs-2"><figure class="cs-m"><img src="/assets/cas-rb-elements.jpg" alt="Le choix des éléments : panneau perforé, étagère simple ou inclinée, casier bas, tringle" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-rb-mobile.jpg" alt="Le configurateur sur trois écrans de téléphone" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Une étagère qui se monte à l’écran</h3><div><p>L’étagère s’assemble comme dans la réalité : les montants, les traverses, puis les tablettes. Chaque élément se glisse le long du cadre et s’accroche aux perforations, à la hauteur voulue.</p><p>Les règles du système sont intégrées à l’outil. Les modules accolés gardent la même hauteur, et chaque module ajouté coûte moins cher que le premier, puisqu’il en partage les pieds. Le client compose, puis achète ou loue ses étagères. Le configurateur s’occupe du reste.</p></div></section>
@@ -3056,13 +3048,10 @@ function tween(d,on,done){const s=performance.now();(function step(n){const p=Ma
 /* page projet sur fond blanc (« case ») : titre, infos, vidéos en boucle qui ne jouent qu'à l'écran */
 let casIO=null;
 function casFill(f){
-  const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} {const d=$('#fpDemo'); if(d) d.hidden=true;} if(!c) return;
+  const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} {const ds=[$('#fpDemo'),$('#fpDemoBas')].filter(Boolean); ds.forEach(d=>{d.hidden=!(c&&c.demo); if(c&&c.demo){d.href=c.demo[0]; d.textContent=c.demo[1]+' ↗';}}); fp.classList.toggle('a-demo',!!(c&&c.demo));} if(!c) return;
   $('#fpTitle').innerHTML=c.titre; $('#fpKicker').textContent='';
   {const inf=c.infos.filter(([k])=>k!=='Agence'); if(f.agence&&!['—','En direct'].includes(f.agence)) inf.splice(1,0,['Agence',f.agence]); $('#fpMeta').dataset.n=inf.length;
   $('#fpMeta').innerHTML=inf.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');}
-  /* démo : un bouton sous le titre, un autre tout en bas du case */
-  if(c.demo){const d=$('#fpDemo'); if(d){d.href=c.demo[0]; d.textContent=c.demo[1]+' ↗'; d.hidden=false;}
-    $('#fpStory').insertAdjacentHTML('beforeend',`<a class="cs-cta is-large" href="${c.demo[0]}" target="_blank" rel="noopener" data-demo="bas">${c.demo[1]} ↗</a>`);}
   const vs=[...$('#fpStory').querySelectorAll('video[data-cas]')];
   if(!('IntersectionObserver' in window)||RM){vs.forEach(v=>{v.src=v.dataset.cas; v.controls=true;}); return;}
   casIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){if(!v.src) v.src=v.dataset.cas; v.play().catch(()=>{});} else v.pause();}),{root:fp,rootMargin:'25% 0px'});

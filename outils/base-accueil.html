@@ -1222,7 +1222,7 @@ html.is-locked .wa-btn{opacity:0;pointer-events:none}
         <p id="fpDefi"></p>
         <div class="fp-story" id="fpStory"></div>
         <p class="fp-note mono" id="fpNote" hidden></p>
-        <a class="btn" href="mailto:ludovic@sayki.studio?subject=Un%20projet%20comparable">Un projet comparable ? Écrivez-moi</a>
+        <div class="fp-actions"><a class="btn" id="fpDemoBas" target="_blank" rel="noopener" data-demo="bas" hidden></a><a class="btn" href="mailto:ludovic@sayki.studio?subject=Un%20projet%20comparable">Un projet comparable ? Écrivez-moi</a></div>
       </div>
     </div>
   </div>
@@ -1360,7 +1360,7 @@ html.is-locked .wa-btn{opacity:0;pointer-events:none}
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>J’ai réalisé le design et l’expérience de ce concours quand j’étais gérant et lead designer au sein de l’équipe d’Hilarious.</p><p>L’idée : cacher trente DJs dans un chalet, et laisser les joueurs les retrouver.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo is-clair"><a href="/tomorrowland-winter/" data-demo="image" target="_blank" rel="noopener"><img src="/assets/cas-tw-entree.jpg" alt="L’écran d’entrée du jeu : 30 DJs se cachent dans ce chalet" loading="lazy" decoding="async" width="2000" height="1125"><span>Jouer à la démo 3D ↗</span></a></figure>
+<figure class="cs-m"><img src="/assets/cas-tw-entree.jpg" alt="L’écran d’entrée du jeu : 30 DJs se cachent dans ce chalet" loading="lazy" decoding="async" width="2000" height="1125"></figure>
 <div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tw-objets3d.jpg" data-cas="/assets/cas-tw-objets3d.mp4" aria-label="Les objets du jeu en 3D : masques, portrait, statue"></video></figure><figure class="cs-m"><img src="/assets/cas-tw-objets.jpg" alt="Six objets du jeu, du maillage 3D au rendu final" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Le jeu</h3><div><p>On ne voit aucun DJ dans la pièce, seulement des objets. Chacun fait référence à un artiste : son logo, son masque, une pochette d’album, un détail que les fans reconnaissent. Un smiley pour Fatboy Slim, une tête de souris pour Deadmau5, un portrait sans visage pour Steve Aoki.</p><ol><li><b>Chercher.</b> On se déplace dans le chalet et on repère un objet. Certains sautent aux yeux, d’autres ne se voient qu’en changeant d’angle.</li><li><b>Deviner.</b> On s’approche, on réfléchit, on tape le nom du DJ.</li><li><b>Révéler.</b> Si c’est le bon, son portrait apparaît avec une explication sur l’objet, et il rejoint le line-up. Si c’est raté, on réessaie autant de fois qu’on veut.</li></ol><p>Un indice aide ceux qui sont bloqués. Le but : compléter le line-up et retrouver les trente.</p></div></section>
@@ -1448,7 +1448,7 @@ html.is-locked .wa-btn{opacity:0;pointer-events:none}
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous avons conçu un configurateur 3D intégré à l’e-shop de Rayon Belge. On choisit une hauteur, on ajoute des modules, on y place ses éléments. L’étagère prend forme à l’écran et le prix suit à chaque ajout.</p><p>L’interface est claire et sobre, pour laisser la place au produit. L’orange signale l’élément en cours, le reste s’efface derrière l’aluminium.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo"><a href="/rayon-belge-configurateur/" data-demo="image" target="_blank" rel="noopener"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"><span>Essayer le configurateur 3D ↗</span></a></figure>
+<figure class="cs-m"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"></figure>
 <div class="cs-2"><figure class="cs-m"><img src="/assets/cas-rb-elements.jpg" alt="Le choix des éléments : panneau perforé, étagère simple ou inclinée, casier bas, tringle" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-rb-mobile.jpg" alt="Le configurateur sur trois écrans de téléphone" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Une étagère qui se monte à l’écran</h3><div><p>L’étagère s’assemble comme dans la réalité : les montants, les traverses, puis les tablettes. Chaque élément se glisse le long du cadre et s’accroche aux perforations, à la hauteur voulue.</p><p>Les règles du système sont intégrées à l’outil. Les modules accolés gardent la même hauteur, et chaque module ajouté coûte moins cher que le premier, puisqu’il en partage les pieds. Le client compose, puis achète ou loue ses étagères. Le configurateur s’occupe du reste.</p></div></section>
@@ -2374,13 +2374,10 @@ function tween(d,on,done){const s=performance.now();(function step(n){const p=Ma
 /* page projet sur fond blanc (« case ») : titre, infos, vidéos en boucle qui ne jouent qu'à l'écran */
 let casIO=null;
 function casFill(f){
-  const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} {const d=$('#fpDemo'); if(d) d.hidden=true;} if(!c) return;
+  const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} {const ds=[$('#fpDemo'),$('#fpDemoBas')].filter(Boolean); ds.forEach(d=>{d.hidden=!(c&&c.demo); if(c&&c.demo){d.href=c.demo[0]; d.textContent=c.demo[1]+' ↗';}}); fp.classList.toggle('a-demo',!!(c&&c.demo));} if(!c) return;
   $('#fpTitle').innerHTML=c.titre; $('#fpKicker').textContent='';
   {const inf=c.infos.filter(([k])=>k!=='Agence'); if(f.agence&&!['—','En direct'].includes(f.agence)) inf.splice(1,0,['Agence',f.agence]); $('#fpMeta').dataset.n=inf.length;
   $('#fpMeta').innerHTML=inf.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');}
-  /* démo : un bouton sous le titre, un autre tout en bas du case */
-  if(c.demo){const d=$('#fpDemo'); if(d){d.href=c.demo[0]; d.textContent=c.demo[1]+' ↗'; d.hidden=false;}
-    $('#fpStory').insertAdjacentHTML('beforeend',`<a class="cs-cta is-large" href="${c.demo[0]}" target="_blank" rel="noopener" data-demo="bas">${c.demo[1]} ↗</a>`);}
   const vs=[...$('#fpStory').querySelectorAll('video[data-cas]')];
   if(!('IntersectionObserver' in window)||RM){vs.forEach(v=>{v.src=v.dataset.cas; v.controls=true;}); return;}
   casIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){if(!v.src) v.src=v.dataset.cas; v.play().catch(()=>{});} else v.pause();}),{root:fp,rootMargin:'25% 0px'});
