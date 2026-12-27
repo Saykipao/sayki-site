@@ -1436,6 +1436,14 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
  .cs-t{display:block;padding-block:84px 56px}.cs-t h3{margin-bottom:22px}.cs-2{grid-template-columns:minmax(0,1fr)}
  .fp.is-case .fp-head{margin:26px 0 30px}.fp.is-case #fpTitle{font-size:clamp(52px,17vw,130px)}}
 .fp.is-case .pl-big{box-shadow:none}.fp.is-case .pl-big:hover{background:rgba(12,12,12,.55)}
+/* deux textes à la suite (les images viendront entre eux) : un seul grand blanc, pas deux */
+.cs-t+.cs-t{padding-top:0}
+/* films verticaux : à leur format, centrés, assez petits pour tenir à l'écran */
+.fp.is-case.is-v .fp-media{width:auto;height:min(82svh,1000px);max-width:100%;margin-inline:auto}
+.fp.is-case .fp-note{max-width:62ch;margin:0;padding-top:0;border:0;color:#7a7872;font-family:var(--f-body);font-size:14px;line-height:1.5;letter-spacing:0;text-transform:none}
+@media (max-width:860px){.fp.is-case.is-v .fp-media{height:auto;width:min(100%,calc(78svh*9/16))}}
+.fp.is-case .fp-story:has(>.cs-t:last-child)~.btn{margin-top:0}.fp.is-case .fp-story:has(>.cs-t:last-child)+.fp-note:not([hidden]){margin-bottom:clamp(48px,5vw,90px)}
+.fp.is-case #fpTitle em{display:inline-block;max-width:100%}.fp.is-case .fp-text .fp-note{opacity:1}
 </style>
 </head>
 <body>
@@ -1796,7 +1804,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
     <button class="fp-close" id="fpClose">Fermer ✕</button>
   </div>
   <div class="wrap fp-main">
-    <div class="fp-head"><p class="kicker mono" id="fpKicker">Guy Delforge · Publicité narrative · démo</p><h1 class="display t-xl" id="fpTitle">Faire sentir un parfum à travers un écran</h1></div>
+    <div class="fp-head"><p class="kicker mono" id="fpKicker"></p><h1 class="display t-xl" id="fpTitle">Guy Delforge <em>Carré Blanc</em></h1></div>
     <div class="fp-media" id="fpMedia"><video id="fpVid" muted loop playsinline preload="none"></video><span class="fp-play mono">Aperçu</span>
       <div class="pl" id="pl" hidden>
         <button class="pl-big" id="plBig" type="button" aria-label="Lecture" data-cursor="Lecture"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -1809,7 +1817,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
         </div>
       </div></div>
     <div class="fp-body">
-      <dl class="fp-meta mono" id="fpMeta"><div><dt>Client</dt><dd>Aucun · film de démonstration</dd></div><div><dt>Durée</dt><dd>15 s</dd></div><div><dt>Format</dt><dd>9:16 · 1080×1920 · 60 i/s</dd></div><div><dt>Année</dt><dd>2026</dd></div></dl>
+      <dl class="fp-meta mono" id="fpMeta"><div><dt>Client</dt><dd>Aucun, film de démonstration</dd></div><div><dt>Travail</dt><dd>Concept, direction artistique, film publicitaire</dd></div><div><dt>Année</dt><dd>2026</dd></div></dl>
       <div class="fp-text">
         <h3 class="display t-m fp-defi-t">Le défi</h3>
         <p id="fpDefi">Un parfum ne se filme pas, il se respire. Pour Carré Blanc, nous avons remplacé l’odeur par des images : une forêt, une fleur qui s’ouvre, une goutte sur la peau. Quinze secondes, à la verticale.</p>
@@ -1821,6 +1829,130 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
   </div>
 </div>
 
+<template id="st-nikita">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Nikita Concept est une agence de communication. Elle devait expliquer à quoi elle sert, au moment où tout le monde peut produire des images avec l’IA.</p><p>Le film pose la question sans détour : une agence, pour quoi faire ?</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>L’histoire commence par une affiche faite seul, devant un écran. Elle est correcte, et elle ressemble à toutes les autres.</p><p>L’équipe de Nikita reprend alors le produit depuis le début : quoi dire, à qui, et comment. Chacun joue son propre rôle, dans les vrais bureaux de l’agence.</p></div></section>
+<section class="cs-t"><h3 class="display">Deux lumières</h3><div><p>Bleue et froide devant l’écran, chaude et dorée à l’agence. On comprend la différence avant même d’écouter la voix.</p></div></section>
+</template>
+<template id="st-elba">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Elba travaille pour le luxe. L’entreprise voulait paraître aussi prestigieuse que ses clients.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous l’avons mise en scène comme une publicité de luxe, autour d’une idée : ce qui brille contient un monde.</p><p>Tout part d’un saphir. On entre dans la pierre et on découvre un paysage posé sur les nuages, où se croisent Paris, Bruxelles, un sac, une bague et les métiers d’Elba, de l’atelier à la boutique.</p></div></section>
+<section class="cs-t"><h3 class="display">Un bleu, un rose</h3><div><p>Bleu cobalt pour les objets, rose poudré pour le ciel, un peu d’or pour les détails. Avec aussi peu de couleurs, chaque plan se reconnaît tout de suite.</p></div></section>
+</template>
+<template id="st-vocli">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Mint Dentistes est un réseau de cliniques dentaires adossé à un centre de services, à Gembloux. Son métier : décharger les dentistes indépendants de tout ce qui leur bouffe le quotidien.</p><p>Le film devait convaincre une seule personne, dans une seule réunion, au moment où elle décide.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Glisser un discours stratégique, qui agit sur la logique, dans une histoire qui agit sur l’émotion.</p><p>D’abord, le chaos du cabinet en solo. Ensuite, le centre de services de Mint, qui rend du temps au dentiste.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-vocli-1.jpg" alt="Planche de storyboard du film Mint Dentistes, six plans avec voix off et action" loading="lazy" decoding="async" width="1600" height="900"></figure>
+</div>
+<section class="cs-t"><h3 class="display">Du vrai, partout</h3><div><p>Les vrais lieux, la vraie clinique, les vrais bureaux, les vraies personnes. Grégory, le fondateur, traverse son propre hall. Amélie, dentiste du réseau, manie son propre scanner.</p><p>Pierre, le dentiste débordé, est inventé. Ses problèmes, beaucoup moins.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-vocli-4.jpg" alt="Les bureaux de Mint Dentistes : la photo réelle et leur version dans le film" loading="lazy" decoding="async" width="1600" height="900"></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-vocli-3.jpg" alt="Pierre, gros plan du visage de face et de profil" loading="lazy" decoding="async" width="1600" height="900"></figure><figure class="cs-m"><img src="/assets/cas-vocli-5.jpg" alt="Une patiente du film, gros plan de face et de profil" loading="lazy" decoding="async" width="1600" height="900"></figure></div>
+<figure class="cs-m"><img src="/assets/cas-vocli-2.jpg" alt="Pierre, le dentiste débordé : planche personnage de face, de profil et de dos" loading="lazy" decoding="async" width="1600" height="900"></figure>
+</div>
+<section class="cs-t"><h3 class="display">Le résultat</h3><div><p>Grégory lance le film en ouverture de chaque rendez-vous. Le film parle d’abord, Grégory ensuite.</p></div></section>
+</template>
+<template id="st-fid">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Pour son Tech-Day, FID-Manager réunissait 400 professionnels de la comptabilité dans une salle du Kinepolis.</p><p>Il fallait un film à la taille de l’écran, qui rende héroïque un métier qu’on ne voit jamais au cinéma.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Un film d’espionnage de six minutes. Deux agents, une salle de contrôle et une télécommande capable de téléporter les experts jusqu’à l’événement.</p><p>Les personnages animés y croisent de vrais acteurs, dans les mêmes décors et sous la même lumière.</p></div></section>
+<section class="cs-t"><h3 class="display">De l’écran à la scène</h3><div><p>L’histoire se termine là où se trouve le public : au Tech-Day, avec toute l’équipe sur scène. Le générique le précise : aucun expert n’a été blessé pendant la téléportation.</p></div></section>
+</template>
+<template id="st-mona">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>La startup Mona Studio est un studio web basé au Canada et en Belgique, qui crée des sites immersifs en 3D pour les marques, le secteur culturel et les industries.</p><p>Elle valorise le temps que les utilisateurs passent sur ses sites en créant une connexion émotionnelle profonde. Son propre site devait en être la preuve.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-mona-1.jpg" alt="Salle circulaire du musée virtuel, sphères bleues suspendues au-dessus d’un bassin" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-mona-2.jpg" alt="Le studio du musée : un bureau, un escalier suspendu et des rochers" loading="lazy" decoding="async" width="1200" height="675"></figure><figure class="cs-m"><img src="/assets/cas-mona-3.jpg" alt="Murs courbes et escalier blancs du musée virtuel" loading="lazy" decoding="async" width="1200" height="675"></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Dans le cadre du lancement de leur activité, j’ai travaillé avec Mona sur la direction artistique du site ainsi que l’expérience 3D.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-mona-4.jpg" alt="Hall d’entrée du musée ouvert sur le ciel, avec son bassin et ses arbres bleus" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-mona-5.jpg" alt="Un rocher posé au centre d’une salle ronde, un visiteur devant" loading="lazy" decoding="async" width="1200" height="675"></figure><figure class="cs-m"><img src="/assets/cas-mona-6.jpg" alt="La salle des projets : chaque sphère bleue ouvre un projet" loading="lazy" decoding="async" width="1200" height="675"></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">Le résultat</h3><div><p>Un site entièrement en 3D, qui permet d’explorer les services du studio à la manière d’un musée virtuel.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-mona-7.jpg" alt="L’écran « The Studio » : le bâtiment flotte au-dessus des nuages" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-mona-8.jpg" alt="L’écran de présentation du studio, un arbre au centre du bassin" loading="lazy" decoding="async" width="1200" height="675"></figure><figure class="cs-m"><img src="/assets/cas-mona-9.jpg" alt="L’écran « Where we are headed », bureau ouvert sur l’horizon" loading="lazy" decoding="async" width="1200" height="675"></figure></div>
+</div>
+</template>
+<template id="st-smits">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Donner un visage à une pharmacie de quartier, et en faire quelqu’un que les familles de Wavre ont envie de retrouver.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Smithy, un ours en blouse blanche. Dans ce premier film, il accueille un petit garçon enrhumé et parle de la vaccination contre la grippe.</p><p>Le décor est celui de la ville : on traverse Wavre en automne, puis en hiver.</p></div></section>
+<section class="cs-t"><h3 class="display">Sur tous les écrans</h3><div><p>Le film est diffusé sur les écrans des pharmacies et sur les réseaux sociaux.</p></div></section>
+</template>
+<template id="st-arkopharma">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Montrer l’action des plantes sur le corps, pendant un séminaire, à des pharmaciens qui en ont tout vu.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous l’avons racontée comme un conte. Un pharmacien a perdu le goût de son métier. Il fait gris, les clients défilent.</p><p>Puis Noémie, d’Arkopharma, pousse la porte avec sa valise. Les plantes sortent de leur boîte, et la pharmacie reprend vie.</p></div></section>
+<section class="cs-t"><h3 class="display">La couleur raconte</h3><div><p>Le film s’ouvre en bleu gris et finit en lumière dorée, jusqu’à la petite pousse verte entre deux pavés. Pas de schéma : on voit l’effet des plantes sur les gens.</p></div></section>
+</template>
+<template id="st-baudouin">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Pour inviter ses proches à sa fête de fin de carrière, un dirigeant voulait mieux qu’un e-mail.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>L’invitation est devenue un film. Une maison de briques, un matin d’automne : il range son costume, ouvre la porte et s’envole en montgolfière.</p></div></section>
+<section class="cs-t"><h3 class="display">Une invitation à regarder</h3><div><p>Les informations arrivent entre les scènes, en quelques phrases à l’écran. On lit l’invitation sans quitter l’histoire.</p></div></section>
+</template>
+<template id="st-rall">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Une mascotte de club, c’est souvent un costume qu’on sort le dimanche. Celle du RALL devait pouvoir jouer toute la semaine.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Elle est devenue un personnage d’animation. En huit secondes, au format vertical, elle dribble, s’approche et regarde la caméra.</p></div></section>
+</template>
+<template id="st-sorcery">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Sorcery Systems crée des logiciels sur mesure pour la santé. Son identité devait être aussi rigoureuse qu’un dossier médical et aussi vivante que son nom.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Le logo est fait de deux rubans pliés, modélisés en 3D. Il tient à plat comme en volume.</p><p>Autour, un bleu électrique, un vert clair, un violet et un bleu nuit. Une typographie, Urbanist, nette et facile à lire.</p></div></section>
+<section class="cs-t"><h3 class="display">Une forme, tout le reste</h3><div><p>Le même ruban se répète pour former des surfaces, des fonds et des transitions. Dans le film, il éclate en centaines de fragments, puis se rassemble pour redevenir le logo.</p></div></section>
+</template>
+<template id="st-laforge">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Donner à une salle de sport une identité qui a de l’énergie, et la présenter sans endormir personne.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Tout part d’un F, construit sur une grille inclinée à 30 degrés. Un vert profond, un jaune vif et un indigo électrique lui donnent son caractère.</p><p>Trois typographies se partagent le travail : Newake pour les titres, Be Vietnam pour les textes, Zonas pour la touche manuscrite.</p></div></section>
+<section class="cs-t"><h3 class="display">Le F partout</h3><div><p>Il sert de logo, de cadre pour les photos et de motif. On le retrouve sur les affiches, les offres et les réseaux sociaux. Le film montre tout cela au rythme d’un entraînement.</p></div></section>
+</template>
+<template id="st-aurobindo">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Aurobindo est un des plus grands fabricants de génériques au monde. En Belgique, il restait à le faire connaître.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous suivons une patiente, du cabinet du médecin à la pharmacie. Entre les deux, le film ouvre les portes d’Aurobindo : la recherche, le contrôle, la production, le transport.</p><p>Les laboratoires et les lignes de production ont été reconstitués sans tournage, à partir du rapport annuel.</p></div></section>
+</template>
+<template id="st-arkoesp">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Faire connaître Arkopharma en Espagne sans sortir les graphiques.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Une rue au soleil, une pharmacie de quartier et deux personnages. Elena entre, un peu gênée. Lucie, la pharmacienne, l’écoute, lui propose un test et l’oriente vers un médecin.</p><p>Le lendemain, elle complète l’ordonnance avec la bonne plante. La marque est là, au service du conseil.</p></div></section>
+</template>
+<template id="st-supercan">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Montrer ce qu’un récit peut faire d’un produit du quotidien, en moins de quarante secondes et sans tournage.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Dans le frigo d’un night shop, une canette rêve d’être plus grande que sa légende. Elle raconte ses exploits, les autres canettes n’y croient pas beaucoup.</p><p>Puis une main ouvre la porte du frigo, et c’est elle qu’on choisit.</p></div></section>
+<section class="cs-t"><h3 class="display">Le produit joue le rôle principal</h3><div><p>Chaque canette a son visage et son caractère. On suit l’histoire comme un dessin animé, et le produit est à l’image du début à la fin.</p></div></section>
+</template>
+<template id="st-delforge">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Un parfum ne se filme pas, il se respire. Comment le faire sentir à travers un écran ?</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>En remplaçant l’odeur par des images : une forêt, une fleur qui s’ouvre, une goutte sur la peau.</p><p>Quinze secondes au format vertical, du vert de la forêt à l’or du flacon.</p></div></section>
+</template>
+<template id="st-loophole">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Inventer un univers de A à Z : une créature, son monde et ses règles, de l’idée jusqu’au teaser.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Une créature à la crête rouge se réveille au fond des abysses. Autour d’elle, des roches noires, puis une forêt rose qui brille dans le noir.</p><p>Elle n’est pas la plus grosse à vivre là. Le teaser le montre en vingt secondes.</p></div></section>
+</template>
+<template id="st-sayki">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Créer une série d’animation originale, avec son personnage, son époque et sa musique.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Limal City, 23 mai 1998. Un ado ramasse une cassette sous la pluie. De retour dans sa chambre, il allume son ordinateur.</p><p>Dehors, tout est gris. Dans la chambre, sous les toits, tout est orange et bleu. Le premier épisode est en préparation.</p></div></section>
+</template>
+<template id="st-sayki2">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Faire connaître le personnage de la série autrement que par une bande-annonce.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Un clip. On retrouve l’ado au micro, dans sa chambre, puis seul sur un terrain de basket. Les images suivent ses paroles, sous-titrées à l’écran.</p></div></section>
+</template>
+<template id="st-disney">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Comment annoncer un voyage à Disney à ses enfants ?</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>En faisant débarquer les personnages à la maison. Iron Man se pose devant la porte, Spider-Man s’installe dans le canapé, Woody et Buzz visitent les lieux.</p><p>Et tout le monde finit à table, autour de Mickey et de son enveloppe.</p></div></section>
+</template>
+<template id="st-ikari">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Au départ, c’était un test : voir si l’IA pouvait tenir une vraie scène de combat, avec du rythme et des effets.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Un guerrier, des ruines, une ombre et beaucoup d’éclairs. Un camp en bleu, l’autre en rose : on sait toujours qui attaque, même quand tout va très vite.</p><p>Puis je n’ai pas su m’arrêter. Le test est devenu un film d’une minute.</p></div></section>
+</template>
+<template id="st-ascension">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Voir jusqu’où l’image peut porter l’émotion, sans tournage et sans figurants.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Bruxelles, après la fin du monde. Un enfant au bras mécanique marche vers l’Atomium en ruine, puis monte à l’intérieur.</p><p>Pas de dialogue. Un visage, des pas dans la poussière et une lumière de fin de journée.</p></div></section>
+</template>
+<template id="st-iam">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Faire bouger la pochette de l’album culte d’IAM. Par amour du rap marseillais, sans autre raison.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Les cavaliers se mettent en marche sous le ciel rouge. La poussière se lève, les armures bougent, et la troupe s’éloigne vers le soleil.</p></div></section>
+</template>
+<template id="st-reveal">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Animer le logo du studio en quelques secondes, avec du caractère.</p></div></section>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Tout est fait d’encre : un visage, une ville, une vague, un drapeau. Le noir et blanc se charge de vert et de violet, puis le dernier coup de pinceau écrit le nom.</p></div></section>
+</template>
 <template id="st-bwplus">
 <section class="cs-t"><h3 class="display">Le défi</h3><div><p>Pour ses 50 ans, TV COM, la chaîne locale du Brabant wallon, voulait changer de nom et d’identité.</p><p>L’ancien nom parlait de télévision, sans dire d’où venait la chaîne. Le nouveau devait faire entendre le Brabant wallon, s’adresser au grand public et fonctionner à l’antenne, en ligne et sur les réseaux sociaux.</p></div></section>
 <div class="cs-g">
@@ -1845,70 +1977,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 </div>
 </template>
 
-<template id="st-mona">
-<section class="st-sec"><h3 class="mono">Mona Studio</h3><div>
-<p>La startup Mona Studio est un studio web basé au Canada et en Belgique, créant des sites web immersifs en 3D pour les marques, le secteur culturel et les industries. Ils valorisent le temps que les utilisateurs passent sur leurs sites en créant une connexion émotionnelle profonde, assurant ainsi une expérience mémorable et significative.</p>
-</div></section>
-<div class="st-mur">
-<figure class="st-img"><img src="/assets/cas-mona-1.jpg" alt="Salle circulaire du musée virtuel, sphères bleues suspendues au-dessus d’un bassin" loading="lazy" decoding="async" width="1920" height="1080"></figure>
-<figure class="st-img"><img src="/assets/cas-mona-2.jpg" alt="Le studio du musée : un bureau, un escalier suspendu et des rochers" loading="lazy" decoding="async" width="1200" height="675"></figure>
-<figure class="st-img"><img src="/assets/cas-mona-3.jpg" alt="Murs courbes et escalier blancs du musée virtuel" loading="lazy" decoding="async" width="1200" height="675"></figure>
-</div>
-<section class="st-sec"><h3 class="mono">Direction artistique</h3><div>
-<p>Dans le cadre du lancement de leur activité, j’ai travaillé avec Mona sur la direction artistique du site ainsi que l’expérience 3D.</p>
-</div></section>
-<div class="st-mur">
-<figure class="st-img"><img src="/assets/cas-mona-4.jpg" alt="Hall d’entrée du musée ouvert sur le ciel, avec son bassin et ses arbres bleus" loading="lazy" decoding="async" width="1920" height="1080"></figure>
-<figure class="st-img"><img src="/assets/cas-mona-5.jpg" alt="Un rocher posé au centre d’une salle ronde, un visiteur devant" loading="lazy" decoding="async" width="1200" height="675"></figure>
-<figure class="st-img"><img src="/assets/cas-mona-6.jpg" alt="La salle des projets : chaque sphère bleue ouvre un projet" loading="lazy" decoding="async" width="1200" height="675"></figure>
-</div>
-<section class="st-sec"><h3 class="mono">Le résultat</h3><div>
-<p class="st-q display">Un site entièrement en 3D qui permet d’explorer les services du Studio à la manière d’un musée virtuel.</p>
-</div></section>
-<div class="st-mur">
-<figure class="st-img"><img src="/assets/cas-mona-7.jpg" alt="L’écran « The Studio » : le bâtiment flotte au-dessus des nuages" loading="lazy" decoding="async" width="1920" height="1080"></figure>
-<figure class="st-img"><img src="/assets/cas-mona-8.jpg" alt="L’écran de présentation du studio, un arbre au centre du bassin" loading="lazy" decoding="async" width="1200" height="675"></figure>
-<figure class="st-img"><img src="/assets/cas-mona-9.jpg" alt="L’écran « Where we are headed », bureau ouvert sur l’horizon" loading="lazy" decoding="async" width="1200" height="675"></figure>
-</div>
-</template>
 
-<template id="st-vocli">
-<p class="st-lede display">Ce film ne cherche pas à plaire à tout le monde. Il cherche à convaincre <em>une seule personne, dans une seule réunion, au moment où elle décide.</em></p>
-<section class="st-sec"><h3 class="mono">Le défi</h3><div>
-<p>Mint Dentistes, c’est un réseau de cliniques dentaires adossé à un centre de services, à Gembloux. Son métier : décharger les dentistes indépendants de tout ce qui leur bouffe le quotidien.</p>
-<p class="st-list mono"><span>Deux publics à convaincre</span> les dentistes indépendants <i>/</i> les directeurs de clinique qui pensent rejoindre le réseau.</p>
-<p class="st-list mono"><span>Un seul moment pour le faire</span> la réunion.</p>
-</div></section>
-<section class="st-sec"><h3 class="mono">La question</h3><div>
-<p class="st-q display">Un PowerPoint aurait suffi ?</p>
-<p>Pour expliquer, oui. Un motion design aussi, dans le meilleur des cas.</p>
-<p>Mais on oublie souvent un paramètre : pour vendre, votre client doit tomber amoureux de votre entreprise. Ça, un PowerPoint ne le fait pas. <strong>Une mise en page moche, c’est un rancard raté avec votre client.</strong></p>
-</div></section>
-<section class="st-sec"><h3 class="mono">L’idée</h3><div>
-<p>Glisser un discours stratégique, qui agit sur la logique, dans un arc narratif qui agit sur l’émotion. Faire comprendre, mais aussi faire ressentir.</p>
-<p>D’abord, le chaos du cabinet en solo. Ensuite, le centre de services de Mint, qui rend du temps au dentiste.</p>
-</div></section>
-<figure class="st-wide st-img"><img src="/assets/cas-vocli-1.jpg" alt="Planche de storyboard du film Mint Dentistes, six plans dessinés avec voix off et action" loading="lazy" decoding="async" width="1600" height="900"><figcaption class="mono">Le storyboard, validé avant la première image</figcaption></figure>
-<section class="st-sec"><h3 class="mono">50 / 50</h3><div class="st-half">
-<div><b class="display">50 %</b><span class="mono">stratégie</span><p>Trouver le meilleur discours pour expliquer comment Mint aide ses dentistes, en mettant ses vrais atouts en avant.</p></div>
-<div><b class="display">50 %</b><span class="mono">emballage</span><p>Pour que la première impression, en réunion, soit la meilleure et la plus originale possible. C’est ça qui fait qu’on choisit Mint, et pas un autre.</p></div>
-</div></section>
-<section class="st-sec"><h3 class="mono">Du vrai, partout</h3><div>
-<p class="st-list mono">Les vrais lieux <i>/</i> la vraie clinique <i>/</i> les vrais bureaux <i>/</i> les vraies personnes.</p>
-<p>Grégory, le fondateur, traverse son propre hall. Amélie, dentiste du réseau, manie son propre scanner. Charlotte s’occupe de l’administratif, dans le film comme dans la vie.</p>
-<p>Pierre, le dentiste débordé, est inventé. <em>Ses problèmes, beaucoup moins.</em></p>
-</div></section>
-<figure class="st-wide st-img"><img src="/assets/cas-vocli-4.jpg" alt="Les bureaux de Mint Dentistes : la photo réelle et leur version dans le film" loading="lazy" decoding="async" width="1600" height="900"><figcaption class="mono">Les vrais bureaux de Mint, et leur version dans le film</figcaption></figure>
-<div class="st-wide st-trio">
-<figure class="st-img"><img src="/assets/cas-vocli-2.jpg" alt="Pierre, le dentiste débordé : planche personnage de face, de profil et de dos" loading="lazy" decoding="async" width="1600" height="900"><figcaption class="mono">Pierre, de face, de profil, de dos</figcaption></figure>
-<figure class="st-img"><img src="/assets/cas-vocli-3.jpg" alt="Pierre, gros plan du visage de face et de profil" loading="lazy" decoding="async" width="1600" height="900"><figcaption class="mono">Pierre, en gros plan</figcaption></figure>
-<figure class="st-img"><img src="/assets/cas-vocli-5.jpg" alt="Une patiente du film, gros plan de face et de profil" loading="lazy" decoding="async" width="1600" height="900"><figcaption class="mono">Une patiente</figcaption></figure>
-</div>
-<section class="st-sec"><h3 class="mono">Le résultat</h3><div>
-<p>Grégory lance le film en ouverture de chaque rendez-vous.</p>
-<p class="st-q display">Le film parle d’abord. <em>Grégory ensuite.</em></p>
-</div></section>
-</template>
 <div id="preview" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
 <div id="cursor" aria-hidden="true"><span class="c"></span><span class="l" id="cursorL">Voir<br>le film</span></div>
 
@@ -1927,55 +1996,78 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ================= Données ================= */
 const FILMS={
   aurobindo:{year:'2026',t:'Aurobindo',bunny:'788157/6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',hook:'Le géant discret des génériques',type:'Film de notoriété',sect:'Pharma',client:'Aurobindo Belgique',agence:'Nikita Concept',tc:'60 s',fmt:'16:9',fps:'24 i/s',tags:['marque'],v:false,
-    defi:'Faire connaître en Belgique un des plus grands fabricants de génériques au monde. Laboratoires et lignes de production reconstitués sans tournage, à partir du rapport annuel.'},
+    defi:'Faire connaître en Belgique un des plus grands fabricants de génériques au monde. Laboratoires et lignes de production reconstitués sans tournage, à partir du rapport annuel.',
+    cas:{titre:'Aurobindo <em>Film de marque</em>',infos:[['Client','Aurobindo Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
   nikita:{year:'2026',date:'Novembre 2026',t:'Nikita Concept',hook:'Une agence, pour quoi faire ?',type:'Film d’animation explicatif',sect:'Communication',client:'Nikita Concept',agence:'En direct',tc:'90 s',fmt:'21:9',fps:'30 i/s',lang:'Français',tags:['anim'],v:false,
-    defi:'Une agence de communication qui devait expliquer à quoi elle sert, quand tout le monde produit des images avec l’IA. Toute l’équipe joue son propre rôle, dans ses propres bureaux.'},
+    defi:'Une agence de communication qui devait expliquer à quoi elle sert, quand tout le monde produit des images avec l’IA. Toute l’équipe joue son propre rôle, dans ses propres bureaux.',
+    cas:{titre:'Nikita Concept <em>Film d’animation</em>',infos:[['Client','Nikita Concept'],['Travail','Script, direction artistique, personnages, film d’animation'],['Année','2026']]}},
   vocli:{year:'2026',date:'Septembre 2026',t:'Mint Dentistes',hook:'Le dentiste noyé sous la paperasse',type:'Film d’animation explicatif',sect:'Santé',client:'Mint Dentistes · Vocli Dental',agence:'En direct',tc:'90 s',fmt:'16:9 · 1920×1080',fps:'60 i/s',lang:'Français',brief:'30 jours',tools:['Midjourney','GPT Image','ElevenLabs','Epidemic Sound','Seedance','Adobe Premiere','Adobe After Effects'],tags:['anim'],v:false,
-    defi:'Ce film ne cherche pas à plaire à tout le monde. Il cherche à convaincre une seule personne, dans une seule réunion, au moment où elle décide.'},
+    defi:'Ce film ne cherche pas à plaire à tout le monde. Il cherche à convaincre une seule personne, dans une seule réunion, au moment où elle décide.',
+    cas:{titre:'Mint Dentistes <em>Film explicatif</em>',infos:[['Client','Mint Dentistes, Vocli Dental'],['Travail','Stratégie, script, storyboard, personnages, film d’animation'],['Année','2026']]}},
   supercan:{une:true,year:'2026',t:'Supercan',hook:'La canette qui rêvait d’être plus grande',type:'Publicité narrative · démo',sect:'Boisson',client:'Aucun · film de démonstration',agence:'—',tc:'38 s',fmt:'16:9 · 3840×2160',fps:'24 i/s',tags:['labo','anim'],v:false,demo:true,
     defi:'Dans le frigo d’un night shop, une canette rêve d’être plus grande que sa légende. Une publicité narrative imaginée et réalisée sans tournage, pour montrer ce qu’un récit peut faire d’un produit du quotidien.',
-    note:'Film de démonstration réalisé à titre personnel, sans commande ni validation de la marque. Coca-Cola est une marque déposée de The Coca-Cola Company, qui n’est ni cliente ni partenaire de Sayki Studio. « Supercan » est un produit imaginaire.'},
+    note:'Film de démonstration réalisé à titre personnel, sans commande ni validation de la marque. Coca-Cola est une marque déposée de The Coca-Cola Company, qui n’est ni cliente ni partenaire de Sayki Studio. « Supercan » est un produit imaginaire.',
+    cas:{titre:'Supercan <em>Publicité narrative</em>',infos:[['Client','Aucun, film de démonstration'],['Travail','Concept, script, direction artistique, personnages, film'],['Année','2026']]}},
   bwplus:{year:'2026',t:'BW+',hook:'Rebranding',type:'Identité de marque',sect:'Média',client:'BW+, anciennement TV COM',agence:'Nikita Concept',tc:'60 s',fmt:'16:9',fps:'25 i/s',tags:['marque'],v:false,
     defi:'Pour ses 50 ans, TV COM, la chaîne locale du Brabant wallon, change de nom et d’identité. Elle devient BW+ : un nom, un logo, une identité pensée d’abord pour l’écran.',
     cas:{titre:'BW+ <em>Rebranding</em>',poster:'/assets/cas-bw-film.jpg',infos:[['Client','BW+, anciennement TV COM'],['Travail','Workshops, naming, logo, identité visuelle, motion design, papeterie, film'],['Année','2026']]}},
   elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
-    defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.'},
+    defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.',
+    cas:{titre:'Elba <em>Film de marque</em>',infos:[['Client','Elba Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
   smits:{year:'2026',t:'Pharmacie Smits',hook:'L’ours qui tient la pharmacie',type:'Personnage de marque',sect:'Pharmacie',client:'Pharmacie Smits, Wavre',agence:'—',tc:'45 s',fmt:'9:16 · 1080×1920',fps:'24 i/s',tags:['anim'],v:true,
-    defi:'Donner un visage à une pharmacie de quartier. Smithy, l’ours en blouse, accompagne les familles de Wavre au fil des saisons.'},
+    defi:'Donner un visage à une pharmacie de quartier. Smithy, l’ours en blouse, accompagne les familles de Wavre au fil des saisons.',
+    cas:{titre:'Pharmacie Smits <em>Mascotte</em>',infos:[['Client','Pharmacie Smits, Wavre'],['Travail','Personnage de marque, direction artistique, film d’animation'],['Année','2026']]}},
   arkopharma:{year:'2026',t:'Arkopharma',hook:'Réveiller l’âme des pharmaciens',type:'Film pour séminaire',sect:'Pharma',client:'Arkopharma · Le pharmacien',agence:'Nikita Concept',tc:'4 min 30',fmt:'16:9 · 1280×720',fps:'24 i/s',tags:['anim'],v:false,
-    defi:'Montrer l’action des plantes sur le corps à des pharmaciens qui en ont tout vu. Nous l’avons racontée comme un conte.'},
+    defi:'Montrer l’action des plantes sur le corps à des pharmaciens qui en ont tout vu. Nous l’avons racontée comme un conte.',
+    cas:{titre:'Arkopharma <em>Le pharmacien</em>',infos:[['Client','Arkopharma'],['Travail','Histoire, direction artistique, personnages, film d’animation'],['Année','2026']]}},
   fid:{year:'2026',t:'FID-Manager',hook:'La comptabilité, version blockbuster',type:'Film pour événement',sect:'Expertise comptable',client:'FID-Manager · Tech-Day',agence:'BeeSight',tc:'6 min',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['anim'],v:false,
-    defi:'Rendre le métier de comptable héroïque, le temps d’une projection au Kinepolis devant 400 professionnels. Suspense, humour, et des personnages animés qui croisent de vrais acteurs.'},
+    defi:'Rendre le métier de comptable héroïque, le temps d’une projection au Kinepolis devant 400 professionnels. Suspense, humour, et des personnages animés qui croisent de vrais acteurs.',
+    cas:{titre:'FID-Manager <em>Film d’événement</em>',infos:[['Client','FID-Manager'],['Travail','Réalisation, direction artistique, personnages, film hybride'],['Année','2026']]}},
   delforge:{une:true,year:'2026',t:'Guy Delforge',hook:'Faire sentir un parfum à travers un écran',type:'Publicité narrative · démo',sect:'Parfumerie',client:'Aucun · film de démonstration',demo:true,note:'Film de démonstration réalisé à titre personnel, sans commande ni validation de la marque. Guy Delforge et Carré Blanc sont des marques des Parfums de Namur, qui ne sont ni clients ni partenaires de Sayki Studio.',tc:'15 s',fmt:'9:16 · 1080×1920',fps:'60 i/s',tags:['labo','marque'],v:true,
-    defi:'Un parfum ne se filme pas, il se respire. Pour Carré Blanc, nous avons remplacé l’odeur par des images : une forêt, une fleur qui s’ouvre, une goutte sur la peau. Quinze secondes, à la verticale.'},
+    defi:'Un parfum ne se filme pas, il se respire. Pour Carré Blanc, nous avons remplacé l’odeur par des images : une forêt, une fleur qui s’ouvre, une goutte sur la peau. Quinze secondes, à la verticale.',
+    cas:{titre:'Guy Delforge <em>Carré Blanc</em>',infos:[['Client','Aucun, film de démonstration'],['Travail','Concept, direction artistique, film publicitaire'],['Année','2026']]}},
   mona:{year:'2024',t:'The Mona',hook:'Museum Experience',type:'Site immersif',sect:'Web · 3D',client:'Mona Studio',tc:'1 min 31',fmt:'Site web 3D',tags:['web','marque'],v:false,
-    defi:'Mona Studio est un studio web basé au Canada et en Belgique, qui crée des sites immersifs en 3D. Pour son lancement, j’ai travaillé sur la direction artistique du site et l’expérience 3D : un site qui se visite comme un musée virtuel.'},
+    defi:'Mona Studio est un studio web basé au Canada et en Belgique, qui crée des sites immersifs en 3D. Pour son lancement, j’ai travaillé sur la direction artistique du site et l’expérience 3D : un site qui se visite comme un musée virtuel.',
+    cas:{titre:'The Mona <em>Museum Experience</em>',infos:[['Client','Mona Studio'],['Travail','Direction artistique, expérience 3D, site immersif'],['Année','2024']]}},
   laforge:{year:'2026',t:'La Forge',hook:'Une identité qui transpire',type:'Identité visuelle',sect:'Sport',client:'La Forge',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['marque'],v:false,
-    defi:'Présenter l’identité d’une salle de sport sans l’endormir : logo, couleurs et images de campagne, montés au rythme d’un entraînement.'},
+    defi:'Présenter l’identité d’une salle de sport sans l’endormir : logo, couleurs et images de campagne, montés au rythme d’un entraînement.',
+    cas:{titre:'La Forge <em>Identité</em>',infos:[['Client','La Forge'],['Travail','Logo, identité visuelle, charte graphique, motion design'],['Année','2026']]}},
   arkoesp:{year:'2026',t:'Arkopharma Espagne',hook:'La pharmacienne qui a toujours une plante d’avance',type:'Film de notoriété',sect:'Pharma',client:'Arkopharma Espagne',tc:'60 s',fmt:'16:9 · 3840×2160',fps:'24 i/s',tags:['marque'],v:false,
-    defi:'Faire connaître Arkopharma en Espagne sans sortir les graphiques. Une rue au soleil, une pharmacie de quartier, et une pharmacienne qui a toujours la bonne plante à conseiller.'},
+    defi:'Faire connaître Arkopharma en Espagne sans sortir les graphiques. Une rue au soleil, une pharmacie de quartier, et une pharmacienne qui a toujours la bonne plante à conseiller.',
+    cas:{titre:'Arkopharma Espagne <em>Film de marque</em>',infos:[['Client','Arkopharma Espagne'],['Travail','Histoire, direction artistique, personnages, film d’animation'],['Année','2026']]}},
   sorcery:{year:'2026',t:'Sorcery Systems',hook:'La magie, version charte graphique',type:'Identité visuelle',sect:'Tech · Santé',client:'Sorcery Systems',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'25 i/s',tags:['marque'],v:false,
-    defi:'Sorcery Systems fait du sur-mesure digital pour la santé. Son identité devait être aussi rigoureuse qu’un dossier médical et aussi vivante que son nom : logo, couleurs, typographie et formes, mis en mouvement.'},
+    defi:'Sorcery Systems fait du sur-mesure digital pour la santé. Son identité devait être aussi rigoureuse qu’un dossier médical et aussi vivante que son nom : logo, couleurs, typographie et formes, mis en mouvement.',
+    cas:{titre:'Sorcery Systems <em>Identité</em>',infos:[['Client','Sorcery Systems'],['Travail','Logo, identité visuelle, charte graphique, motion design'],['Année','2026']]}},
   rall:{year:'2026',t:'RALL',hook:'La mascotte entre sur le terrain',type:'Personnage de marque',sect:'Football',client:'RALL',tc:'8 s',fmt:'9:16 · 1080×1920',fps:'24 i/s',tags:['anim'],v:true,
-    defi:'Une mascotte de club, c’est souvent un costume qu’on sort le dimanche. Celle du RALL est devenue un personnage d’animation : elle dribble, elle regarde la caméra, et elle joue toute la semaine.'},
+    defi:'Une mascotte de club, c’est souvent un costume qu’on sort le dimanche. Celle du RALL est devenue un personnage d’animation : elle dribble, elle regarde la caméra, et elle joue toute la semaine.',
+    cas:{titre:'RALL <em>Mascotte</em>',infos:[['Client','RALL'],['Travail','Personnage de marque, film d’animation'],['Année','2026']]}},
   baudouin:{year:'2026',t:'Invitation privée',hook:'Une invitation qui prend de la hauteur',type:'Film d’invitation',sect:'Événement privé',client:'Baudouin',tc:'1 min 45',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['anim'],v:false,
-    defi:'Pour inviter ses proches à sa fête de fin de carrière, un dirigeant voulait mieux qu’un e-mail. L’invitation est devenue un film : il range la cravate et s’envole en montgolfière.'},
+    defi:'Pour inviter ses proches à sa fête de fin de carrière, un dirigeant voulait mieux qu’un e-mail. L’invitation est devenue un film : il range la cravate et s’envole en montgolfière.',
+    cas:{titre:'Invitation privée <em>Film d’animation</em>',infos:[['Client','Client privé'],['Travail','Histoire, personnages, film d’animation'],['Année','2026']]}},
   sayki:{year:'2026',t:'Sayki',hook:'Limal City, 23 mai 1998',type:'Série originale',sect:'IP',client:'Sayki Studio',tc:'1 min 39',fmt:'9:16 · 1440×2560',fps:'24 i/s',tags:['labo','ip'],v:true,
-    defi:'Notre série d’animation. Un ado, une cassette, une ville sous la pluie. Premier épisode en préparation.'},
+    defi:'Notre série d’animation. Un ado, une cassette, une ville sous la pluie. Premier épisode en préparation.',
+    cas:{titre:'Sayki <em>La série</em>',infos:[['Client','Sayki Studio, création originale'],['Travail','Scénario, réalisation, direction artistique, musique originale'],['Année','2026']]}},
   sayki2:{year:'2026',t:'Sayki · clip',hook:'Le terrain, le micro et les rêves',type:'Série originale · clip',sect:'IP',client:'Sayki Studio',tc:'60 s',fmt:'9:16 · 720×1280',fps:'24 i/s',tags:['labo','ip'],v:true,ht:true,
-    defi:'Un deuxième extrait de la série : un ado entre le micro de sa chambre et le terrain de basket.'},
+    defi:'Un deuxième extrait de la série : un ado entre le micro de sa chambre et le terrain de basket.',
+    cas:{titre:'Sayki <em>Le clip</em>',infos:[['Client','Sayki Studio, création originale'],['Travail','Scénario, réalisation, direction artistique, clip'],['Année','2026']]}},
   loophole:{year:'2026',une:true,t:'The Loop Hole Project',hook:'Une créature venue des abysses',type:'IP originale',sect:'IP',client:'Sayki Studio',tc:'20 s',fmt:'16:9 · 2560×1440',fps:'24 i/s',tags:['labo','ip'],v:false,
-    defi:'Notre propre univers : une créature, son monde et ses règles, de l’idée jusqu’au teaser.'},
+    defi:'Notre propre univers : une créature, son monde et ses règles, de l’idée jusqu’au teaser.',
+    cas:{titre:'The Loop Hole <em>Project</em>',infos:[['Client','Sayki Studio, création originale'],['Travail','Création d’univers, character design, direction artistique, teaser'],['Année','2026']]}},
   ascension:{year:'2026',t:'L’ascension',hook:'Bruxelles, après la fin du monde',type:'R&D',sect:'Recherche',client:'Sayki Studio',tc:'33 s',fmt:'16:9',fps:'24 i/s',tags:['labo'],v:false,
-    defi:'L’Atomium dans un monde d’après. Un test pour voir jusqu’où l’image peut porter l’émotion, sans tournage et sans figurants.'},
+    defi:'L’Atomium dans un monde d’après. Un test pour voir jusqu’où l’image peut porter l’émotion, sans tournage et sans figurants.',
+    cas:{titre:'L’ascension <em>Recherche</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, film'],['Année','2026']]}},
   disney:{year:'2026',t:'Disney à la maison',hook:'Iron Man sonne à la porte',type:'R&D',sect:'Film de famille',client:'Projet personnel',tc:'2 min 23',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['labo'],v:false,
-    defi:'Comment annoncer un voyage à Disney à ses enfants ? En faisant débarquer les personnages à la maison.'},
+    defi:'Comment annoncer un voyage à Disney à ses enfants ? En faisant débarquer les personnages à la maison.',
+    cas:{titre:'Disney <em>à la maison</em>',infos:[['Client','Projet personnel'],['Travail','Histoire, film de famille'],['Année','2026']]}},
   iam:{year:'2026',t:'IAM',hook:'L’école du micro d’argent prend vie',type:'R&D',sect:'Musique',client:'Projet personnel',tc:'27 s',fmt:'16:9 · 1920×1080',fps:'60 i/s',tags:['labo'],v:false,
-    defi:'Faire bouger la pochette de l’album culte d’IAM. Par amour du rap marseillais, sans autre raison.'},
+    defi:'Faire bouger la pochette de l’album culte d’IAM. Par amour du rap marseillais, sans autre raison.',
+    cas:{titre:'IAM <em>L’école du micro d’argent</em>',infos:[['Client','Projet personnel'],['Travail','Direction artistique, animation'],['Année','2026']]}},
   ikari:{year:'2026',t:'Ikari',hook:'Un test qui se prend pour un film',type:'R&D',sect:'Animation',client:'Sayki Studio',tc:'60 s',fmt:'16:9',fps:'24 i/s',tags:['labo'],v:false,
-    defi:'Un guerrier, des ruines et beaucoup d’éclairs. Au départ, c’était un test. Puis on n’a pas su s’arrêter.'},
+    defi:'Un guerrier, des ruines et beaucoup d’éclairs. Au départ, c’était un test. Puis on n’a pas su s’arrêter.',
+    cas:{titre:'Ikari <em>Test d’animation</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, animation, montage'],['Année','2026']]}},
   reveal:{year:'2026',t:'Sayki reveal',hook:'Notre logo, à l’encre',type:'R&D',sect:'Motion design',client:'Sayki Studio',tc:'13 s',fmt:'16:9 · 1280×720',fps:'24 i/s',tags:['labo'],v:false,
-    defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.'}
+    defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.',
+    cas:{titre:'Sayki <em>Reveal</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, motion design'],['Année','2026']]}}
 };
 const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','loophole','smits','arkopharma','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
 const PAGE=7;
