@@ -177,3 +177,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .svc .svc-qui{margin:0 0 clamp(44px,5.6vw,104px);font-size:clamp(27px,3.05vw,58px);line-height:1.12;letter-spacing:-.018em;color:inherit;text-wrap:balance}
 @media (max-width:860px){.svc .svc-qui br{display:none}.svc .svc-qui{font-size:clamp(26px,7.4vw,44px);margin-bottom:44px}}
 .svc .svc-qui span{white-space:nowrap}@media (max-width:599px){.svc .svc-qui{text-wrap:wrap}.svc .svc-qui span{display:block}}
+/* services : noms sur deux lignes, listes plus longues */
+.svc .svc-name{font-size:clamp(44px,5.7vw,108px);line-height:1}
+@media (max-width:860px){.svc .svc-name{font-size:clamp(32px,12vw,92px);line-height:1.02}}
+@media (max-width:860px){.filters .f-sep{display:none}}

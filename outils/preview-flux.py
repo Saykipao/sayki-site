@@ -275,12 +275,12 @@ sub("    sec.classList.add('fin-flow','is-end'); var fw=sec.querySelector('.fin-
 sub("      window.__finLight=w.top<H*.1;","      var fd=w.top<H; if(fd!==fond){ fond=fd; document.documentElement.style.backgroundColor=document.body.style.backgroundColor=fd?'#f1f0ec':''; document.documentElement.style.overscrollBehaviorY=fd?'none':''; }\n      window.__finLight=w.top<H*.1;")
 sub("  document.documentElement.style.backgroundColor=end?","  if(window.__fondNat) return;\n  document.documentElement.style.backgroundColor=end?")
 # services : quatre métiers, trois exemples chacun, rien d'autre
-SERV=[('Identité',['Concept créatif','Univers de marque','Identité animée']),
- ('Films et publicités',['Publicité narrative','Film publicitaire','Film de marque']),
- ('Personnages et univers',['Mascotte','Personnage animé','Teaser film d’animation']),
- ('Sites et gamification',['Site immersif','Mini-jeu','Application'])]
+SERV=[('Sites, apps<br> et expériences',['Site web','Application et MVP','Site immersif 3D','Jeu web','Gamification']),
+ ('Branding et<br> univers de marque',['Logo et identité visuelle','Brand book','Visual design','Direction artistique','Film de notoriété','Publicité vidéo']),
+ ('Personnages<br> et animation',['Mascotte de marque','Character sheet','Film d’animation explicatif','Publicité narrative']),
+ ('IP pour films et<br> séries d’animation',['Direction artistique et créative','Character design','Création d’univers','Teaser','Site de présentation'])]
 i=s.index('  <div class="svc wrap"'); j=s.index('</p>\n  </div>',s.index('<p class="svc-incl',i))+len('</p>\n  </div>')
-s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n    <p class="display svc-qui"><span>Art &amp; Creative director,</span> <span>Multidisciplinary designer,</span> <br><span>Creative technologist,</span> <span>AI Filmmaker</span></p>\n'+''.join('    <article class="svc-row"><h3 class="display svc-name"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
+s=s[:i]+'  <div class="svc wrap" aria-label="Services">\n    <p class="display svc-qui">Services en direction artistique, <br>créative et développement.</p>\n'+''.join('    <article class="svc-row"><h3 class="display svc-name"><span>%s</span></h3><ul class="svc-l">%s</ul></article>\n'%(n,''.join('<li>%s</li>'%x for x in l)) for n,l in SERV)+'  </div>'+s[j:]
 # chargement : la barre est dessinée par l'eau, le site s'ouvre sans volet
 sub("ldBar.style.setProperty('--p',shown.toFixed(4));","ldBar.style.setProperty('--p',shown.toFixed(4)); window.__charge=shown;")
 sub("    setTimeout(()=>{ intro(true);\n","    if(root.classList.contains('has-flux')){ setTimeout(()=>{ intro(true); ld.classList.add('gone'); setTimeout(()=>{ld.hidden=true; root.classList.remove('is-loading');},700); },260); return; }\n    setTimeout(()=>{ intro(true);\n")
