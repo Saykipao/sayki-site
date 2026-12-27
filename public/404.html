@@ -1431,6 +1431,9 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .cs-demo span{position:absolute;left:50%;bottom:clamp(14px,3.2%,44px);transform:translateX(-50%);padding:clamp(11px,1vw,16px) clamp(20px,1.9vw,30px);border-radius:99px;background:#0c0c0c;color:#fff;font:500 clamp(13px,1.05vw,16px)/1.2 var(--f-body);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
 .cs-demo a:hover span,.cs-demo a:focus-visible span{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}.cs-demo a:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
 @media (max-width:860px){.cs-demo{aspect-ratio:auto;background:none;overflow:visible}.cs-demo a{height:auto}.cs-demo img{height:auto;aspect-ratio:16/9;border-radius:4px}.cs-demo span{position:static;display:block;width:max-content;margin:16px 0 20px;transform:none}}
+/* trois images 4:3 côte à côte */
+.cs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,28px)}.cs-3 .cs-m{aspect-ratio:4/3}
+@media (max-width:860px){.cs-3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>location.replace("/")</script>
 </head>
@@ -1586,6 +1589,13 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
       <video muted loop playsinline preload="none" data-src="assets/rayon.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Rayon Belge · Application web 3D</p><span class="tc mono">55 s</span><h3 class="display">Configurateur 3D</h3></div></a></article>
+<article class="film p3" data-film="tante" hidden><a href="/films/tante-riche/" data-open="tante" aria-label="Tante Riche, Branding">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/tante.jpg" alt="Tante Riche, identité de marque" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/tante.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/tante.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Tante Riche · Identité de marque</p><span class="tc mono">45 s</span><h3 class="display">Branding</h3></div></a></article>
 <article class="film p2" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/loophole.jpg" alt="The Loop Hole Project, ip originale" loading="lazy" decoding="async">
@@ -1948,6 +1958,25 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 <section class="cs-t"><h3 class="display">Le défi</h3><div><p>Animer le logo du studio en quelques secondes, avec du caractère.</p></div></section>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>Tout est fait d’encre : un visage, une ville, une vague, un drapeau. Le noir et blanc se charge de vert et de violet, puis le dernier coup de pinceau écrit le nom.</p></div></section>
 </template>
+<template id="st-tante">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Tante Riche dessine des lunettes de soleil oversize, en acétate cristal et écaille. Le nom dit déjà à qui l’on a affaire : une femme qui a du goût, les moyens de se l’offrir, et aucune envie de s’en excuser.</p><p>Le défi était de donner à la marque une identité à la hauteur de ce personnage. Il fallait assumer le luxe et le caractère, et rester cohérent de la gravure sur la branche jusqu’à l’expérience en ligne.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-tr-cabriolet.jpg" alt="Campagne Tante Riche : une femme en foulard ivoire au volant d’un cabriolet" loading="lazy" decoding="async" width="1920" height="1080"></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-tr-regard.jpg" alt="Campagne Tante Riche : une femme en robe orange au bord d’une piscine" loading="lazy" decoding="async" width="1920" height="1080"></figure><figure class="cs-m"><img src="/assets/cas-tr-branche.jpg" alt="Le nom Tante Riche doré sur une branche en écaille" loading="lazy" decoding="async" width="1920" height="1080"></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous avons créé une identité complète autour d’un logotype sobre et d’un monogramme TR, gravé sur le verre et doré sur l’écrin. Deux phrases l’accompagnent, « It’s a lifestyle » et « In my era ». Elles parlent comme elle.</p><p>L’écrin cylindrique en cuir brun, à l’intérieur vert, prolonge l’identité dans l’objet. Pour la montrer, nous avons réalisé les images 3D, une campagne, un film et une expérience web où l’on ouvre l’écrin, déplie les lunettes et choisit la couleur des branches et des verres.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tr-identite.jpg" data-cas="/assets/cas-tr-identite.mp4" aria-label="Palette de couleurs, monogramme TR, logotype et phrases de la marque"></video></figure>
+<div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tr-macros.jpg" data-cas="/assets/cas-tr-macros.mp4" aria-label="Détails en 3D : gravure de la branche, monogramme sur le verre, cuir de l’écrin"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tr-ouverture.jpg" data-cas="/assets/cas-tr-ouverture.mp4" aria-label="L’écrin s’ouvre et les lunettes se déplient"></video></figure></div>
+<div class="cs-2 cs-haut"><figure class="cs-m cs-h"><img src="/assets/cas-tr-vertical.jpg" alt="Les lunettes dans leur écrin en cuir brun, à l’intérieur vert" loading="lazy" decoding="async" width="1080" height="1350"></figure><figure class="cs-m"><img src="/assets/cas-tr-ecrin.jpg" alt="Campagne Tante Riche : l’écrin ouvert en main" loading="lazy" decoding="async" width="1920" height="1080"></figure><figure class="cs-m"><img src="/assets/cas-tr-six.jpg" alt="Six finitions de lunettes Tante Riche" loading="lazy" decoding="async" width="1920" height="1080"></figure></div>
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tr-experience.jpg" data-cas="/assets/cas-tr-experience.mp4" aria-label="L’expérience web : ouvrir l’écrin, déplier les lunettes, choisir la couleur des branches et des verres"></video></figure>
+</div>
+<section class="cs-t"><h3 class="display">Une marque, quatre humeurs</h3><div><p>L’identité se décline en quatre thèmes : Country Club, Palm Beach, Stylish Dark et Stylish Light. Chacun a ses couleurs, son décor et sa lumière.</p><p>Le logotype, la typographie et le ton restent les mêmes. La marque peut ainsi passer d’une terrasse au soleil à un club privé, d’un écrin à un écran, et on la reconnaît à chaque fois.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tr-finitions.jpg" data-cas="/assets/cas-tr-finitions.mp4" aria-label="Les lunettes changent de finition et de décor"></video></figure>
+<div class="cs-3"><figure class="cs-m"><img src="/assets/cas-tr-palmbeach.jpg" alt="Campagne Tante Riche, Palm Beach" loading="lazy" decoding="async" width="1440" height="1078"></figure><figure class="cs-m"><img src="/assets/cas-tr-bar.jpg" alt="Campagne Tante Riche, dans un bar" loading="lazy" decoding="async" width="1440" height="1078"></figure><figure class="cs-m"><img src="/assets/cas-tr-olivier.jpg" alt="Campagne Tante Riche, devant un mur clair et un olivier" loading="lazy" decoding="async" width="1440" height="1078"></figure></div>
+</div>
+</template>
 <template id="st-rayon">
 <section class="cs-t"><h3 class="display">Le défi</h3><div><p>Rayon Belge conçoit des étagères modulaires en aluminium. Hauteur du cadre, nombre de modules, tablettes, casiers, panneaux perforés : chaque client compose la sienne, à l’achat ou à la location.</p><p>Le défi était d’amener cette liberté en ligne. Il fallait permettre à chacun de dessiner son étagère et d’en connaître le prix, sans rien maîtriser du système au départ.</p></div></section>
 <div class="cs-g">
@@ -2027,6 +2056,9 @@ const FILMS={
   rayon:{year:'2026',t:'Rayon Belge',hook:'Configurateur 3D',type:'Application web 3D',sect:'Mobilier',client:'Rayon Belge',tc:'55 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['web'],v:false,
     defi:'Rayon Belge conçoit des étagères modulaires en aluminium. Un configurateur 3D permet à chacun de composer la sienne en ligne et d’en connaître le prix.',
     cas:{titre:'Rayon Belge <em>Configurateur 3D</em>',poster:'/assets/cas-rb-film.jpg',infos:[['Client','Rayon Belge'],['Travail','Direction artistique, UX et UI design, configurateur 3D, film de présentation'],['Année','2026']]}},
+  tante:{year:'2026',t:'Tante Riche',hook:'Branding',type:'Identité de marque',sect:'Mode',client:'Tante Riche',tc:'45 s',fmt:'16:9 · 1920×1080',fps:'25 i/s',tags:['marque','web'],v:false,
+    defi:'Tante Riche dessine des lunettes de soleil oversize. Une identité complète, de la gravure sur la branche jusqu’à l’expérience en ligne.',
+    cas:{titre:'Tante Riche <em>Branding</em>',poster:'/assets/cas-tr-film.jpg',infos:[['Client','Tante Riche'],['Travail','Logo, identité visuelle, écrin, images 3D, campagne, film, expérience web'],['Année','2026']]}},
   elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
     defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.',
     cas:{titre:'Elba <em>Film de marque</em>',infos:[['Client','Elba Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
@@ -2085,13 +2117,13 @@ const FILMS={
     defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.',
     cas:{titre:'Sayki <em>Reveal</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, motion design'],['Année','2026']]}}
 };
-const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','loophole','smits','arkopharma','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
+const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','tante','loophole','smits','arkopharma','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
 const PAGE=7;
 /* films complets sur Bunny Stream (lecteur maison) */
-const BUNNY={rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
+const BUNNY={tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
 for(const k in BUNNY) if(FILMS[k]) FILMS[k].bunny='788157/'+BUNNY[k];
 /* vignettes : les films verticaux ont une version horizontale sur mobile */
-const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
+const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',tante:'tante-riche',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
 const BYSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 const MOB=matchMedia('(max-width:899px)').matches;
 const th=id=>id+(FILMS[id].v&&!FILMS[id].ht&&MOB?'-h':'');
