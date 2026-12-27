@@ -1644,6 +1644,13 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
       <video muted loop playsinline preload="none" data-src="assets/arkopharma.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Arkopharma · Film pour séminaire</p><span class="tc mono">4 min 30</span><h3 class="display">Réveiller l’âme des pharmaciens</h3></div></a></article>
+<article class="film p5" data-film="aurobindo" hidden><a href="/films/aurobindo/" data-open="aurobindo" aria-label="Aurobindo, Le géant discret des génériques">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/aurobindo.jpg" alt="Aurobindo, film de notoriété" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/aurobindo.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/aurobindo.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Aurobindo · Film de notoriété</p><span class="tc mono">60 s</span><h3 class="display">Le géant discret des génériques</h3></div></a></article>
 <article class="film p5" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/baudouin.jpg" alt="Invitation privée, film d’invitation" loading="lazy" decoding="async">
@@ -2087,7 +2094,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ================= Données ================= */
 const FILMS={
-  aurobindo:{year:'2026',t:'Aurobindo',bunny:'788157/6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',hook:'Le géant discret des génériques',type:'Film de notoriété',sect:'Pharma',client:'Aurobindo Belgique',agence:'Nikita Concept',tc:'60 s',fmt:'16:9',fps:'24 i/s',tags:['marque'],v:false,
+  aurobindo:{year:'2026',t:'Aurobindo',hook:'Le géant discret des génériques',type:'Film de notoriété',sect:'Pharma',client:'Aurobindo Belgique',agence:'Nikita Concept',tc:'60 s',fmt:'16:9',fps:'24 i/s',tags:['marque'],v:false,
     defi:'Faire connaître en Belgique un des plus grands fabricants de génériques au monde. Laboratoires et lignes de production reconstitués sans tournage, à partir du rapport annuel.',
     cas:{titre:'Aurobindo <em>Film de marque</em>',infos:[['Client','Aurobindo Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
   nikita:{year:'2026',date:'Novembre 2026',t:'Nikita Concept',hook:'Une agence, pour quoi faire ?',type:'Film d’animation explicatif',sect:'Communication',client:'Nikita Concept',agence:'En direct',tc:'90 s',fmt:'21:9',fps:'30 i/s',lang:'Français',tags:['anim'],v:false,
@@ -2170,10 +2177,10 @@ const FILMS={
     defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.',
     cas:{titre:'Sayki <em>Reveal</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, motion design'],['Année','2026']]}}
 };
-const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','tante','spread','loophole','smits','arkopharma','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
+const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','tante','spread','loophole','smits','arkopharma','aurobindo','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
 const PAGE=7;
 /* films complets sur Bunny Stream (lecteur maison) */
-const BUNNY={spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
+const BUNNY={aurobindo:'6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
 for(const k in BUNNY) if(FILMS[k]) FILMS[k].bunny='788157/'+BUNNY[k];
 /* vignettes : les films verticaux ont une version horizontale sur mobile */
 const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',tante:'tante-riche',spread:'spread',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
