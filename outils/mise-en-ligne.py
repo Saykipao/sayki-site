@@ -40,7 +40,7 @@ for f in sorted(PUB.glob('films/*/index.html')):
     p = un(p, '<html lang="fr-BE">', re.search(r'<html lang="fr-BE" data-film="[^"]+">', v).group(0))
     tete = re.search(TETE, v, re.S).group(0)
     p = rx(p, TETE, rx(tete, r'<meta name="theme-color" content="[^"]*">', theme))
-    for m in (r'<span class="mono">Films / <span id="fpCrumb">.*?</span></span>', r'<div class="fp-head">.*?</div>',
+    for m in (r'<span id="fpCrumb">.*?</span>', r'<div class="fp-head">.*?</div>',
               r'<dl class="fp-meta mono" id="fpMeta">.*?</dl>', r'<p id="fpDefi">.*?</p>'):
         p = rx(p, m, re.search(m, v, re.S).group(0))
     assert p.count('<h1') == 1

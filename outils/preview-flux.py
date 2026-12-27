@@ -570,7 +570,7 @@ sub('/* la même vague au bas des deux manifestes (conviction et « Ma vision »
 vs("(clamp(h,-.6,.6)*.03+k*(uF.y*.016+sin(t*1.05)*.0035)+(1.-k)*(uF.x*.007))","(clamp(h,-.6,.6)*.007+k*(uF.y*.002+sin(t*1.05)*.002)+(1.-k)*(uF.x*.002))")
 vs("T*(det.x-gH.x*3.2-gR.x*.35)+B*(det.y-gH.y*3.2-gR.y*.35)","T*(det.x-gH.x*1.2-gR.x*.2)+B*(det.y-gH.y*1.2-gR.y*.2)")
 # « Révéler plus » : un seul bouton, sans disque au curseur ni rond
-sub(' data-cursor="Révéler|plus"',''); sub('id="moreN">+7</b><i aria-hidden="true"></i>','id="moreN">+7</b>')
+sub(' data-cursor="Révéler|plus"',''); sub('id="moreN">+7</b><i aria-hidden="true"></i>','id="moreN">+8</b>')
 # l'invitation ne se pose jamais sur un texte
 vs("if(T){pm.tl=pm.tl||now;","if(T&&TXT.some(function(U){if(U.a<.05)return false;var u=U.el.getBoundingClientRect();return u.bottom>CH-90&&u.top<CH;}))T=null;if(T){pm.tl=pm.tl||now;")
 # la scène attend la fin du chargement et de la leçon ; elle dort derrière un film ouvert
