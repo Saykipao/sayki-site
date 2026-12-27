@@ -19,3 +19,6 @@ L'ancien site (avant le 23 décembre 2026) reste dans l'historique de `main` : d
 
 ## Pages projet (cases)
 Chaque projet a une fiche `cas:{…}` dans FILMS et un texte `<template id="st-<id>">` dans `outils/base-accueil.html`. Après une modification : preview-noir.py, preview-flux.py, `outils/fiches-cases.py public`, puis mise-en-ligne.py (pour la production, lancer aussi fiches-cases.py sur le dossier public de la branche main).
+
+## Images des cases tirées des films
+`outils/images-cases.py` décrit, projet par projet, les plans choisis et leur mise en page. `page` réécrit les blocs `<!--film-->` dans `outils/base-accueil.html` ; `liste` donne les plans à extraire avec ffmpeg. Fichiers : `public/assets/cas-<id>-<seconde>.jpg` (et `v.jpg` + `v.mp4` pour les extraits animés).

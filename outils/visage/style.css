@@ -235,3 +235,11 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .cs-v .cs-m{aspect-ratio:2/3}.cs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,28px)}
 .cs-m.is-ecran{background:#148a9c;padding:7% 0}.cs-m.is-ecran video{object-fit:contain}
 @media (max-width:860px){.cs-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* images de films en 21:9 */
+@media (min-width:861px){.cs-g.is-large .cs-m{aspect-ratio:21/9}}
+.fp.is-case .fp-story:has(>.cs-g:last-child)+.fp-note:not([hidden]){margin-top:clamp(36px,3.6vw,64px)}
+/* verticales sur téléphone : une grande, puis deux */
+@media (max-width:860px){.cs-3.cs-v{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-3.cs-v .cs-m:first-child{grid-column:1/-1;aspect-ratio:4/5}}
+.cs-g+.cs-g{margin-top:clamp(8px,1.6vw,28px)}
+/* liserés noirs présents dans le film source */
+.cs-m :is([src*="cas-iam"],[poster*="cas-iam"],[poster*="laforge-27"]){transform:scale(1.015)}
