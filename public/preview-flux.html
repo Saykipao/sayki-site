@@ -283,7 +283,8 @@ html.is-loading,html.is-loading body{overflow:hidden}
 .p4{grid-column:8/13;margin-top:16vh}
 .p5{grid-column:2/5}
 .p6{grid-column:6/13;margin-top:20vh}
-.p7{grid-column:3/12}
+.p7{grid-column:1/7}
+.p8{grid-column:8/13;margin-top:16vh}
 .grid.is-filtered .film{grid-column:span 6;margin-top:0}
 .more{display:flex;justify-content:center;margin-top:clamp(90px,10vw,180px)}
 .f-sep{width:1px;align-self:stretch;margin:4px 6px;background:var(--trait)}
@@ -306,7 +307,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 @media (max-width:899px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .film{grid-column:auto !important;margin-top:0 !important}
-  .p1,.p7{grid-column:1/-1 !important}
+  .p1,.p8{grid-column:1/-1 !important}
   .grid.is-filtered .film{grid-column:auto !important}
 }
 @media (max-width:599px){
@@ -1556,216 +1557,217 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
         <button aria-pressed="false" data-f="labo" class="f-labo"><i aria-hidden="true"></i>Labo<sup>10</sup></button>
       </div>
     </div>
-    <div class="grid" id="grid"><article class="film p1" data-film="nikita"><a href="/films/nikita-concept/" data-open="nikita" aria-label="Nikita Concept, Une agence, pour quoi faire ?">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/nikita.jpg" alt="Nikita Concept, film d’animation explicatif" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/nikita.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/nikita.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Nikita Concept · Film d’animation explicatif</p><span class="tc mono">90 s</span><h3 class="display">Une agence, pour quoi faire ?</h3></div></a></article>
-<article class="film p2" data-film="supercan"><a href="/films/supercan/" data-open="supercan" aria-label="Supercan, La canette qui rêvait d’être plus grande">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/supercan.jpg" alt="Supercan, publicité narrative · démo" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/supercan.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/supercan.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Supercan · Publicité narrative · démo</p><span class="tc mono">38 s</span><h3 class="display">La canette qui rêvait d’être plus grande</h3></div></a></article>
-<article class="film p3" data-film="elba"><a href="/films/elba/" data-open="elba" aria-label="Elba, Ce qui brille contient un monde">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/elba.jpg" alt="Elba, film de notoriété" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/elba.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/elba.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Elba · Film de notoriété</p><span class="tc mono">60 s</span><h3 class="display">Ce qui brille contient un monde</h3></div></a></article>
-<article class="film p4" data-film="delforge"><a href="/films/guy-delforge/" data-open="delforge" aria-label="Guy Delforge, Faire sentir un parfum à travers un écran">
-    <div class="media v" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/delforge.jpg" alt="Guy Delforge, publicité narrative · démo" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/delforge.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/delforge.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Guy Delforge · Publicité narrative · démo</p><span class="tc mono">15 s</span><h3 class="display">Faire sentir un parfum à travers un écran</h3></div></a></article>
-<article class="film p5" data-film="vocli"><a href="/films/mint-dentistes/" data-open="vocli" aria-label="Mint Dentistes, Le dentiste noyé sous la paperasse">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/vocli.jpg" alt="Mint Dentistes, film d’animation explicatif" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/vocli.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/vocli.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Mint Dentistes · Film d’animation explicatif</p><span class="tc mono">90 s</span><h3 class="display">Le dentiste noyé sous la paperasse</h3></div></a></article>
-<article class="film p6" data-film="fid"><a href="/films/fid-manager/" data-open="fid" aria-label="FID-Manager, La comptabilité, version blockbuster">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/fid.jpg" alt="FID-Manager, film pour événement" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/fid.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/fid.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">FID-Manager · Film pour événement</p><span class="tc mono">6 min</span><h3 class="display">La comptabilité, version blockbuster</h3></div></a></article>
-<article class="film p7" data-film="mona"><a href="/films/the-mona/" data-open="mona" aria-label="The Mona, Museum Experience">
-    <div class="media" data-cursor="Voir|le projet">
-      <img class="m-color" src="assets/mona.jpg" alt="The Mona, site immersif" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/mona.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/mona.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">The Mona · Site immersif</p><span class="tc mono">1 min 31</span><h3 class="display">Museum Experience</h3></div></a></article>
-<article class="film p1" data-film="bwplus" hidden><a href="/films/bw-plus/" data-open="bwplus" aria-label="BW+, Rebranding">
-    <div class="media" data-cursor="Voir|le projet">
-      <img class="m-color" src="assets/bwplus.jpg" alt="BW+, identité de marque" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/bwplus.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/bwplus.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">BW+ · Identité de marque</p><span class="tc mono">60 s</span><h3 class="display">Rebranding</h3></div></a></article>
-<article class="film p2" data-film="rayon" hidden><a href="/films/rayon-belge/" data-open="rayon" aria-label="Rayon Belge, Configurateur 3D">
+    <div class="grid" id="grid"><article class="film p1" data-film="rayon"><a href="/films/rayon-belge/" data-open="rayon" aria-label="Rayon Belge, Configurateur 3D">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/rayon.jpg" alt="Rayon Belge, application web 3D" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/rayon.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/rayon.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Rayon Belge · Application web 3D</p><span class="tc mono">55 s</span><h3 class="display">Configurateur 3D</h3></div></a></article>
-<article class="film p3" data-film="tante" hidden><a href="/films/tante-riche/" data-open="tante" aria-label="Tante Riche, Branding">
+<article class="film p2" data-film="tante"><a href="/films/tante-riche/" data-open="tante" aria-label="Tante Riche, Branding">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/tante.jpg" alt="Tante Riche, identité de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/tante.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/tante.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Tante Riche · Identité de marque</p><span class="tc mono">45 s</span><h3 class="display">Branding</h3></div></a></article>
-<article class="film p4" data-film="spread" hidden><a href="/films/spread/" data-open="spread" aria-label="Spread, Identité visuelle">
-    <div class="media" data-cursor="Voir|le projet">
-      <img class="m-color" src="assets/spread.jpg" alt="Spread, identité de marque" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/spread.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/spread.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Spread · Identité de marque</p><span class="tc mono">33 s</span><h3 class="display">Identité visuelle</h3></div></a></article>
-<article class="film p5" data-film="bioderma" hidden><a href="/films/bioderma/" data-open="bioderma" aria-label="Bioderma, Skin Diagnosis">
-    <div class="media" data-cursor="Voir|le projet">
-      <img class="m-color" src="assets/bioderma.jpg" alt="Bioderma, application tactile" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/bioderma.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/bioderma.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Bioderma · Application tactile</p><span class="tc mono">60 s</span><h3 class="display">Skin Diagnosis</h3></div></a></article>
-<article class="film p6" data-film="tomorrowland" hidden><a href="/films/tomorrowland-winter/" data-open="tomorrowland" aria-label="Tomorrowland Winter, Concours digital pour Proximus">
+<article class="film p3" data-film="tomorrowland"><a href="/films/tomorrowland-winter/" data-open="tomorrowland" aria-label="Tomorrowland Winter, Concours digital pour Proximus">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/tomorrowland.jpg" alt="Tomorrowland Winter, jeu concours" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/tomorrowland.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/tomorrowland.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Tomorrowland Winter · Jeu concours</p><span class="tc mono">75 s</span><h3 class="display">Concours digital pour Proximus</h3></div></a></article>
-<article class="film p7" data-film="haribo" hidden><a href="/films/haribo-my-city-trip/" data-open="haribo" aria-label="HARIBO, My City Trip">
+<article class="film p4" data-film="haribo"><a href="/films/haribo-my-city-trip/" data-open="haribo" aria-label="HARIBO, My City Trip">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/haribo.jpg" alt="HARIBO, jeu web mobile" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/haribo.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/haribo.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">HARIBO · Jeu web mobile</p><span class="tc mono">35 s</span><h3 class="display">My City Trip</h3></div></a></article>
-<article class="film p1" data-film="hetraie" hidden><a href="/films/villa-hetraie/" data-open="hetraie" aria-label="Villa Hêtraie, Visite immobilière 3D">
+<article class="film p5" data-film="hetraie"><a href="/films/villa-hetraie/" data-open="hetraie" aria-label="Villa Hêtraie, Visite immobilière 3D">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/hetraie.jpg" alt="Villa Hêtraie, visite immobilière 3D en temps réel" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/hetraie.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/hetraie.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Villa Hêtraie · Visite 3D temps réel</p><span class="tc mono">85 s</span><h3 class="display">Visite immobilière 3D</h3></div></a></article>
-<article class="film p2" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/loophole.jpg" alt="The Loop Hole Project, ip originale" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/loophole.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/loophole.mp4"></video>
+<article class="film p6" data-film="bwplus"><a href="/films/bw-plus/" data-open="bwplus" aria-label="BW+, Rebranding">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/bwplus.jpg" alt="BW+, identité de marque" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/bwplus.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/bwplus.mp4"></video>
     </div>
-    <div class="cap"><p class="mono cap-k">The Loop Hole Project · IP originale</p><span class="tc mono">20 s</span><h3 class="display">Une créature venue des abysses</h3></div></a></article>
-<article class="film p3" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/smits.jpg" alt="Pharmacie Smits, personnage de marque" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/smits.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/smits.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Pharmacie Smits · Personnage de marque</p><span class="tc mono">47 s</span><h3 class="display">L’ours qui tient la pharmacie</h3></div></a></article>
-<article class="film p4" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
-    <div class="media" data-cursor="Voir|le film">
-      <img class="m-color" src="assets/arkopharma.jpg" alt="Arkopharma, film pour séminaire" loading="lazy" decoding="async">
-      <img class="m-duo m-bw" src="assets/arkopharma.jpg" alt="" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" data-src="assets/arkopharma.mp4"></video>
-    </div>
-    <div class="cap"><p class="mono cap-k">Arkopharma · Film pour séminaire</p><span class="tc mono">4 min 30</span><h3 class="display">Réveiller l’âme des pharmaciens</h3></div></a></article>
-<article class="film p5" data-film="aurobindo" hidden><a href="/films/aurobindo/" data-open="aurobindo" aria-label="Aurobindo, Le géant discret des génériques">
+    <div class="cap"><p class="mono cap-k">BW+ · Identité de marque</p><span class="tc mono">60 s</span><h3 class="display">Rebranding</h3></div></a></article>
+<article class="film p7" data-film="aurobindo"><a href="/films/aurobindo/" data-open="aurobindo" aria-label="Aurobindo, Le géant discret des génériques">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/aurobindo.jpg" alt="Aurobindo, film de notoriété" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/aurobindo.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/aurobindo.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Aurobindo · Film de notoriété</p><span class="tc mono">60 s</span><h3 class="display">Le géant discret des génériques</h3></div></a></article>
-<article class="film p5" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
+<article class="film p8" data-film="nikita"><a href="/films/nikita-concept/" data-open="nikita" aria-label="Nikita Concept, Une agence, pour quoi faire ?">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/nikita.jpg" alt="Nikita Concept, film d’animation explicatif" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/nikita.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/nikita.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Nikita Concept · Film d’animation explicatif</p><span class="tc mono">90 s</span><h3 class="display">Une agence, pour quoi faire ?</h3></div></a></article>
+<article class="film p1" data-film="supercan" hidden><a href="/films/supercan/" data-open="supercan" aria-label="Supercan, La canette qui rêvait d’être plus grande">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/supercan.jpg" alt="Supercan, publicité narrative · démo" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/supercan.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/supercan.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Supercan · Publicité narrative · démo</p><span class="tc mono">38 s</span><h3 class="display">La canette qui rêvait d’être plus grande</h3></div></a></article>
+<article class="film p2" data-film="elba" hidden><a href="/films/elba/" data-open="elba" aria-label="Elba, Ce qui brille contient un monde">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/elba.jpg" alt="Elba, film de notoriété" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/elba.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/elba.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Elba · Film de notoriété</p><span class="tc mono">60 s</span><h3 class="display">Ce qui brille contient un monde</h3></div></a></article>
+<article class="film p3" data-film="delforge" hidden><a href="/films/guy-delforge/" data-open="delforge" aria-label="Guy Delforge, Faire sentir un parfum à travers un écran">
+    <div class="media v" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/delforge.jpg" alt="Guy Delforge, publicité narrative · démo" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/delforge.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/delforge.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Guy Delforge · Publicité narrative · démo</p><span class="tc mono">15 s</span><h3 class="display">Faire sentir un parfum à travers un écran</h3></div></a></article>
+<article class="film p4" data-film="vocli" hidden><a href="/films/mint-dentistes/" data-open="vocli" aria-label="Mint Dentistes, Le dentiste noyé sous la paperasse">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/vocli.jpg" alt="Mint Dentistes, film d’animation explicatif" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/vocli.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/vocli.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Mint Dentistes · Film d’animation explicatif</p><span class="tc mono">90 s</span><h3 class="display">Le dentiste noyé sous la paperasse</h3></div></a></article>
+<article class="film p5" data-film="fid" hidden><a href="/films/fid-manager/" data-open="fid" aria-label="FID-Manager, La comptabilité, version blockbuster">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/fid.jpg" alt="FID-Manager, film pour événement" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/fid.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/fid.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">FID-Manager · Film pour événement</p><span class="tc mono">6 min</span><h3 class="display">La comptabilité, version blockbuster</h3></div></a></article>
+<article class="film p6" data-film="mona" hidden><a href="/films/the-mona/" data-open="mona" aria-label="The Mona, Museum Experience">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/mona.jpg" alt="The Mona, site immersif" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/mona.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/mona.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">The Mona · Site immersif</p><span class="tc mono">1 min 31</span><h3 class="display">Museum Experience</h3></div></a></article>
+<article class="film p7" data-film="spread" hidden><a href="/films/spread/" data-open="spread" aria-label="Spread, Identité visuelle">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/spread.jpg" alt="Spread, identité de marque" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/spread.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/spread.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Spread · Identité de marque</p><span class="tc mono">33 s</span><h3 class="display">Identité visuelle</h3></div></a></article>
+<article class="film p8" data-film="bioderma" hidden><a href="/films/bioderma/" data-open="bioderma" aria-label="Bioderma, Skin Diagnosis">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/bioderma.jpg" alt="Bioderma, application tactile" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/bioderma.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/bioderma.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Bioderma · Application tactile</p><span class="tc mono">60 s</span><h3 class="display">Skin Diagnosis</h3></div></a></article>
+<article class="film p1" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/loophole.jpg" alt="The Loop Hole Project, ip originale" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/loophole.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/loophole.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">The Loop Hole Project · IP originale</p><span class="tc mono">20 s</span><h3 class="display">Une créature venue des abysses</h3></div></a></article>
+<article class="film p2" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/smits.jpg" alt="Pharmacie Smits, personnage de marque" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/smits.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/smits.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Pharmacie Smits · Personnage de marque</p><span class="tc mono">47 s</span><h3 class="display">L’ours qui tient la pharmacie</h3></div></a></article>
+<article class="film p3" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
+    <div class="media" data-cursor="Voir|le film">
+      <img class="m-color" src="assets/arkopharma.jpg" alt="Arkopharma, film pour séminaire" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/arkopharma.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/arkopharma.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Arkopharma · Film pour séminaire</p><span class="tc mono">4 min 30</span><h3 class="display">Réveiller l’âme des pharmaciens</h3></div></a></article>
+<article class="film p4" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/baudouin.jpg" alt="Invitation privée, film d’invitation" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/baudouin.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/baudouin.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Invitation privée · Film d’invitation</p><span class="tc mono">1 min 45</span><h3 class="display">Une invitation qui prend de la hauteur</h3></div></a></article>
-<article class="film p6" data-film="rall" hidden><a href="/films/rall/" data-open="rall" aria-label="RALL, La mascotte entre sur le terrain">
+<article class="film p5" data-film="rall" hidden><a href="/films/rall/" data-open="rall" aria-label="RALL, La mascotte entre sur le terrain">
     <div class="media v" data-cursor="Voir|le film">
       <img class="m-color" src="assets/rall.jpg" alt="RALL, personnage de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/rall.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/rall.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">RALL · Personnage de marque</p><span class="tc mono">8 s</span><h3 class="display">La mascotte entre sur le terrain</h3></div></a></article>
-<article class="film p7" data-film="sorcery" hidden><a href="/films/sorcery-systems/" data-open="sorcery" aria-label="Sorcery Systems, La magie, version charte graphique">
+<article class="film p6" data-film="sorcery" hidden><a href="/films/sorcery-systems/" data-open="sorcery" aria-label="Sorcery Systems, La magie, version charte graphique">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sorcery.jpg" alt="Sorcery Systems, identité visuelle" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sorcery.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sorcery.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sorcery Systems · Identité visuelle</p><span class="tc mono">60 s</span><h3 class="display">La magie, version charte graphique</h3></div></a></article>
-<article class="film p1" data-film="laforge" hidden><a href="/films/la-forge/" data-open="laforge" aria-label="La Forge, Une identité qui transpire">
+<article class="film p7" data-film="laforge" hidden><a href="/films/la-forge/" data-open="laforge" aria-label="La Forge, Une identité qui transpire">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/laforge.jpg" alt="La Forge, identité visuelle" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/laforge.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/laforge.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">La Forge · Identité visuelle</p><span class="tc mono">60 s</span><h3 class="display">Une identité qui transpire</h3></div></a></article>
-<article class="film p6" data-film="sayki" hidden><a href="/films/sayki-serie/" data-open="sayki" aria-label="Sayki, Limal City, 23 mai 1998">
+<article class="film p8" data-film="sayki" hidden><a href="/films/sayki-serie/" data-open="sayki" aria-label="Sayki, Limal City, 23 mai 1998">
     <div class="media v" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sayki.jpg" alt="Sayki, série originale" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sayki.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sayki.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sayki · Série originale</p><span class="tc mono">1 min 39</span><h3 class="display">Limal City, 23 mai 1998</h3></div></a></article>
-<article class="film p7" data-film="sayki2" hidden><a href="/films/sayki-clip/" data-open="sayki2" aria-label="Sayki · clip, Le terrain, le micro et les rêves">
+<article class="film p1" data-film="sayki2" hidden><a href="/films/sayki-clip/" data-open="sayki2" aria-label="Sayki · clip, Le terrain, le micro et les rêves">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sayki2.jpg" alt="Sayki · clip, série originale · clip" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sayki2.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sayki2.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sayki · clip · Série originale · clip</p><span class="tc mono">60 s</span><h3 class="display">Le terrain, le micro et les rêves</h3></div></a></article>
-<article class="film p1" data-film="disney" hidden><a href="/films/disney-a-la-maison/" data-open="disney" aria-label="Disney à la maison, Iron Man sonne à la porte">
+<article class="film p2" data-film="disney" hidden><a href="/films/disney-a-la-maison/" data-open="disney" aria-label="Disney à la maison, Iron Man sonne à la porte">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/disney.jpg" alt="Disney à la maison, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/disney.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/disney.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Disney à la maison · R&amp;D</p><span class="tc mono">2 min 23</span><h3 class="display">Iron Man sonne à la porte</h3></div></a></article>
-<article class="film p2" data-film="ikari" hidden><a href="/films/ikari/" data-open="ikari" aria-label="Ikari, Un test qui se prend pour un film">
+<article class="film p3" data-film="ikari" hidden><a href="/films/ikari/" data-open="ikari" aria-label="Ikari, Un test qui se prend pour un film">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/ikari.jpg" alt="Ikari, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/ikari.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/ikari.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Ikari · R&amp;D</p><span class="tc mono">60 s</span><h3 class="display">Un test qui se prend pour un film</h3></div></a></article>
-<article class="film p3" data-film="ascension" hidden><a href="/films/l-ascension/" data-open="ascension" aria-label="L’ascension, Bruxelles, après la fin du monde">
+<article class="film p4" data-film="ascension" hidden><a href="/films/l-ascension/" data-open="ascension" aria-label="L’ascension, Bruxelles, après la fin du monde">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/ascension.jpg" alt="L’ascension, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/ascension.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/ascension.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">L’ascension · R&amp;D</p><span class="tc mono">33 s</span><h3 class="display">Bruxelles, après la fin du monde</h3></div></a></article>
-<article class="film p4" data-film="iam" hidden><a href="/films/iam/" data-open="iam" aria-label="IAM, L’école du micro d’argent prend vie">
+<article class="film p5" data-film="iam" hidden><a href="/films/iam/" data-open="iam" aria-label="IAM, L’école du micro d’argent prend vie">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/iam.jpg" alt="IAM, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/iam.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/iam.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">IAM · R&amp;D</p><span class="tc mono">27 s</span><h3 class="display">L’école du micro d’argent prend vie</h3></div></a></article>
-<article class="film p5" data-film="reveal" hidden><a href="/films/sayki-reveal/" data-open="reveal" aria-label="Sayki reveal, Notre logo, à l’encre">
+<article class="film p6" data-film="reveal" hidden><a href="/films/sayki-reveal/" data-open="reveal" aria-label="Sayki reveal, Notre logo, à l’encre">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/reveal.jpg" alt="Sayki reveal, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/reveal.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/reveal.mp4"></video>
     </div>
-    <div class="cap"><p class="mono cap-k">Sayki reveal · R&amp;D</p><span class="tc mono">13 s</span><h3 class="display">Notre logo, à l’encre</h3></div></a></article></div>
+    <div class="cap"><p class="mono cap-k">Sayki reveal · R&amp;D</p><span class="tc mono">13 s</span><h3 class="display">Notre logo, à l’encre</h3></div></a></article>
+</div>
     <div class="more" id="more"><button type="button" id="moreBtn"><span>Révéler plus</span><b class="mono" id="moreN">+8</b></button></div>
   </section>
 
@@ -2314,8 +2316,11 @@ const FILMS={
     defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.',
     cas:{titre:'Sayki <em>Reveal</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, motion design'],['Année','2026']]}}
 };
-const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','tante','spread','bioderma','tomorrowland','haribo','hetraie','loophole','smits','arkopharma','aurobindo','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
-const PAGE=7;
+/* à la une : ces projets ouvrent la page, dans un ordre tiré au sort à chaque visite */
+const UNE=['rayon','tante','tomorrowland','haribo','hetraie','bwplus','aurobindo','nikita'];
+for(let i=UNE.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [UNE[i],UNE[j]]=[UNE[j],UNE[i]]; }
+const ORDER=UNE.concat(['supercan','elba','delforge','vocli','fid','mona','spread','bioderma','loophole','smits','arkopharma','baudouin','rall','sorcery','laforge','sayki','sayki2','disney','ikari','ascension','iam','reveal']);
+const PAGE=UNE.length;
 /* films complets sur Bunny Stream (lecteur maison) */
 const BUNNY={hetraie:'ab1d03cd-b8a1-4622-907d-f1c766e22497',haribo:'98fd81be-f578-42eb-99fb-f574fd13ba76',tomorrowland:'c9cf46d3-3fd1-43bb-9426-d16d9445f25d',bioderma:'f6d071cb-7c82-47e0-bcd0-783f0833781e',aurobindo:'6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'c344e964-a6fb-4f1f-8ad9-1e690edf8117',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
 for(const k in BUNNY) if(FILMS[k]) FILMS[k].bunny='788157/'+BUNNY[k];
@@ -2341,6 +2346,9 @@ if(!grid.children.length) ORDER.forEach((id,idx)=>{
     <div class="cap"><p class="mono cap-k">${f.t} · ${f.type}</p><span class="tc mono">${f.tc}</span><h3 class="display">${f.hook}</h3></div></a>`;
   grid.appendChild(el);
 });
+/* la page est écrite dans un ordre fixe : on y applique le tirage */
+{ let n=0; ORDER.forEach(id=>{ const el=$('.film[data-film="'+id+'"]',grid); if(!el) return; const vu=!FILMS[id].tags.includes('labo')||FILMS[id].une;
+  el.className=el.className.replace(/\bp\d\b/,'p'+((vu?n:0)%PAGE+1)); el.hidden=!(vu&&n<PAGE); if(vu) n++; grid.appendChild(el); }); }
 /* sur mobile, les films verticaux prennent leur version horizontale */
 if(MOB) $$('.film',grid).forEach(el=>{const id=el.dataset.film, f=FILMS[id]; if(f.v&&!f.ht){ const c=$('.m-color',el), d=$('.m-duo',el), v=$('video',el); c.src='assets/'+th(id)+'.jpg'; d.src='assets/'+th(id)+'-duo.jpg'; v.dataset.src='assets/'+th(id)+'.mp4'; }});
 const mq=$('#marquee');
@@ -2581,7 +2589,7 @@ function applyFilter(f,lim){
     },20);
   }, leaving.length&&!RM?380:0);
 }
-/* voir plus : les 7 suivants montent en douceur, en cascade, depuis le bas */
+/* voir plus : les 8 suivants montent en douceur, en cascade, depuis le bas */
 function showMore(){
   if(filtering) return;
   filtering=true; limit+=PAGE;
@@ -2600,6 +2608,7 @@ function showMore(){
 }
 $('#moreBtn').addEventListener('click',showMore);
 syncMore();
+$('#filmCount').textContent=String(listFor('all').length).padStart(2,'0');
 filterBtns.forEach(b=>b.addEventListener('click',()=>{
   if(filtering||b.getAttribute('aria-pressed')==='true') return;
   filterBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
