@@ -218,12 +218,8 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 /* une image haute à gauche, deux images larges empilées à droite */
 @media (min-width:861px){.cs-haut .cs-h{grid-row:span 2;aspect-ratio:auto;position:relative}.cs-haut .cs-h img{position:absolute;inset:0}}
 @media (max-width:860px){.cs-haut .cs-h{aspect-ratio:4/5}}
-/* démo interactive : image cliquable, puis plein écran */
+/* démo interactive : image et bouton, ouverts dans un nouvel onglet */
 .cs-demo a{display:block;position:relative;width:100%;height:100%;color:inherit;text-decoration:none}
 .cs-demo span{position:absolute;left:50%;bottom:clamp(14px,3.2%,44px);transform:translateX(-50%);padding:clamp(11px,1vw,16px) clamp(20px,1.9vw,30px);border-radius:99px;background:#0c0c0c;color:#fff;font:500 clamp(13px,1.05vw,16px)/1.2 var(--f-body);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
 .cs-demo a:hover span,.cs-demo a:focus-visible span{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}.cs-demo a:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
-.cs-plein{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;overflow:hidden}
-.cs-plein iframe{display:block;width:100%;height:100%;border:0}
-.cs-plein button{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:9px 18px;border:0;border-radius:0 0 8px 8px;background:#0c0c0c;color:#fff;font:500 13px/1 var(--f-body);cursor:pointer!important}
 @media (max-width:860px){.cs-demo{aspect-ratio:auto;background:none;overflow:visible}.cs-demo a{height:auto}.cs-demo img{height:auto;aspect-ratio:16/9;border-radius:4px}.cs-demo span{position:static;display:block;width:max-content;margin:16px 0 20px;transform:none}}
-@media (max-width:860px){.cs-plein button{left:70%}}

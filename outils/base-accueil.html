@@ -1325,7 +1325,7 @@ html.is-locked .wa-btn{opacity:0;pointer-events:none}
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous avons conçu un configurateur 3D intégré à l’e-shop de Rayon Belge. On choisit une hauteur, on ajoute des modules, on y place ses éléments. L’étagère prend forme à l’écran et le prix suit à chaque ajout.</p><p>L’interface est claire et sobre, pour laisser la place au produit. L’orange signale l’élément en cours, le reste s’efface derrière l’aluminium.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo"><a href="/rayon-belge-configurateur/" data-demo="Configurateur 3D Rayon Belge"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"><span>Essayer le configurateur</span></a></figure>
+<figure class="cs-m cs-demo"><a href="/rayon-belge-configurateur/" target="_blank" rel="noopener"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"><span>Essayer le configurateur ↗</span></a></figure>
 <div class="cs-2"><figure class="cs-m"><img src="/assets/cas-rb-elements.jpg" alt="Le choix des éléments : panneau perforé, étagère simple ou inclinée, casier bas, tringle" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-rb-mobile.jpg" alt="Le configurateur sur trois écrans de téléphone" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Une étagère qui se monte à l’écran</h3><div><p>L’étagère s’assemble comme dans la réalité : les montants, les traverses, puis les tablettes. Chaque élément se glisse le long du cadre et s’accroche aux perforations, à la hauteur voulue.</p><p>Les règles du système sont intégrées à l’outil. Les modules accolés gardent la même hauteur, et chaque module ajouté coûte moins cher que le premier, puisqu’il en partage les pieds. Le client compose, puis achète ou loue ses étagères. Le configurateur s’occupe du reste.</p></div></section>
@@ -2452,13 +2452,7 @@ addEventListener('popstate',()=>{
 {const id=document.documentElement.dataset.film;
  if(id&&FILMS[id]){ fillFp(id); fp.hidden=false; fp.classList.add('is-open'); root.classList.add('is-locked'); filmOn=true; document.title=filmTitle(id); curFilm=id; direct=true; startFilm(); history.replaceState({film:id},'',location.pathname); }}
 $('#fpClose').addEventListener('click',closeFilm);
-/* démo interactive d'un case : s'ouvre en plein écran par-dessus la page ; sans JavaScript, le lien mène à la démo */
-fp.addEventListener('click',e=>{const a=e.target.closest('[data-demo]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||!window.HTMLDialogElement) return; e.preventDefault(); fpVid.pause();
-  const d=document.createElement('dialog'), x=document.createElement('button'), f=document.createElement('iframe'); d.className='cs-plein'; d.setAttribute('aria-label',a.dataset.demo);
-  x.type='button'; x.textContent='Fermer ✕'; x.onclick=()=>d.close(); f.src=a.getAttribute('href'); f.title=a.dataset.demo; d.append(x,f); document.body.append(d);
-  f.onload=()=>{try{f.contentWindow.addEventListener('keydown',k=>{if(k.key==='Escape'&&!k.defaultPrevented) d.close();});}catch(_){}};
-  d.addEventListener('close',()=>{d.remove(); a.focus({preventScroll:true});}); d.showModal();});
-addEventListener('keydown',e=>{if(e.key==='Escape'){ if(document.querySelector('dialog[open]')) return; if(!fp.hidden) closeFilm(); else if(!menu.hidden){menu.hidden=true;menuBtn.focus();} }});
+addEventListener('keydown',e=>{if(e.key==='Escape'){ if(!fp.hidden) closeFilm(); else if(!menu.hidden){menu.hidden=true;menuBtn.focus();} }});
 
 /* ================= Amorce + intro ================= */
 const ld=$('#ld'), ldBar=$('#ldBar');
