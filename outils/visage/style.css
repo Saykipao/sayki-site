@@ -226,3 +226,8 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 /* trois images 4:3 côte à côte */
 .cs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,28px)}.cs-3 .cs-m{aspect-ratio:4/3}
 @media (max-width:860px){.cs-3{grid-template-columns:minmax(0,1fr)}}
+/* étapes numérotées dans un texte de case */
+.cs-t ol{list-style:none;counter-reset:e;margin:1.4em 0;padding:0}.cs-t ol li{counter-increment:e;position:relative;padding-left:2em}.cs-t ol li+li{margin-top:.9em}.cs-t ol li::before{content:counter(e);position:absolute;left:0;color:#7a7872}.cs-t ol b{font-weight:600}
+.fp-text .cs-t ol{max-width:44ch;font-size:clamp(18px,1.5vw,28px);line-height:1.5;letter-spacing:-.008em;color:#0c0c0c}
+/* bouton de démo clair, à droite : pour les images sombres dont le centre est occupé */
+@media (min-width:861px){.cs-demo.is-clair span{left:auto;right:clamp(14px,2.4%,34px);transform:none;background:#fff;color:#0c0c0c}.cs-demo.is-clair a:hover span,.cs-demo.is-clair a:focus-visible span{background:#0c0c0c;color:#fff;box-shadow:inset 0 0 0 1px #fff}}
