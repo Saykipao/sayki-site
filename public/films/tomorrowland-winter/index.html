@@ -1460,6 +1460,14 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .fp-text .cs-t ol{max-width:44ch;font-size:clamp(18px,1.5vw,28px);line-height:1.5;letter-spacing:-.008em;color:#0c0c0c}
 /* bouton de démo clair, à droite : pour les images sombres dont le centre est occupé */
 @media (min-width:861px){.cs-demo.is-clair span{left:auto;right:clamp(14px,2.4%,34px);transform:none;background:#fff;color:#0c0c0c}.cs-demo.is-clair a:hover span,.cs-demo.is-clair a:focus-visible span{background:#0c0c0c;color:#fff;box-shadow:inset 0 0 0 1px #fff}}
+/* bouton de démo d'un case : sous le titre, puis en pleine largeur tout en bas */
+.cs-cta{display:inline-block;margin-top:clamp(26px,2.6vw,48px);padding:clamp(17px,1.35vw,24px) clamp(30px,2.6vw,46px);border-radius:99px;background:#0c0c0c;color:#fff;font:500 clamp(17px,1.35vw,24px)/1.2 var(--f-body);letter-spacing:-.01em;text-decoration:none;transition:background .3s,color .3s}
+.cs-cta[hidden]{display:none}.cs-cta:hover,.cs-cta:focus-visible{background:var(--aurore);color:#0c0c0c}.cs-cta:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
+.cs-cta.is-large{display:block;margin-top:clamp(28px,1.6vw,28px);padding:clamp(34px,4.2vw,76px) 24px;border-radius:4px;text-align:center;font:400 clamp(30px,3.9vw,72px)/1.05 var(--f-display);letter-spacing:-.02em}
+.cs-t+.cs-cta.is-large{margin-top:0}
+.fp.is-case .fp-story:has(>.cs-cta:last-child)~.btn{margin-top:clamp(40px,4vw,72px);background:none;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}
+.cs-demo span{font-size:clamp(15px,1.25vw,20px);padding:clamp(14px,1.15vw,20px) clamp(24px,2.1vw,36px)}
+@media (max-width:860px){.cs-cta:not(.is-large){display:block;text-align:center}.cs-cta[hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -1862,7 +1870,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
     <button class="fp-close" id="fpClose">Fermer ✕</button>
   </div>
   <div class="wrap fp-main">
-    <div class="fp-head"><p class="kicker mono" id="fpKicker"></p><h1 class="display t-xl" id="fpTitle">Tomorrowland Winter <em>Concours digital</em></h1></div>
+    <div class="fp-head"><p class="kicker mono" id="fpKicker"></p><h1 class="display t-xl" id="fpTitle">Tomorrowland Winter <em>Concours digital</em></h1><a class="cs-cta" id="fpDemo" target="_blank" rel="noopener" data-demo="haut" href="/tomorrowland-winter/">Jouer à la démo 3D ↗</a></div>
     <div class="fp-media" id="fpMedia"><video id="fpVid" muted loop playsinline preload="none"></video><span class="fp-play mono">Aperçu</span>
       <div class="pl" id="pl" hidden>
         <button class="pl-big" id="plBig" type="button" aria-label="Lecture" data-cursor="Lecture"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -2019,7 +2027,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>J’ai réalisé le design et l’expérience de ce concours quand j’étais gérant et lead designer au sein de l’équipe d’Hilarious.</p><p>L’idée : cacher trente DJs dans un chalet, et laisser les joueurs les retrouver.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo is-clair"><a href="/tomorrowland-winter/" target="_blank" rel="noopener"><img src="/assets/cas-tw-entree.jpg" alt="L’écran d’entrée du jeu : 30 DJs se cachent dans ce chalet" loading="lazy" decoding="async" width="2000" height="1125"><span>Entrer dans le chalet ↗</span></a></figure>
+<figure class="cs-m cs-demo is-clair"><a href="/tomorrowland-winter/" data-demo="image" target="_blank" rel="noopener"><img src="/assets/cas-tw-entree.jpg" alt="L’écran d’entrée du jeu : 30 DJs se cachent dans ce chalet" loading="lazy" decoding="async" width="2000" height="1125"><span>Jouer à la démo 3D ↗</span></a></figure>
 <div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-tw-objets3d.jpg" data-cas="/assets/cas-tw-objets3d.mp4" aria-label="Les objets du jeu en 3D : masques, portrait, statue"></video></figure><figure class="cs-m"><img src="/assets/cas-tw-objets.jpg" alt="Six objets du jeu, du maillage 3D au rendu final" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Le jeu</h3><div><p>On ne voit aucun DJ dans la pièce, seulement des objets. Chacun fait référence à un artiste : son logo, son masque, une pochette d’album, un détail que les fans reconnaissent. Un smiley pour Fatboy Slim, une tête de souris pour Deadmau5, un portrait sans visage pour Steve Aoki.</p><ol><li><b>Chercher.</b> On se déplace dans le chalet et on repère un objet. Certains sautent aux yeux, d’autres ne se voient qu’en changeant d’angle.</li><li><b>Deviner.</b> On s’approche, on réfléchit, on tape le nom du DJ.</li><li><b>Révéler.</b> Si c’est le bon, son portrait apparaît avec une explication sur l’objet, et il rejoint le line-up. Si c’est raté, on réessaie autant de fois qu’on veut.</li></ol><p>Un indice aide ceux qui sont bloqués. Le but : compléter le line-up et retrouver les trente.</p></div></section>
@@ -2107,7 +2115,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 </div>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous avons conçu un configurateur 3D intégré à l’e-shop de Rayon Belge. On choisit une hauteur, on ajoute des modules, on y place ses éléments. L’étagère prend forme à l’écran et le prix suit à chaque ajout.</p><p>L’interface est claire et sobre, pour laisser la place au produit. L’orange signale l’élément en cours, le reste s’efface derrière l’aluminium.</p></div></section>
 <div class="cs-g">
-<figure class="cs-m cs-demo"><a href="/rayon-belge-configurateur/" target="_blank" rel="noopener"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"><span>Essayer le configurateur ↗</span></a></figure>
+<figure class="cs-m cs-demo"><a href="/rayon-belge-configurateur/" data-demo="image" target="_blank" rel="noopener"><img src="/assets/cas-rb-interface.jpg" alt="Le configurateur : une étagère de trois modules, la liste des éléments et le prix" loading="lazy" decoding="async" width="2000" height="1125"><span>Essayer le configurateur 3D ↗</span></a></figure>
 <div class="cs-2"><figure class="cs-m"><img src="/assets/cas-rb-elements.jpg" alt="Le choix des éléments : panneau perforé, étagère simple ou inclinée, casier bas, tringle" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-rb-mobile.jpg" alt="Le configurateur sur trois écrans de téléphone" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
 </div>
 <section class="cs-t"><h3 class="display">Une étagère qui se monte à l’écran</h3><div><p>L’étagère s’assemble comme dans la réalité : les montants, les traverses, puis les tablettes. Chaque élément se glisse le long du cadre et s’accroche aux perforations, à la hauteur voulue.</p><p>Les règles du système sont intégrées à l’outil. Les modules accolés gardent la même hauteur, et chaque module ajouté coûte moins cher que le premier, puisqu’il en partage les pieds. Le client compose, puis achète ou loue ses étagères. Le configurateur s’occupe du reste.</p></div></section>
@@ -2177,7 +2185,7 @@ const FILMS={
     cas:{titre:'BW+ <em>Rebranding</em>',poster:'/assets/cas-bw-film.jpg',infos:[['Client','BW+, anciennement TV COM'],['Travail','Workshops, naming, logo, identité visuelle, motion design, papeterie, film'],['Année','2026']]}},
   rayon:{year:'2026',t:'Rayon Belge',hook:'Configurateur 3D',type:'Application web 3D',sect:'Mobilier',client:'Rayon Belge',tc:'55 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['web'],v:false,
     defi:'Rayon Belge conçoit des étagères modulaires en aluminium. Un configurateur 3D permet à chacun de composer la sienne en ligne et d’en connaître le prix.',
-    cas:{titre:'Rayon Belge <em>Configurateur 3D</em>',poster:'/assets/cas-rb-film.jpg',infos:[['Client','Rayon Belge'],['Travail','Direction artistique, UX et UI design, configurateur 3D, film de présentation'],['Année','2026']]}},
+    cas:{titre:'Rayon Belge <em>Configurateur 3D</em>',demo:['/rayon-belge-configurateur/','Essayer le configurateur 3D'],poster:'/assets/cas-rb-film.jpg',infos:[['Client','Rayon Belge'],['Travail','Direction artistique, UX et UI design, configurateur 3D, film de présentation'],['Année','2026']]}},
   tante:{year:'2026',t:'Tante Riche',hook:'Branding',type:'Identité de marque',sect:'Mode',client:'Tante Riche',tc:'45 s',fmt:'16:9 · 1920×1080',fps:'25 i/s',tags:['marque','web'],v:false,
     defi:'Tante Riche dessine des lunettes de soleil oversize. Une identité complète, de la gravure sur la branche jusqu’à l’expérience en ligne.',
     cas:{titre:'Tante Riche <em>Branding</em>',poster:'/assets/cas-tr-film.jpg',infos:[['Client','Tante Riche'],['Travail','Logo, identité visuelle, écrin, images 3D, campagne, film, expérience web'],['Année','2026']]}},
@@ -2189,7 +2197,7 @@ const FILMS={
     cas:{titre:'Bioderma <em>Skin Diagnosis</em>',poster:'/assets/cas-bd-film.jpg',infos:[['Client','Bioderma'],['Travail','UX et UI design, avatar, application tactile, film de présentation'],['Année','2026']]}},
   tomorrowland:{year:'2020',t:'Tomorrowland Winter',hook:'Concours digital pour Proximus',type:'Jeu concours',sect:'Événement',client:'Proximus, Tomorrowland',agence:'Hilarious',tc:'75 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['web'],v:false,
     defi:'Trente DJs cachés dans un chalet de l’Alpe d’Huez. Un concours digital imaginé pour Proximus à l’occasion de Tomorrowland Winter.',
-    cas:{titre:'Tomorrowland Winter <em>Concours digital</em>',poster:'/assets/cas-tw-chalet.jpg',infos:[['Client','Proximus, Tomorrowland'],['Travail','Design, expérience de jeu, démo 3D, film de présentation'],['Année','2020, démo refaite en 2026']]}},
+    cas:{titre:'Tomorrowland Winter <em>Concours digital</em>',demo:['/tomorrowland-winter/','Jouer à la démo 3D'],poster:'/assets/cas-tw-chalet.jpg',infos:[['Client','Proximus, Tomorrowland'],['Travail','Design, expérience de jeu, démo 3D, film de présentation'],['Année','2020, démo refaite en 2026']]}},
   elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
     defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.',
     cas:{titre:'Elba <em>Film de marque</em>',infos:[['Client','Elba Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
@@ -3048,10 +3056,13 @@ function tween(d,on,done){const s=performance.now();(function step(n){const p=Ma
 /* page projet sur fond blanc (« case ») : titre, infos, vidéos en boucle qui ne jouent qu'à l'écran */
 let casIO=null;
 function casFill(f){
-  const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} if(!c) return;
+  const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} {const d=$('#fpDemo'); if(d) d.hidden=true;} if(!c) return;
   $('#fpTitle').innerHTML=c.titre; $('#fpKicker').textContent='';
   {const inf=c.infos.filter(([k])=>k!=='Agence'); if(f.agence&&!['—','En direct'].includes(f.agence)) inf.splice(1,0,['Agence',f.agence]); $('#fpMeta').dataset.n=inf.length;
   $('#fpMeta').innerHTML=inf.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');}
+  /* démo : un bouton sous le titre, un autre tout en bas du case */
+  if(c.demo){const d=$('#fpDemo'); if(d){d.href=c.demo[0]; d.textContent=c.demo[1]+' ↗'; d.hidden=false;}
+    $('#fpStory').insertAdjacentHTML('beforeend',`<a class="cs-cta is-large" href="${c.demo[0]}" target="_blank" rel="noopener" data-demo="bas">${c.demo[1]} ↗</a>`);}
   const vs=[...$('#fpStory').querySelectorAll('video[data-cas]')];
   if(!('IntersectionObserver' in window)||RM){vs.forEach(v=>{v.src=v.dataset.cas; v.controls=true;}); return;}
   casIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){if(!v.src) v.src=v.dataset.cas; v.play().catch(()=>{});} else v.pause();}),{root:fp,rootMargin:'25% 0px'});
@@ -3415,6 +3426,7 @@ function sk(n,p,beacon){ try{ if(window.posthog&&PH_KEY.indexOf('phc_')===0) pos
   /* clics qui comptent */
   document.addEventListener('click',e=>{ const a=e.target.closest('a,button'); if(!a) return; const h=a.getAttribute('href')||'';
     if(/calendly\.com/.test(h)) sk('reservation_clic',{emplacement:a.closest('header,.hd')?'en-tête':a.closest('#contact')?'fin de page':a.closest('#fp')?'page film':a.closest('#agences')?'agences':'autre'});
+    else if(a.dataset.demo) sk('demo_ouverte',{demo:h.replace(/^https?:\/\/[^/]+/,''),emplacement:a.dataset.demo});
     else if(h.indexOf('mailto:')===0) sk('contact_clic',{type:'e-mail'});
     else if(h.indexOf('tel:')===0) sk('contact_clic',{type:'téléphone'});
     else if(/linkedin\.com/.test(h)) sk('contact_clic',{type:'LinkedIn'});
