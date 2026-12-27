@@ -2660,7 +2660,8 @@ $('#fpClose').addEventListener('click',closeFilm);
 /* démo interactive d'un case : s'ouvre en plein écran par-dessus la page ; sans JavaScript, le lien mène à la démo */
 fp.addEventListener('click',e=>{const a=e.target.closest('[data-demo]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||!window.HTMLDialogElement) return; e.preventDefault(); fpVid.pause();
   const d=document.createElement('dialog'), x=document.createElement('button'), f=document.createElement('iframe'); d.className='cs-plein'; d.setAttribute('aria-label',a.dataset.demo);
-  x.type='button'; x.textContent='Fermer ✕'; x.onclick=()=>d.close(); f.src=a.getAttribute('href'); f.title=a.dataset.demo; d.append(f,x); document.body.append(d);
+  x.type='button'; x.textContent='Fermer ✕'; x.onclick=()=>d.close(); f.src=a.getAttribute('href'); f.title=a.dataset.demo; d.append(x,f); document.body.append(d);
+  f.onload=()=>{try{f.contentWindow.addEventListener('keydown',k=>{if(k.key==='Escape'&&!k.defaultPrevented) d.close();});}catch(_){}};
   d.addEventListener('close',()=>{d.remove(); a.focus({preventScroll:true});}); d.showModal();});
 addEventListener('keydown',e=>{if(e.key==='Escape'){ if(document.querySelector('dialog[open]')) return; if(!fp.hidden) closeFilm(); else if(!menu.hidden){menu.hidden=true;menuBtn.focus();} }});
 
