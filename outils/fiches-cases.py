@@ -11,7 +11,7 @@ for id_, slug in sl.items():
     b = re.search(r"(?ms)^  %s:\{(.*?)\}(?=,\n  \w+:\{|\n\};)" % id_, src)[1]
     titre = re.search(r"cas:\{titre:'([^']*)'", b)[1]; infos = re.findall(r"\['([^']*)','([^']*)'\]", b[b.index('infos:'):])
     ag = (re.search(r"agence:'([^']*)'", b) or [0, ''])[1]
-    if ag not in ('', '—', 'En direct'): infos.insert(1, ('Agence', ag))
+    if ag not in ('', '—', 'En direct'): infos.insert(1, ('Agences' if re.search(' et |,', ag) else 'Agence', ag))
     dm = re.search(r"demo:\['([^']*)','([^']*)'\]", b); demo = '<a class="cs-cta" id="fpDemo" target="_blank" rel="noopener" data-demo="haut"' + (f' href="{dm[1]}">{dm[2]} ↗</a>' if dm else ' hidden></a>')
     v = p.read_text(encoding='utf-8')
     for m, c in ((r'<div class="fp-head">.*?</div>', f'<div class="fp-head"><p class="kicker mono" id="fpKicker"></p><h1 class="display t-xl" id="fpTitle">{titre}</h1>{demo}</div>'),

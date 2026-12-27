@@ -1460,6 +1460,10 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .fp-actions{order:3;display:flex;flex-wrap:wrap;gap:12px}.fp-actions .btn[hidden]{display:none}
 .fp.is-case.a-demo .fp-actions .btn:not([data-demo]){background:none;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}
 @media (max-width:860px){.fp.a-demo .fp-actions .btn:not([hidden])+.btn{margin-top:0!important}}
+/* images verticales 2:3, par trois ou par quatre */
+.cs-v .cs-m{aspect-ratio:2/3}.cs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,28px)}
+.cs-m.is-ecran{background:#148a9c;padding:7% 0}.cs-m.is-ecran video{object-fit:contain}
+@media (max-width:860px){.cs-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1642,6 +1646,13 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
       <video muted loop playsinline preload="none" data-src="assets/tomorrowland.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Tomorrowland Winter · Jeu concours</p><span class="tc mono">75 s</span><h3 class="display">Concours digital pour Proximus</h3></div></a></article>
+<article class="film p7" data-film="haribo" hidden><a href="/films/haribo-my-city-trip/" data-open="haribo" aria-label="HARIBO, My City Trip">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/haribo.jpg" alt="HARIBO, jeu web mobile" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/haribo.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/haribo.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">HARIBO · Jeu web mobile</p><span class="tc mono">35 s</span><h3 class="display">My City Trip</h3></div></a></article>
 <article class="film p2" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/loophole.jpg" alt="The Loop Hole Project, ip originale" loading="lazy" decoding="async">
@@ -2011,6 +2022,25 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 <section class="cs-t"><h3 class="display">Le défi</h3><div><p>Animer le logo du studio en quelques secondes, avec du caractère.</p></div></section>
 <section class="cs-t"><h3 class="display">La solution</h3><div><p>Tout est fait d’encre : un visage, une ville, une vague, un drapeau. Le noir et blanc se charge de vert et de violet, puis le dernier coup de pinceau écrit le nom.</p></div></section>
 </template>
+<template id="st-haribo">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>HARIBO voulait prolonger l’expérience de ses paquets My City Trip avec un jeu en ligne, accessible en scannant le QR code imprimé sur l’emballage.</p><p>Il fallait un jeu que l’on comprend en quelques secondes, sur un téléphone et dans n’importe quel pays, sans perdre ce qui fait la marque : ses couleurs, sa gourmandise et son côté joueur.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-hb-de.jpg" alt="Le jeu sur téléphone : le dé tombe sur trois, entouré de monuments en bonbon" loading="lazy" decoding="async" width="2000" height="1125"></figure>
+</div>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Nous avons conçu un jeu de l’oie à travers l’Europe. On part de Paris, on lance le dé, on avance de ville en ville et on répond à des questions sur les lieux traversés. Plus on répond vite, plus on marque de points et plus on grimpe dans le classement mondial.</p><p>L’interface reprend les codes de HARIBO : des couleurs franches, de gros boutons et peu de texte. Pensée pour le mobile, elle a été déclinée sur tablette et sur ordinateur. Scanné sur les paquets, le jeu a fait le tour du monde.</p></div></section>
+<div class="cs-g">
+<div class="cs-3 cs-v"><figure class="cs-m"><img src="/assets/cas-hb-plateau.jpg" alt="Le plateau du jeu de l’oie vu du ciel" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-hb-depart.jpg" data-cas="/assets/cas-hb-depart.mp4" aria-label="Le départ à Paris : l’ours en gomme avance le long de la tour Eiffel"></video></figure><figure class="cs-m is-ecran"><video muted loop playsinline preload="none" poster="/assets/cas-hb-ecran.jpg" data-cas="/assets/cas-hb-ecran.mp4" aria-label="Une question sur la tour Eiffel, la bonne réponse rapporte 50 points"></video></figure></div>
+<figure class="cs-m"><img src="/assets/cas-hb-question.jpg" alt="La bonne réponse : cinquante points gagnés" loading="lazy" decoding="async" width="2000" height="1125"></figure>
+<figure class="cs-m"><img src="/assets/cas-hb-classement.jpg" alt="Le classement mondial, au milieu des monuments en bonbon" loading="lazy" decoding="async" width="2000" height="1125"></figure>
+</div>
+<section class="cs-t"><h3 class="display">Plus qu’un jeu de l’oie</h3><div><p>Nous avons modélisé dix monuments européens en 3D, dans la matière des bonbons gélifiés. La tour Eiffel, Big Ben, le Colisée ou la porte de Brandebourg ont chacun leur couleur, leur transparence et leur relief, et on les reconnaît au premier coup d’œil.</p><p>Ils marquent les étapes du plateau, que l’on parcourt avec un petit ours en gomme. Même l’avion qui relie Paris à Budapest est un bonbon. Du premier lancer de dé au classement final, on reste dans l’univers HARIBO.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><img src="/assets/cas-hb-paris.jpg" alt="La tour Eiffel en bonbon gélifié jaune" loading="lazy" decoding="async" width="2000" height="1125"></figure>
+<div class="cs-4 cs-v"><figure class="cs-m"><img src="/assets/cas-hb-v-berlin.jpg" alt="L’étape de Berlin et la porte de Brandebourg" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><img src="/assets/cas-hb-v-budapest.jpg" alt="L’étape de Budapest" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><img src="/assets/cas-hb-v-rome.jpg" alt="L’étape de Rome et le Colisée" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><img src="/assets/cas-hb-v-amsterdam.jpg" alt="L’étape d’Amsterdam et son moulin" loading="lazy" decoding="async" width="1080" height="1620"></figure></div>
+<figure class="cs-m"><img src="/assets/cas-hb-budapest.jpg" alt="Le monument de Budapest en bonbon rose et l’étape dans le jeu" loading="lazy" decoding="async" width="2000" height="1125"></figure>
+<div class="cs-3 cs-v"><figure class="cs-m"><img src="/assets/cas-hb-v-paris.jpg" alt="L’étape de Paris" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-hb-avion.jpg" data-cas="/assets/cas-hb-avion.mp4" aria-label="L’avion en bonbon qui relie deux villes"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-hb-oslo.jpg" data-cas="/assets/cas-hb-oslo.mp4" aria-label="L’ours en gomme avance d’Oslo à Lisbonne"></video></figure></div>
+</div>
+</template>
 <template id="st-tomorrowland">
 <section class="cs-t"><h3 class="display">Le défi</h3><div><p>En 2020, à l’occasion de Tomorrowland Winter, Proximus mettait en jeu un séjour de 7 jours à l’Alpe d’Huez pour 4 personnes : festival, hôtel et ski compris.</p><p>Le défi était de faire de ce concours une vraie expérience, avec un jeu simple à comprendre, qui parle aux amateurs de musique électronique et les plonge déjà dans l’ambiance du festival à la montagne.</p></div></section>
 <div class="cs-g">
@@ -2190,6 +2220,9 @@ const FILMS={
   tomorrowland:{year:'2020',t:'Tomorrowland Winter',hook:'Concours digital pour Proximus',type:'Jeu concours',sect:'Événement',client:'Proximus, Tomorrowland',agence:'Hilarious',tc:'75 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['web'],v:false,
     defi:'Trente DJs cachés dans un chalet de l’Alpe d’Huez. Un concours digital imaginé pour Proximus à l’occasion de Tomorrowland Winter.',
     cas:{titre:'Tomorrowland Winter <em>Concours digital</em>',demo:['/tomorrowland-winter/','Jouer à la démo 3D'],poster:'/assets/cas-tw-chalet.jpg',infos:[['Client','Proximus, Tomorrowland'],['Travail','Design, expérience de jeu, démo 3D, film de présentation'],['Année','2020, démo refaite en 2026']]}},
+  haribo:{year:'2026',t:'HARIBO',hook:'My City Trip',type:'Jeu web mobile',sect:'Confiserie',client:'HARIBO',agence:'TreeOsk et The Calling',tc:'35 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['web'],v:false,
+    defi:'Un jeu de l’oie à travers l’Europe, à scanner sur les paquets My City Trip, avec dix monuments modélisés en bonbon gélifié.',
+    cas:{titre:'HARIBO <em>My City Trip</em>',poster:'/assets/cas-hb-film.jpg',infos:[['Client','HARIBO'],['Travail','UX et UI design, monuments en 3D, jeu web mobile, film de présentation'],['Année','2026']]}},
   elba:{year:'2026',t:'Elba',hook:'Ce qui brille contient un monde',type:'Film de notoriété',sect:'Luxe',client:'Elba Belgique',agence:'Tree Agency',tc:'60 s',fmt:'16:9 · 1920×1080',fps:'24 i/s',tags:['marque'],v:false,
     defi:'Rendre une entreprise qui travaille pour le luxe aussi prestigieuse que ses clients. Nous l’avons mise en scène comme une publicité de luxe.',
     cas:{titre:'Elba <em>Film de marque</em>',infos:[['Client','Elba Belgique'],['Travail','Concept, direction artistique, film de marque'],['Année','2026']]}},
@@ -2248,13 +2281,13 @@ const FILMS={
     defi:'Un test d’animation pour le reveal de notre logo. Oui, on se fait aussi des films à nous-mêmes.',
     cas:{titre:'Sayki <em>Reveal</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, motion design'],['Année','2026']]}}
 };
-const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','tante','spread','bioderma','tomorrowland','loophole','smits','arkopharma','aurobindo','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
+const ORDER=['nikita','supercan','elba','delforge','vocli','fid','mona', 'bwplus','rayon','tante','spread','bioderma','tomorrowland','haribo','loophole','smits','arkopharma','aurobindo','baudouin','rall','sorcery','laforge', 'sayki','sayki2','disney','ikari','ascension','iam','reveal'];
 const PAGE=7;
 /* films complets sur Bunny Stream (lecteur maison) */
-const BUNNY={tomorrowland:'c9cf46d3-3fd1-43bb-9426-d16d9445f25d',bioderma:'f6d071cb-7c82-47e0-bcd0-783f0833781e',aurobindo:'6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
+const BUNNY={haribo:'98fd81be-f578-42eb-99fb-f574fd13ba76',tomorrowland:'c9cf46d3-3fd1-43bb-9426-d16d9445f25d',bioderma:'f6d071cb-7c82-47e0-bcd0-783f0833781e',aurobindo:'6a9bbe6a-8d70-4f0c-bcbe-deaa92deb617',spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'559c809b-78c2-4a31-ab45-28ac6ec1e816',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
 for(const k in BUNNY) if(FILMS[k]) FILMS[k].bunny='788157/'+BUNNY[k];
 /* vignettes : les films verticaux ont une version horizontale sur mobile */
-const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',tante:'tante-riche',spread:'spread',bioderma:'bioderma',tomorrowland:'tomorrowland-winter',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
+const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',tante:'tante-riche',spread:'spread',bioderma:'bioderma',tomorrowland:'tomorrowland-winter',haribo:'haribo-my-city-trip',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
 const BYSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 const MOB=matchMedia('(max-width:899px)').matches;
 const th=id=>id+(FILMS[id].v&&!FILMS[id].ht&&MOB?'-h':'');
@@ -3050,7 +3083,7 @@ let casIO=null;
 function casFill(f){
   const c=f.cas; fp.classList.toggle('is-case',!!c); fp.dataset.poster=c&&c.poster||''; if(casIO){casIO.disconnect(); casIO=null;} {const ds=[$('#fpDemo'),$('#fpDemoBas')].filter(Boolean); ds.forEach(d=>{d.hidden=!(c&&c.demo); if(c&&c.demo){d.href=c.demo[0]; d.textContent=c.demo[1]+' ↗';}}); fp.classList.toggle('a-demo',!!(c&&c.demo));} if(!c) return;
   $('#fpTitle').innerHTML=c.titre; $('#fpKicker').textContent='';
-  {const inf=c.infos.filter(([k])=>k!=='Agence'); if(f.agence&&!['—','En direct'].includes(f.agence)) inf.splice(1,0,['Agence',f.agence]); $('#fpMeta').dataset.n=inf.length;
+  {const inf=c.infos.filter(([k])=>k!=='Agence'); if(f.agence&&!['—','En direct'].includes(f.agence)) inf.splice(1,0,[/ et |,/.test(f.agence)?'Agences':'Agence',f.agence]); $('#fpMeta').dataset.n=inf.length;
   $('#fpMeta').innerHTML=inf.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');}
   const vs=[...$('#fpStory').querySelectorAll('video[data-cas]')];
   if(!('IntersectionObserver' in window)||RM){vs.forEach(v=>{v.src=v.dataset.cas; v.controls=true;}); return;}

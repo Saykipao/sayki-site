@@ -231,3 +231,7 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 .fp-actions{order:3;display:flex;flex-wrap:wrap;gap:12px}.fp-actions .btn[hidden]{display:none}
 .fp.is-case.a-demo .fp-actions .btn:not([data-demo]){background:none;color:#0c0c0c;box-shadow:inset 0 0 0 1px #0c0c0c}
 @media (max-width:860px){.fp.a-demo .fp-actions .btn:not([hidden])+.btn{margin-top:0!important}}
+/* images verticales 2:3, par trois ou par quatre */
+.cs-v .cs-m{aspect-ratio:2/3}.cs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,28px)}
+.cs-m.is-ecran{background:#148a9c;padding:7% 0}.cs-m.is-ecran video{object-fit:contain}
+@media (max-width:860px){.cs-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
