@@ -263,6 +263,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 .p6{grid-column:6/13;margin-top:20vh}
 .p7{grid-column:1/7}
 .p8{grid-column:8/13;margin-top:16vh}
+.p9{grid-column:3/12}
 .grid.is-filtered .film{grid-column:span 6;margin-top:0}
 .more{display:flex;justify-content:center;margin-top:clamp(90px,10vw,180px)}
 .f-sep{width:1px;align-self:stretch;margin:4px 6px;background:var(--trait)}
@@ -285,7 +286,7 @@ html.is-loading,html.is-loading body{overflow:hidden}
 @media (max-width:899px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .film{grid-column:auto !important;margin-top:0 !important}
-  .p1,.p8{grid-column:1/-1 !important}
+  .p1{grid-column:1/-1 !important}
   .grid.is-filtered .film{grid-column:auto !important}
 }
 @media (max-width:599px){
@@ -1564,56 +1565,63 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
         <button aria-pressed="false" data-f="labo" class="f-labo"><i aria-hidden="true"></i>Labo<sup>10</sup></button>
       </div>
     </div>
-    <div class="grid" id="grid"><article class="film p1" data-film="rayon"><a href="/films/rayon-belge/" data-open="rayon" aria-label="Rayon Belge, Configurateur 3D">
+    <div class="grid" id="grid"><article class="film p1" data-film="chambre"><a href="/films/la-chambre-du-sorcier/" data-open="chambre" aria-label="La Chambre du sorcier, Jeu web 3D">
+    <div class="media" data-cursor="Voir|le projet">
+      <img class="m-color" src="assets/chambre.jpg" alt="La Chambre du sorcier, jeu web 3D" loading="lazy" decoding="async">
+      <img class="m-duo m-bw" src="assets/chambre.jpg" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/chambre.mp4"></video>
+    </div>
+    <div class="cap"><p class="mono cap-k">Projet personnel · Jeu web 3D</p><span class="tc mono">1 min 59</span><h3 class="display">La Chambre du sorcier</h3></div></a></article>
+<article class="film p2" data-film="rayon"><a href="/films/rayon-belge/" data-open="rayon" aria-label="Rayon Belge, Configurateur 3D">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/rayon.jpg" alt="Rayon Belge, application web 3D" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/rayon.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/rayon.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Rayon Belge · Application web 3D</p><span class="tc mono">55 s</span><h3 class="display">Configurateur 3D</h3></div></a></article>
-<article class="film p2" data-film="tante"><a href="/films/tante-riche/" data-open="tante" aria-label="Tante Riche, Branding">
+<article class="film p3" data-film="tante"><a href="/films/tante-riche/" data-open="tante" aria-label="Tante Riche, Branding">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/tante.jpg" alt="Tante Riche, identité de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/tante.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/tante.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Tante Riche · Identité de marque</p><span class="tc mono">45 s</span><h3 class="display">Branding</h3></div></a></article>
-<article class="film p3" data-film="tomorrowland"><a href="/films/tomorrowland-winter/" data-open="tomorrowland" aria-label="Tomorrowland Winter, Concours digital pour Proximus">
+<article class="film p4" data-film="tomorrowland"><a href="/films/tomorrowland-winter/" data-open="tomorrowland" aria-label="Tomorrowland Winter, Concours digital pour Proximus">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/tomorrowland.jpg" alt="Tomorrowland Winter, jeu concours" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/tomorrowland.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/tomorrowland.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Tomorrowland Winter · Jeu concours</p><span class="tc mono">75 s</span><h3 class="display">Concours digital pour Proximus</h3></div></a></article>
-<article class="film p4" data-film="haribo"><a href="/films/haribo-my-city-trip/" data-open="haribo" aria-label="HARIBO, My City Trip">
+<article class="film p5" data-film="haribo"><a href="/films/haribo-my-city-trip/" data-open="haribo" aria-label="HARIBO, My City Trip">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/haribo.jpg" alt="HARIBO, jeu web mobile" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/haribo.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/haribo.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">HARIBO · Jeu web mobile</p><span class="tc mono">35 s</span><h3 class="display">My City Trip</h3></div></a></article>
-<article class="film p5" data-film="hetraie"><a href="/films/villa-hetraie/" data-open="hetraie" aria-label="Villa Hêtraie, Visite immobilière 3D">
+<article class="film p6" data-film="hetraie"><a href="/films/villa-hetraie/" data-open="hetraie" aria-label="Villa Hêtraie, Visite immobilière 3D">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/hetraie.jpg" alt="Villa Hêtraie, visite immobilière 3D en temps réel" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/hetraie.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/hetraie.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Villa Hêtraie · Visite 3D temps réel</p><span class="tc mono">85 s</span><h3 class="display">Visite immobilière 3D</h3></div></a></article>
-<article class="film p6" data-film="bwplus"><a href="/films/bw-plus/" data-open="bwplus" aria-label="BW+, Rebranding">
+<article class="film p7" data-film="bwplus"><a href="/films/bw-plus/" data-open="bwplus" aria-label="BW+, Rebranding">
     <div class="media" data-cursor="Voir|le projet">
       <img class="m-color" src="assets/bwplus.jpg" alt="BW+, identité de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/bwplus.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/bwplus.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">BW+ · Identité de marque</p><span class="tc mono">60 s</span><h3 class="display">Rebranding</h3></div></a></article>
-<article class="film p7" data-film="aurobindo"><a href="/films/aurobindo/" data-open="aurobindo" aria-label="Aurobindo, Le géant discret des génériques">
+<article class="film p8" data-film="aurobindo"><a href="/films/aurobindo/" data-open="aurobindo" aria-label="Aurobindo, Le géant discret des génériques">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/aurobindo.jpg" alt="Aurobindo, film de notoriété" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/aurobindo.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/aurobindo.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Aurobindo · Film de notoriété</p><span class="tc mono">60 s</span><h3 class="display">Le géant discret des génériques</h3></div></a></article>
-<article class="film p8" data-film="nikita"><a href="/films/nikita-concept/" data-open="nikita" aria-label="Nikita Concept, Une agence, pour quoi faire ?">
+<article class="film p9" data-film="nikita"><a href="/films/nikita-concept/" data-open="nikita" aria-label="Nikita Concept, Une agence, pour quoi faire ?">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/nikita.jpg" alt="Nikita Concept, film d’animation explicatif" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/nikita.jpg" alt="" loading="lazy" decoding="async">
@@ -1676,98 +1684,98 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
       <video muted loop playsinline preload="none" data-src="assets/bioderma.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Bioderma · Application tactile</p><span class="tc mono">60 s</span><h3 class="display">Skin Diagnosis</h3></div></a></article>
-<article class="film p1" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
+<article class="film p9" data-film="loophole" hidden><a href="/films/the-loop-hole-project/" data-open="loophole" aria-label="The Loop Hole Project, Une créature venue des abysses">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/loophole.jpg" alt="The Loop Hole Project, ip originale" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/loophole.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/loophole.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">The Loop Hole Project · IP originale</p><span class="tc mono">20 s</span><h3 class="display">Une créature venue des abysses</h3></div></a></article>
-<article class="film p2" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
+<article class="film p1" data-film="smits" hidden><a href="/films/pharmacie-smits/" data-open="smits" aria-label="Pharmacie Smits, L’ours qui tient la pharmacie">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/smits.jpg" alt="Pharmacie Smits, personnage de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/smits.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/smits.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Pharmacie Smits · Personnage de marque</p><span class="tc mono">47 s</span><h3 class="display">L’ours qui tient la pharmacie</h3></div></a></article>
-<article class="film p3" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
+<article class="film p2" data-film="arkopharma" hidden><a href="/films/arkopharma-le-pharmacien/" data-open="arkopharma" aria-label="Arkopharma, Réveiller l’âme des pharmaciens">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/arkopharma.jpg" alt="Arkopharma, film pour séminaire" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/arkopharma.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/arkopharma.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Arkopharma · Film pour séminaire</p><span class="tc mono">4 min 30</span><h3 class="display">Réveiller l’âme des pharmaciens</h3></div></a></article>
-<article class="film p4" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
+<article class="film p3" data-film="baudouin" hidden><a href="/films/invitation-privee/" data-open="baudouin" aria-label="Invitation privée, Une invitation qui prend de la hauteur">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/baudouin.jpg" alt="Invitation privée, film d’invitation" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/baudouin.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/baudouin.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Invitation privée · Film d’invitation</p><span class="tc mono">1 min 45</span><h3 class="display">Une invitation qui prend de la hauteur</h3></div></a></article>
-<article class="film p5" data-film="rall" hidden><a href="/films/rall/" data-open="rall" aria-label="RALL, La mascotte entre sur le terrain">
+<article class="film p4" data-film="rall" hidden><a href="/films/rall/" data-open="rall" aria-label="RALL, La mascotte entre sur le terrain">
     <div class="media v" data-cursor="Voir|le film">
       <img class="m-color" src="assets/rall.jpg" alt="RALL, personnage de marque" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/rall.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/rall.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">RALL · Personnage de marque</p><span class="tc mono">8 s</span><h3 class="display">La mascotte entre sur le terrain</h3></div></a></article>
-<article class="film p6" data-film="sorcery" hidden><a href="/films/sorcery-systems/" data-open="sorcery" aria-label="Sorcery Systems, La magie, version charte graphique">
+<article class="film p5" data-film="sorcery" hidden><a href="/films/sorcery-systems/" data-open="sorcery" aria-label="Sorcery Systems, La magie, version charte graphique">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sorcery.jpg" alt="Sorcery Systems, identité visuelle" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sorcery.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sorcery.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sorcery Systems · Identité visuelle</p><span class="tc mono">60 s</span><h3 class="display">La magie, version charte graphique</h3></div></a></article>
-<article class="film p7" data-film="laforge" hidden><a href="/films/la-forge/" data-open="laforge" aria-label="La Forge, Une identité qui transpire">
+<article class="film p6" data-film="laforge" hidden><a href="/films/la-forge/" data-open="laforge" aria-label="La Forge, Une identité qui transpire">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/laforge.jpg" alt="La Forge, identité visuelle" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/laforge.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/laforge.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">La Forge · Identité visuelle</p><span class="tc mono">60 s</span><h3 class="display">Une identité qui transpire</h3></div></a></article>
-<article class="film p8" data-film="sayki" hidden><a href="/films/sayki-serie/" data-open="sayki" aria-label="Sayki, Limal City, 23 mai 1998">
+<article class="film p7" data-film="sayki" hidden><a href="/films/sayki-serie/" data-open="sayki" aria-label="Sayki, Limal City, 23 mai 1998">
     <div class="media v" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sayki.jpg" alt="Sayki, série originale" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sayki.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sayki.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sayki · Série originale</p><span class="tc mono">1 min 39</span><h3 class="display">Limal City, 23 mai 1998</h3></div></a></article>
-<article class="film p1" data-film="sayki2" hidden><a href="/films/sayki-clip/" data-open="sayki2" aria-label="Sayki · clip, Le terrain, le micro et les rêves">
+<article class="film p8" data-film="sayki2" hidden><a href="/films/sayki-clip/" data-open="sayki2" aria-label="Sayki · clip, Le terrain, le micro et les rêves">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/sayki2.jpg" alt="Sayki · clip, série originale · clip" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/sayki2.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/sayki2.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Sayki · clip · Série originale · clip</p><span class="tc mono">60 s</span><h3 class="display">Le terrain, le micro et les rêves</h3></div></a></article>
-<article class="film p2" data-film="disney" hidden><a href="/films/disney-a-la-maison/" data-open="disney" aria-label="Disney à la maison, Iron Man sonne à la porte">
+<article class="film p9" data-film="disney" hidden><a href="/films/disney-a-la-maison/" data-open="disney" aria-label="Disney à la maison, Iron Man sonne à la porte">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/disney.jpg" alt="Disney à la maison, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/disney.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/disney.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Disney à la maison · R&amp;D</p><span class="tc mono">2 min 23</span><h3 class="display">Iron Man sonne à la porte</h3></div></a></article>
-<article class="film p3" data-film="ikari" hidden><a href="/films/ikari/" data-open="ikari" aria-label="Ikari, Un test qui se prend pour un film">
+<article class="film p1" data-film="ikari" hidden><a href="/films/ikari/" data-open="ikari" aria-label="Ikari, Un test qui se prend pour un film">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/ikari.jpg" alt="Ikari, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/ikari.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/ikari.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">Ikari · R&amp;D</p><span class="tc mono">60 s</span><h3 class="display">Un test qui se prend pour un film</h3></div></a></article>
-<article class="film p4" data-film="ascension" hidden><a href="/films/l-ascension/" data-open="ascension" aria-label="L’ascension, Bruxelles, après la fin du monde">
+<article class="film p2" data-film="ascension" hidden><a href="/films/l-ascension/" data-open="ascension" aria-label="L’ascension, Bruxelles, après la fin du monde">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/ascension.jpg" alt="L’ascension, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/ascension.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/ascension.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">L’ascension · R&amp;D</p><span class="tc mono">33 s</span><h3 class="display">Bruxelles, après la fin du monde</h3></div></a></article>
-<article class="film p5" data-film="iam" hidden><a href="/films/iam/" data-open="iam" aria-label="IAM, L’école du micro d’argent prend vie">
+<article class="film p3" data-film="iam" hidden><a href="/films/iam/" data-open="iam" aria-label="IAM, L’école du micro d’argent prend vie">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/iam.jpg" alt="IAM, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/iam.jpg" alt="" loading="lazy" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/iam.mp4"></video>
     </div>
     <div class="cap"><p class="mono cap-k">IAM · R&amp;D</p><span class="tc mono">27 s</span><h3 class="display">L’école du micro d’argent prend vie</h3></div></a></article>
-<article class="film p6" data-film="reveal" hidden><a href="/films/sayki-reveal/" data-open="reveal" aria-label="Sayki reveal, Notre logo, à l’encre">
+<article class="film p4" data-film="reveal" hidden><a href="/films/sayki-reveal/" data-open="reveal" aria-label="Sayki reveal, Notre logo, à l’encre">
     <div class="media" data-cursor="Voir|le film">
       <img class="m-color" src="assets/reveal.jpg" alt="Sayki reveal, r&amp;d" loading="lazy" decoding="async">
       <img class="m-duo m-bw" src="assets/reveal.jpg" alt="" loading="lazy" decoding="async">
@@ -2296,6 +2304,45 @@ html #cursor:not(.big) .c,html.cur-dark #cursor:not(.big) .c,html.hd-light #curs
 <div class="cs-3 cs-v"><figure class="cs-m"><img src="/assets/cas-hb-v-paris.jpg" alt="L’étape de Paris" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-hb-avion.jpg" data-cas="/assets/cas-hb-avion.mp4" aria-label="L’avion en bonbon qui relie deux villes"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-hb-oslo.jpg" data-cas="/assets/cas-hb-oslo.mp4" aria-label="L’ours en gomme avance d’Oslo à Lisbonne"></video></figure></div>
 </div>
 </template>
+<template id="st-chambre">
+<section class="cs-t"><h3 class="display">Le défi</h3><div><p>Pour Tomorrowland Winter, j’avais caché trente DJs dans un chalet. J’ai repris ce principe, reconnaître une référence à partir d’un simple objet, et je l’ai emmené dans un autre univers : celui de Harry Potter.</p><p>Le défi était d’y plonger les fans sans reprendre une image, une musique ou un visage des films. Et de le faire dans un simple navigateur, sur ordinateur comme sur téléphone.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-lueur.jpg" data-cas="/assets/cas-ch-lueur.mp4" aria-label="La chambre dans la pénombre, éclairée par la seule lumière de la baguette"></video></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-ch-accueil.jpg" alt="L’écran d’entrée du jeu" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-ch-lit.jpg" alt="Le lit sous la lune, entouré d’objets à reconnaître" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">La solution</h3><div><p>Une chambre de sorcier, la nuit. La souris devient une baguette, et la baguette éclaire. Ce qu’elle touche sort de l’ombre, le reste attend. Sa lumière vire à l’or quand on approche du bon objet.</p><p>On commence au pied d’un lit, sous la lune. Un grand miroir et un âtre s’ouvrent ensuite, puis une malle fermée à clé. Quatre lieux, et cent objets cachés dedans.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-lieux.jpg" data-cas="/assets/cas-ch-lieux.mp4" aria-label="D’un lieu à l’autre : le lit, le grand miroir, l’âtre et la malle"></video></figure>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-ch-grand-miroir.jpg" alt="Le grand miroir et son fauteuil rouge" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-ch-malle.jpg" alt="La malle ouverte et ses compartiments" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">Le jeu</h3><div><p>Aucun nom n’est affiché, on ne voit que des objets. Un sablier au bout d’une chaîne, une coupe aux flammes bleues, un gant qui retient deux ailes dorées. Chacun renvoie à un personnage, un lieu ou un moment de l’histoire.</p><ol><li><b>Chercher.</b> On promène sa lumière dans la chambre, avec un mot pour seule piste.</li><li><b>Deviner.</b> On s’approche et on écrit le nom. Si l’on bloque, on dessine un sort : un cercle murmure un indice, une pointe enflamme des lettres, une vague libère les lettres, à remettre dans l’ordre.</li><li><b>Collectionner.</b> Le nom percé, une carte scellée sort de l’objet. Le sceau se brise, elle se retourne et rejoint la collection.</li></ol><p>Onze sorts agissent aussi sur toute la pièce : souffler les bougies, faire flotter les objets, allumer d’un éclair tout ce qui reste à trouver.</p></div></section>
+<div class="cs-g">
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-ch-objet-sablier.jpg" alt="Un sablier au bout d’une chaîne, dans la malle" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-ch-objet-coupe.jpg" alt="Une coupe en bois aux flammes bleues, sur la cheminée" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-jeu.jpg" data-cas="/assets/cas-ch-jeu.mp4" aria-label="Une partie : on dessine un sort, on place les lettres, la carte apparaît et son sceau se brise"></video></figure>
+<div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-sorts.jpg" data-cas="/assets/cas-ch-sorts.mp4" aria-label="Des sorts dessinés à la baguette dans trois lieux"></video></figure><figure class="cs-m"><img src="/assets/cas-ch-sceau.jpg" alt="La carte scellée sort de l’objet" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-ch-objet-epee.jpg" alt="Une épée au rubis rouge, près du feu" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-ch-objet-gant.jpg" alt="Un gant de cuir qui retient une balle dorée ailée" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">Cent cartes à prendre en main</h3><div><p>Chaque objet trouvé donne une carte : une illustration et une énigme au recto, une histoire au verso. Elles se rangent en douze familles, chacune avec son cadre.</p><p>On les penche, on les retourne. La dorure accroche la lumière, les reflets glissent, et certaines silhouettes prennent vie. Une carte ouvre la piste de la suivante.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-cartes.jpg" data-cas="/assets/cas-ch-cartes.mp4" aria-label="Les cent cartes tourbillonnent, puis se rangent en un mur"></video></figure>
+<div class="cs-4 cs-v"><figure class="cs-m"><img src="/assets/cas-ch-carte-hedwige.jpg" alt="La carte de la chouette blanche" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><img src="/assets/cas-ch-carte-pierre.jpg" alt="La carte de la pierre rouge" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><img src="/assets/cas-ch-carte-temps.jpg" alt="La carte du sablier" loading="lazy" decoding="async" width="1080" height="1620"></figure><figure class="cs-m"><img src="/assets/cas-ch-carte-detraqueur.jpg" alt="La carte de la silhouette encapuchonnée" loading="lazy" decoding="async" width="1080" height="1620"></figure></div>
+<div class="cs-2"><figure class="cs-m"><img src="/assets/cas-ch-collection.jpg" alt="La collection, avec les cartes qui restent à trouver" loading="lazy" decoding="async" width="2000" height="1125"></figure><figure class="cs-m"><img src="/assets/cas-ch-verso.jpg" alt="Le verso d’une carte et son histoire" loading="lazy" decoding="async" width="2000" height="1125"></figure></div>
+<div class="cs-3 cs-v"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-carte-phenix.jpg" data-cas="/assets/cas-ch-carte-phenix.mp4" aria-label="La carte du phénix, en mouvement"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-carte-avis.jpg" data-cas="/assets/cas-ch-carte-avis.mp4" aria-label="La carte de l’avis de recherche, en mouvement"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-carte-vif.jpg" data-cas="/assets/cas-ch-carte-vif.mp4" aria-label="La carte de la balle ailée, en mouvement"></video></figure></div>
+</div>
+<section class="cs-t"><h3 class="display">Une chambre qui vit la nuit</h3><div><p>La pièce vit pendant qu’on la fouille. L’orage gronde, une marque verte apparaît dans le ciel, deux silhouettes passent dans le miroir. Un épouvantard sort de la malle, et finit en confettis.</p><p>Un réglage adoucit les frayeurs pour ceux qui n’aiment pas sursauter. Au centième secret, l’aube se lève enfin.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-ciels.jpg" data-cas="/assets/cas-ch-ciels.mp4" aria-label="Le ciel change : la nuit, l’orage, la marque verte, l’aube"></video></figure>
+<div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-miroir.jpg" data-cas="/assets/cas-ch-miroir.mp4" aria-label="Deux silhouettes apparaissent dans le miroir"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-epouvantard.jpg" data-cas="/assets/cas-ch-epouvantard.mp4" aria-label="Une ombre sort de la malle et finit en confettis"></video></figure></div>
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-aube.jpg" data-cas="/assets/cas-ch-aube.mp4" aria-label="L’aube se lève sur la chambre"></video></figure>
+</div>
+<section class="cs-t"><h3 class="display">De la peinture au volume</h3><div><p>Les quatre lieux sont d’abord des tableaux. Chaque élément a été découpé, ce qu’il cachait a été repeint, puis l’ensemble a reçu sa profondeur. On peut s’y déplacer, et la lumière et les ombres sont calculées en direct, à chaque mouvement de la baguette.</p><p>Le jeu existe en français et en anglais. Une partie commencée sur ordinateur se reprend sur téléphone, avec toutes ses cartes.</p></div></section>
+<div class="cs-g">
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-relief.jpg" data-cas="/assets/cas-ch-relief.mp4" aria-label="De la peinture à la 3D : profondeur, maillage, volumes, lumière"></video></figure>
+<div class="cs-2"><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-relief-atre.jpg" data-cas="/assets/cas-ch-relief-atre.mp4" aria-label="L’âtre, du maillage à l’image finale"></video></figure><figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-relief-malle.jpg" data-cas="/assets/cas-ch-relief-malle.mp4" aria-label="La malle, de la profondeur à l’image finale"></video></figure></div>
+<figure class="cs-m"><video muted loop playsinline preload="none" poster="/assets/cas-ch-mobiles.jpg" data-cas="/assets/cas-ch-mobiles.mp4" aria-label="Le jeu sur téléphone : la collection, un sort, une carte"></video></figure>
+</div>
+<section class="cs-t"><h3 class="display">Crédits</h3><div><p>Projet personnel, 2026</p><p>Concept, game design et direction artistique : Ludovic Pahaut<br>Développement : Claude, par Anthropic<br>Images et animations : Higgsfield, avec Nano Banana, GPT Image et Seedance<br>Voix : ElevenLabs<br>Musique et bruitages : Epidemic Sound</p></div></section>
+</template>
 <template id="st-hetraie">
 <section class="cs-t"><h3 class="display">Le défi</h3><div><p>Une maison sur plan se vend avec quelques images fixes, et l’acheteur doit imaginer le reste. Avec Spatio, nous voulions qu’il puisse entrer dans la maison et y faire ses choix.</p><p>Le défi était d’approcher la qualité d’une photo d’architecture dans un simple navigateur, sur ordinateur comme sur téléphone.</p></div></section>
 <div class="cs-g">
@@ -2513,6 +2560,10 @@ const FILMS={
   tomorrowland:{year:'2020',t:'Tomorrowland Winter',hook:'Concours digital pour Proximus',type:'Jeu concours',sect:'Événement',client:'Proximus, Tomorrowland',agence:'Hilarious',tc:'75 s',fmt:'16:9 · 1920×1080',fps:'30 i/s',tags:['web'],v:false,
     defi:'Trente DJs cachés dans un chalet de l’Alpe d’Huez. Un concours digital imaginé pour Proximus à l’occasion de Tomorrowland Winter.',
     cas:{titre:'Tomorrowland Winter <em>Concours digital</em>',demo:['/tomorrowland-winter/','Jouer à la démo 3D'],poster:'/assets/cas-tw-chalet.jpg',infos:[['Client','Proximus, Tomorrowland'],['Travail','Concept, game design, design et expérience, démo 3D, film de présentation'],['Année','2020, démo refaite en 2026']]}},
+  chambre:{une:true,year:'2026',t:'La Chambre du sorcier',hook:'Jeu web 3D',type:'Jeu web 3D',sect:'Jeu',client:'Projet personnel',agence:'—',tc:'1 min 59',fmt:'16:9 · 1920×1080',fps:'25 i/s',tags:['web','labo'],v:false,demo:true,
+    defi:'Une chambre dans la pénombre, une baguette pour lumière et cent objets à reconnaître. Un jeu web en 3D, en hommage à l’univers de Harry Potter.',
+    note:'Projet de fan réalisé à titre personnel, gratuit et non commercial, sans commande ni validation. Harry Potter, ses noms et ses marques appartiennent à leurs titulaires, dont J. K. Rowling et Warner Bros. Entertainment Inc., qui ne sont ni clients ni partenaires de Sayki Studio.',
+    cas:{titre:'La Chambre du sorcier <em>Jeu web 3D</em>',demo:['https://thewizardsroom.com/','Jouer au jeu'],poster:'/assets/cas-ch-film.jpg',infos:[['Client','Projet personnel'],['Travail','Concept, game design, direction artistique, jeu 3D en temps réel, cent cartes, film de présentation'],['Année','2026']]}},
   hetraie:{year:'2026',t:'Villa Hêtraie',hook:'Visite immobilière 3D',type:'Visite 3D temps réel',sect:'Immobilier',client:'Spatio.immo',agence:'—',tc:'85 s',fmt:'16:9 · 1920×1080',fps:'25 i/s',tags:['web'],v:false,
     defi:'Une villa qui n’existe pas encore, à visiter dans un simple navigateur. On la construit, on s’y promène, on choisit ses finitions et le prix suit.',
     cas:{titre:'Villa Hêtraie <em>Visite immobilière 3D</em>',demo:['/villa-hetraie/','Visiter la villa en 3D'],poster:'/assets/cas-vh-efface.jpg',infos:[['Client','Spatio.immo'],['Travail','Concept, architecture et décors 3D, visite en temps réel, configurateur, film de présentation'],['Année','2026']]}},
@@ -2578,15 +2629,15 @@ const FILMS={
     cas:{titre:'Sayki <em>Reveal</em>',infos:[['Client','Sayki Studio, recherche'],['Travail','Direction artistique, motion design'],['Année','2026']]}}
 };
 /* à la une : ces projets ouvrent la page, dans un ordre tiré au sort à chaque visite */
-const UNE=['rayon','tante','tomorrowland','haribo','hetraie','bwplus','aurobindo','nikita'];
+const UNE=['chambre','rayon','tante','tomorrowland','haribo','hetraie','bwplus','aurobindo','nikita'];
 for(let i=UNE.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [UNE[i],UNE[j]]=[UNE[j],UNE[i]]; }
 const ORDER=UNE.concat(['supercan','elba','delforge','vocli','fid','mona','spread','bioderma','loophole','smits','arkopharma','baudouin','rall','sorcery','laforge','sayki','sayki2','disney','ikari','ascension','iam','reveal']);
 const PAGE=UNE.length;
 /* films complets sur Bunny Stream (lecteur maison) */
-const BUNNY={hetraie:'ab1d03cd-b8a1-4622-907d-f1c766e22497',haribo:'98fd81be-f578-42eb-99fb-f574fd13ba76',tomorrowland:'c9cf46d3-3fd1-43bb-9426-d16d9445f25d',bioderma:'f6d071cb-7c82-47e0-bcd0-783f0833781e',aurobindo:'28ff87b4-ef93-451c-8b58-01f3ab6e45a1',spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'c344e964-a6fb-4f1f-8ad9-1e690edf8117',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
+const BUNNY={chambre:'0e817d3e-cb27-4a32-9ea8-eda47f345e8e',hetraie:'ab1d03cd-b8a1-4622-907d-f1c766e22497',haribo:'98fd81be-f578-42eb-99fb-f574fd13ba76',tomorrowland:'c9cf46d3-3fd1-43bb-9426-d16d9445f25d',bioderma:'f6d071cb-7c82-47e0-bcd0-783f0833781e',aurobindo:'28ff87b4-ef93-451c-8b58-01f3ab6e45a1',spread:'bc02bd8e-fe00-4261-a4ce-acc4911010fc',tante:'de304695-7322-4cf6-8757-9665ae06fe1e',rayon:'c69c90c7-1d2b-4ce9-b97d-3f07af3ce0ac',mona:'ea57955c-1a17-449f-8d22-8615b0a46372',nikita:'bce189bc-aa35-471b-b491-77621ee6530f',supercan:'9f40759b-2b2f-491e-acb7-b52d4a1ee48a',sorcery:'2175faba-81f3-42e3-bd90-bb06fdeedf87',reveal:'d1a5cd7d-084b-495f-990a-02579e3331e5',disney:'d919dd2e-72e5-442d-97ae-a22193ac32ec',arkoesp:'d269fd23-a063-442b-b91a-8db04e9b5917',ascension:'ebf6c5fc-2afb-4d24-80fa-a3ca22b374d8',delforge:'ec49f7c6-3fb7-4d34-bee4-1fedd0047bfb',sayki:'f92ac12d-9dd5-4013-a06c-d7c53e54298d',sayki2:'ec1474a6-2e23-4feb-a4f5-7bde1477282f',ikari:'dbc5637b-13ae-4292-a130-6e8e8081f4c8',iam:'66162f40-6222-4e4a-b07c-f6be09b8f4e3',baudouin:'f7470fba-d26b-4198-84ae-75980fce39e3',laforge:'1e305081-951a-4175-8fe2-0e6ef90df8df',rall:'226a094a-6416-4505-a4a1-248d3ea1ac82',fid:'37e87960-049a-4df0-9ad4-e79759337e30',elba:'e36ffa3f-dbd9-4067-842f-6e3b3a161359',arkopharma:'82f063a6-0ec2-46ed-844b-498faf2ad51c',vocli:'6b06c60f-0321-4702-9ba7-c2982a9e3181',bwplus:'398fa66b-3927-4420-869a-efadf6491c6b',smits:'c344e964-a6fb-4f1f-8ad9-1e690edf8117',loophole:'e04e0292-f37e-4def-9baa-48c687562732'};
 for(const k in BUNNY) if(FILMS[k]) FILMS[k].bunny='788157/'+BUNNY[k];
 /* vignettes : les films verticaux ont une version horizontale sur mobile */
-const SLUG={mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',tante:'tante-riche',spread:'spread',bioderma:'bioderma',tomorrowland:'tomorrowland-winter',haribo:'haribo-my-city-trip',hetraie:'villa-hetraie',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
+const SLUG={chambre:'la-chambre-du-sorcier',mona:'the-mona',nikita:'nikita-concept',supercan:'supercan',aurobindo:'aurobindo',vocli:'mint-dentistes',bwplus:'bw-plus',rayon:'rayon-belge',tante:'tante-riche',spread:'spread',bioderma:'bioderma',tomorrowland:'tomorrowland-winter',haribo:'haribo-my-city-trip',hetraie:'villa-hetraie',elba:'elba',delforge:'guy-delforge',laforge:'la-forge',fid:'fid-manager',arkoesp:'arkopharma-espagne',smits:'pharmacie-smits',arkopharma:'arkopharma-le-pharmacien',baudouin:'invitation-privee',rall:'rall',sorcery:'sorcery-systems',loophole:'the-loop-hole-project',sayki:'sayki-serie',sayki2:'sayki-clip',disney:'disney-a-la-maison',ikari:'ikari',ascension:'l-ascension',iam:'iam',reveal:'sayki-reveal'};
 const BYSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 const MOB=matchMedia('(max-width:899px)').matches;
 const th=id=>id+(FILMS[id].v&&!FILMS[id].ht&&MOB?'-h':'');
@@ -2850,7 +2901,7 @@ function applyFilter(f,lim){
     },20);
   }, leaving.length&&!RM?380:0);
 }
-/* voir plus : les 8 suivants montent en douceur, en cascade, depuis le bas */
+/* voir plus : les 9 suivants montent en douceur, en cascade, depuis le bas */
 function showMore(){
   if(filtering) return;
   filtering=true; limit+=PAGE;
@@ -3791,7 +3842,7 @@ function sk(n,p,beacon){ try{ if(window.posthog&&PH_KEY.indexOf('phc_')===0) pos
   /* clics qui comptent */
   document.addEventListener('click',e=>{ const a=e.target.closest('a,button'); if(!a) return; const h=a.getAttribute('href')||'';
     if(/calendly\.com/.test(h)) sk('reservation_clic',{emplacement:a.closest('header,.hd')?'en-tête':a.closest('#contact')?'fin de page':a.closest('#fp')?'page film':a.closest('#agences')?'agences':'autre'});
-    else if(a.dataset.demo) sk('demo_ouverte',{demo:h.replace(/^https?:\/\/[^/]+/,''),emplacement:a.dataset.demo});
+    else if(a.dataset.demo) sk('demo_ouverte',{demo:h.replace(location.origin,''),emplacement:a.dataset.demo});
     else if(h.indexOf('mailto:')===0) sk('contact_clic',{type:'e-mail'});
     else if(h.indexOf('tel:')===0) sk('contact_clic',{type:'téléphone'});
     else if(/linkedin\.com/.test(h)) sk('contact_clic',{type:'LinkedIn'});
