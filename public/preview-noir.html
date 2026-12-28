@@ -1965,6 +1965,23 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
 
 
 <div id="preview" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+<div class="reel" id="sr" role="dialog" aria-modal="true" aria-label="Showreel 2026" hidden>
+  <p class="reel-t mono" aria-hidden="true">Showreel 2026</p>
+  <button class="reel-x" id="srX" type="button" aria-label="Fermer le showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="reel-cadre" id="srCadre">
+    <video id="srVid" playsinline preload="none"></video>
+    <div class="pl" id="srPl">
+        <button class="pl-big" id="srBig" type="button" aria-label="Lecture" data-cursor="Lecture"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="pl-bar">
+          <button class="pl-btn" id="srPP" type="button" aria-label="Lecture ou pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+          <span class="pl-t mono" id="srT">00:00 / 00:00</span>
+          <div class="pl-track" id="srTrack"><i class="pl-buf" id="srBuf"></i><i class="pl-cur" id="srCur"></i></div>
+          <button class="pl-btn" id="srMute" type="button" aria-label="Couper ou remettre le son"><svg class="i-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <button class="pl-btn" id="srFs" type="button" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+  </div>
+</div>
 <div id="cursor" aria-hidden="true"><span class="c"></span><span class="l" id="cursorL">Voir<br>le film</span></div>
 
 
@@ -3101,6 +3118,46 @@ addEventListener('popstate',()=>{
  if(id&&FILMS[id]){ fillFp(id); fp.hidden=false; fp.classList.add('is-open'); root.classList.add('is-locked'); filmOn=true; document.title=filmTitle(id); curFilm=id; direct=true; startFilm(); history.replaceState({film:id},'',location.pathname); }}
 $('#fpClose').addEventListener('click',closeFilm);
 addEventListener('keydown',e=>{if(e.key==='Escape'){ if(!fp.hidden) closeFilm(); else if(!menu.hidden){menu.hidden=true;menuBtn.focus();} }});
+
+/* ================= Showreel : écran sombre, film, croix ================= */
+{ const SRID='30c4d744-fda3-45ab-b6d3-4ba4592ee310', sr=$('#sr'), v=$('#srVid'), c=$('#srPl'), cadre=$('#srCadre'), tr=$('#srTrack');
+  let h=null, retour=null, idle=0, vu=0, last=null, max=0, tmr=0;
+  const joue=()=>v.play().catch(()=>{}), bascule=()=>{ if(v.paused) joue(); else v.pause(); };
+  const brancher=()=>{ const src=BUNNY_CDN+SRID+'/playlist.m3u8';
+    if(window.Hls&&Hls.isSupported()){ h=new Hls({capLevelToPlayerSize:true,startLevel:-1}); h.loadSource(src); h.attachMedia(v); } else v.src=src; };
+  async function ouvrir(e){
+    if(!sr.hidden||busy) return; retour=e.currentTarget; clearTimeout(tmr);
+    vu=0; last=null; max=0; v.muted=false; c.classList.remove('playing','muted','idle');
+    sr.hidden=false; sr.offsetWidth; sr.classList.add('is-open'); root.classList.add('is-locked'); filmOn=true; cursor.classList.remove('big');
+    $('#srX').focus({preventScroll:true}); sk('showreel_ouvert',{});
+    if(!(v.canPlayType('application/vnd.apple.mpegurl')&&!(window.MediaSource||window.ManagedMediaSource))&&!window.Hls) try{await loadHls();}catch(_){}
+    if(!sr.classList.contains('is-open')) return; brancher(); joue();
+  }
+  function fermer(){
+    if(!sr.classList.contains('is-open')) return; sr.classList.remove('is-open');
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    v.pause(); sk('showreel_visionnage',{secondes_vues:Math.round(vu),pourcentage_max:Math.round(max)});
+    root.classList.remove('is-locked'); filmOn=false;
+    tmr=setTimeout(()=>{ sr.hidden=true; if(h){h.destroy(); h=null;} v.removeAttribute('src'); v.load(); if(retour) retour.focus({preventScroll:true}); },RM?0:520);
+  }
+  $$('[data-showreel]').forEach(b=>b.addEventListener('click',ouvrir));
+  $('#srX').addEventListener('click',fermer);
+  sr.addEventListener('click',e=>{ if(!e.target.closest('#srCadre,button')) fermer(); });
+  v.addEventListener('click',bascule); $('#srBig').addEventListener('click',bascule); $('#srPP').addEventListener('click',bascule);
+  v.addEventListener('play',()=>c.classList.add('playing')); v.addEventListener('pause',()=>{c.classList.remove('playing'); last=null;}); v.addEventListener('seeking',()=>{last=null;});
+  v.addEventListener('timeupdate',()=>{ const t=v.currentTime, d=v.duration||0; $('#srT').textContent=fmtT(t)+' / '+fmtT(d); $('#srCur').style.width=(d?t/d*100:0)+'%';
+    try{const b=v.buffered; if(b.length&&d) $('#srBuf').style.width=(b.end(b.length-1)/d*100)+'%';}catch(_){}
+    if(!v.paused){ if(last!==null&&t>last&&t-last<1.5) vu+=t-last; last=t; if(d) max=Math.max(max,t/d*100); } });
+  $('#srMute').addEventListener('click',()=>{ v.muted=!v.muted; c.classList.toggle('muted',v.muted); });
+  $('#srFs').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen(); else if(cadre.requestFullscreen) cadre.requestFullscreen(); else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+  let drag=false; const aller=e=>{ const r=tr.getBoundingClientRect(); if(v.duration) v.currentTime=clamp((e.clientX-r.left)/r.width,0,1)*v.duration; };
+  tr.addEventListener('pointerdown',e=>{drag=true; tr.setPointerCapture(e.pointerId); aller(e);}); tr.addEventListener('pointermove',e=>{if(drag) aller(e);}); tr.addEventListener('pointerup',()=>{drag=false;}); tr.addEventListener('pointercancel',()=>{drag=false;});
+  const bouge=()=>{ c.classList.remove('idle'); clearTimeout(idle); idle=setTimeout(()=>c.classList.add('idle'),2200); }; cadre.addEventListener('pointermove',bouge); cadre.addEventListener('pointerdown',bouge); v.addEventListener('play',bouge);
+  addEventListener('keydown',e=>{ if(!sr.classList.contains('is-open')) return;
+    if(e.key==='Escape'){ e.stopImmediatePropagation(); fermer(); }
+    else if(e.code==='Space'&&!e.target.closest('button')){ e.preventDefault(); bascule(); }
+    else if(e.key==='Tab'){ const f=[...sr.querySelectorAll('button')].filter(b=>getComputedStyle(b).pointerEvents!=='none'), i=f.indexOf(document.activeElement), n=(i+(e.shiftKey?-1:1)+f.length)%f.length; e.preventDefault(); f[n].focus(); } },true);
+}
 
 /* ================= Amorce + intro ================= */
 const ld=$('#ld'), ldBar=$('#ldBar');
