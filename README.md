@@ -22,3 +22,6 @@ Chaque projet a une fiche `cas:{…}` dans FILMS et un texte `<template id="st-<
 
 ## Images des cases tirées des films
 `outils/images-cases.py` décrit, projet par projet, les plans choisis et leur mise en page. `page` réécrit les blocs `<!--film-->` dans `outils/base-accueil.html` ; `liste` donne les plans à extraire avec ffmpeg. Fichiers : `public/assets/cas-<id>-<seconde>.jpg` (et `v.jpg` + `v.mp4` pour les extraits animés).
+
+## Tête 3D
+Depuis le 29 déc. 2026 : `public/assets/visage2-*` (visage de Ludovic). Les noms sont fixés dans `outils/preview-flux.py`. Les anciens `visage-*` restent pour un retour arrière. Changer de tête = changer de noms de fichiers, à cause du cache.
