@@ -486,14 +486,14 @@ sub("['#lede','Conviction'],","['#saiki','Studio'],['#lede','Conviction'],['#vis
 sub('</main>','</main>\n<div id="anciens" hidden><div id="heroMedia"><video id="heroVid" muted></video></div><b id="heroTc"></b><div id="lede0"><div class="pin-in"><p id="mani0"></p></div></div></div>')
 sub("ledeSec=$('#lede')","ledeSec=$('#lede0')")
 sub("    new Promise(r=>{if(heroVid.readyState>=3) r(); else {heroVid.addEventListener('canplay',r,{once:true}); heroVid.addEventListener('error',r,{once:true});}}),\n","    new Promise(r=>{window.__visagePret=r; if(document.documentElement.dataset.film||document.documentElement.classList.contains('vs-pret')||document.documentElement.classList.contains('vs-sans')) r();}),\n")
-sub('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori','<link rel="preload" href="assets/visage-tete.json" as="fetch" crossorigin>\n<link rel="preload" href="assets/visage-peau.webp" as="image" crossorigin>\n<link rel="preload" href="assets/visage-grain.webp" as="image" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori')
+sub('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori','<link rel="preload" href="assets/visage2-tete.json" as="fetch" crossorigin>\n<link rel="preload" href="assets/visage2-peau.webp" as="image" crossorigin>\n<link rel="preload" href="assets/visage2-grain.webp" as="image" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori')
 k=s.rindex('</style>\n</head>'); s=s[:k]+V.joinpath('style.css').read_text(encoding='utf-8')+s[k:]
 v=V.joinpath('visage.js').read_text(encoding='utf-8')
 def vs(a,b,n=1):
     global v
     assert v.count(a)==n,('visage.js',a[:90],v.count(a)); v=v.replace(a,b)
-for f in ('frontiere','relief-ao','grain','peau'): vs("'%s.webp'"%f,"'assets/visage-%s.webp'"%f)
-vs("fetch('tete.json')","fetch('assets/visage-tete.json')")
+for f in ('frontiere','relief-ao','grain','peau'): vs("'%s.webp'"%f,"'assets/visage2-%s.webp'"%f)
+vs("fetch('tete.json')","fetch('assets/visage2-tete.json')")
 vs("'500 40px Mincho'","'500 40px \"Shippori Mincho\"'"); vs("var MIN='Mincho,", "var MIN='\"Shippori Mincho\",")
 vs("root.classList.add('sans')","root.classList.add('vs-sans');if(window.__visagePret)__visagePret()"); vs("root.classList.add('pret');T0=performance.now();lancee=true;","root.classList.add('vs-pret');if(window.__visagePret)__visagePret();T0=performance.now();lancee=true;")
 # matières choisies : aurore pour 才, encre flottante pour 気 ; plus rien n'est lu ni écrit dans le navigateur
@@ -588,7 +588,7 @@ sub("(done/jobs.length)*0.9+Math.min(e/2600,1)*0.1)","((done+(window.__tete||0))
 sub("(done>=jobs.length&&e>1300)||e>7000?1:","(done>=jobs.length&&e>1300)||(e>9000&&/vs-(pret|sans)/.test(document.documentElement.className))||e>30000?1:")
 sub('id="svDuo" poster="assets/studio.jpg" autoplay muted loop playsinline preload="auto"','id="svDuo" poster="assets/studio.jpg" muted loop playsinline preload="none"')
 vs("function plus(){nb++;","function plus(){nb++;window.__tete=Math.min(1,nb/NBT);")
-vs("function maillage(){return fetch('assets/visage-tete.json').then(","function maillage(n){return fetch('assets/visage-tete.json').then(")
+vs("function maillage(){return fetch('assets/visage2-tete.json').then(","function maillage(n){return fetch('assets/visage2-tete.json').then(")
 i=v.index("function charger(){Promise.all([maillage(),"); v=v[:i]+v[i:].replace("maillage()","maillage().catch(function(){return new Promise(function(r){setTimeout(r,800);}).then(maillage);})",1).replace("fontes])","Promise.race([fontes,new Promise(function(r){setTimeout(r,5000);})])])",1)
 # ===== MOBILE : la tête =====
 # le doigt est géré par le site (appui long ou geste horizontal = la page se fige et on joue ; sinon elle défile)

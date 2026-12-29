@@ -1051,9 +1051,9 @@ html.cur-dark #cursor.big .l{color:var(--lum)}
 .has-flux #contact .fin-q{transition:opacity .55s,filter .55s}
 .has-flux #contact.fx-show .fin-q{opacity:0;filter:blur(12px)}
 </style>
-<link rel="preload" href="assets/visage-tete.json" as="fetch" crossorigin>
-<link rel="preload" href="assets/visage-peau.webp" as="image" crossorigin>
-<link rel="preload" href="assets/visage-grain.webp" as="image" crossorigin>
+<link rel="preload" href="assets/visage2-tete.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/visage2-peau.webp" as="image" crossorigin>
+<link rel="preload" href="assets/visage2-grain.webp" as="image" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=%E6%89%8D%E6%B0%97&display=swap">
 <style>
 /* ===== ombre et lumière : deux phrases au même endroit ===== */
@@ -5170,7 +5170,7 @@ peau=dbl(512,512);
 /* ---------- chargement ---------- */
 var nb=0,NBT=6;function plus(){nb++;window.__tete=Math.min(1,nb/NBT);ou('ldb').style.transform='scaleX('+Math.min(1,nb/NBT)+')';}
 function image(u,mip){return new Promise(function(ok,non){new THREE.TextureLoader().load(u,function(t){t.flipY=false;t.format=THREE.RGBAFormat;t.generateMipmaps=!!mip;t.minFilter=mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=mip?Math.min(8,R.capabilities.getMaxAnisotropy()):1;plus();ok(t);},undefined,non);});}
-function maillage(n){return fetch('assets/visage-tete.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){j=j[0];var b=atob(j.d),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+function maillage(n){return fetch('assets/visage2-tete.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){j=j[0];var b=atob(j.d),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(a){var d=new Uint8Array(a),o=0,n=j.n;
     function plan(T,by,ct,st){var out=new T(ct*st);for(var s=0;s<st;s++){var p=0;for(var i=0;i<ct;i++){var v=by===1?d[o+i]:d[o+i]|d[o+ct+i]<<8;p+=v;out[i*st+s]=p;}o+=ct*by;}return out;}
     var q=plan(Int16Array,2,n,3),no=plan(Int8Array,1,n,3),uv=plan(Uint16Array,2,n,2),it=j.i/3,ix=new Uint16Array(j.i);
@@ -5178,7 +5178,7 @@ function maillage(n){return fetch('assets/visage-tete.json').then(function(r){if
     var P0=new Float32Array(n*3),U0=new Float32Array(n*2),N0=new Float32Array(n*3);for(var m=0;m<n*3;m++){P0[m]=q[m]/32000;N0[m]=no[m]/127;}for(m=0;m<n*2;m++)U0[m]=uv[m]/65535;
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P0,3));g.setAttribute('normal',new THREE.BufferAttribute(N0,3));g.setAttribute('uv',new THREE.BufferAttribute(U0,2));g.setIndex(new THREE.BufferAttribute(ix,1));plus();return g;});});}
 var fontes=document.fonts?Promise.all(['500 40px "Shippori Mincho"','400 40px "Instrument Serif"','italic 400 40px "Instrument Serif"','400 16px Geist'].map(function(f){return document.fonts.load(f,'才気sai');})).catch(function(){}):Promise.resolve();
-function charger(){Promise.all([maillage().catch(function(){return new Promise(function(r){setTimeout(r,800);}).then(maillage);}),image('assets/visage-frontiere.webp'),image('assets/visage-relief-ao.webp'),image('assets/visage-grain.webp',true),image('assets/visage-peau.webp',true),Promise.race([fontes,new Promise(function(r){setTimeout(r,5000);})])]).then(function(r){plus();pret(r);},function(e){console.warn(e);sans();});}
+function charger(){Promise.all([maillage().catch(function(){return new Promise(function(r){setTimeout(r,800);}).then(maillage);}),image('assets/visage2-frontiere.webp'),image('assets/visage2-relief-ao.webp'),image('assets/visage2-grain.webp',true),image('assets/visage2-peau.webp',true),Promise.race([fontes,new Promise(function(r){setTimeout(r,5000);})])]).then(function(r){plus();pret(r);},function(e){console.warn(e);sans();});}
 /* data-paresse : on ne télécharge le modèle que lorsque le visiteur s'approche de la section */
 if($('visage').hasAttribute('data-paresse')&&window.IntersectionObserver){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();charger();}},{rootMargin:'250% 0px'});io.observe($('visage'));}else charger();
 
