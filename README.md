@@ -25,3 +25,6 @@ Chaque projet a une fiche `cas:{…}` dans FILMS et un texte `<template id="st-<
 
 ## Tête 3D
 Depuis le 29 déc. 2026 : `public/assets/visage2-*` (visage de Ludovic). Les noms sont fixés dans `outils/preview-flux.py`. Les anciens `visage-*` restent pour un retour arrière. Changer de tête = changer de noms de fichiers, à cause du cache.
+
+## Cases retirés
+BW+ : retiré le 29 déc. 2026 à la demande de Ludovic. Version complète au repère git `avec-bwplus` (source, page et médias).
