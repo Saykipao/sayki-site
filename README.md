@@ -28,3 +28,6 @@ Depuis le 29 déc. 2026 : `public/assets/visage2-*` (visage de Ludovic). Les nom
 
 ## Cases retirés
 BW+ : retiré le 29 déc. 2026 à la demande de Ludovic. Version complète (source, page et médias) au commit a90e9bc de `staging` et 6de365f de `main`.
+
+## Éclore
+Œuvre interactive dans `public/eclore/` (PlayCanvas, 20 Mo, venue de `projets/Eclore/eclore-site.zip`). Pour la mettre à jour : remplacer les fichiers, garder les balises de partage ajoutées dans `index.html`. Case : `st-eclore`.
