@@ -1,0 +1,9 @@
+Éclore — Sayki Studio, 2027
+Moteur : PlayCanvas 2.25 (licence MIT, LICENSE-playcanvas.txt)
+Statue : image de référence générée puis maillée en 3D (Tripo, via Higgsfield), paupières, expressions, fissures et marbre écrits pour l'œuvre
+Masques : d'après ICT-FaceKit, USC Institute for Creative Technologies (licence MIT, LICENSE-ict.txt)
+Peinture à l'huile : rendu temps réel écrit pour l'œuvre (filtre de Kuwahara anisotrope, bruit étiré, pâte et toile)
+Voix : ElevenLabs, voix « Garçonne » (compte Sayki)
+Musique : « Venus Descending », puis « Neptune », Bonnie Grace — Epidemic Sound
+Bruitages : Epidemic Sound (compte Sayki)
+Typographie : Cormorant Garamond, Catharsis Fonts (SIL Open Font License 1.1)
